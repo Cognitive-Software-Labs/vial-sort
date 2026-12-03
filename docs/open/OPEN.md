@@ -20,21 +20,12 @@ Routes only. The linked owner holds the checklist, rationale and evidence.
 
 ## Defects on the website
 
-- The hero text names π0.5 as the latest work: [website record, known defects](../topics/website/website.md#hero-text-names-π05-as-the-latest-work).
-- The Data page names one missing move, the data has two: [website record, known defects](../topics/website/website.md#data-page-names-one-missing-move-the-data-has-two).
-- "Destination only from the command" is said of all 220 demonstrations: [website record, known defects](../topics/website/website.md#destination-only-from-the-command-is-said-of-all-220-demonstrations).
-- The Testing page counts one logged FLUX rate, the data has two: [website record, known defects](../topics/website/website.md#testing-page-counts-one-logged-flux-rate-the-data-has-two).
 - "Code on GitHub" leads to a repository without the current code: [website record, known defects](../topics/website/website.md#code-on-github-leads-to-a-repository-without-the-current-code).
 
 ## Names that need a decision
 
 - "Held out" means two things; the owner decides which keeps the term: [development conventions](../development/conventions.md#held-out-means-two-things).
-- The camera `left_bottom` has two page names; someone who knows the rig decides: [development conventions](../development/conventions.md#the-camera-left_bottom-has-two-page-names).
-- The third vial colour has three names; someone who knows the rig decides: [development conventions](../development/conventions.md#the-third-vial-colour-has-three-names).
 
 ## Defects in scripts and the documentation site
 
-- A compiled Python file is tracked in Git and needs the owner's go to be removed: [website record, known defects](../topics/website/website.md#a-compiled-python-file-is-tracked-in-git).
-- `scripts/shoot.mjs` lists a page that does not exist: [website record, known defects](../topics/website/website.md#scriptsshootmjs-lists-a-page-that-does-not-exist).
-- `scripts/upload_hf.py` describes itself wrongly: [website record, known defects](../topics/website/website.md#scriptsupload_hfpy-describes-itself-wrongly).
 - Wide tables scroll sideways in the documentation reader: [website record, known defects](../topics/website/website.md#wide-tables-scroll-sideways-in-the-reader).

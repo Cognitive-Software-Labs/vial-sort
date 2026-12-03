@@ -25,7 +25,7 @@ export const demoSet = (data: string | null | undefined) => /^vial-sort-slots-(\
 export const CAMERA_NAMES: Record<string, string> = {
   top_down: 'Overhead',
   left_top: 'Across the table',
-  left_bottom: 'Near eye level',
+  left_bottom: 'Near table level',
   right: 'From the side',
   wrist: 'On the gripper',
 };

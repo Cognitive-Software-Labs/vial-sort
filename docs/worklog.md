@@ -2,6 +2,37 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-03: Nine open points closed
+
+Nine of the 22 lines in [open work](open/OPEN.md) are closed; 13 remain. Sari Abdan chose the three names and the hero's wording. Site, scripts and records changed together:
+
+- **The hero names the latest models.** `src/components/Hero.astro` now says "The latest models, π0.5 and then Isaac 0.5, learn from a set of 220 demonstrations recorded by five cameras; in 150 of them only the command says where the vial goes". 220 and 150 are read from `src/data/ws220.json`: its episodes, and those minus the 70 of `batches.ws100`. The home page's description and the August page's "latest work" link say the same.
+- **Only 150 of the 220 are "destination only from the command".** The Data page's heading is now "The 220: in 150, only the command names the destination". Its two points name the 70 from the 100 and the 150 new, both counted from `src/data/ws220.json`.
+- **Both gaps of the 220 are named.** The Data page now computes from `src/data/ws220.json` which moves no demonstration covers, from a trained source to a trained destination or the bin: L1 → L6 and L4 → L3.
+- **The Testing page counts both logged FLUX rates:** 15.5 a second for Crispy Falafel and 15.3 for Sweet Corn on 7 October.
+- **`left_bottom` is "Near table level"** in `CAMERA_NAMES` (`src/lib/site.ts`), in every caption and in the labels `scripts/make_clips.py` draws on the clips. The clips already published keep "Near eye level" until they are cut again.
+- **The third vial colour is green everywhere, internal names included.**
+  - The Data page's "dark green" became green.
+  - The drawing key `lime` in `RackGlyph.astro`, `Clip.astro` and `curation.yaml` became `green`.
+  - The colour variable `--vial-lime` became `--vial-green`; its colour values are unchanged.
+- **`scripts/shoot.mjs`** lists only pages that exist.
+- **`scripts/upload_hf.py`** says it publishes the October and November checkpoints, 5 model repositories.
+- **`scripts/__pycache__/upload_hf.cpython-312.pyc`** is no longer tracked; `.gitignore` already ignores `__pycache__/`.
+
+The matching lines were removed from:
+- the known defects of the [website record](topics/website/website.md#known-defects);
+- the names owed in the [development conventions](development/conventions.md#terms);
+- the "where sources disagree" lists and "not verified" points of the task and rig, demonstrations, evaluation and models records, and their pages for people;
+- the [capability map](CAPABILITY_MAP.md).
+
+Still open: "held out", the hero video, the "Code on GitHub" link, wide tables in the reader and the model-account disagreements.
+
+Checks:
+- `docsite.py build`, `lint --strict` with 0 warnings, and `build --check-reader`;
+- `astro build`, and `scripts/check_text.py` on its output.
+
+The commit that contains this entry is its identity.
+
 ## 2026-11-28: Figures on the pages for people keep their labels at 11 px with the navigation docked
 
 With the navigation docked at 1024 × 768, the reader's default above 900 px, a figure in the kit's half-width column (`bs-grid g2`) was too narrow: the coordinator measured labels at 10.7 px on four pages. The six pages for people now load `docs/site/assets/figure-columns.css`. A drawn figure beside its text gets three fifths of the row (`fig-cols`, or `fig-cols fig-right` when its column is on the right), and two figures side by side (`fig-pair`) stand next to each other only when the chapter card is wider than 1000 px, each at most 560 px wide. Below a 620 px card both stack, as the kit's grid does. No figure, label or text changed.

@@ -1,9 +1,13 @@
 ---
 import RackGlyph from './RackGlyph.astro';
 import media from '../data/media.json';
+import ws220 from '../data/ws220.json';
 import { url, moveLabel } from '../lib/site';
 
 const h = media.hero;
+// the 220, and how many of them were recorded so that only the command names the destination
+const n220 = ws220.episodes;
+const new220 = ws220.episodes - ws220.batches.ws100.episodes;
 ---
 <section class="hero">
   <div class="wrap">
@@ -32,8 +36,9 @@ const h = media.hero;
       <div class="hero-text">
         <p class="lead">
           A low-cost SO-101 arm moves small, translucent plastic vials between two racks and a bin. Each command
-          names the exact slot to take the vial from and where to put it. The latest work trains π0.5 on
-          220 demonstrations seen by five cameras, recorded so the destination can only come from the command.
+          names the exact slot to take the vial from and where to put it. The latest models, π0.5 and then
+          Isaac 0.5, learn from a set of {n220} demonstrations recorded by five cameras; in {new220} of them only
+          the command says where the vial goes.
         </p>
         <p class="prompt">
           <span class="visually-hidden">The command: {h.task}</span>

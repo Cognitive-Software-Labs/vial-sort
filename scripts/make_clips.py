@@ -32,7 +32,7 @@ LEAD, TAIL = 2.5, 2.5  # seconds kept before the first grasp and after the last 
 # Every feed a session recorded goes into its clip: five cameras as one large overhead view beside a 2 x 2
 # block, two cameras side by side. Each feed carries its name so a reader can tell them apart.
 CAM_ORDER = ["top_down", "left_top", "left_bottom", "right", "wrist"]
-CAM_NAMES = {"top_down": "Overhead", "left_top": "Across the table", "left_bottom": "Near eye level",
+CAM_NAMES = {"top_down": "Overhead", "left_top": "Across the table", "left_bottom": "Near table level",
              "right": "From the side", "wrist": "On the gripper", "left": "Across the table, re-aimed", "scene": "Scene"}
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 

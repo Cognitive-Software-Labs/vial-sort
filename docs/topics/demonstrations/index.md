@@ -278,7 +278,7 @@ toc = [["The two sets", "#the-two-training-sets"], ["Why the 220", "#why-the-220
 <li><b>Held out</b>: slots 2 and 5 never a source, slots 2, 4 and 5 never a destination, so slot 4 is only ever a source. They test whether a model can reach slots no demonstration used.</li>
 <li><b>The 100</b>: 32 moves, none inside a rack; each source slot has 11 to 13 demonstrations.</li>
 <li><b>The 220</b>: 48 moves, 51 demonstrations inside one rack and 41 to the bin.</li>
-<li><b>Two gaps</b>: the Data page names L1 → L6; the data also has no L4 → L3. The 12-move gate used L1 → L6 anyway.</li>
+<li><b>Two gaps</b>: no demonstration goes from L1 to L6 or from L4 to L3; the Data page names both. The 12-move gate used L1 → L6 anyway.</li>
 </ul></div>
 </div>
 
@@ -473,15 +473,13 @@ The table gives the published sets as read at commit `8065309` ([where the data 
 <div class="bs-grid g2">
 <div class="bs-part bs-orange"><span class="bs-label">Where the sources disagree</span><ul>
 <li><b>Which dark runs</b>: runs 15 to 20 dropped as too dark, 30 demonstrations; the side cameras almost black in demonstrations 75 to 99, 25 demonstrations.</li>
-<li><b>"One layout recorded three times"</b> is said of the whole 220, while 70 of them come from the 100.</li>
-<li><b>Gaps</b>: the Data page names one, L1 → L6; the data also has no L4 → L3.</li>
 <li><b>"Held out"</b> means slots never recorded in the glossary, and 8 demonstrations removed from Isaac 0.5 Expert's copy in the data.</li>
-<li><b>The third vial colour</b> is "dark green", "lime" or "green".</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>No number was re-derived from the recordings, and no script of the repository was run.</li>
 <li>How the published 220 word their commands is not stated.</li>
 <li>Whether the 150 new demonstrations are exactly 17 and 33 layouts of three destinations each is not stated.</li>
+<li>Whether L4 → L3 was left out of the 220 on purpose is not stated.</li>
 <li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
 </ul></div>
 </div>

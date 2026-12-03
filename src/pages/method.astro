@@ -68,8 +68,8 @@ const exZeros = RACK_SLOTS.filter((s) => {
           <li><b>The run</b><span>A person starts the rollout. The model reads the camera images and the joint angles, aims for a control rate of 30 per second, and sends joint targets to the arm. A person stops it, or it ends when a camera drops off the bus.</span></li>
           <li><b>Replanning</b><span>
             {`The model replans every few dozen actions. In `}<Term k="sync">sync mode</Term>{` the arm waits for each replan, which ` +
-              `limits π0.5 to about 24 to 26 actions a second; with `}<Term k="rtc">RTC</Term>{` it does not. FLUX has no RTC and ` +
-              `ran at 15.5 a second in the one session whose rate was logged.`}
+              `limits π0.5 to about 24 to 26 actions a second; with `}<Term k="rtc">RTC</Term>{` it does not. FLUX has no RTC; the two ` +
+              `sessions whose rate was logged ran at 15.5 and 15.3 a second.`}
           </span></li>
           <li><b>Stored</b><span>Each session is stored as a LeRobot dataset with the cameras the model saw, one episode per rollout, and uploaded to Hugging Face.</span></li>
         </ol>

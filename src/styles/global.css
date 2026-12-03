@@ -15,7 +15,7 @@
 
   /* the three vial colours, sampled from the cameras; vials and slots only, never chart series */
   --vial-red: #c9302c;
-  --vial-lime: #a3b10d;
+  --vial-green: #a3b10d;
   --vial-cyan: #0898a0;
   --vial-neutral: #7c8791;  /* a picked clip whose vial colour was not recorded */
 
@@ -77,7 +77,7 @@
     color-scheme: dark;
     --page: #151b20; --raise: #1b232a; --ink: #e3e8ec; --ink-2: #b6c0c8; --steel: #9aa5ae;
     --rack: #3a444c; --grid: #262f36; --rule: #2e3840; --focus: #3987e5; --accent: #6da7ec;
-    --vial-red: #e2564f; --vial-lime: #bfcc3a; --vial-cyan: #2db6bd; --vial-neutral: #9aa5ae;
+    --vial-red: #e2564f; --vial-green: #bfcc3a; --vial-cyan: #2db6bd; --vial-neutral: #9aa5ae;
     --m-pi05: #3987e5; --m-flux: #d95926; --m-groot: #199e70; --m-pi0: #c98500; --m-act: #d55181; --m-isaac: #a07de0;
     --o4-1: #184f95; --o4-2: #2a78d6; --o4-3: #6da7ec; --o4-4: #b7d3f6;
     --o4t-1: #ffffff; --o4t-2: #ffffff; --o4t-3: #0b1f33; --o4t-4: #0b1f33;
@@ -97,7 +97,7 @@
   color-scheme: dark;
   --page: #151b20; --raise: #1b232a; --ink: #e3e8ec; --ink-2: #b6c0c8; --steel: #9aa5ae;
   --rack: #3a444c; --grid: #262f36; --rule: #2e3840; --focus: #3987e5; --accent: #6da7ec;
-  --vial-red: #e2564f; --vial-lime: #bfcc3a; --vial-cyan: #2db6bd;
+  --vial-red: #e2564f; --vial-green: #bfcc3a; --vial-cyan: #2db6bd;
   --m-pi05: #3987e5; --m-flux: #d95926; --m-groot: #199e70; --m-pi0: #c98500; --m-act: #d55181; --m-isaac: #a07de0;
   --o4-1: #184f95; --o4-2: #2a78d6; --o4-3: #6da7ec; --o4-4: #b7d3f6;
   --o4t-1: #ffffff; --o4t-2: #ffffff; --o4t-3: #0b1f33; --o4t-4: #0b1f33;

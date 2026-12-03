@@ -18,7 +18,8 @@ The term in the first column is the one records and pages use. The words in the 
 | In the asked slot | [Evaluation, the three outcome stages](../topics/evaluation/evaluation.md#the-three-outcome-stages) | data key `released`; outcome `placed` in the operator's notes as parsed by `scripts/notes_to_yaml.py` |
 | Picked up, not in the asked slot | [Evaluation, the three outcome stages](../topics/evaluation/evaluation.md#the-three-outcome-stages) | data key `carried` |
 | Never picked it up | [Evaluation, the three outcome stages](../topics/evaluation/evaluation.md#the-three-outcome-stages) | data key `no_grasp` |
-| Overhead, Across the table, Near eye level, From the side, On the gripper | [Task and rig, the five cameras](../topics/task-and-rig/task-and-rig.md#the-five-cameras) | recording keys `top_down`, `left_top`, `left_bottom`, `right`, `wrist` |
+| Overhead, Across the table, Near table level, From the side, On the gripper | [Task and rig, the five cameras](../topics/task-and-rig/task-and-rig.md#the-five-cameras) | recording keys `top_down`, `left_top`, `left_bottom`, `right`, `wrist`; "Near eye level" for `left_bottom` until Sari Abdan's decision of 2026-12-03 |
+| Green, the third vial colour | [Task and rig, the vials](../topics/task-and-rig/task-and-rig.md#the-vials) | "dark green" and "lime"; the drawing key `lime` and the colour variable `--vial-lime`, renamed `green` and `--vial-green` on Sari Abdan's decision of 2026-12-03 |
 
 The data keys `released` and `carried` are kept on purpose, "so older data and code keep working" (`scripts/build_data.py`). The recording keys of the cameras are kept because they name the streams in the recorded datasets. Records name a key in code formatting where they mean the key.
 
@@ -29,11 +30,3 @@ Each of these has its own line in [open work](../open/OPEN.md). Until it is deci
 #### "Held out" means two things
 
 In the glossary (`src/lib/glossary.ts`) and the [evaluation record](../topics/evaluation/evaluation.md#terms) it means rack slots never demonstrated on purpose: slots 2 and 5 are never a source, and slots 2, 4 and 5 never a destination. In `src/data/registry.json` and `src/data/results.json`, "220 minus 8 held out" means 8 demonstrations left out of Isaac 0.5 Expert's training copy and scored offline ([models](../topics/models/models.md)). Needs the owner's decision on which meaning keeps the term and what the other is called.
-
-#### The camera `left_bottom` has two page names
-
-It is "Near eye level" in `CAMERA_NAMES` in `src/lib/site.ts` and "Near table level" on the Data page (`src/pages/datasets.astro`); [task and rig](../topics/task-and-rig/task-and-rig.md#the-five-cameras) records both. Needs someone who knows the rig to say which is right.
-
-#### The third vial colour has three names
-
-It is "dark green" on the Data page, "lime" in `src/components/RackGlyph.astro` and `curation.yaml`, and "green" on the August page ([task and rig, the vials](../topics/task-and-rig/task-and-rig.md#the-vials)). Needs someone who knows the rig to say which is right.

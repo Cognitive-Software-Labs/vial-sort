@@ -335,7 +335,6 @@ These readings were counted from `src/data/registry.json` and `src/data/experime
 | The gripper error of Mango Lassi | `models.yaml`: about a third too open | Lab notes: about 36% too wide |
 | wrist_flex spans in the 4 Nov note | 146.4° and 134.9° in one table | 146.5 and 134.8 in a later paragraph of the same note |
 | Validation | Training page: no validation loss because every demonstration has its own wording | `src/data/experiments.json`: none because every demonstration is used for training |
-| Number of model repositories | `scripts/upload_hf.py` docstring: `--only models` uploads 3 model repos, "the October checkpoints" | `models()` in the same script defines 5 repositories, two of them November checkpoints |
 
 ## Not verified
 

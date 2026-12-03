@@ -299,7 +299,7 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 
 <div class="fig-cols">
 <figure id="fig-rates">
-<svg class="inline-fig" viewBox="0 0 520 356" role="img" aria-label="Actions a second on the arm against the target of 30: pi 0.5 in sync mode about 24 to 26, Isaac 0.5 in sync mode about 21, Crispy Falafel on FLUX 15.5 in the one session whose rate was logged, and Sweet Corn on FLUX 15.3 on 7 October.">
+<svg class="inline-fig" viewBox="0 0 520 356" role="img" aria-label="Actions a second on the arm against the target of 30: pi 0.5 in sync mode about 24 to 26, Isaac 0.5 in sync mode about 21, Crispy Falafel on FLUX 15.5 and Sweet Corn on FLUX 15.3 on 7 October, the two FLUX sessions whose rate was logged.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <path d="M460 20L460 330" stroke="#ffa657" stroke-width="2.5" stroke-dasharray="6 5"/>
 <text x="454" y="344" font-size="22" fill="#ffa657" text-anchor="end" font-weight="600">target 30</text>
@@ -429,7 +429,6 @@ The list is the Testing page's "What the numbers cannot say" and the home page's
 <div class="bs-part bs-orange"><span class="bs-label">Where sources disagree</span><ul>
 <li><b>Reaching the slot</b>: the 12-move gate counts a missed drop at the right slot as the right slot; the score, since "the operator's rule, 24 Nov", does not.</li>
 <li><b>Rollout counts of 4 Nov</b>: the Lab note counts 35 rollouts for B at 4000, 10 for <code>004000_q37</code> and 4 for <code>004000_q37g</code>; the data has 37 for Mango Lassi, 11 for Mango Sorbet and 7 for Mango Chutney. Not traced.</li>
-<li><b>Sweet Corn's rate</b>: the Testing page gives FLUX 15.5 a second in the one session whose rate was logged; the data also gives Sweet Corn 15.3 Hz on 7 October.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>The scorer, the rollout program and the eye checks were not read; the first two are in the <code>~/lerobot</code> checkout.</li>

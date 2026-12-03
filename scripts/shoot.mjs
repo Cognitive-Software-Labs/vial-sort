@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 
 const [out, ...rest] = process.argv.slice(2);
-const paths = rest.length ? rest : ['', 'results/', 'training/', 'datasets/', 'paper/'];
+const paths = rest.length ? rest : ['', 'results/', 'models/', 'training/', 'datasets/', 'method/', 'experiments/', 'glossary/'];
 const base = process.env.BASE ?? 'http://localhost:4321/vial-sort/';
 const browser = await chromium.launch();
 for (const scheme of ['light', 'dark']) {

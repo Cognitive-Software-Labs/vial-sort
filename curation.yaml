@@ -18,7 +18,7 @@ featured:
     at: L6
     caption: "{name} at 16k steps, R3 → L6, 9 November. Trained on the 220 demonstrations: carries the vial across the table to the far end of the left rack and lets go in L6."
   - take: 016000_20261109_005026_t33
-    vial: lime
+    vial: green
     at: R4
     caption: "{name} at 16k steps, L3 → R4, 9 November. No demonstration ever put a vial in slot 4, and the vial ends in R4. Asked again on 24 November, it put it in R3."
   - take: 016000_20261108_235412_t2

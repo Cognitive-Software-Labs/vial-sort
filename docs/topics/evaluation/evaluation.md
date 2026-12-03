@@ -62,7 +62,7 @@ Who gives the command: the operator at the robot. The Lab notes show the short c
 |---|---|---|---|---|
 | π0.5 | sync | 15 (sessions of 8–9 Nov) | about 24 to 26 actions a second, limited by the wait at each replan | `src/pages/method.astro`; Lab notes of 2026-11-08 and 2026-11-09 ("Sync mode, 15 actions per replan") |
 | π0.5 | RTC | not stated in this repository | not stated in this repository | `src/pages/method.astro` |
-| FLUX 3 Action (Crispy Falafel) | always sync: FLUX has no RTC | 32, with a freeze of about 1.3 s | 15.5 a second against the 30 target, in the one session whose rate was logged | `src/pages/method.astro`; "On the robot" note of Crispy Falafel in `src/data/experiments.json` |
+| FLUX 3 Action (Crispy Falafel) | always sync: FLUX has no RTC | 32, with a freeze of about 1.3 s | 15.5 a second against the 30 target; one of the two FLUX sessions whose rate was logged | `src/pages/method.astro`; "On the robot" note of Crispy Falafel in `src/data/experiments.json` |
 | FLUX 3 Action (Sweet Corn, 7 Oct, not scored) | sync | 32, freezing 1.3 s | 15.3 a second; the 7-billion-parameter model takes 95% of each loop | `src/data/experiments.json`, Sweet Corn |
 | Isaac 0.5 | sync | plans 60 actions in about half a second and runs 30 of them | about 21 actions a second | `src/data/experiments.json`, Isaac 0.5 Expert "On the robot" and its "Action chunk" setting |
 
@@ -343,7 +343,6 @@ From the Testing page (`src/pages/method.astro`, "What the numbers cannot say") 
 
 ## Where sources disagree
 
-- **Sweet Corn's rate.** The Testing page says FLUX "ran at 15.5 a second in the one session whose rate was logged". `src/data/experiments.json` also gives a rate for Sweet Corn on 7 October: 15.3 Hz. Both are FLUX; Sweet Corn is not scored on the site.
 - **What counts as reaching the slot.** The 12-move gate of the Lab notes counts a missed drop at the right slot as "right slot"; the score, and every stage count since "the operator's rule, 24 Nov" (`scripts/build_data.py`), counts it as not in the asked slot.
 - **Rollout counts of 4 Nov.** The Lab note counts 35 rollouts for B at 4000 (6 full successes, 14 failed at the grasp), 10 for `004000_q37` and 4 for `004000_q37g`. The data, scored from the arm, has 37 for Mango Lassi (6 in the asked slot, 16 never picked it up), 11 for Mango Sorbet and 7 for Mango Chutney (`src/data/results.json`). The Lab note scores from the operator's words; the data from the scorer, which also counts takes the note numbers once. The difference was not traced.
 

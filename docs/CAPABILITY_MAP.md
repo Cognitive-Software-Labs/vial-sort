@@ -28,7 +28,6 @@ there.
 | Publish checkpoints and robot sessions to Hugging Face | [`scripts/upload_hf.py`](../scripts/upload_hf.py) | exists | no Python imports |
 | Catch glued words and leaked private paths in the built pages | [`scripts/check_text.py`](../scripts/check_text.py) | exists | no Python imports |
 | Screenshot the built site in light and dark, desktop and phone width, and report console errors and sideways scroll | [`scripts/shoot.mjs`](../scripts/shoot.mjs) | exists | not scanned: no Python code |
-| Compiled Python cache, tracked by mistake | [`scripts/__pycache__`](../scripts/__pycache__) | exists | not scanned: no Python code |
 
 ## Seen but not built
 

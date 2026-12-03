@@ -50,7 +50,7 @@ Recorded on 14 October 2026. From `src/pages/datasets.astro` ("How it was record
 
 - **Twenty runs of five.** Each run in one sitting, with one destination per run.
 - **Always from the other rack.** For a rack destination the vial always starts in the other rack; no move stays inside a rack. 75 go from one rack to the other and 25 to the bin.
-- **Colour never identifies the vial.** Three vial colours, red, cyan and dark green. In 95 of the 100 scenes a second vial of the target's colour stands on the source rack; the 5 exceptions are the first run.
+- **Colour never identifies the vial.** Three vial colours, red, cyan and green. In 95 of the 100 scenes a second vial of the target's colour stands on the source rack; the 5 exceptions are the first run.
 - **The bin moves.** To a new spot every ten demonstrations, with small nudges in between. The first frame of every demonstration is saved so each spot is on record.
 - **The light fades.** The room got darker through the afternoon. The side cameras are almost black in demonstrations 75 to 99; the overhead camera stays readable.
 - **The operator is in view.** The arm is homed before every demonstration, and at the start the operator leans over the robot, so the person is in the wrist and across-the-table views.
@@ -60,7 +60,7 @@ The five camera stills on the Data page and the five-camera video are from this 
 
 ## Why the 220 were recorded the way they were
 
-In the 100, every run of five had one destination and was recorded in one sitting, so the camera picture said which sitting a frame was from, the sitting said the destination, and the models learned to read the destination off the picture rather than the command. In the 150 new demonstrations one layout is recorded three times in a row with three different destinations, so only the command can tell them apart (`src/pages/datasets.astro`, "The 220, so only the command names the destination"; `src/pages/index.astro`, chapter 02).
+In the 100, every run of five had one destination and was recorded in one sitting, so the camera picture said which sitting a frame was from, the sitting said the destination, and the models learned to read the destination off the picture rather than the command. In the 150 new demonstrations one layout is recorded three times in a row with three different destinations, so only the command can tell them apart (`src/pages/datasets.astro`, "The 220: in 150, only the command names the destination"; `src/pages/index.astro`, chapter 02).
 
 The Lab notes call these "contrastive" demonstrations and the sheet they were recorded from `ee/SORT_SHEET_WS_CONTRAST.txt` ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md)). The same note's test protocol keeps the vial layout fixed within a block of rollouts and changes only the destination in the command, "the whole point of the contrastive data".
 
@@ -108,7 +108,7 @@ How many demonstrations each move has is in the data, one entry per move:
 
 A key of `demos` is a move written `source->destination`, for example `L1->R3` or `R4->bin`; its value is the number of demonstrations of that move. A move without a key has no demonstration. The Data page (`src/pages/datasets.astro`) draws both as matrices, source by destination, with `src/components/CoverageMatrix.astro`; the slots 2 and 5 as sources and 2, 4 and 5 as destinations are held out in both sets.
 
-The counts the record argues from (moves, moves inside one rack, moves to the bin, and the gaps L1 → L6 and L4 → L3 in the 220) are under [readings](#readings-at-commit-8065309). The 100 have no move inside a rack (`src/pages/datasets.astro`). The 220 have one gap the Data page names, L1 → L6, and one the page does not name, L4 → L3 (see [where the sources disagree](#where-the-sources-disagree)).
+The counts the record argues from (moves, moves inside one rack, moves to the bin, and the gaps L1 → L6 and L4 → L3 in the 220) are under [readings](#readings-at-commit-8065309). The 100 have no move inside a rack (`src/pages/datasets.astro`). The 220 have two gaps, L1 → L6 and L4 → L3; since 2026-12-03 the Data page computes them from `src/data/ws220.json` and names both.
 
 The same-rack moves come only from the 150 new demonstrations, since the 100 have none; the 4 Nov Lab note gives "~50 of the 150 episodes" ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md)). The split of moves by batch is not in `src/data/ws220.json`.
 
@@ -136,7 +136,7 @@ The Data page says the 220 were recorded with the same five cameras as the 100 (
 - **Operator in view at the start.** The operator leans over the robot at the start of each demonstration, in the wrist and across-the-table views. The training copies replace those start frames with views of the arm with nobody near it ("operator-free start", `src/lib/glossary.ts`; `src/data/registry.json`).
 - **Wrist camera dropped off the bus** three times in the 100 (demonstrations 47, 53 and 60); those three were recorded again.
 - **`left_top` moved** between the 100 and the later batches, and again after all recordings, on 2026-11-04.
-- **No L1 → L6 (and no L4 → L3).** The page names L1 → L6 as the one same-rack gap in the 220; the data also has no L4 → L3. The 12-move gate used L1 → L6 anyway ([Arm test, 8–9 Nov](../../experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md): "L1→L6 is in none of the 220 training episodes").
+- **No L1 → L6 and no L4 → L3.** The two same-rack gaps in the 220; the Data page names both. The 12-move gate used L1 → L6 anyway ([Arm test, 8–9 Nov](../../experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md): "L1→L6 is in none of the 220 training episodes").
 - **Gripper range widened by the merge.** LeRobot's merge does not recompute percentiles but takes a min/max envelope over per-episode statistics. 15 of the 220 episodes (9 from the 28 Oct set, 6 from the depth set) open the gripper past 37.4°, up to 50.9°, and set the gripper's normalisation span to 50.8° for all 220; the true 99th percentile over the merged frames is 36.5°. The fix (pinning the percentiles in the dataset) belongs to training ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md), [Retraining on the cluster](../../experiments/2026-11-07-retrains-on-the-cluster/retrains-on-the-cluster.md)).
 - **A label correction of episode 141** is named, without detail, as "not the cause" in [Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md). What was corrected is not stated in this repository.
 
@@ -194,12 +194,9 @@ These readings were counted from `src/data/october.json`, `src/data/ws220.json` 
 ## Where the sources disagree
 
 - **Which dark runs.** The batch table says runs 15 to 20 were dropped as too dark (30 demonstrations, matching 100 − 70); the recording notes say the side cameras are almost black in demonstrations 75 to 99 (25 demonstrations). Both in `src/pages/datasets.astro`; how runs and demonstrations are numbered is not stated.
-- **"One layout recorded three times" for the whole 220.** The 220's row on the Data page and the hero (`src/components/Hero.astro`: "recorded so the destination can only come from the command") describe all 220 this way, while 70 of them are from the 100, recorded one destination per run (`src/pages/datasets.astro`, batch table).
-- **Gaps in the 220.** `src/pages/datasets.astro` says "One gap: no demonstration goes from L1 to L6". `src/data/ws220.json` also has no `L4->L3`, a same-rack move from a trained source to a trained destination. Whether that one was meant to be left out is not stated.
 - **Batch names.** The same batches are `ws100` / `contrast` / `contrast+depth` in `src/data/ws220.json`, "the first 70" / "first sitting" / "second sitting" on the Data page, and "the old 70" / "batch 1" / "batch 2" in the 9 Nov Lab note.
 - **"Held out" has two meanings.** In `src/lib/glossary.ts` it means slots never recorded on purpose; in `src/data/registry.json` and `src/data/results.json`, "minus 8 held out" means 8 demonstrations removed from Isaac 0.5 Expert's training copy.
 - **Gripper maximum.** The 4 Nov Lab note gives the merged normalisation span as 50.8° and the widest episodes as "up to 50.9°"; it does not say whether these are the same quantity.
-- **The third vial colour** is "dark green" on the Data page, "lime" in the site's drawings and `curation.yaml`, "green" on the August page.
 
 ## Not verified
 
@@ -210,6 +207,7 @@ These readings were counted from `src/data/october.json`, `src/data/ws220.json` 
 - How the published `vial-sort-slots-220` words its commands (100 varied wordings carried over, new varied wordings, or one sentence per move) is not stated.
 - That `relabel_positions` is the script that rewrote the commands after recording is not stated; `scripts/build_data.py` only imports the wording pools and the sheet parser from it.
 - Which 8 demonstrations Isaac 0.5 Expert's copy leaves out, and why, is not stated.
+- Whether L4 → L3 was left out of the 220 on purpose is not stated.
 - What the "ep-141 label correction" corrected is not stated.
 - The recording date of the first 70 is from the Data page; `src/data/ws220.json` has no dates for that batch.
 - Whether the trimmed and canonical-wording training copies are published anywhere is not stated.

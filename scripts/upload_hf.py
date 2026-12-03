@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Publish the October checkpoints and robot sessions to Hugging Face (user sari-abdan).
+"""Publish the October and November checkpoints and robot sessions to Hugging Face (user sari-abdan).
 
     ~/lerobot/.venv/bin/python scripts/upload_hf.py --dry-run            # print the plan, touch nothing
-    ~/lerobot/.venv/bin/python scripts/upload_hf.py --only models        # 3 model repos
+    ~/lerobot/.venv/bin/python scripts/upload_hf.py --only models        # 5 model repos
     ~/lerobot/.venv/bin/python scripts/upload_hf.py --only rollouts      # every session not yet public
 
 Every repo is created PRIVATE, filled, checked against the local sizes, and only then made public, so

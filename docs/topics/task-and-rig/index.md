@@ -152,13 +152,13 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <div class="panel-switcher-controls" role="group" aria-label="Camera shown">
 <button type="button" data-panel-choice="top_down" aria-pressed="false" aria-controls="cam-top-down">Overhead</button>
 <button type="button" data-panel-choice="left_top" aria-pressed="false" aria-controls="cam-left-top">Across the table</button>
-<button type="button" data-panel-choice="left_bottom" aria-pressed="false" aria-controls="cam-left-bottom">Near eye level</button>
+<button type="button" data-panel-choice="left_bottom" aria-pressed="false" aria-controls="cam-left-bottom">Near table level</button>
 <button type="button" data-panel-choice="right" aria-pressed="false" aria-controls="cam-right">From the side</button>
 <button type="button" data-panel-choice="wrist" aria-pressed="false" aria-controls="cam-wrist">On the gripper</button>
 </div>
 <div id="cam-top-down" data-panel="top_down"><img src="../../public/img/cams/top_down.webp" width="640" height="480" loading="lazy" alt="The overhead camera's view of the table."><p><code>top_down</code> <b>Overhead</b>: the only high-angle view; it sees both racks, the bin and the arm at once, with no people in it.</p></div>
 <div id="cam-left-top" data-panel="left_top"><img src="../../public/img/cams/left_top.webp" width="640" height="480" loading="lazy" alt="The across-the-table camera's view, with the operator in the frame."><p><code>left_top</code> <b>Across the table</b>: high, across the table. The operator is in view in every frame, on purpose: someone usually stands there during a rollout too.</p></div>
-<div id="cam-left-bottom" data-panel="left_bottom"><img src="../../public/img/cams/left_bottom.webp" width="640" height="480" loading="lazy" alt="The near-eye-level camera's view of the racks."><p><code>left_bottom</code> <b>Near eye level</b>: the colour stream of a RealSense camera. The vials look largest here, and which holes hold a vial can be read.</p></div>
+<div id="cam-left-bottom" data-panel="left_bottom"><img src="../../public/img/cams/left_bottom.webp" width="640" height="480" loading="lazy" alt="The near-table-level camera's view of the racks."><p><code>left_bottom</code> <b>Near table level</b>: the colour stream of a RealSense camera. The vials look largest here, and which holes hold a vial can be read.</p></div>
 <div id="cam-right" data-panel="right"><img src="../../public/img/cams/right.webp" width="640" height="480" loading="lazy" alt="The side camera's wide view of the workspace."><p><code>right</code> <b>From the side</b>: a wide view of the workspace from the other side. The operator sits in the right 16% of this camera in every frame.</p></div>
 <div id="cam-wrist" data-panel="wrist"><img src="../../public/img/cams/wrist.webp" width="640" height="480" loading="lazy" alt="The wrist camera's close view from the gripper."><p><code>wrist</code> <b>On the gripper</b>: close up, mounted on the gripper; the vial fills the frame during a grasp.</p></div>
 </div>
@@ -166,7 +166,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 </figure>
 </div>
 
-[Figure 3](#fig-rig-photo) shows where the cameras stand around the table, and [Figure 4](#fig-camera-stills) what each of them sees; choose a camera above the still. A sixth stream, `rs_depth`, is the RealSense depth stream: it was recorded only in the second sitting of 3 November, loses the translucent vials, and no model is trained on it ([the five cameras](task-and-rig-record.html#the-five-cameras)). The pages call `left_bottom` "near eye level" in one place and describe it as near table level in another; which is its true height was not checked.
+[Figure 3](#fig-rig-photo) shows where the cameras stand around the table, and [Figure 4](#fig-camera-stills) what each of them sees; choose a camera above the still. A sixth stream, `rs_depth`, is the RealSense depth stream: it was recorded only in the second sitting of 3 November, loses the translucent vials, and no model is trained on it ([the five cameras](task-and-rig-record.html#the-five-cameras)). `left_bottom` sits near table level.
 
 </section>
 
@@ -265,8 +265,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 </ul></div>
 <div class="bs-part bs-muted" id="the-vials"><span class="bs-label">The vials</span><h3>Translucent plastic, three colours</h3><ul>
 <li>The vials are translucent plastic; the RealSense depth stream loses them.</li>
-<li>The October recording used red, cyan and dark green vials.</li>
-<li>The pages also say "lime" and "green" for the third colour; whether these are the same vials is not stated.</li>
+<li>The October recording used red, cyan and green vials.</li>
 </ul></div>
 </div>
 
@@ -288,7 +287,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <tr><th>Cameras</th><td>side, top and wrist, plus a depth stream the policy did not use</td><td><code>left</code>, re-aimed high, and <code>wrist</code></td><td>five colour cameras, plus <code>rs_depth</code> in one recording</td></tr>
 <tr><th>Racks and bin</th><td>two six-slot racks at a diagonal to the arm, the bin on the left</td><td>not stated</td><td>two six-slot racks, the bin between them</td></tr>
 <tr><th>Naming</th><td>from the side camera: the left rack is the one by the bin; slots 1 to 6 from left to right</td><td>not stated</td><td>from the follower arm: the left rack is to its left; slot 1 nearest the arm</td></tr>
-<tr><th>Vials</th><td>red, cyan and green, three of each</td><td>not stated</td><td>red, cyan and dark green</td></tr>
+<tr><th>Vials</th><td>red, cyan and green, three of each</td><td>not stated</td><td>red, cyan and green</td></tr>
 </tbody>
 </table>
 </div>
@@ -319,9 +318,8 @@ The table puts the three rigs in order, oldest first. The change that matters mo
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Review by a person</b><span>The record was written by AI agents from the repository's files and checked only by the documentation build and lint. It waits for a <a href="docs.open.human-review.md.html">review by someone who knows the rig</a>.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Generated numbers</b><span>Numbers from <code>src/data/</code> are as recorded at commit <code>8065309</code> (2026-11-28) and were not re-derived: the scripts need the <code>~/lerobot</code> checkout.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>The arm</b><span>The name of the sixth joint is not stated.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>The cameras</b><span>The recording resolution of each camera is not stated; 640 × 480 is the size of the website's stills. Whether <code>left_bottom</code> sits near eye level or near table level was not checked.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>The cameras</b><span>The recording resolution of each camera is not stated; 640 × 480 is the size of the website's stills.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>After 4 November</b><span>Whether <code>left_top</code> was put back and whether the USB hub was rewired are not stated.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>The vials</b><span>Whether "dark green", "lime" and the August "green" are the same vials is not stated.</span></div>
 </div>
 
 Every point above is listed with its sources in the record's [not verified](task-and-rig-record.html#not-verified) section, and [where these facts come from](task-and-rig-record.html#where-these-facts-come-from) names the files they were read from. Until the review, read this page as a careful summary of the repository's files, not as confirmed knowledge of the rig. The [whole record](task-and-rig-record.html) is the authoritative text.

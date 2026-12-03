@@ -16,6 +16,16 @@ import { url, HF, visualizer, date, CAMERA_NAMES, andList, demoSet } from '../li
 const cov = october.coverage;
 const c2 = ws220;
 const b2 = c2.batches as Record<string, { episodes: number; frames: number; first: string | null; last: string | null }>;
+// The 220 are the first 70 of the 100 plus the new ones, where one layout goes to three destinations
+const new220 = c2.episodes - b2.ws100.episodes;
+// Moves from a trained source to a trained destination or the bin that no demonstration covers
+const trainedDst = [...c2.slots.filter((s) => !c2.heldout_destinations.includes(s)), 'bin'];
+const gaps = c2.slots
+  .filter((s) => !c2.heldout_sources.includes(s))
+  .flatMap((s) => trainedDst.filter((d) => d !== s && !(`${s}->${d}` in c2.demos)).map((d) => `from ${s} to ${d}`));
+const gapText = gaps.length
+  ? `${['', 'One gap', 'Two gaps', 'Three gaps', 'Four gaps'][gaps.length] ?? `${gaps.length} gaps`}: no demonstration goes ${gaps.join(' or ')}.`
+  : 'No gaps: every move between trained slots is covered.';
 const R220 = 'sari-abdan/vial-sort-slots-220', R51 = 'sari-abdan/vial-sort-contrast-51', R99 = 'sari-abdan/vial-sort-contrast-99-depth';
 const demo = media.demo_ws100;
 const runs = datasets.datasets.filter((d) => d.kind === 'rollout');
@@ -196,7 +206,7 @@ const parts = (sentence: string): Part[] => {
           <h2>{`The ${c2.episodes} demonstrations`}</h2>
           <CoverageMatrix demos={c2.demos} slots={c2.slots} heldSources={c2.heldout_sources} heldDestinations={c2.heldout_destinations} />
           <p class="note after">
-            {`${c2.moves} different moves; ${c2.to_bin} go to the bin and ${c2.same_rack} stay inside one rack. One gap: no demonstration goes from L1 to L6.`}
+            {`${c2.moves} different moves; ${c2.to_bin} go to the bin and ${c2.same_rack} stay inside one rack. ${gapText}`}
           </p>
         </div>
       </div>
@@ -212,7 +222,7 @@ const parts = (sentence: string): Part[] => {
           <ul class="points two">
             <li><b>Twenty runs of five</b><span>Each run in one sitting, with one destination per run.</span></li>
             <li><b>Always from the other rack</b><span>For a rack destination the vial always starts in the other rack.</span></li>
-            <li><b>Colour never identifies the vial</b><span>Three vial colours, red, cyan and dark green. In 95 of the 100 scenes a second vial of the target’s colour stands on the source rack; the 5 exceptions are the first run.</span></li>
+            <li><b>Colour never identifies the vial</b><span>Three vial colours, red, cyan and green. In 95 of the 100 scenes a second vial of the target’s colour stands on the source rack; the 5 exceptions are the first run.</span></li>
             <li><b>The bin moves</b><span>To a new spot every ten demonstrations, with small nudges in between. The first frame of every demonstration is saved so each spot is on record.</span></li>
             <li><b>The light fades</b><span>The room got darker through the afternoon. The side cameras are almost black in demonstrations 75 to 99; the overhead camera stays readable.</span></li>
             <li><b>The operator is in view</b><span>The arm is homed before every demonstration, and at the start the operator leans over the robot, so the person is in the wrist and across-the-table views.</span></li>
@@ -220,10 +230,10 @@ const parts = (sentence: string): Part[] => {
           </ul>
         </div>
         <div id="ws220">
-          <h2>{`The ${c2.episodes}, so only the command names the destination`}</h2>
+          <h2>{`The ${c2.episodes}: in ${new220}, only the command names the destination`}</h2>
           <ul class="points two">
-            <li class="fail"><b>The 100: the picture gave the destination away</b><span>Every run of five had one destination and was recorded in one sitting, so the pictures gave the destination away and the models learned to read it there.</span></li>
-            <li class="pass"><b>The 150 new: only the command differs</b><span>One layout is recorded three times in a row with three different destinations, so only the command can tell them apart.</span></li>
+            <li class="fail"><b>{`The ${b2.ws100.episodes} from the 100: the picture gave the destination away`}</b><span>Every run of five had one destination and was recorded in one sitting, so the pictures gave the destination away and the models learned to read it there.</span></li>
+            <li class="pass"><b>{`The ${new220} new: only the command differs`}</b><span>One layout is recorded three times in a row with three different destinations, so only the command can tell them apart.</span></li>
           </ul>
           <div class="table-scroll">
             <table class="data">
@@ -258,7 +268,7 @@ const parts = (sentence: string): Part[] => {
             <figure class="demo">
               <video src={url(demo.src)} poster={url(demo.poster)} width={demo.w} height={demo.h} muted loop playsinline data-auto preload="metadata"
                 aria-label="One demonstration, seen by all five cameras at once"></video>
-              <figcaption class="note">{demo.caption} The large view is the overhead camera; the four small ones are, from the top left, across the table, near eye level, from the side and the wrist.</figcaption>
+              <figcaption class="note">{demo.caption} The large view is the overhead camera; the four small ones are, from the top left, across the table, near table level, from the side and the wrist.</figcaption>
             </figure>
           )}
           <p class="note">This one is from the first 100; the 220 were recorded with the same five cameras.</p>

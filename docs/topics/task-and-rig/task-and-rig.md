@@ -89,11 +89,11 @@ Sources: `src/lib/glossary.ts`, `src/pages/datasets.astro` ("In both sets"), `sr
 | Fact | Value | Source |
 |---|---|---|
 | Material | Translucent plastic; the RealSense depth stream loses them | `src/pages/previous/data.astro`, `src/data/models.json` |
-| Colours in the October recording | Three: red, cyan and dark green | `src/pages/datasets.astro`, "How it was recorded" |
-| Colours the site's drawings use | `red`, `lime`, `cyan`, `neutral` (`src/components/RackGlyph.astro`); `curation.yaml` marks one clip's vial `lime` | `src/components/RackGlyph.astro`, `curation.yaml` |
+| Colours in the October recording | Three: red, cyan and green | `src/pages/datasets.astro`, "How it was recorded" |
+| Colours the site's drawings use | `red`, `green`, `cyan`, `neutral` (`src/components/RackGlyph.astro`); `curation.yaml` marks one clip's vial `green` | `src/components/RackGlyph.astro`, `curation.yaml` |
 | Colours in August | Red, cyan and green, three vials of each | `src/pages/previous/data.astro` |
 
-The pages call the third colour "dark green", "lime" or "green"; whether these are the same vials is not stated.
+The pages call the third colour green. Sari Abdan settled the name on 2026-12-03; before, the pages said "dark green", "lime" or "green".
 
 ## The five cameras
 
@@ -103,7 +103,7 @@ All five record at 30 frames a second (`src/pages/datasets.astro`; `fps` 30 in `
 |---|---|---|---|
 | `top_down` | Overhead | The only high-angle view. It sees both racks, the bin and the arm at once, with no people in it. | `src/pages/datasets.astro` |
 | `left_top` | Across the table | High, across the table. The operator is in view in every frame, on purpose: someone usually stands there during a rollout too. | `src/pages/datasets.astro` |
-| `left_bottom` | Near eye level | Near table level; the colour stream of a RealSense camera. The vials look largest here and which holes hold a vial can be read. | `src/pages/datasets.astro` |
+| `left_bottom` | Near table level | Near table level; the colour stream of a RealSense camera. The vials look largest here and which holes hold a vial can be read. | `src/pages/datasets.astro` |
 | `right` | From the side | A wide view of the workspace from the other side. A person is in view some of the time. The operator sits in the right 16% of this camera in every frame. | `src/pages/datasets.astro`, `curation.yaml` (`hero.crop` comment) |
 | `wrist` | On the gripper | Close up, mounted on the gripper. The vial fills the frame during a grasp. | `src/pages/datasets.astro` |
 | `rs_depth` | (no page name) | The RealSense depth stream, recorded only in the second sitting of 3 November; no model is trained on it. | `src/data/datasets.json` (`vial-sort-contrast-99-depth`), `src/pages/datasets.astro` |
@@ -153,7 +153,7 @@ At the robot, the Lab notes write a rollout as `/t <source> <destination>` (for 
 | Cameras | Three: side, top and wrist (`cam_side`, `cam_top`, `cam_wrist`), plus a RealSense depth stream (`cam_depth`) in `vial-sort-v5-pilot` and `vial-sort-v5`, recorded with every episode and not used by the policy | `left` (re-aimed high) and `wrist` | Five: `top_down`, `left_top`, `left_bottom`, `right`, `wrist`, plus `rs_depth` in one recording |
 | Racks | Two six-slot racks at a diagonal to the arm, the bin on the left | not stated | Two six-slot racks, the bin between them |
 | Naming | From the side camera: the left rack is the one by the bin; slots run 1 to 6 from left to right as the side camera sees them | not stated | From the follower arm: the left rack is to its left (top in the overhead camera); slot 1 nearest the arm |
-| Vials | Red, cyan and green, three of each; at most three to a rack, none side by side; the other vials never the colour being moved | not stated | Red, cyan and dark green |
+| Vials | Red, cyan and green, three of each; at most three to a rack, none side by side; the other vials never the colour being moved | not stated | Red, cyan and green |
 | Held out | Slots 2 and 5 never a source (and, on the August Results page, slots 2, 4 and 5 never a destination) | not stated | Slots 2 and 5 never a source; 2, 4 and 5 never a destination |
 | Evaluation recordings | Side, top and wrist cameras at about 3.5 frames a second; 79 human-scored rollouts over 15 commands, 22–24 August 2026 | Rollout recordings of 2026-10-07 store `left` and `wrist` | Rollout recordings at 30 frames a second with the cameras the model saw |
 
@@ -167,8 +167,6 @@ The early-October layout is known only from three rollout recordings of 2026-10-
 - The numbers from `src/data/` were not re-derived: the scripts that wrote them need the `~/lerobot` checkout, which is not on the development machine.
 - The name of the sixth joint of the arm is not stated in this repository.
 - The recording resolution of each camera is not stated; 640 × 480 is the size of the site's stills and of the frames the 9 Nov Lab note compared.
-- Whether "dark green" (`src/pages/datasets.astro`), "lime" (`src/components/RackGlyph.astro`, `curation.yaml`) and the August "green" vials are the same vials is not stated.
-- `src/lib/site.ts` names `left_bottom` "Near eye level" while `src/pages/datasets.astro` describes it as "Near table level". Which is the camera's actual height was not checked.
 - Whether the August rig used the same physical SO-101 arm, racks or vials as the current one is not stated.
 - Whether the `left_top` camera was put back after the bump of 2026-11-04, and whether the USB hub was rewired after the same day, is not stated.
 - The early-October camera layout (`left`, `wrist`) is described only by camera keys and one note ("re-aimed high"); its placement is not stated.
