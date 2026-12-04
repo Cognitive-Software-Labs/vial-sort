@@ -6,16 +6,16 @@
    "family": "isaac",
    "model": "isaac",
    "run": "isaac-i21k",
-   "what": "Isaac 0.5 (Perceptron) with only its action expert trained, on the 220 demonstrations minus 8 held out, from two cameras",
+   "what": "Isaac 0.5 (Perceptron) with only its action expert trained, on the 220 demonstrations minus the 8 set aside for the offline check, from two cameras",
    "base": "PerceptronAI/Isaac-0.5-SO100_101",
-   "data": "vial-sort-slots-220 minus 8 held out, idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move",
+   "data": "vial-sort-slots-220 minus 8 set aside for the offline check, idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move",
    "frames": 108253,
    "cams": [
     "top_down",
     "wrist"
    ],
    "cams_note": null,
-   "hub": null,
+   "hub": "vial-sort-isaac05-ws212-expert-21000",
    "probe": false,
    "scored": true,
    "steps": 21000,
@@ -27,15 +27,15 @@
    "notes": [
     {
      "title": "How it was trained",
-     "text": "24 to 25 November, on the workstation's RTX PRO 6000 (96 GB), in 13 hours: 21,000 steps at batch 12 (2.33 passes over the data), 2.2 s per step, 88 GB of GPU memory. Isaac has 36 billion parameters; training all of them needs far more memory than these GPUs have, so only its action expert trained (0.58 billion), and the vision encoder and language model stayed as Perceptron released them. The action expert's flow loss fell from 0.041 to 0.003. Its checkpoint has two camera slots, so it saw the wrist and top_down cameras only, where π0.5 sees all five. Eight demonstrations were held out of training to score it offline."
+     "text": "24 to 25 November, on the workstation's RTX PRO 6000 (96 GB), in 13 hours: 21,000 steps at batch 12 (2.33 passes over the data), 2.2 s per step, 88 GB of GPU memory. Isaac has 36 billion parameters; training all of them needs far more memory than these GPUs have, so only its action expert trained (0.58 billion), and the vision encoder and language model stayed as Perceptron released them. The action expert's flow loss fell from 0.041 to 0.003. Its checkpoint has two camera slots, so it saw the wrist and top_down cameras only, where π0.5 sees all five. Eight demonstrations were set aside for the offline check: left out of training and scored offline."
     },
     {
      "title": "On the robot, 25 to 27 November",
-     "text": "42 moves, scored from the operator's notes: eight blocks of five or six moves, each block from one source slot (L1, R1, L3, R3, L4, R4, L6 and R6) to the other rack, 30 of them to slots 2, 4 and 5, which no demonstration used as a destination. The vial ended in the asked slot in 20 of the 42. To slots 1, 3 and 6, the destinations it trained on: 11 of 12. To slot 2: 9 of 10, on both racks. To slots 4 and 5: 0 of 20; it put the vial in slot 3 fifteen times and in slot 4 five times, never in slot 5. It picked up the right vial in 41 of the 42. The bin and the source slots 2 and 5 were not tried. It plans 60 actions in about half a second and runs 30 of them, about 21 actions a second on the arm. Its first test session (4 moves on 25 November, before the sheet) has no notes and is not counted."
+     "text": "42 moves, scored from the operator's notes: eight blocks of five or six moves, each block from one source slot (L1, R1, L3, R3, L4, R4, L6 and R6) to the other rack, 30 of them to slots 2, 4 and 5, which no demonstration used as a destination. The vial ended in the asked slot in 20 of the 42. To slots 1, 3 and 6, the destinations it trained on: 11 of 12. To slot 2: 9 of 10, on both racks. To slots 4 and 5: 0 of 20. The vial ended at slot 3 fifteen times and at slot 4 five times: three times in place of the asked slot 5, once dropped behind the asked R4, and once the wrong vial, put in R4. Never in slot 5. It picked up the right vial in 41 of the 42. The bin and the source slots 2 and 5 were not tried. It plans 60 actions in about half a second and runs 30 of them, about 21 actions a second on the arm. Its first test session (4 moves on 25 November, before the sheet) has no notes and is not counted."
     },
     {
      "title": "Tested without the robot",
-     "text": "On the 8 demonstrations held out of training, its predicted next second is 2.8° off per joint on average, against 5.2° for holding still and 8.4° for the checkpoint before this training; the gripper opened or closed the right way 19 times in 21. The four saved checkpoints, 5,250 to 21,000 steps, score within 0.15° of each other, and the last one was kept."
+     "text": "On the 8 demonstrations set aside for the offline check, its predicted next second is 2.8° off per joint on average, against 5.2° for holding still and 8.4° for the checkpoint before this training; the gripper opened or closed the right way 19 times in 21. The four saved checkpoints, 5,250 to 21,000 steps, score within 0.15° of each other, and the last one was kept."
     }
    ],
    "camera_choice": null,
@@ -135,7 +135,7 @@
       ],
       [
        "Validation split",
-       "8 demonstrations held out",
+       "8 demonstrations set aside for the offline check",
        "They were left out of training and scored offline: the predicted next second against what the demonstration did."
       ]
      ]
@@ -647,7 +647,7 @@
     "wrist"
    ],
    "cams_note": null,
-   "hub": null,
+   "hub": "vial-sort-pi05-ws220-b-v1-4000",
    "probe": false,
    "scored": true,
    "steps": 4000,
@@ -659,7 +659,7 @@
    "notes": [
     {
      "title": "Why it lost the grasp",
-     "text": "On 4 November it failed at the grasp in 14 of 35 rollouts. Merging the datasets had widened the gripper's range in the scaling from 37.4° to 50.8°, so every closing command came out about a third too open. A model trained on from Mango Rice keeps Mango Rice's scale, so the change broke it. Mango Sorbet is the same weights with the old ranges written back."
+     "text": "On 4 November it failed at the grasp in 14 of the 35 moves the operator noted (16 of the 37 recorded rollouts: two the note does not number also never picked the vial up). Merging the datasets had widened the gripper's range in the scaling from 37.4° to 50.8°, so every closing command came out about 36% too open. A model trained on from Mango Rice keeps Mango Rice's scale, so the change broke it. Mango Sorbet is the same weights with the old ranges written back."
     }
    ],
    "camera_choice": null,
@@ -851,7 +851,7 @@
     "wrist"
    ],
    "cams_note": null,
-   "hub": null,
+   "hub": "vial-sort-pi05-ws220-b-v1-4000/tree/main/variants/004000_q37",
    "probe": false,
    "scored": true,
    "steps": 4000,
@@ -863,7 +863,7 @@
    "notes": [
     {
      "title": "The fix, tested on the arm",
-     "text": "4 November, 10 rollouts: it failed at the grasp once, against 14 of 35 for Mango Lassi. It carried the vial to the destination rack nine times but put it in the asked slot only once: it went to the middle of the rack, slot 4 or 5, whatever slot was asked for."
+     "text": "4 November, 10 rollouts noted (11 recorded): it failed at the grasp once, against 14 of 35 for Mango Lassi. It carried the vial to the destination rack nine times but put it in the asked slot only once: it went to the middle of the rack, slot 4 or 5, whatever slot was asked for."
     }
    ],
    "camera_choice": null,
@@ -1053,7 +1053,7 @@
     "wrist"
    ],
    "cams_note": null,
-   "hub": null,
+   "hub": "vial-sort-pi05-ws220-b-v1-4000/tree/main/variants/004000_q37g",
    "probe": false,
    "scored": true,
    "steps": 4000,
@@ -1065,7 +1065,7 @@
    "notes": [
     {
      "title": "Only half the fix",
-     "text": "4 November: it failed at the grasp in all four moves that Mango Sorbet had picked up. The wrist pitch range had changed too, by 8%, which tilts the gripper about 4° down at the grasp. Both joints have to be set back."
+     "text": "4 November: it failed at the grasp in all four moves that Mango Sorbet had picked up. The wrist pitch range had changed too, by 8%, which tilts the gripper about 4° down at the grasp. Both joints have to be set back. Three more moves that night, after the note was written: R6→L6 ended in the asked slot; L1→R6, the control the note says was not run, and R1→L6 never picked up the asked vial."
     }
    ],
    "camera_choice": null,
@@ -1271,7 +1271,7 @@
     },
     {
      "title": "What it did on the robot",
-     "text": "At 7,000 steps both valid rollouts on 16 October put the vial in the right place. At 12,000 steps it left home in only 2 of 11 rollouts on 19 October; at 9,000 in 0 of 3."
+     "text": "At 7,000 steps on 16 October, 9 readable rollouts: the vial went to the right place in the 2 that asked a trained move with a vial in the named slot (R1→bin, R3→L6). Five named source slot 5, which no demonstration uses, and two named L3, which was empty; none of those seven picked up the asked vial. Two more had two commands pasted into one line and are not scored. At 12,000 steps it left home in only 2 of 11 rollouts on 19 October; at 9,000 in 0 of 3."
     },
     {
      "title": "Why it froze",
@@ -1489,11 +1489,11 @@
     },
     {
      "title": "Tested every 1,000 steps without the robot",
-     "text": "Each checkpoint went through the offline gate (see the Training page). It leaves home at all 12; from 2,000 steps on its reach follows the source slot named in the command; it never follows the destination slot."
+     "text": "Each checkpoint went through the offline gate (see the Training page). It leaves home at all 12; from 5,000 steps on its reach follows the source slot named in the command (it also passed at 2,000, then failed at 3,000 and 4,000); it never follows the destination slot."
     },
     {
      "title": "On the robot, 21 October",
-     "text": "Run as RTC first, which never lifted the vial with this checkpoint, then in sync mode. In sync mode it took the right vial every time the command was worded exactly as in training, and put it in the asked slot in two of six rollouts, both slot 3."
+     "text": "Run as RTC first, which never lifted the vial with this checkpoint, then in sync mode at 12,000 and 10,000 steps: 2 of 8 rollouts in the asked slot, both slot 3 (12,000: 1 of 6; 10,000: 1 of 2). In the 6 whose command was worded exactly as a training sentence it took the right vial every time; the other two were a mistyped command and a move within one rack that no demonstration contains."
     }
    ],
    "camera_choice": null,
@@ -1792,7 +1792,7 @@
     },
     {
      "title": "On the robot, 19 October",
-     "text": "Its scored rollouts are in the table above. A separate table-top test of six prompts showed slot numbers barely read: a middle vial beat the asked number twice, and the destination digit pulled the reach toward the wrong source once. Destinations landed at slot 3 whatever the digit. The checkpoint was deleted on 22 October."
+     "text": "Its scored rollouts are in the table above. Its last six rollouts were a table-top test with fixed layouts, which showed slot numbers barely read: a middle vial beat the asked number twice, and the destination digit pulled the reach toward the wrong source once. Over the day, destinations landed at slot 3 whatever the digit. The checkpoint was deleted on 22 October."
     }
    ],
    "camera_choice": null,
@@ -1866,7 +1866,7 @@
    "notes": [
     {
      "title": "How it was trained",
-     "text": "Run 1 from 14 to 15 October (0 to 10,000 steps, 5 h 42 min), run 2 from 18 to 19 October (10,000 to 30,000, 11 h 13 min, a checkpoint every 2,000). The learning rate is constant, so every checkpoint is a finished model. Loss fell from 0.249 to 0.087 and was flat from about 8,000 steps; 30,000 steps is 2.05 passes over the data."
+     "text": "Run 1 from 14 to 15 October (0 to 10,000 steps, 5 h 42 min), run 2 from 18 to 19 October (10,000 to 30,000, 11 h 13 min, a checkpoint every 2,000). The learning rate is constant, so every checkpoint is a finished model. Loss fell from 0.249 at the first logged step to 0.087 at the last (the Training page plots 100-step means, 0.234 to 0.088) and was flat from about 8,000 steps; 30,000 steps is 2.05 passes over the data."
     },
     {
      "title": "Getting it to run",
@@ -1874,7 +1874,7 @@
     },
     {
      "title": "On the robot",
-     "text": "Always in sync mode: FLUX has no real-time chunking. It replans every 32 actions with a freeze of about 1.3 s, and ran at 15.5 Hz against the 30 Hz target. At 30,000 steps it grasped the asked vial in 4 of 4 grasps and put it in the asked slot in 1 of 4."
+     "text": "Always in sync mode: FLUX has no real-time chunking. It replans every 32 actions with a freeze of about 1.3 s, and ran at 15.5 Hz against the 30 Hz target. At 30,000 steps, over 7 rollouts with the raw and the averaged (EMA) weights, the gripper closed on a vial 4 times, each time the asked one; it lifted 3 and put 1 in the asked slot. With the raw weights alone (the Results page row), 2 of 4 rollouts picked up the right vial and 1 ended in the asked slot."
     },
     {
      "title": "Why only two cameras",
@@ -1902,7 +1902,7 @@
       "run": "Crispy Falafel",
       "camera": "Overhead (top_down), plus wrist",
       "data": "100 demonstrations, 32 moves",
-      "result": "Right vial in 4 of 4 grasps at 30,000 steps; the right slot in 1 of 4.",
+      "result": "Closed on the asked vial in all 4 of its grasps at 30,000 steps (7 rollouts, raw and EMA weights); the asked slot in 1.",
       "why": "Source slots are read; destination slots are not (see Training). A rack of six slots covers about two of the 8 by 8 cells FLUX divides its picture into."
      }
     ]
@@ -2092,7 +2092,7 @@
    "frames": 9414,
    "cams": [],
    "cams_note": "left (re-aimed high) and wrist, from the earlier camera layout",
-   "hub": null,
+   "hub": "vial-sort-flux3-flux25-left-10000",
    "probe": false,
    "scored": false,
    "steps": 10000,
@@ -2104,7 +2104,7 @@
    "notes": [
     {
      "title": "What it was",
-     "text": "The first FLUX run that used the arm's own joint statistics. 10,000 steps (2,500 updates), loss 0.345 to 0.089, 6 h 25 min on a GPU shared with other users' jobs. Its first launch died at step 141 for a reason never found."
+     "text": "The first FLUX run that used the arm's own joint statistics. 10,000 steps (2,500 updates), loss 0.345 at the first logged step to 0.089 at the last (100-step means on the Training page: 0.267 to 0.085), 6 h 25 min on a GPU shared with other users' jobs. Its first launch died at step 141 for a reason never found."
     },
     {
      "title": "On the robot, 7 October",
@@ -3092,7 +3092,7 @@
      "R6": 2
     }
    },
-   "train_set": "vial-sort-slots-220 minus 8 held out",
+   "train_set": "vial-sort-slots-220 minus 8 set aside for the offline check",
    "noted_moves": [
     {
      "n": "1",
@@ -4376,7 +4376,7 @@
     "R3": {
      "rollouts": 8,
      "grasped_right": 7,
-     "released": 2
+     "released": 1
     },
     "R4": {
      "rollouts": 1,
@@ -4386,14 +4386,14 @@
     "R6": {
      "rollouts": 5,
      "grasped_right": 2,
-     "released": 0
+     "released": 1
     }
    },
    "by_destination": {
     "L1": {
      "rollouts": 6,
      "grasped_right": 4,
-     "released": 0
+     "released": 1
     },
     "L3": {
      "rollouts": 3,
@@ -4408,7 +4408,7 @@
     "L6": {
      "rollouts": 9,
      "grasped_right": 4,
-     "released": 2
+     "released": 1
     },
     "R1": {
      "rollouts": 5,
@@ -4479,12 +4479,12 @@
      "rollouts": 3,
      "grasped_right": 3,
      "lifted": 3,
-     "released": 1,
-     "seen_in_slot": 1,
+     "released": 0,
+     "seen_in_slot": 0,
      "stages": {
       "no_grasp": 0,
-      "carried": 2,
-      "released": 1
+      "carried": 3,
+      "released": 0
      }
     },
     {
@@ -4787,12 +4787,12 @@
      "rollouts": 1,
      "grasped_right": 1,
      "lifted": 1,
-     "released": 0,
-     "seen_in_slot": 0,
+     "released": 1,
+     "seen_in_slot": 1,
      "stages": {
       "no_grasp": 0,
-      "carried": 1,
-      "released": 0
+      "carried": 0,
+      "released": 1
      }
     },
     {
@@ -6250,13 +6250,13 @@
    "label": "Mango Sorbet · 4k · sync",
    "short": "4k · sync",
    "rollouts": 11,
-   "grasped_right": 9,
-   "lifted": 9,
+   "grasped_right": 10,
+   "lifted": 10,
    "released": 1,
    "seen_in_slot": 1,
    "stages": {
-    "no_grasp": 2,
-    "carried": 8,
+    "no_grasp": 1,
+    "carried": 9,
     "released": 1
    },
    "days": [
@@ -6283,7 +6283,7 @@
     },
     "R1": {
      "rollouts": 1,
-     "grasped_right": 0,
+     "grasped_right": 1,
      "released": 0
     },
     "R6": {
@@ -6300,7 +6300,7 @@
     },
     "L6": {
      "rollouts": 4,
-     "grasped_right": 3,
+     "grasped_right": 4,
      "released": 0
     },
     "R1": {
@@ -6442,13 +6442,13 @@
      "move": "R1->L6",
      "demos": 6,
      "rollouts": 1,
-     "grasped_right": 0,
-     "lifted": 0,
+     "grasped_right": 1,
+     "lifted": 1,
      "released": 0,
      "seen_in_slot": 0,
      "stages": {
-      "no_grasp": 1,
-      "carried": 0,
+      "no_grasp": 0,
+      "carried": 1,
       "released": 0
      }
     },
@@ -8937,13 +8937,13 @@
    "label": "Pretzel Two · 500 · RTC",
    "short": "500 · RTC",
    "rollouts": 17,
-   "grasped_right": 6,
-   "lifted": 6,
+   "grasped_right": 7,
+   "lifted": 7,
    "released": 1,
    "seen_in_slot": 0,
    "stages": {
-    "no_grasp": 11,
-    "carried": 5,
+    "no_grasp": 10,
+    "carried": 6,
     "released": 1
    },
    "days": [
@@ -8968,7 +8968,7 @@
     },
     "R1": {
      "rollouts": 2,
-     "grasped_right": 0,
+     "grasped_right": 1,
      "released": 0
     },
     "R3": {
@@ -9005,7 +9005,7 @@
     },
     "bin": {
      "rollouts": 6,
-     "grasped_right": 1,
+     "grasped_right": 2,
      "released": 0
     }
    },
@@ -9062,13 +9062,13 @@
      "move": "R1->bin",
      "demos": 3,
      "rollouts": 2,
-     "grasped_right": 0,
-     "lifted": 0,
+     "grasped_right": 1,
+     "lifted": 1,
      "released": 0,
      "seen_in_slot": 0,
      "stages": {
-      "no_grasp": 2,
-      "carried": 0,
+      "no_grasp": 1,
+      "carried": 1,
       "released": 0
      }
     },

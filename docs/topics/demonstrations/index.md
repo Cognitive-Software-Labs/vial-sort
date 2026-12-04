@@ -420,7 +420,7 @@ toc = [["The two sets", "#the-two-training-sets"], ["Why the 220", "#why-the-220
 <li><b>First trim</b>: cut at the first loosening of the gripper; corrected to the real let-go for Pretzel Two and Mango Rice.</li>
 <li><b>Operator-free start</b>: the start frames that showed the operator replaced by views of the arm with nobody near it; for Isaac 0.5 Expert on the wrist camera only.</li>
 <li><b>One sentence per move</b>, in place of the varied wordings.</li>
-<li>Which 8 demonstrations Isaac 0.5 Expert's copy leaves out, and why, is not stated.</li>
+<li><b>Minus 8</b>: Isaac 0.5 Expert's copy leaves out episodes 7, 34, 61, 88, 115, 142, 169 and 196, one every 27, set aside for the offline check so the model is scored on demonstrations it never saw.</li>
 </ul></div>
 </div>
 
@@ -466,17 +466,16 @@ The table gives the published sets as read at commit `8065309` ([where the data 
 <section class="card" id="where-the-sources-disagree">
 <span id="not-verified"></span>
 
-## The sources disagree on which runs were dark and on what "held out" means, and no number was checked against the recordings
+## The sources disagree on which runs were dark, and no number was checked by hand against the recordings
 
 <p class="bs-lead">The recordings and the recording sheets are on the workstation, so where the website's pages and the data disagree the record lists both sides.</p>
 
 <div class="bs-grid g2">
 <div class="bs-part bs-orange"><span class="bs-label">Where the sources disagree</span><ul>
 <li><b>Which dark runs</b>: runs 15 to 20 dropped as too dark, 30 demonstrations; the side cameras almost black in demonstrations 75 to 99, 25 demonstrations.</li>
-<li><b>"Held out"</b> means slots never recorded in the glossary, and 8 demonstrations removed from Isaac 0.5 Expert's copy in the data.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
-<li>No number was re-derived from the recordings, and no script of the repository was run.</li>
+<li>No number was re-derived from the recordings by hand. On 4 December the data scripts ran on the workstation and wrote the same data the site uses.</li>
 <li>How the published 220 word their commands is not stated.</li>
 <li>Whether the 150 new demonstrations are exactly 17 and 33 layouts of three destinations each is not stated.</li>
 <li>Whether L4 → L3 was left out of the 220 on purpose is not stated.</li>
@@ -484,6 +483,6 @@ The table gives the published sets as read at commit `8065309` ([where the data 
 </ul></div>
 </div>
 
-Every disagreement and open point is in the record with its sources ([where the sources disagree](demonstrations-record.html#where-the-sources-disagree), [not verified](demonstrations-record.html#not-verified)). The two meanings of "held out" are an open decision in the project's [list of terms](docs.development.conventions.md.html#terms).
+Every disagreement and open point is in the record with its sources ([where the sources disagree](demonstrations-record.html#where-the-sources-disagree), [not verified](demonstrations-record.html#not-verified)). "Held out" now means only the slots never recorded; the 8 demonstrations left out of Isaac 0.5 Expert's copy are "set aside for the offline check" ([list of terms](docs.development.conventions.md.html#terms)).
 
 </section>

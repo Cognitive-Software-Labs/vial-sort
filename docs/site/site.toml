@@ -74,6 +74,10 @@ slug = "lab-notes"
 description = "Dated records of arm tests and retrains, newest first."
 
 [[source_pages]]
+source = "docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md"
+slug = "isaac-5cam-arm-test"
+
+[[source_pages]]
 source = "docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md"
 slug = "a16000-arm-test-9nov"
 

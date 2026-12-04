@@ -81,6 +81,7 @@ The bin: 4 of 4. Held-out sources 2 and 5: 3 of 4 (R5→L1, L5→bin and R2→bi
 
 - Placed right: **5 of 12**. Reached the right slot (counting the missed drops): **7 of 12**. Pass needs 9.
 - Picked the right vial: **10 of 12**. Pass needs 11.
+- *Restated on 2026-12-04:* the project now counts a missed drop as a failure, also in this gate, so B has 5 of 12 in the right slot. The verdict stays "not passed".
 - Caveat on the gate itself: **L1→L6 is in none of the 220 training episodes** (the session log shows 0).
   It came from the 4 Nov take list. Without it, the gate still fails.
 
@@ -155,3 +156,30 @@ reseat the follower's USB cable and check its power supply.
 - The model: [`sari-abdan/vial-sort-pi05-ws220-b-16000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-b-16000) (Mango Pudding on the Results page)
 - What it trained on: [`sari-abdan/vial-sort-slots-220`](https://huggingface.co/datasets/sari-abdan/vial-sort-slots-220)
 - The recordings: [`rollout_pi05_016000_20261108_235412`](https://huggingface.co/datasets/sari-abdan/rollout_pi05_016000_20261108_235412) and [`rollout_pi05_016000_20261109_000538`](https://huggingface.co/datasets/sari-abdan/rollout_pi05_016000_20261109_000538)
+
+
+## Inputs and run output
+
+Added on 2026-12-04. Everything above is as written on 8 and 9 Nov.
+
+The files this note rests on are on the workstation, in its `~/lerobot` checkout; none of them is in this repository. [`inputs-and-run-output.sha256`](inputs-and-run-output.sha256), in this folder, lists the 132 files with their SHA-256 as read on 2026-12-04. To check them, run `sha256sum -c` with that list from `~/lerobot`.
+
+| What | Where, in `~/lerobot` | On Hugging Face |
+|---|---|---|
+| B at 16,000 steps (Mango Pudding) | `outputs/pi05_full_vial-sort-ws220_canon_ft012000_v2/checkpoints/016000/pretrained_model` | [`sari-abdan/vial-sort-pi05-ws220-b-16000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-b-16000) |
+| The recordings of the two sessions | `outputs/pi05_rollouts/016000_20261108_235412` and `016000_20261109_000538` | The two datasets under Data and model |
+| The session logs | `outputs/pi05_rollouts/_sessions/016000_20261108_235412/` and `016000_20261109_000538/` | No |
+| The scoring of each rollout, written on 10 Nov | `outputs/rollout_reports/20261108/` and `20261109/` (the second also holds the 9 Nov session), `outputs/assess_20261108.txt` and `assess_20261109.txt` | No |
+| The operator's notes this note was written from | `ee/ROLLOUT_ws220_B16000_8nov.md`, last changed on 9 Nov at 00:38 | No |
+| Code | `tools/pi05/rollout.sh` and `tools/assess_rollouts.py` | No |
+
+The operator's notes as the site scores them are in this repository: `notes/B_16000.txt`, with the matching against the recordings in `notes/B_16000.yaml`.
+
+Checked on 2026-12-04:
+
+- Every model and recording file in the table is the same file as on Hugging Face, by SHA-256. Hugging Face adds only its own `README.md`, `.gitattributes` and, for models, `NOTICE`.
+- `tools/pi05/rollout.sh` changed on 24 Nov and `tools/assess_rollouts.py` on 25 Nov, after this session. The versions that ran are not kept, so the list holds today's files.
+
+Not kept: the code and output of "Grasp failures: it's the model, not the gripper", and of the training coverage counted at its end (demonstrations per source slot, and same-rack moves). The recordings and demonstrations they were read from are in the table and on Hugging Face.
+
+The files that exist only on the workstation stay there: Sari Abdan decided on 2026-12-04 not to copy them into this repository. The list above names them and lets anyone on the workstation check they are still the same files.

@@ -28,18 +28,18 @@ Ordered as `models.yaml` lists them (newest first), then the earlier FLUX run th
 
 | Name on the website | Names in the Lab notes and files | Run id | Family | Started from | Trained on | Cameras | Steps | Published |
 |---|---|---|---|---|---|---|---|---|
-| Isaac 0.5 Expert | none in this repository | `isaac-i21k` | Isaac 0.5 (Perceptron) | `PerceptronAI/Isaac-0.5-SO100_101` | `vial-sort-slots-220` minus 8 held out | top_down, wrist | 21,000 | not published |
+| Isaac 0.5 Expert | none in this repository | `isaac-i21k` | Isaac 0.5 (Perceptron) | `PerceptronAI/Isaac-0.5-SO100_101` | `vial-sort-slots-220` minus 8 set aside for the offline check | top_down, wrist | 21,000 | `sari-abdan/vial-sort-isaac05-ws212-expert-21000`, the trained part only |
 | Plain Bagel | "A", "A at 16000" | `pi05-a16k` | π0.5 | `lerobot/pi05_base` | `vial-sort-slots-220` | all five | 16,000 | `sari-abdan/vial-sort-pi05-ws220-a-16000` |
 | Mango Pudding | "B", "B at 16000" | `pi05-b16k` | π0.5 | Mango Rice at 12,000 steps | `vial-sort-slots-220` | all five | 16,000 | `sari-abdan/vial-sort-pi05-ws220-b-16000` |
-| Mango Lassi | "B at 4000", checkpoint `004000` | `pi05-b4k` | π0.5 | Mango Rice at 12,000 steps | `vial-sort-slots-220` | all five | 4,000 | not published |
-| Mango Sorbet | "004000_q37" | `pi05-b4k-q37` | π0.5 | Mango Lassi (same weights) | `vial-sort-slots-220` | all five | 4,000 (no further training) | not published |
-| Mango Chutney | "004000_q37g" | `pi05-b4k-q37g` | π0.5 | Mango Lassi (same weights) | `vial-sort-slots-220` | all five | 4,000 (no further training) | not published |
+| Mango Lassi | "B at 4000", checkpoint `004000` | `pi05-b4k` | π0.5 | Mango Rice at 12,000 steps | `vial-sort-slots-220` | all five | 4,000 | `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, since 2026-12-03 |
+| Mango Sorbet | "004000_q37" | `pi05-b4k-q37` | π0.5 | Mango Lassi (same weights) | `vial-sort-slots-220` | all five | 4,000 (no further training) | in `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, `variants/004000_q37` |
+| Mango Chutney | "004000_q37g" | `pi05-b4k-q37g` | π0.5 | Mango Lassi (same weights) | `vial-sort-slots-220` | all five | 4,000 (no further training) | in `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, `variants/004000_q37g` |
 | Spicy Chicken | none in this repository | `pi05-allcams` | π0.5 | `lerobot/pi05_base` | `vial-sort-slots-100`, as recorded | all five | 12,000 | `sari-abdan/vial-sort-pi05-ws100-allcams-12000` |
 | Mango Rice | "base12k" (inferred, see its section) | `pi05-canon` | π0.5 | `lerobot/pi05_base` | `vial-sort-slots-100`, cleaned copy | all five | 12,000 | `sari-abdan/vial-sort-pi05-ws100-canon-12000` |
 | Pretzel One | none in this repository | `pi05-noop` | π0.5 (short fine-tune) | Spicy Chicken at 12,000 steps | `vial-sort-slots-100`, first trim | all five | 361 | checkpoint deleted on 22 October |
 | Pretzel Two | none in this repository | `pi05-trim2` | π0.5 (short fine-tune) | Spicy Chicken at 12,000 steps | `vial-sort-slots-100`, corrected trim | all five | 500 | checkpoint deleted on 22 October |
 | Crispy Falafel | none in this repository | `flux-ws100` | FLUX 3 Action (LoRA) | `black-forest-labs/flux-3-action-so101`, with this dataset's joint ranges | `vial-sort-slots-100`, two cameras | top_down, wrist | 30,000 | `sari-abdan/vial-sort-flux3-ws100-30000` (adapter only) |
-| Sweet Corn | none in this repository | `flux-flux25` | FLUX 3 Action (LoRA) | as Crispy Falafel | `vial-flux25`, one task | left (re-aimed high), wrist, earlier layout | 10,000 | not published |
+| Sweet Corn | none in this repository | `flux-flux25` | FLUX 3 Action (LoRA) | as Crispy Falafel | `vial-flux25`, one task | left (re-aimed high), wrist, earlier layout | 10,000 | `sari-abdan/vial-sort-flux3-flux25-left-10000`, since 2026-12-03 |
 | Flux five | none in this repository | none | FLUX 3 Action | not stated in this repository | 5 demonstrations, one task | low side camera, wrist | 3,000 | deleted on 22 October |
 | π0.5, frozen backbone | none in this repository | none | π0.5 (August work) | not stated in this repository | `vial-sort-v5`, 150 demonstrations, 3 cameras | 3 cameras | 30k (12k deployed) | not stated in this repository |
 | π0 | none in this repository | none | π0 (August work) | not stated in this repository | `vial-sort-v1`, 100 demonstrations | not stated in this repository | 30k | not stated in this repository |
@@ -94,11 +94,11 @@ The Hugging Face cards written by `scripts/upload_hf.py` add: inputs are five 64
 - **Notes name:** none in this repository. Run id `isaac-i21k`.
 - **Family:** Isaac 0.5, by Perceptron.
 - **Started from:** `PerceptronAI/Isaac-0.5-SO100_101`, Perceptron's Isaac 0.5, already fine-tuned by them on SO-100 and SO-101 arms.
-- **Trained on:** `vial-sort-slots-220` minus 8 held out (108,253 frames), idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move.
+- **Trained on:** `vial-sort-slots-220` minus 8 set aside for the offline check (108,253 frames), idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move.
 - **Cameras:** top_down and wrist. The checkpoint has exactly two camera slots, so it sees two of the five cameras.
 - **Checkpoints:** saved every 5,250 steps (5,250 to 21,000); the last, 21,000, was kept and run on the robot.
 - **Training log and config:** `isaac/isaac_expert_ws212_b12_21000.log`; `isaac_expert_ws212_b12_21000/checkpoints/021000/pretrained_model/train_config.json` (paths under the workstation's `outputs/`).
-- **Published:** no (`hub` is empty).
+- **Published:** `sari-abdan/vial-sort-isaac05-ws212-expert-21000`, uploaded on 2026-11-25 with the trained action expert only, and the same for the checkpoints at 5,250, 10,500 and 15,750 steps. Its card, read on 2026-12-04, still says it has not been run on the robot.
 
 Settings: `hyper` of its entry (`isaac-expert`) in `src/data/experiments.json`, read from the `train_config.json` saved with the checkpoint; the Models page shows them. The story below says why only the action expert trains.
 
@@ -106,8 +106,8 @@ Story (`models.yaml`):
 
 - **Why only the action expert:** training all 36 billion parameters needs far more memory than the project's GPUs have.
 - **How it was trained:** 24 to 25 November, on the workstation's RTX PRO 6000 (96 GB), in 13 hours; 2.2 s per step, 88 GB of GPU memory. The action expert's flow loss fell from 0.041 to 0.003.
-- **Tested without the robot:** on the 8 held-out demonstrations its predicted next second is 2.8° off per joint on average, against 5.2° for holding still and 8.4° for the checkpoint before this training; the gripper opened or closed the right way 19 times in 21. The four saved checkpoints score within 0.15° of each other.
-- **On the robot, 25 to 27 November:** 42 moves scored from the operator's notes, in eight blocks of five or six moves from one source slot (L1, R1, L3, R3, L4, R4, L6, R6) to the other rack, 30 of them to slots 2, 4 and 5. In the asked slot in 20 of 42; to slots 1, 3 and 6: 11 of 12; to slot 2: 9 of 10; to slots 4 and 5: 0 of 20 (slot 3 fifteen times, slot 4 five times). The right vial was picked up in 41 of 42. The bin and source slots 2 and 5 were not tried. It plans 60 actions in about half a second and runs 30, about 21 actions a second on the arm. A first test session of 4 moves on 25 November has no notes and is not counted.
+- **Tested without the robot:** on the 8 demonstrations set aside for the offline check, its predicted next second is 2.8° off per joint on average, against 5.2° for holding still and 8.4° for the checkpoint before this training; the gripper opened or closed the right way 19 times in 21. The four saved checkpoints score within 0.15° of each other.
+- **On the robot, 25 to 27 November:** 42 moves scored from the operator's notes, in eight blocks of five or six moves from one source slot (L1, R1, L3, R3, L4, R4, L6, R6) to the other rack, 30 of them to slots 2, 4 and 5. In the asked slot in 20 of 42; to slots 1, 3 and 6: 11 of 12; to slot 2: 9 of 10; to slots 4 and 5: 0 of 20 (slot 3 fifteen times; slot 4 five times: three times in place of the asked slot 5, once dropped behind the asked R4, once the wrong vial, put in R4). The right vial was picked up in 41 of 42. The bin and source slots 2 and 5 were not tried. It plans 60 actions in about half a second and runs 30, about 21 actions a second on the arm. A first test session of 4 moves on 25 November has no notes and is not counted.
 
 ## Plain Bagel
 
@@ -158,13 +158,13 @@ Story:
 - **Cameras:** all five.
 - **Checkpoints:** saved every 500 steps; 4,000 run on the robot. Checkpoint path `outputs/pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000`.
 - **Training log and config:** `pi05_full_vial-sort-ws220_canon_ft012000.log`; `pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000/pretrained_model/train_config.json`.
-- **Published:** no.
+- **Published:** `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, uploaded on 2026-12-03: the same files as the workstation's checkpoint, by SHA-256 ([4 Nov Lab note](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md#inputs-and-run-output)).
 
 Settings that differ from those the π0.5 runs share (`hyper` in `src/data/experiments.json`): peak learning rate 1e-05; warm-up 133, decay 4,000 (scaled from 1,000 and 30,000); 4,000 steps (0.57 of a pass); checkpoints every 500. Its quantiles were not pinned: the gripper q99 was 50.8° and wrist_flex q99 31.5°.
 
 Story:
 
-- **Why it lost the grasp:** on 4 November it failed at the grasp in 14 of 35 rollouts (Lab note; `models.yaml`). Merging the datasets had widened the gripper's range in the scaling from 37.4° to 50.8°, so every closing command came out about a third too open (the Lab note: about 36% too wide). A model trained on from Mango Rice keeps Mango Rice's scale. The Lab note adds that 4,000 steps at 1e-5 was not enough to recalibrate, and that earlier checkpoints are less adapted, not more, so none was tested.
+- **Why it lost the grasp:** on 4 November it failed at the grasp in 14 of the 35 moves the operator noted (Lab note; `models.yaml`); the data has 16 of 37 rollouts never picking the vial up, the 14 and two the note does not number (`src/data/models.json`). Merging the datasets had widened the gripper's range in the scaling from 37.4° to 50.8°, so every closing command came out about 36% too open: the gripper's 99th percentile went from 37.37557 to 50.80974, 1.359 times (the training data's `stats.json.bak` against Mango Rice's statistics, read on 2026-12-04). A model trained on from Mango Rice keeps Mango Rice's scale. The Lab note adds that 4,000 steps at 1e-5 was not enough to recalibrate, and that earlier checkpoints are less adapted, not more, so none was tested.
 - **Destination:** the wrong-slot placements fell between the trained destination slots (slot 2 five times, slot 5 twice): it knew "a slot on that rack" but had not bound the digit.
 - **What followed:** Mango Sorbet and Mango Chutney are these weights with ranges written back.
 
@@ -176,9 +176,9 @@ Story:
 - **Trained on:** as Mango Lassi (`vial-sort-slots-220`).
 - **Cameras:** all five.
 - **Checkpoint:** `pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000_q37`; config `…/004000_q37/pretrained_model/train_config.json`. Settings as Mango Lassi.
-- **Published:** no.
+- **Published:** in `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, its two changed normalisation files under `variants/004000_q37`, since 2026-12-03; the same files as on the workstation.
 
-Story: on 4 November, 10 rollouts: it failed at the grasp once, against 14 of 35 for Mango Lassi, and carried the vial to the destination rack nine times, but put it in the asked slot only once: it went to the middle of the rack, slot 4 or 5, whatever slot was asked for. The Lab note calls it "the model to use for any further arm work" at that point and the "before" to compare the retrain against.
+Story: on 4 November, 10 rollouts noted (11 recorded): it failed at the grasp once, against 14 of 35 for Mango Lassi, and carried the vial to the destination rack nine times, but put it in the asked slot only once: it went to the middle of the rack, slot 4 or 5, whatever slot was asked for. The Lab note calls it "the model to use for any further arm work" at that point and the "before" to compare the retrain against.
 
 ## Mango Chutney
 
@@ -187,9 +187,9 @@ Story: on 4 November, 10 rollouts: it failed at the grasp once, against 14 of 35
 - **Started from:** Mango Lassi, the same weights, with only the gripper range set back (gripper q99 37.4°, wrist_flex left at 31.5).
 - **Trained on, cameras, settings:** as Mango Lassi.
 - **Checkpoint:** `pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000_q37g`.
-- **Published:** no.
+- **Published:** in `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, its two changed normalisation files under `variants/004000_q37g`, since 2026-12-03; the same files as on the workstation.
 
-Story: built to test whether the lift failures of Mango Sorbet came from the wrist_flex half of the patch. On 4 November it failed at the grasp in all four moves, three of them tasks Mango Sorbet had picked up. The wrist pitch range had also changed by 8%, which tilts the gripper about 4° down at the grasp (the Lab note: about 4.3° at a typical grasp pitch of −49°); in the unpatched checkpoint the two errors partly cancelled. Conclusion recorded: both joints have to be set back, and all six are pinned before retraining. The Lab note states the caveat itself: n = 4, and the one task that succeeded on Mango Sorbet was never run on Mango Chutney.
+Story: built to test whether the lift failures of Mango Sorbet came from the wrist_flex half of the patch. On 4 November it failed at the grasp in all four moves, three of them tasks Mango Sorbet had picked up. The wrist pitch range had also changed by 8%, which tilts the gripper about 4° down at the grasp (the Lab note: about 4.3° at a typical grasp pitch of −49°); in the unpatched checkpoint the two errors partly cancelled. Conclusion recorded: both joints have to be set back, and all six are pinned before retraining. The Lab note states the caveat itself: n = 4, and the one task that succeeded on Mango Sorbet was never run on Mango Chutney. Three more moves were recorded that night, after the note was written (`004000_q37g_20261104_233013`): R6→L6 ended in the asked slot; L1→R6, the control the note says was not run, and R1→L6 never picked up the asked vial.
 
 ## Spicy Chicken
 
@@ -208,7 +208,7 @@ Story:
 
 - **What it was:** the first full fine-tune (Hugging Face card).
 - **How it was trained:** 15 to 16 October, in three stretches: stopped at 7,000 steps to stay inside a time budget and at 8,000 for a reboot, resumed from the saved checkpoint each time. Loss fell from 0.125 to 0.009.
-- **On the robot:** at 7,000 steps both valid rollouts on 16 October put the vial in the right place. At 12,000 steps it left home in only 2 of 11 rollouts on 19 October; at 9,000 in 0 of 3.
+- **On the robot:** at 7,000 steps on 16 October, 9 readable rollouts: the vial went to the right place in the 2 that asked a trained move with a vial in the named slot (R1→bin, R3→L6). Five named source slot 5, which no demonstration uses, and two named L3, which was empty; none of those seven picked up the asked vial. Two more had two commands pasted into one line and are not scored. At 12,000 steps it left home in only 2 of 11 rollouts on 19 October; at 9,000 in 0 of 3.
 - **Why it froze:** found on 19 October with offline tests: about half of all frames at the home pose are the idle start of a demonstration and half the idle end, from the identical pose, so the policy told them apart from the pictures alone. The operator leaned over the robot at the start of every demonstration, and the policy learned that as its cue to move. Swapping just the wrist or the left_bottom image of a frozen rollout frame for a demonstration start made it reach.
 - **What followed:** Pretzel One and Pretzel Two (fine-tunes of its 12,000-step checkpoint) and Mango Rice (a new run from the base on a cleaned copy).
 
@@ -229,7 +229,7 @@ Story:
 
 - **What is different from Spicy Chicken:** the same recipe from the same base weights, with three changes to the data: the idle start and end of each demonstration are cut (58,650 frames became 46,361); about 8% of the samples at the home pose have the images that showed the operator swapped for views of the arm with nobody near it (the card: the wrist and left_bottom views of the first frames, taken from other demonstrations and from rollout recordings); and the 100 wordings are replaced by 32 canonical sentences, one per move. It trained 4.1 passes against 3.3.
 - **Tested every 1,000 steps without the robot:** it leaves home at all 12 checkpoints; its reach follows the source slot named in the command; it never follows the destination slot. The probe of 21 October found why: the 100 demonstrations were recorded one destination per sitting, so the destination is read off the picture. Details in the [training record](../training/training.md).
-- **On the robot, 21 October:** run in RTC first, which never lifted the vial with this checkpoint, then in sync mode. In sync mode it took the right vial every time the command was worded exactly as in training, and put it in the asked slot in two of six rollouts, both slot 3.
+- **On the robot, 21 October:** run in RTC first, which never lifted the vial with this checkpoint, then in sync mode at 12,000 and 10,000 steps: 2 of 8 rollouts in the asked slot, both slot 3 (12,000: 1 of 6; 10,000: 1 of 2). In the 6 whose command was worded exactly as a training sentence it took the right vial every time; the other two were a mistyped command and a move within one rack that no demonstration contains.
 - **Later:** the starting point of Mango Lassi and Mango Pudding. The 4 Nov Lab note says it "sent every destination to L3".
 
 ## Pretzel One
@@ -257,7 +257,7 @@ Story: a test of the finding that Spicy Chicken froze at home because it had lea
 Story:
 
 - **Offline, before the robot:** it left home on all four frozen test frames (72 to 90° against 3 for Spicy Chicken), kept the error at the moment of letting go at 1.5°, and picked the right rack on 100% of training starts.
-- **On the robot, 19 October:** 17 scored rollouts at 500 steps in RTC (`src/data/training.json`). A separate table-top test of six prompts showed slot numbers barely read: a middle vial beat the asked number twice, and the destination digit pulled the reach toward the wrong source once. Destinations landed at slot 3 whatever the digit.
+- **On the robot, 19 October:** 17 scored rollouts at 500 steps in RTC (`src/data/training.json`). Its last six were a table-top test with fixed layouts (18:45 to 18:58), which showed slot numbers barely read: a middle vial beat the asked number twice, and the destination digit pulled the reach toward the wrong source once. Over the day, destinations landed at slot 3 whatever the digit.
 
 ## Crispy Falafel
 
@@ -274,10 +274,10 @@ Settings: `hyper` of its entry (`crispy-falafel`) in `src/data/experiments.json`
 
 Story:
 
-- **How it was trained:** run 1 from 14 to 15 October (0 to 10,000 steps, 5 h 42 min), run 2 from 18 to 19 October (10,000 to 30,000, 11 h 13 min). Loss fell from 0.249 to 0.087 and was flat from about 8,000 steps (`models.yaml`). The card: one RTX PRO 6000 Blackwell, about 17 hours in two sessions.
+- **How it was trained:** run 1 from 14 to 15 October (0 to 10,000 steps, 5 h 42 min), run 2 from 18 to 19 October (10,000 to 30,000, 11 h 13 min). Loss fell from 0.249 at the first logged step to 0.087 at the last (100-step means: 0.234 to 0.088) and was flat from about 8,000 steps (`models.yaml`). The card: one RTX PRO 6000 Blackwell, about 17 hours in two sessions.
 - **Getting it to run, 14 October:** the base repositories were re-published and asked for a new licence click (fixed by pinning the cached revisions); an attention library compiled for CUDA 13 silently fell back to a kernel that tried to allocate 882 GiB (fixed by putting the CUDA 13 runtime on the library path); runs started from an interactive session were killed when the session ended (fixed with a user-level systemd service).
 - **Why only two cameras:** FLUX takes a scene view and a wrist view. The overhead camera was chosen on 14 October because it is the only high-angle view, has no people in it, and stays readable in the dark runs.
-- **On the robot:** always sync mode, since FLUX has no real-time chunking; it replans every 32 actions with a freeze of about 1.3 s and ran at 15.5 Hz against a 30 Hz target (`src/data/models.json`: 15.46 Hz; the card: in the one session whose rate was logged, the 10k checkpoint on 16 October). At 30,000 steps it grasped the asked vial in 4 of 4 grasps and put it in the asked slot in 1 of 4.
+- **On the robot:** always sync mode, since FLUX has no real-time chunking; it replans every 32 actions with a freeze of about 1.3 s and ran at 15.5 Hz against a 30 Hz target (`src/data/models.json`: 15.46 Hz; the card: in the one session whose rate was logged, the 10k checkpoint on 16 October). At 30,000 steps, over 7 rollouts with the raw and the averaged (EMA) weights, the gripper closed on a vial 4 times, each time the asked one; it lifted 3 and put 1 in the asked slot. With the raw weights alone, 2 of 4 rollouts picked up the right vial and 1 ended in the asked slot.
 - **Why the destination fails:** source slots are read, destination slots are not; a rack of six slots covers about two of the 8 by 8 cells FLUX divides its picture into (`models.yaml`, `camera_choice`).
 
 ### Which camera FLUX looked through
@@ -295,11 +295,11 @@ The comparison is `camera_choice` of Crispy Falafel's entry in `models.yaml`: an
 - **Cameras:** left (re-aimed high) and wrist, from the earlier camera layout.
 - **Checkpoints:** saved every 1,000 steps; none scored.
 - **Training log and config:** `flux3_lora_vial-flux25_left.log`; `flux3_lora_vial-flux25_left/checkpoints/010000/pretrained_model/train_config.json`.
-- **Published:** no.
+- **Published:** `sari-abdan/vial-sort-flux3-flux25-left-10000`, uploaded on 2026-12-03 as a weights-only backup.
 
 Settings: as Crispy Falafel, except 10,000 steps (2,500 updates, 4.25 passes) and checkpoints every 1,000.
 
-Story: 10,000 steps, loss 0.345 to 0.089, 6 h 25 min on a GPU shared with other users' jobs; its first launch died at step 141 for a reason never found (`models.yaml`). On the robot on 7 October it ran at 15.3 Hz, not 30: the 7-billion-parameter model takes 95% of each loop and froze for 1.3 s every 32 actions. Its rollouts were on the earlier scene layout, which the scoring script cannot read, so none is scored on the site.
+Story: 10,000 steps, loss 0.345 at the first logged step to 0.089 at the last (100-step means: 0.267 to 0.085), 6 h 25 min on a GPU shared with other users' jobs; its first launch died at step 141 for a reason never found (`models.yaml`). On the robot on 7 October it ran at 15.3 Hz, not 30: the 7-billion-parameter model takes 95% of each loop and froze for 1.3 s every 32 actions. Its rollouts were on the earlier scene layout, which the scoring script cannot read, so none is scored on the site.
 
 ## The August policies
 
@@ -322,24 +322,26 @@ These readings were counted from `src/data/registry.json` and `src/data/experime
 
 ## Where sources disagree
 
-| Fact | One source | The other |
-|---|---|---|
-| Crispy Falafel's loss | `models.yaml`: 0.249 to 0.087 | `src/data/training.json`: 0.2342 at step 100 to 0.088 at step 30,000 |
-| Sweet Corn's loss | `models.yaml`: 0.345 to 0.089 | `src/data/training.json`: 0.2668 at step 100 to 0.085 at step 10,000 |
-| Crispy Falafel at 30,000 steps, right vial | `models.yaml`: "grasped the asked vial in 4 of 4 grasps" | `src/data/october.json` tile: 4 rollouts, right vial gripped in 2, in the asked slot in 1. The yaml counts grasps, the tile rollouts |
-| Mango Rice, from when the reach follows the source | `models.yaml`: "from 2,000 steps on" | `src/data/gate.json`: the check passes at 2,000, fails at 3,000 and 4,000, passes from 5,000; the Training page, `src/data/october.json` (`source_from: 5000`) and its Hugging Face card say from 5k |
-| Mango Rice in sync mode | `models.yaml`: in the asked slot in two of six rollouts | `src/data/training.json`: 12,000 sync, 6 rollouts, 1 in the asked slot; 10,000 sync, 2 rollouts, 1 in the asked slot |
-| Spicy Chicken at 7,000 steps | `models.yaml`: both valid rollouts put the vial in the right place | `src/data/training.json`: 9 rollouts at 7,000 sync, 2 in the asked slot, 7 never picked up |
-| Rollout counts of the 4 Nov models | 4 Nov Lab note: Mango Lassi 35, Mango Sorbet 10, Mango Chutney 4 | `src/data/registry.json`: 37, 11 and 7 |
-| Mango Lassi's grasp failures | Lab note and `models.yaml`: 14 of 35 | `src/data/models.json`: never picked up in 16 of 37 |
-| The gripper error of Mango Lassi | `models.yaml`: about a third too open | Lab notes: about 36% too wide |
-| wrist_flex spans in the 4 Nov note | 146.4° and 134.9° in one table | 146.5 and 134.8 in a later paragraph of the same note |
-| Validation | Training page: no validation loss because every demonstration has its own wording | `src/data/experiments.json`: none because every demonstration is used for training |
+Each row was checked on 2026-12-04 against the logs, gate output, rollout reports and session logs in `~/lerobot` on the workstation. Where one side was wrong it has been corrected, and where both are right the account now says what it counts.
+
+| Fact | One source | The other | Checked on 2026-12-04 |
+|---|---|---|---|
+| Crispy Falafel's loss | `models.yaml`: 0.249 to 0.087 | `src/data/training.json`: 0.2342 at step 100 to 0.088 at step 30,000 | Both right. 0.249 and 0.087 are single logged readings, the first of run 1 (step 20) and the last of run 2 (step 30,000); the data gives means over 100 steps. The account now says so |
+| Sweet Corn's loss | `models.yaml`: 0.345 to 0.089 | `src/data/training.json`: 0.2668 at step 100 to 0.085 at step 10,000 | Both right, as for Crispy Falafel: 0.345 at step 20 and 0.089 at step 10,000 are single readings |
+| Crispy Falafel at 30,000 steps, right vial | `models.yaml`: "grasped the asked vial in 4 of 4 grasps" | `src/data/october.json` tile: 4 rollouts, right vial gripped in 2, in the asked slot in 1. The yaml counts grasps, the tile rollouts | Both right. The account pooled 7 rollouts with the raw and the averaged (EMA) weights: the gripper closed on a vial 4 times, each time the asked one, lifted 3 and put 1 in the asked slot. The tile counts the 4 raw-weight rollouts. The account now gives both |
+| Mango Rice, from when the reach follows the source | `models.yaml`: "from 2,000 steps on" | `src/data/gate.json`: the check passes at 2,000, fails at 3,000 and 4,000, passes from 5,000; the Training page, `src/data/october.json` (`source_from: 5000`) and its Hugging Face card say from 5k | The data was right. 2,000 passed by 0.8° (spread 15.76° against 15), and 3,000 and 4,000 failed (`gate/digits.jsonl`). The account now says from 5,000 |
+| Mango Rice in sync mode | `models.yaml`: in the asked slot in two of six rollouts | `src/data/training.json`: 12,000 sync, 6 rollouts, 1 in the asked slot; 10,000 sync, 2 rollouts, 1 in the asked slot | Both right. The account pooled 12,000 and 10,000 and counted the 6 rollouts whose command was a training sentence word for word; the data counts all 8. The account now gives both |
+| Spicy Chicken at 7,000 steps | `models.yaml`: both valid rollouts put the vial in the right place | `src/data/training.json`: 9 rollouts at 7,000 sync, 2 in the asked slot, 7 never picked up | Both right. Of the 9, five named source slot 5, which no demonstration uses, and two named L3, which was empty; the other 2 are the account's "valid" ones. Two more rollouts had two commands pasted into one line and are not scored. The account now says so |
+| Rollout counts of the 4 Nov models | 4 Nov Lab note: Mango Lassi 35, Mango Sorbet 10, Mango Chutney 4 | `src/data/registry.json`: 37, 11 and 7 | Both right; traced in [Evaluation](../evaluation/evaluation.md#where-sources-disagree) |
+| Mango Lassi's grasp failures | Lab note and `models.yaml`: 14 of 35 | `src/data/models.json`: never picked up in 16 of 37 | Both right: the note's 14 are all among the 16, and the other 2 are rollouts the note does not number. The account now gives both |
+| The gripper error of Mango Lassi | `models.yaml`: about a third too open | Lab notes: about 36% too wide | The same ratio, rounded differently: 50.80974 / 37.37557 = 1.359. The account now says 36% |
+| wrist_flex spans in the 4 Nov note | 146.4° and 134.9° in one table | 146.5 and 134.8 in a later paragraph of the same note | The table is right: 146.45° and 134.86°. The paragraph subtracts percentiles already rounded to one decimal |
+| Validation | Training page: no validation loss because every demonstration has its own wording | `src/data/experiments.json`: none because every demonstration is used for training | Settled on 2026-12-04: Sari Abdan did not know why the later runs kept it off, so the Training page now says only that the setting stayed off ([Training](../training/training.md#where-sources-disagree)). Every run's `train_config.json` has `eval_split` 0, so the data is right; the page's reason holds only for Spicy Chicken and Crispy Falafel |
 
 ## Not verified
 
-- Whether the published Hugging Face checkpoints are the same files as the checkpoints under `outputs/` on the workstation or cluster was not checked (`docs/experiments/experiments.md`).
-- No number in `models.yaml`, the Lab notes or `src/data/` was checked against the training logs, configs or session logs, which are not in this repository.
+- The published checkpoints of Mango Rice, Mango Lassi, Mango Sorbet, Mango Chutney, Plain Bagel and Mango Pudding are the same files as on the workstation, by SHA-256 on 2026-12-04 (the Lab notes' sections "Inputs and run output"). The others were not compared.
+- The numbers in "Where sources disagree" were checked against the training logs, configs and session logs on the workstation on 2026-12-04; the other numbers in `models.yaml`, the Lab notes and `src/data/` were not.
 - Whether `scripts/upload_hf.py` was run with the current `models()` list, and so whether every listed repository exists, was not checked.
 - The readings at commit 8065309 were counted from `src/data/` by a one-off script outside the repository, not by building the site.
 - That "base12k" in the Lab notes is Mango Rice is inferred from matching descriptions.

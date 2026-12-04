@@ -78,7 +78,7 @@ The Training page (`src/pages/training.astro`, drawn by `src/charts/training.ts`
 What the curves can and cannot say:
 
 - There is no validation loss for the π0.5 and FLUX runs: every demonstration is used for training, so a curve cannot show when a model starts to memorise (`src/data/experiments.json`). The Training page gives the reason as "every demonstration has its own wording". The robot is the only test.
-- Isaac 0.5 Expert is the exception: 8 demonstrations were held out and scored offline (see [the offline probes](#the-offline-probes)).
+- Isaac 0.5 Expert is the exception: 8 demonstrations were set aside for the offline check, left out of training and scored offline (see [the offline probes](#the-offline-probes)).
 - Loss says how well the model fits the recorded actions, not how it behaves on the arm (`docs/experiments/2026-11-07-retrains-on-the-cluster/retrains-on-the-cluster.md`; glossary entry "Loss").
 - Crispy Falafel's loss was flat from about 8,000 steps (`models.yaml`).
 - Plain Bagel and Mango Pudding both ended near 0.009 although they started from different weights; their robot results differ widely (the [results record](../results/results.md)).
@@ -201,13 +201,13 @@ An offline test runs a saved checkpoint on recorded frames and commands without 
 | `probe_go` | 9 Nov, cluster, checkpoints 8,000 and 10,000–16,000 of A and B | does it leave home | both pass at every checkpoint: all 9 real start frames move 72 to 88°, on 4 of 4 seeds. Error against the demonstrations: B 2.0 to 3.7°, A 2.8 to 4.7° (A improves steadily to 16,000) | 9 Nov Lab note |
 | `probe_digits` | same | SOURCE (R1 > R3 > R6, spread ≥ 15), ROLES, DEST (slot 1/3/6 ordered, spread ≥ 10, on ≥ 4 of 7 frames) | both pass SOURCE and ROLES; DEST fails for both: B 0 of 7 at every checkpoint, A 1 to 2 of 7. A's spread is larger on the same frames | 9 Nov Lab note |
 | `probe_shortcut` | same, jobs 37843 and 37844, 1 h 17 to 20 min each | destination from the prompt or from the cameras, 1 s after the grasp | flat across checkpoints; neither model passes the old "prompt swap ≥ 80%" line; A leans less on the scene cameras than B. The note judges that the probe does not separate A from B on the contrastive data | 9 Nov Lab note |
-| Held-out evaluation | Isaac 0.5 Expert, its four checkpoints 5,250 to 21,000, on the 8 held-out demonstrations | predicted next second against what the demonstration did | 2.8° off per joint on average, against 5.2° for holding still and 8.4° for the checkpoint before training; gripper direction right 19 times in 21; checkpoints within 0.15° of each other, so the last was kept | `models.yaml` |
+| Offline check | Isaac 0.5 Expert, its four checkpoints 5,250 to 21,000, on the 8 demonstrations set aside for it | predicted next second against what the demonstration did | 2.8° off per joint on average, against 5.2° for holding still and 8.4° for the checkpoint before training; gripper direction right 19 times in 21; checkpoints within 0.15° of each other, so the last was kept | `models.yaml` |
 
 ### The offline gate of Mango Rice
 
 From `src/data/gate.json`. The check definitions are the hover texts of the Training page (`src/pages/training.astro`):
 
-- **Leaves home:** shown the first frame of nine real rollouts, with the arm at home, does it predict a move away? Counted when all three random seeds do. Frames from the start of a demonstration move 55 to 90°; a model that will sit still moves a few degrees.
+- **Leaves home:** shown nine frames with the arm at home, the first frames of seven real rollouts and of two demonstrations (`DEFAULT_TAKES` in `tools/pi05/probe_go.py`), does it predict a move away? Counted when all four random seeds do (`SEEDS = 4`; corrected from "three" on 2026-12-04). Frames from the start of a demonstration move 55 to 90°; a model that will sit still moves a few degrees.
 - **Reach follows the source slot:** vials stand in right-rack slots 1, 3 and 6 and the command names each in turn. The predicted shoulder angle 1.7 s ahead must order the slots as the demonstrations do (1 furthest, then 3, then 6) with at least 15° between the ends.
 - **Binds the two numbers to their roles:** "from position 3 … to slot 1" and "from position 1 … to slot 3" use the same two numbers; a model that understands which is the source reaches differently for them, by at least 8°.
 - **Reads the destination slot:** 7 frames taken one second after a grasp, the same vial each time, with commands that ask for destination slots 1, 3 and 6. A frame passes when the predicted reach is ordered as in the demonstrations, by at least 10°; the check passes when at least 4 of the 7 do.
@@ -298,23 +298,25 @@ These readings were counted from `src/data/training.json`, `src/data/gate.json` 
 
 ## Where sources disagree
 
-| Fact | One source | The other |
-|---|---|---|
-| Crispy Falafel's loss | `models.yaml`: 0.249 to 0.087 | `src/data/training.json`: 0.2342 (step 100) to 0.088 (step 30,000) |
-| Sweet Corn's loss | `models.yaml`: 0.345 to 0.089 | `src/data/training.json`: 0.2668 (step 100) to 0.085 (step 10,000) |
-| From when Mango Rice's reach follows the source | `models.yaml`: from 2,000 steps on | `src/data/gate.json` fails the check at 3k and 4k; the Training page, `src/data/october.json` (`source_from: 5000`) and the Hugging Face card say from 5k |
-| Why there is no validation loss | Training page: every demonstration has its own wording | `src/data/experiments.json`: every demonstration is used for training |
-| Seeds of the leaves-home check | Training page: counted when all three random seeds do (Mango Rice gate) | 9 Nov Lab note: 4 of 4 seeds (cluster `probe_go`). These may be two versions of the check; the sources do not say |
-| wrist_flex spans | 4 Nov Lab note table: 146.4° and 134.9° | the same note later: 146.5 and 134.8 |
-| Gripper scale error | `models.yaml`: about a third too open | Lab notes: about 36% too wide |
-| Plain Bagel and Mango Pudding run facts | `src/data/registry.json` gives both exactly 21.5 h, 4.81 s per step, 37.8 GB | the Lab note's timestamps give about 21.6 h for each; no source says whether the registry values were measured per run |
+Each row was checked on 2026-12-04 against the logs, configs and gate output in `~/lerobot` on the workstation.
+
+| Fact | One source | The other | Checked on 2026-12-04 |
+|---|---|---|---|
+| Crispy Falafel's loss | `models.yaml`: 0.249 to 0.087 | `src/data/training.json`: 0.2342 (step 100) to 0.088 (step 30,000) | Both right. 0.249 and 0.087 are single logged readings, the first of run 1 (step 20) and the last of run 2 (step 30,000); the data gives means over 100 steps. `models.yaml` now says so |
+| Sweet Corn's loss | `models.yaml`: 0.345 to 0.089 | `src/data/training.json`: 0.2668 (step 100) to 0.085 (step 10,000) | Both right, as for Crispy Falafel |
+| From when Mango Rice's reach follows the source | `models.yaml`: from 2,000 steps on | `src/data/gate.json` fails the check at 3k and 4k; the Training page, `src/data/october.json` (`source_from: 5000`) and the Hugging Face card say from 5k | The data was right. 2,000 passed by 0.8° (a spread of 15.76° against the 15 needed); 3,000 and 4,000 failed (`gate/summary.txt`, `gate/digits.jsonl`). `models.yaml` now says from 5,000 |
+| Why there is no validation loss | Training page: every demonstration has its own wording | `src/data/experiments.json`: every demonstration is used for training | Partly settled. Every run whose config survives (all but the two Pretzels) has `eval_split` 0 and `eval_steps` 0, so the data is right. The page's reason comes from `tools/pi05/train.sh`: LeRobot sets aside the last demonstrations of each wording for validation (`make_train_eval_datasets` in `src/lerobot/datasets/factory.py`), so with one demonstration per wording any split takes them all. That holds for Spicy Chicken and Crispy Falafel (100 wordings for 100 demonstrations), not for Mango Rice (32 for 100), the runs on the 220 (48 for 220), Isaac 0.5 Expert (48 for 212) or Sweet Corn (1 for 25). Settled on 2026-12-04: Sari Abdan did not know why those kept the split off, so the Training page now says only that the setting stayed off |
+| Seeds of the leaves-home check | Training page: counted when all three random seeds do (Mango Rice gate) | 9 Nov Lab note: 4 of 4 seeds (cluster `probe_go`). These may be two versions of the check; the sources do not say | The page was wrong. It is one check: `tools/pi05/probe_go.py` sets `SEEDS = 4`, and every line of Mango Rice's `gate/summary.txt` reads "go rows 4/4: 9/9". Its nine frames are the first frames of seven rollouts and of two demonstrations. The page now says so |
+| wrist_flex spans | 4 Nov Lab note table: 146.4° and 134.9° | the same note later: 146.5 and 134.8 | The table is right: 146.45° and 134.86°. The paragraph subtracts percentiles already rounded to one decimal |
+| Gripper scale error | `models.yaml`: about a third too open | Lab notes: about 36% too wide | The same ratio: 50.80974 / 37.37557 = 1.359. `models.yaml` now says 36% |
+| Plain Bagel and Mango Pudding run facts | `src/data/registry.json` gives both exactly 21.5 h, 4.81 s per step, 37.8 GB | the Lab note's timestamps give about 21.6 h for each; no source says whether the registry values were measured per run | Both right. The registry is measured per run from its two job logs: 21.49 h and 21.50 h of logged steps, a median of 4.81 s a step and a peak of 37.84 GB each. The Lab note's times run from job start to finish, about 7 minutes more |
 
 ## Not verified
 
-- No loss value, duration, memory figure or probe result here was checked against the training logs, probe outputs or `train_config.json` files; they are not in this repository.
+- The values in "Where sources disagree" were checked against the training logs, gate output and `train_config.json` files on the workstation on 2026-12-04. No other loss value, duration, memory figure or probe result here was; the cluster probe outputs were not kept.
 - The readings at commit 8065309 were counted from `src/data/` and `models.yaml` by a one-off script outside the repository, not by building the site.
 - The training date of Mango Rice, Mango Lassi and Sweet Corn, and the hardware of Mango Lassi, Pretzel One and Pretzel Two, are not stated in this repository.
 - The hardware of Spicy Chicken, Mango Rice and Crispy Falafel comes from the Hugging Face card text in `scripts/upload_hf.py`, not from a log.
 - Whether the probes proposed in the 4 Nov Lab note for Mango Lassi were run is not stated.
 - The 21 Oct probe and the 19 Oct freeze probe are described in the project notes, which are not in this repository; only their summaries in `src/lib/probe.ts`, `models.yaml` and the Training page are here.
-- `tools/pin_quantiles.py`, the probe scripts, `train.sh`, `prepare_base.py` and `ee/CLUSTER_CLAUSTHAL.md` are cited but not in this repository.
+- `tools/pin_quantiles.py`, the probe scripts, `train.sh`, `prepare_base.py` and `ee/CLUSTER_CLAUSTHAL.md` are cited but not in this repository. The Lab notes list where they are on the workstation.

@@ -602,7 +602,7 @@
      "R6": 2
     }
    },
-   "train_set": "vial-sort-slots-220 minus 8 held out"
+   "train_set": "vial-sort-slots-220 minus 8 set aside for the offline check"
   },
   {
    "key": "mango-chutney-4000-sync",
@@ -745,7 +745,7 @@
     "R3": {
      "rollouts": 8,
      "grasped_right": 7,
-     "released": 2
+     "released": 1
     },
     "R4": {
      "rollouts": 1,
@@ -755,14 +755,14 @@
     "R6": {
      "rollouts": 5,
      "grasped_right": 2,
-     "released": 0
+     "released": 1
     }
    },
    "by_destination": {
     "L1": {
      "rollouts": 6,
      "grasped_right": 4,
-     "released": 0
+     "released": 1
     },
     "L3": {
      "rollouts": 3,
@@ -777,7 +777,7 @@
     "L6": {
      "rollouts": 9,
      "grasped_right": 4,
-     "released": 2
+     "released": 1
     },
     "R1": {
      "rollouts": 5,
@@ -1273,13 +1273,13 @@
    "label": "Mango Sorbet · 4k · sync",
    "short": "4k · sync",
    "rollouts": 11,
-   "grasped_right": 9,
-   "lifted": 9,
+   "grasped_right": 10,
+   "lifted": 10,
    "released": 1,
    "seen_in_slot": 1,
    "stages": {
-    "no_grasp": 2,
-    "carried": 8,
+    "no_grasp": 1,
+    "carried": 9,
     "released": 1
    },
    "days": [
@@ -1306,7 +1306,7 @@
     },
     "R1": {
      "rollouts": 1,
-     "grasped_right": 0,
+     "grasped_right": 1,
      "released": 0
     },
     "R6": {
@@ -1323,7 +1323,7 @@
     },
     "L6": {
      "rollouts": 4,
-     "grasped_right": 3,
+     "grasped_right": 4,
      "released": 0
     },
     "R1": {
@@ -1708,13 +1708,13 @@
    "label": "Pretzel Two · 500 · RTC",
    "short": "500 · RTC",
    "rollouts": 17,
-   "grasped_right": 6,
-   "lifted": 6,
+   "grasped_right": 7,
+   "lifted": 7,
    "released": 1,
    "seen_in_slot": 0,
    "stages": {
-    "no_grasp": 11,
-    "carried": 5,
+    "no_grasp": 10,
+    "carried": 6,
     "released": 1
    },
    "days": [
@@ -1739,7 +1739,7 @@
     },
     "R1": {
      "rollouts": 2,
-     "grasped_right": 0,
+     "grasped_right": 1,
      "released": 0
     },
     "R3": {
@@ -1776,7 +1776,7 @@
     },
     "bin": {
      "rollouts": 6,
-     "grasped_right": 1,
+     "grasped_right": 2,
      "released": 0
     }
    },
@@ -2111,9 +2111,9 @@
  ],
  "eye": {
   "in_slot": 11,
-  "checked": 53,
+  "checked": 56,
   "unclear": 3,
-  "not_in_slot": 39
+  "not_in_slot": 42
  },
  "tiles": {
   "pi05": {
@@ -2179,7 +2179,7 @@
     "bin": 41
    }
   },
-  "vial-sort-slots-220 minus 8 held out": {
+  "vial-sort-slots-220 minus 8 set aside for the offline check": {
    "episodes": 212,
    "per_source": {
     "L1": 26,

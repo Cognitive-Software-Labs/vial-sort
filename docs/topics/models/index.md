@@ -222,7 +222,7 @@ The table gives the settings in which the runs differ, as each model's section o
 <figcaption><b>Figure 3.</b> The top of the range used to scale each joint (q99), before and after the datasets merged and after the patch, as the 4 Nov Lab note gives them. Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-teal"><span class="bs-label">Five models, in order</span><ul>
-<li><b>Mango Lassi</b>, 4 Nov: failed at the grasp in 14 of 35 rollouts; every closing command came out about a third too open.</li>
+<li><b>Mango Lassi</b>, 4 Nov: failed at the grasp in 14 of the 35 moves the operator noted; every closing command came out about 36% too open.</li>
 <li><b>Mango Sorbet</b>, both ranges set back with no training: failed at the grasp once in 10, but put the vial in the asked slot once; it went to the middle of the rack.</li>
 <li><b>Mango Chutney</b>, the gripper alone set back: failed at the grasp in all four moves. Both joints must be set back; all six are pinned before retraining.</li>
 <li><b>Mango Pudding</b>, from Mango Rice, 16,000 steps: 11 of 31 in the asked slot; the far slots pulled toward the middle.</li>
@@ -242,7 +242,7 @@ The table gives the settings in which the runs differ, as each model's section o
 
 <div class="fig-cols">
 <figure id="fig-isaac">
-<svg class="inline-fig" viewBox="0 0 520 438" role="img" aria-label="Isaac 0.5 Expert. On the robot, 25 to 27 November, in the asked slot: slots 1, 3 and 6, 11 of 12; slot 2, 9 of 10; slots 4 and 5, 0 of 20. Offline, on the 8 held-out demonstrations, its predicted next second is 2.8 degrees off per joint, against 5.2 for holding still and 8.4 for the checkpoint before this training.">
+<svg class="inline-fig" viewBox="0 0 520 438" role="img" aria-label="Isaac 0.5 Expert. On the robot, 25 to 27 November, in the asked slot: slots 1, 3 and 6, 11 of 12; slot 2, 9 of 10; slots 4 and 5, 0 of 20. On the 8 demonstrations set aside for the offline check, its predicted next second is 2.8 degrees off per joint, against 5.2 for holding still and 8.4 for the checkpoint before this training.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <text x="10" y="26" font-size="22" fill="#a9b4c2">in the asked slot, 25–27 Nov</text>
 <text x="10" y="68" font-size="22" fill="#e6edf3">slots 1, 3, 6</text>
@@ -268,11 +268,11 @@ The table gives the settings in which the runs differ, as each model's section o
 <text x="421.2" y="417" font-size="22" fill="#7d8896" font-weight="600">8.4°</text>
 </g>
 </svg>
-<figcaption><b>Figure 4.</b> Isaac 0.5 Expert on the robot, by destination, and offline on the 8 held-out demonstrations. Asked for slot 4 or 5, the vial went to slot 3 fifteen times and slot 4 five times. Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 4.</b> Isaac 0.5 Expert on the robot, by destination, and on the 8 demonstrations set aside for the offline check. Asked for slot 4 or 5, the vial went to slot 3 fifteen times and slot 4 five times. Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-teal"><span class="bs-label">The model</span><ul>
 <li>Started from Perceptron's Isaac 0.5, already fine-tuned on SO-100 and SO-101 arms. Only the action expert trains: all 36 billion parameters need far more memory than the project's GPUs have.</li>
-<li>Trained on the 220 demonstrations minus 8 held out, 24–25 Nov, in 13 hours on the workstation's RTX PRO 6000 (96 GB).</li>
+<li>Trained on the 220 demonstrations minus the 8 set aside for the offline check, 24–25 Nov, in 13 hours on the workstation's RTX PRO 6000 (96 GB).</li>
 <li>It sees two cameras, overhead and wrist: the checkpoint has exactly two camera slots.</li>
 <li>It plans 60 actions in about half a second and runs 30, about 21 actions a second on the arm. The right vial was picked up in 41 of 42.</li>
 </ul></div>
@@ -374,20 +374,21 @@ The August policies are written into the data from the report and the project no
 <section class="card" id="where-sources-disagree">
 <span id="not-verified"></span>
 
-## Several facts are stated differently in two sources, and no number was checked against the training logs
+## Eleven facts were stated differently in two sources; the logs on the workstation settled them
 
-<p class="bs-lead">The training logs, configs and session logs are on the workstation, so where <code>models.yaml</code>, the Lab notes and the generated data disagree, the record lists both sides.</p>
+<p class="bs-lead">On 4 December each disagreement between <code>models.yaml</code>, the Lab notes and the generated data was checked against the training logs, configs and session logs on the workstation. Mostly both sides were right and counted different things; the accounts now say what they count.</p>
 
 <div class="bs-grid g2">
-<div class="bs-part bs-orange"><span class="bs-label">Where sources disagree, for example</span><ul>
-<li><b>Mango Rice in sync mode</b>: two of six in the asked slot in <code>models.yaml</code>; 1 of 6 at 12,000 and 1 of 2 at 10,000 in the data.</li>
-<li><b>Spicy Chicken at 7,000 steps</b>: both valid rollouts right in <code>models.yaml</code>; 9 rollouts, 2 in the asked slot, in the data.</li>
-<li><b>Crispy Falafel's right vial</b>: 4 of 4 grasps in <code>models.yaml</code>; right vial gripped in 2 of 4 rollouts in the data.</li>
-<li><b>Mango Rice's reach</b>: follows the source "from 2,000 steps on" in <code>models.yaml</code>; from 5k on the Training page and its card.</li>
+<div class="bs-part bs-orange"><span class="bs-label">Settled on 4 December, for example</span><ul>
+<li><b>Mango Rice in sync mode</b>: two of six in the asked slot in <code>models.yaml</code>, 2 of 8 in the data. Both right: the account counted the 6 rollouts worded as a training sentence, at 12,000 and 10,000 steps together.</li>
+<li><b>Spicy Chicken at 7,000 steps</b>: both valid rollouts right in <code>models.yaml</code>, 2 of 9 in the asked slot in the data. Both right: the other 7 named slot 5, which it never trained on, or the empty L3.</li>
+<li><b>Crispy Falafel's right vial</b>: 4 of 4 grasps in <code>models.yaml</code>, 2 of 4 rollouts in the data. Both right: the 4 grasps came from 7 rollouts with raw and EMA weights; the data's row is the raw weights only.</li>
+<li><b>Mango Rice's reach</b>: "from 2,000 steps on" in <code>models.yaml</code>, from 5,000 in the data. The data was right: 2,000 passed narrowly, then 3,000 and 4,000 failed.</li>
+<li><b>No validation split</b>: not possible on the first 100 demonstrations, which each had their own wording; the later runs kept the setting.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
-<li>Whether the published checkpoints are the same files as those on the workstation or cluster.</li>
-<li>Any number in <code>models.yaml</code>, the Lab notes or <code>src/data/</code>, against the training logs.</li>
+<li>Whether the published checkpoints of the other models are the same files as on the workstation. Six were checked and are: Mango Rice, Mango Lassi, Mango Sorbet, Mango Chutney, Plain Bagel and Mango Pudding.</li>
+<li>Numbers in <code>models.yaml</code>, the Lab notes or <code>src/data/</code> other than the disagreements, against the training logs.</li>
 <li>Whether every Hugging Face repository listed in <code>scripts/upload_hf.py</code> exists.</li>
 <li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
 </ul></div>

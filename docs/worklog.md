@@ -2,6 +2,32 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-04: The workstation's code on GitHub; counts traced, gate restated, Lab-note inputs listed
+
+The open points that needed the workstation were checked there, in `~/lerobot`, against commit `2ddc7d2`, and Sari Abdan answered the questions that came out of it. Records, pages, `models.yaml`, `curation.yaml`, `scripts/build_data.py`, `src/lib/site.ts` and the rebuilt `src/data/` changed together:
+
+- **The workstation's code is on GitHub.** The branch `workstation-state-2026-12-04` of `Cognitive-Software-Labs/lerebot` holds LeRobot 0.6.2 with FLUX 3 and 114 files of the project's code (`7f75b99a`); `main` is unchanged. Before the push, all 557 changed files were scanned, and no key, token, password or private detail was found. "Code on GitHub" now opens the branch. Steps 1 and 2 of the [code migration](topics/code-migration/code-migration.md#step-2-inventory) are done; step 2's inventory sorts its 1,408 files.
+- **"Held out" now means only the slots never recorded.** Sari Abdan decided this. The 8 demonstrations kept out of Isaac 0.5 Expert's training copy are now "set aside for the offline check", and the set's name changed with them. The decision is in the [development conventions](development/conventions.md#terms).
+- **The website record's "not verified" list was checked.** Every item was checked on the workstation; the results are in [checked on the workstation](topics/website/website.md#checked-on-the-workstation). The data pipeline reproduced `src/data/`, `check_text` is clean, and wide tables no longer scroll sideways in the reader.
+- **Each Lab note says where its inputs and run output are.** Each of the four folders has a section "Inputs and run output" and a list `inputs-and-run-output.sha256`, of 306, 77, 132 and 113 files. Every model and recording file the notes name is the same file as on Hugging Face, and so are the 220 demonstrations. Sari Abdan decided that the files existing only on the workstation stay there.
+- **The 17 counts that disagreed were traced.** In 5 one side was wrong and is corrected. In 10 both sides were right; the accounts in `models.yaml` now say what they count. The Training page's leaves-home check now says four seeds, not three. Sari Abdan did not know why the later runs kept the validation split off, so the Training page now says only that it stayed off. For later demonstrations, they want every command paraphrased; the [demonstrations record](topics/demonstrations/demonstrations.md#how-the-commands-are-worded) holds the decision.
+- **The 12-move gate is restated: no model passed it.** Sari Abdan decided that a missed drop fails here too. Plain Bagel has 7 of 12 in the right slot against the 9 needed, and Mango Pudding 5.
+- **The 4 Nov operator notes are on the right rollouts.** In `curation.yaml` they were partly one rollout off. Mango Lassi keeps 6 rollouts in the asked slot, but one success moves from R3→L6 to R6→L1, which raises its score from 9% to 10%.
+- **Two grasps the scorer missed are corrected.** `curation.yaml` gained `picked_up: true`, read by `scripts/build_data.py`. Mango Sorbet picked up the right vial in 10 of 11 rollouts, not 9; Pretzel Two in 7 of 17, not 6. With the 4 Nov fix, the eye checks count 56 rollouts, 42 with the vial outside the slot; they were 53 and 39.
+- **The hero video is sharp: 1,920 × 1,080, the whole frame.** Sari Abdan chose to record it with the rig's `right` camera at full resolution, during three uncounted rollouts of the two-camera Isaac 0.5 Expert, which leaves that camera free. All three put the vial from R6 in L1, and they chose the first 25 s of the recording. `scripts/make_clips.py` can now cut the hero from such a recording; the old hero was 422 × 344. The [website record](topics/website/website.md#hero-video) holds the details.
+- **The five-camera Isaac 0.5 Expert can run on the arm.** The Isaac rollout in `~/lerobot` sent the model two cameras; five files under `tools/isaac/` now take them from the checkpoint's `camera_order`. Offline, on the 8 set-aside demonstrations, the two-camera checkpoint gives the same predictions as on 25 Nov, and the five-camera one at 26,000 steps is as close as it, 2.83° against 2.79°. Through the rollout's own path, its predictions are the same as offline. Its arm test, the same 42 moves as the two-camera one, is planned in a [new Lab note](experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md).
+- **The site links five more checkpoints on Hugging Face** through `hub` in `models.yaml`: Isaac 0.5 Expert, Mango Lassi, Mango Sorbet, Mango Chutney and Sweet Corn. The models record no longer calls them unpublished.
+- **A replace-all typo is fixed** in the 4 Nov Lab note: "it rollouts a" is "it takes a" again.
+
+Still open: the five-camera arm test, steps 3 to 5 of the code migration, the review by a person, and paraphrasing the next demonstrations.
+
+Checks:
+- `docsite.py build`, `lint --strict` with 0 warnings, and `build --check-reader`;
+- `scripts/build_data.py --offline`, whose changes to `src/data/` are only the ones listed above;
+- `astro build`, and `scripts/check_text.py` on its output.
+
+The commit that contains this entry is its identity.
+
 ## 2026-12-03: Nine open points closed
 
 Nine of the 22 lines in [open work](open/OPEN.md) are closed; 13 remain. Sari Abdan chose the three names and the hero's wording. Site, scripts and records changed together:

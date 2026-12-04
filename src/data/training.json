@@ -4,8 +4,8 @@
    "id": "isaac-i21k",
    "model": "isaac",
    "name": "Isaac 0.5 Expert",
-   "recipe": "Isaac 0.5 (Perceptron) with only its action expert trained, on the 220 demonstrations minus 8 held out, from two cameras",
-   "dataset": "vial-sort-slots-220 minus 8 held out, idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move",
+   "recipe": "Isaac 0.5 (Perceptron) with only its action expert trained, on the 220 demonstrations minus the 8 set aside for the offline check, from two cameras",
+   "dataset": "vial-sort-slots-220 minus 8 set aside for the offline check, idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move",
    "steps": 21000,
    "hours": 13.0,
    "step_s": 2.22,
@@ -6803,8 +6803,8 @@
      "mode": "rtc",
      "ema": false,
      "stages": {
-      "no_grasp": 11,
-      "carried": 5,
+      "no_grasp": 10,
+      "carried": 6,
       "released": 1
      },
      "takes": 17

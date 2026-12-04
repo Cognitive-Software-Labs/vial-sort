@@ -95,6 +95,8 @@ How a wording was chosen: not at random. The k-th demonstration of a move gets t
 
 The copies the models trained on replace these with one sentence per move: Mango Rice's data is "one canonical sentence per move", and every model on the 220 has "one sentence per move" (`src/data/registry.json`). `scripts/build_ws220.py` reads the moves of the 220 from prompts of the form "position N of the left/right rack to slot N of the left/right rack" or "… to the bin" in `vial-sort-ws220_canon`. How the published `vial-sort-slots-220` words its commands is not stated in this repository.
 
+**For the next demonstrations: paraphrased.** Sari Abdan decided on 2026-12-04 that later demonstrations keep a different wording of the command for each demonstration, as the 100 were written, instead of one sentence per move; in their words, "for later i want the episodes to be paraphrased!!!". One consequence for training: LeRobot sets validation demonstrations aside per sentence (`make_train_eval_datasets` in `src/lerobot/datasets/factory.py` of `~/lerobot`). With a different sentence for every demonstration, its split would set all of them aside, as it would have on the 100, so a validation split would have to be made per move instead.
+
 ## Coverage move by move
 
 How many demonstrations each move has is in the data, one entry per move:
@@ -151,9 +153,11 @@ The models did not train on the published sets as they are. From `data` and `fra
 | `vial-sort-slots-100`, trimmed at the real let-go | not stated | 46,361 | trimmed at the let-go; operator-free start frames | Pretzel Two |
 | `vial-sort-slots-100`, cleaned | not stated | 46,361 | idle start and end cut, operator removed from the start frames, one canonical sentence per move | Mango Rice |
 | `vial-sort-slots-220`, cleaned | 220 | 113,010 | idle start and end cut, operator removed from the start frames, one sentence per move | Plain Bagel, Mango Pudding, Mango Lassi (Mango Sorbet and Mango Chutney are Mango Lassi's weights) |
-| `vial-sort-slots-220 minus 8 held out` | 212 | 108,253 | idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move | Isaac 0.5 Expert |
+| `vial-sort-slots-220 minus 8 set aside for the offline check` | 212 | 108,253 | idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move | Isaac 0.5 Expert |
 
 The retrain note gives the same 113,010 frames for the 220 "after the idle start and end are trimmed" ([Retraining on the cluster](../../experiments/2026-11-07-retrains-on-the-cluster/retrains-on-the-cluster.md)). Per-source and per-destination counts of the 212 are in `src/data/results.json` (`demo_sets["vial-sort-slots-220 minus 8 held out"]`); which 8 demonstrations were removed, and why, is not stated.
+
+The 8 demonstrations set aside for the offline check are episodes 7, 34, 61, 88, 115, 142, 169 and 196 of the 220: `HOLDOUT` in `tools/isaac/offline_check.py` of the workstation's `~/lerobot` checkout, read on 2026-12-04. `tools/isaac/make_isaac_dataset.py` drops them from Isaac 0.5 Expert's training copy because `offline_check.py` scores the model on them, "so the fine-tune must never see them". They are one every 27 episodes, starting at episode 7; that spacing is read from the list, not stated in the code.
 
 ## Where the data is published
 
@@ -195,18 +199,16 @@ These readings were counted from `src/data/october.json`, `src/data/ws220.json` 
 
 - **Which dark runs.** The batch table says runs 15 to 20 were dropped as too dark (30 demonstrations, matching 100 − 70); the recording notes say the side cameras are almost black in demonstrations 75 to 99 (25 demonstrations). Both in `src/pages/datasets.astro`; how runs and demonstrations are numbered is not stated.
 - **Batch names.** The same batches are `ws100` / `contrast` / `contrast+depth` in `src/data/ws220.json`, "the first 70" / "first sitting" / "second sitting" on the Data page, and "the old 70" / "batch 1" / "batch 2" in the 9 Nov Lab note.
-- **"Held out" has two meanings.** In `src/lib/glossary.ts` it means slots never recorded on purpose; in `src/data/registry.json` and `src/data/results.json`, "minus 8 held out" means 8 demonstrations removed from Isaac 0.5 Expert's training copy.
 - **Gripper maximum.** The 4 Nov Lab note gives the merged normalisation span as 50.8° and the widest episodes as "up to 50.9°"; it does not say whether these are the same quantity.
 
 ## Not verified
 
-- No number here was re-derived from the recordings. The recordings, sheets and the `~/lerobot` checkout the scripts read are not in this repository, and no script of the repository was run.
+- No number here was re-derived from the recordings by hand. The recordings, sheets and the `~/lerobot` checkout the scripts read are not in this repository. On 2026-12-04 the repository's data pipeline ran on the workstation and wrote the same `src/data/` the repository holds ([website record, checked on the workstation](../website/website.md#checked-on-the-workstation)), and the destinations of the three training sets were counted again from the datasets ([evaluation record](../evaluation/evaluation.md#the-fixed-slot-split-and-the-training-sets)).
 - The readings at commit 8065309 were counted from `src/data/` by a one-off script outside the repository, not by building the site.
 - The Lab notes' numbers (camera offsets, release poses, gripper spans, same-rack share) were not checked against their sources; see [what these records lack](../../experiments/experiments.md#what-these-records-lack).
 - The demonstration counts per batch for each move are not in this repository.
 - How the published `vial-sort-slots-220` words its commands (100 varied wordings carried over, new varied wordings, or one sentence per move) is not stated.
 - That `relabel_positions` is the script that rewrote the commands after recording is not stated; `scripts/build_data.py` only imports the wording pools and the sheet parser from it.
-- Which 8 demonstrations Isaac 0.5 Expert's copy leaves out, and why, is not stated.
 - Whether L4 → L3 was left out of the 220 on purpose is not stated.
 - What the "ep-141 label correction" corrected is not stated.
 - The recording date of the first 70 is from the Data page; `src/data/ws220.json` has no dates for that batch.

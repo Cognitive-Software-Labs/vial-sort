@@ -86,6 +86,8 @@ on 16, B on 5 (1, 2, 10, 11, and 30 where A needed a retry), and 10 are the same
 A passes both arm criteria, with no margin, and only 7 of the 12 were actually placed. What's left is
 mostly the drop, not the destination.
 
+*Restated on 2026-12-04:* the project now counts a missed drop as a failure, also in this gate (Sari Abdan's decision, the rule of 24 Nov). A has 7 of 12 in the right slot against the 9 needed, so it does not pass; B has 5 of 12.
+
 ## The destination, by digit
 
 | asked for | A: where the carried vial went | B |
@@ -202,3 +204,33 @@ the camera until ALIGNED), then repeat the near-miss moves on A 16000 with a few
 - The model: [`sari-abdan/vial-sort-pi05-ws220-a-16000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-a-16000) (Plain Bagel on the Results page)
 - What it trained on: [`sari-abdan/vial-sort-slots-220`](https://huggingface.co/datasets/sari-abdan/vial-sort-slots-220)
 - The recordings of this session: [`rollout_pi05_016000_20261109_005026`](https://huggingface.co/datasets/sari-abdan/rollout_pi05_016000_20261109_005026)
+
+
+## Inputs and run output
+
+Added on 2026-12-04. Everything above is as written on 9 Nov.
+
+The files this note rests on are on the workstation, in its `~/lerobot` checkout; none of them is in this repository. [`inputs-and-run-output.sha256`](inputs-and-run-output.sha256), in this folder, lists the 113 files with their SHA-256 as read on 2026-12-04. To check them, run `sha256sum -c` with that list from `~/lerobot`.
+
+| What | Where, in `~/lerobot` | On Hugging Face |
+|---|---|---|
+| A at 16,000 steps (Plain Bagel) | `outputs/pi05_full_vial-sort-ws220_canon_base16k/checkpoints/016000/pretrained_model` | [`sari-abdan/vial-sort-pi05-ws220-a-16000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-a-16000) |
+| The recording of the session | `outputs/pi05_rollouts/016000_20261109_005026` | The dataset under Data and model |
+| The session log | `outputs/pi05_rollouts/_sessions/016000_20261109_005026/` | No |
+| The scoring of each rollout, written on 10 Nov | `outputs/rollout_reports/20261109/` and `outputs/assess_20261109.txt` | No |
+| The operator's notes this note was written from | `ee/ROLLOUT_ws220_A16000_9nov.md`, last changed on 9 Nov at 02:03 | No |
+| The camera check | `outputs/cam_align/left_top_overlay.jpg` and `left_top_ws220_b2_ref.npy` (the reference from 3 Nov), written on 9 Nov at 01:59 by `tools/cam_align.py` | No |
+| Probe code | `tools/pi05/probe_go.py`, `probe_digits.py`, `probe_shortcut.py` and `slurm_probes.sbatch` | No |
+| Rollout and scoring code | `tools/pi05/rollout.sh` and `tools/assess_rollouts.py` | No |
+
+The operator's notes as the site scores them are in this repository: `notes/A_16000.txt`, with the matching against the recordings in `notes/A_16000.yaml`.
+
+Checked on 2026-12-04:
+
+- Every model and recording file in the table is the same file as on Hugging Face, by SHA-256. Hugging Face adds only its own `README.md`, `.gitattributes` and, for models, `NOTICE`.
+- `probe_go.py` averages 4 random seeds, as "4 of 4 seeds" above says.
+- `tools/pi05/rollout.sh` changed on 24 Nov and `tools/assess_rollouts.py` on 25 Nov, after this session. The versions that ran are not kept, so the list holds today's files.
+
+Not kept: the probe logs, which stayed on the cluster; the camera shift numbers of each session, which are only in this note; and the code of the first-try and release checks under "Checked from the recordings after the session".
+
+The files that exist only on the workstation stay there: Sari Abdan decided on 2026-12-04 not to copy them into this repository. The list above names them and lets anyone on the workstation check they are still the same files.

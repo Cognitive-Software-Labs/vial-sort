@@ -140,7 +140,9 @@ def main():
     sessions = json.loads((SITE / "src/data/rollouts.json").read_text())["sessions"]
     takes = {t["id"]: t for s in sessions for t in s["takes"]}
     session_of = {t["id"]: s for s in sessions for t in s["takes"]}
-    by_run = {m["run"]: m for m in yaml.safe_load((SITE / "models.yaml").read_text())["models"]}
+    models = yaml.safe_load((SITE / "models.yaml").read_text())["models"]
+    by_run = {m["run"]: m for m in models}
+    by_id = {m["id"]: m for m in models}
     media = {"featured": [], "captures": {}, "gallery": {}}
 
     def which(take_id):
@@ -149,16 +151,27 @@ def main():
         m = by_run[s["run"]]
         return m, f"{m['id']}-{s['step']}-{s['mode']}{'-ema' if s['ema'] else ''}"
 
-    # hero: one camera, real time, cut to the move
+    # hero: one camera, real time, cut to the move. Either a take of a recorded session, or (`source`) a recording made
+    # for the hero beside a session without a recording of its own; then curation.yaml gives the span, the model, the
+    # move and the grasp and release times read off the video.
     h = cur["hero"]
-    take = takes[h["take"]]
     out = MEDIA / "hero.mp4"
-    start, end, _ = take_clip(take, clips[h["take"]], [h["cam"]], out, a.force, crf=23, crop=h.get("crop"))
-    grasp = take["holds"][0]["grasp"] / FPS - start
-    release = (take["holds"][-1]["release"] or take["holds"][-1]["grasp"]) / FPS - start
+    if h.get("source"):
+        start, end = float(h["start"]), float(h["end"])
+        fit = [crop_filter(h["crop"])] if h.get("crop") else []
+        ffmpeg(["-ss", f"{start:.3f}", "-t", f"{end - start:.3f}", "-i", str(LR / h["source"]),
+                "-vf", ",".join(fit + ["setsar=1"]), "-r", str(FPS), *H264, "-crf", "23"], out, a.force)
+        grasp, release = float(h["grasp"]), float(h["release"])
+        take_id, task, move, name = None, h["task"], h["move"], by_id[h["model"]]["name"]
+    else:
+        take = takes[h["take"]]
+        start, end, _ = take_clip(take, clips[h["take"]], [h["cam"]], out, a.force, crf=23, crop=h.get("crop"))
+        grasp = take["holds"][0]["grasp"] / FPS - start
+        release = (take["holds"][-1]["release"] or take["holds"][-1]["grasp"]) / FPS - start
+        take_id, task, move, name = h["take"], take["task"], take["move"], which(h["take"])[0]["name"]
     poster(out, release + 0.6, MEDIA / "hero.jpg", a.force)
-    media["hero"] = {"take": h["take"], "task": take["task"], "move": take["move"], "cam": h["cam"],
-                     "caption": h["caption"].format(name=which(h["take"])[0]["name"]), "src": rel(out), "poster": rel(MEDIA / "hero.jpg"), **probe(out),
+    media["hero"] = {"take": take_id, "task": task, "move": move, "cam": h["cam"],
+                     "caption": h["caption"].format(name=name), "src": rel(out), "poster": rel(MEDIA / "hero.jpg"), **probe(out),
                      "grasp": round(grasp, 2), "release": round(release, 2)}
 
     # featured rollouts: every feed the session recorded on one canvas. The three per model that

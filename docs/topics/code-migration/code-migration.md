@@ -4,7 +4,7 @@
 
 A plan. The project owner decided on 2026-11-28 that the project's code moves into this repository and is documented here, in their words: "all the code from the repo needs to be moved and dcoumented here (big task break it down a bit)". This document breaks that into steps and names the decisions that are the person's. It is deleted when the move has landed and its lasting content is in the owning records.
 
-Nothing below has been started.
+Steps 1 and 2 were done on 2026-12-04. Steps 3 to 5 have not been started.
 
 ## What is known
 
@@ -25,7 +25,7 @@ Files this repository's scripts read from the `~/lerobot` checkout, and whether 
 | `ee/annotate_setup_v5.py` | no |
 | `tools/assess_rollouts.py` | no; the remote has no `tools/` folder |
 
-So the remote is behind the workstation. That the current code exists only in the workstation's `~/lerobot` checkout is an inference from this table and from the commit dates; it was not checked on the workstation.
+So the remote is behind the workstation. On 2026-12-04 the workstation's `~/lerobot` checkout was checked: it held two commits and 77 untracked entries the remote lacked, among them `tools/` ([website record](../website/website.md#checked-on-the-workstation)). Step 1 has put its code on the remote.
 
 ## Step 1: publish the current state
 
@@ -34,6 +34,29 @@ Push the workstation's `~/lerobot` checkout to GitHub as it is, on a branch if `
 Before pushing, check what is untracked or ignored there: recordings, checkpoints, tokens and machine-specific paths must not go up. Datasets and checkpoints stay on Hugging Face.
 
 Done when: the remote has the files in the table above and the October training and evaluation scripts.
+
+**Done on 2026-12-04.** Sari Abdan chose to publish the code only, on a new branch, and to keep the cluster scripts out. The branch is [`workstation-state-2026-12-04`](https://github.com/Cognitive-Software-Labs/lerebot/tree/workstation-state-2026-12-04) of `Cognitive-Software-Labs/lerebot`; `main` is unchanged. It adds two commits to `main` (`8c0fb52`):
+
+- `e90bedd2`: the workstation's commit `f0734d91`, LeRobot 0.6.2 with FLUX 3 Action support, with its author and date (2026-09-30).
+- `7f75b99a`: 114 files, 3.52 MB, copied from `~/lerobot` as they were on 2026-12-04, each the same bytes as the workstation's file: `tools/` (65 files), the scripts and sheets of `ee/` (22), `meta_quest/` (22), `vla_server.py`, `rollout.sh`, `pyproject.toml`, `uv.lock` and `src/lerobot/scripts/lerobot_record.py`.
+
+Left out:
+
+- datasets, training outputs and checkpoints, videos, and the backup folders;
+- the Meta Quest app's TLS key and certificate (`meta_quest/certs/`);
+- a folder of an AI agent's working files;
+- the newer paper draft, commit `4fa289b3`;
+- seven cluster job scripts that name the cluster's hosts: `tools/isaac/slurm_isaac_expert.sbatch` and `slurm_isaac_smoke.sbatch`, and in `tools/pi05/` `progress_cluster.sh`, `slurm_probes.sbatch`, `slurm_train_2cam.sbatch`, `slurm_train_a.sbatch` and `slurm_train_b.sbatch`.
+
+Before the push, every file that differs from `main`, 557 of them, was scanned for:
+
+- private keys, access tokens and passwords;
+- e-mail addresses;
+- the cluster's account and host names;
+- the workstation's host name;
+- network addresses.
+
+No key, token or password was found. The only e-mail addresses are those of LeRobot's authors in `pyproject.toml`. The only network addresses are on the lab's local network, and 33 files on `main` already carry them. After the push, the five files in the table above were read back from GitHub, and `tools/pi05/`, `tools/flux/` and `tools/isaac/` are on the branch.
 
 ## Step 2: inventory
 
@@ -47,6 +70,74 @@ Sort every folder of the pushed state into one of four kinds:
 Also list which files this repository's scripts read, with the script that reads them.
 
 Done when: the inventory is a table in this document, and the size of each kind is known in files and megabytes.
+
+**Done on 2026-12-04**, on the pushed branch (`7f75b99a`, 1,408 files). Upstream is `huggingface/lerobot` at `fec0973f` (2026-09-29): of the last 700 commits on its `main`, it is the one closest to the branch's `src/`. Files stored with Git LFS count at their full size.
+
+| Kind | Files | MB |
+|---|---|---|
+| Upstream LeRobot, unchanged, as at `fec0973f` | 829 | 84.47 |
+| Upstream LeRobot, unchanged, as at another upstream commit | 203 | 2.70 |
+| Upstream LeRobot, changed by the project | 8 | 1.26 |
+| The project's own code and data | 257 | 61.41 |
+| The project's documents and tables (`.md`, `.txt`, `.csv`) | 111 | 0.61 |
+| Total | 1,408 | 150.45 |
+
+"As at another upstream commit" means the file's exact content is somewhere in upstream's history, but not at `fec0973f`: the branch's LeRobot is a few weeks older in places.
+
+By folder, as files / MB:
+
+| Folder | Upstream, unchanged | Upstream, changed | Project code and data | Project documents |
+|---|---|---|---|---|
+| `src/lerobot/` | 618 / 7.24 | 3 / 0.06 | | |
+| `tests/` | 225 / 74.68 | | | |
+| `examples/`, `docker/`, `.github/`, `scripts/` | 76 / 0.47 | | | |
+| `media/` | 4 / 3.87 | | | |
+| `docs/` | 91 / 0.80 | 1 / 0.00 | 10 / 2.15 | 8 / 0.03 |
+| top level | 18 / 0.11 | 4 / 1.20 | 3 / 0.08 | |
+| `ee/` | | | 113 / 28.76 | 45 / 0.48 |
+| `isaac/` | | | 41 / 28.37 | 2 / 0.01 |
+| `tools/` | | | 64 / 1.91 | 1 / 0.00 |
+| `meta_quest/` | | | 21 / 0.14 | 1 / 0.02 |
+| `calibration/` | | | 5 / 0.00 | |
+| `.agents/` | | | | 54 / 0.07 |
+
+`.agents/` holds a skill for AI agents that makes slides with Slidev, not the project's notes.
+
+The 8 upstream files the project changed, against the last upstream version of each:
+
+| File | What changed, and why |
+|---|---|
+| `src/lerobot/scripts/lerobot_record.py` | The environment variable `LEROBOT_EPISODE_OFFSET` makes the spoken episode number follow a recording sheet that spans several datasets, and the per-episode timing line is gone, because it described the previous episode while the next was recording |
+| `src/lerobot/policies/groot/groot_n1.py` and `src/lerobot/policies/groot/eagle2_hg_model/modeling_eagle2_5_vl.py` | Upstream removed both on 2026-07-03 with GR00T N1.7; the project keeps them for the August GR00T policy. Both fall back to PyTorch's own attention when flash-attn is missing, which has no build for the workstation's torch 2.11 and CUDA 13 |
+| `pyproject.toml` | Waives the missing-docstring lint rules for `meta_quest/**`, the Quest teleoperation app |
+| `uv.lock` | Locked on the workstation: the same 335 packages save one, 129 of them at older versions than upstream's lock |
+| `.gitignore` | Ignores the Robometer runs and caches, `unsloth_compiled_cache/` and `.claude/`, as too large, generated or personal |
+| `README.md` | The project's README in place of LeRobot's |
+| `docs/README.md` | Describes the project's LaTeX report in `docs/` in place of LeRobot's documentation guide |
+
+The project's documents, current or historical:
+
+- **Current**, about the rig and data the November work uses:
+  - `ee/SORT_SHEET_WS.txt`, the recording sheet of the 220 demonstrations;
+  - `meta_quest/README.md`;
+  - the license notice of the vendored three.js, `tools/arm_lab/static/vendor/NOTICE.md`.
+- **Historical: all the others**, last changed from June to early September 2026. They cover the first campaign on the Jetson Thor rig (ACT, GR00T and π0, versions 1 to 5):
+  - the other 44 working notes and tables of `ee/`, of which `ee/robometer_runs.csv` and `ee/eval_runs_v5.csv` still feed the site's August results;
+  - the write-ups `docs/sections/01_system_setup.md` to `05_experiments.md`, with `docs/claude_pi05_robometer_integration.md`, `docs/imgs/README.md` and `docs/imgs_links/figures.md`;
+  - `isaac/README.md` and `isaac/out/groot_v4/manifest.csv`.
+
+Files this repository's scripts read from `~/lerobot`, other than datasets and run output:
+
+| File | Read by | On the branch |
+|---|---|---|
+| `ee/relabel_positions.py`, `tools/vial_prompts.py` | `scripts/build_data.py` imports them | yes |
+| `ee/SORT_SHEET_WS.txt`, `ee/robometer_runs.csv`, `ee/eval_runs_v5.csv` | `scripts/build_data.py` | yes |
+| `ee/robometer_runs/<run>/series.json` and `video.mp4` | `scripts/build_data.py` | no: run output, left out by `.gitignore` |
+| `tools/assess_rollouts.py`, run with `~/lerobot/.venv` | `scripts/update_site.py` | yes |
+| `tools/flux/prepare_base.py` | `scripts/upload_hf.py` uploads it with the FLUX model | yes |
+| `oct_sep_setup.jpeg`, the rig photo | `scripts/annotate_setup.py` | no |
+
+`ee/extract_episode_clips.py` and `ee/annotate_setup_v5.py`, in the table at the top, are named only in comments of `scripts/make_clips.py` and `scripts/annotate_setup.py`, as the scripts they follow; nothing reads them. Recordings, checkpoints, logs and rollout reports under `outputs/` and `data/` are read too and stay on the workstation and Hugging Face.
 
 ## Step 3: decisions for the person
 

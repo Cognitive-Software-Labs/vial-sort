@@ -53,7 +53,8 @@ V5_STAGES = [("missed_pickup", "Missed the pickup"), ("wrong_target", "Wrong via
 # How far a rollout got, worst to best. The last stage is success: the vial ended in the asked slot. A vial dropped
 # in front of or behind the asked slot is a failure, like one put in another slot (the operator's rule, 24 Nov).
 # Noted sessions take it from the notes; rollouts scored from the arm count the arm letting go at the asked slot,
-# unless a person saw the vial was not in it (curation.yaml `checked`), which makes it "carried".
+# unless a person saw the vial was not in it (curation.yaml `checked`), which makes it "carried". A person who saw the
+# right vial picked up where the scorer read no grasp can say so (`picked_up: true`); that makes it "carried" too.
 # The keys stay as they were ("released" is the success stage) so older data and code keep working.
 WS_STAGES = [("no_grasp", "Never picked it up"), ("carried", "Picked up, not in the asked slot"),
              ("released", "In the asked slot")]
@@ -513,7 +514,7 @@ def hyper_isaac(c, m, steps):
             ["Batch size", _num(b), "Frames per optimiser step."],
             ["Steps", _num(steps), "Optimiser steps. Checkpoints were saved every " + _num(c["save_freq"]) + "."],
             ["Passes over the data", f"{steps * b / m['frames']:.2f}", "Steps × batch size ÷ frames in the training data."],
-            ["Validation split", "8 demonstrations held out",
+            ["Validation split", "8 demonstrations set aside for the offline check",
              "They were left out of training and scored offline: the predicted next second against what the demonstration did."]]},
         {"group": "What it sees and predicts", "rows": [
             ["Cameras", ", ".join(f"{cam} (its '{slot[cam]}' slot)" if cam in slot else cam for cam in m["cams"]) or "–",
@@ -919,10 +920,10 @@ def video_of(root, row, cam):
 
 WS220_RUNS = ("pi05-b4k", "pi05-b4k-q37", "pi05-b4k-q37g", "pi05-b16k", "pi05-a16k")
 WS220_DEMOS = {}  # move -> demonstrations of it in the 220 (src/data/ws220.json)
-# Isaac trained on the 220 minus the 8 demonstrations its offline check holds out (episodes 7, 34, 61, 88, 115, 142, 169,
+# Isaac trained on the 220 minus the 8 demonstrations set aside for its offline check (episodes 7, 34, 61, 88, 115, 142, 169,
 # 196), read from its training copy; the Results page names that set WS212_SET.
 WS212_RUNS = ("isaac-i21k",)
-WS212_SET = "vial-sort-slots-220 minus 8 held out"
+WS212_SET = "vial-sort-slots-220 minus 8 set aside for the offline check"
 WS212_DEMOS = {}
 
 
@@ -1018,6 +1019,8 @@ def rollouts(clips, checked, notes):
                     chk = {"vial": "in_slot" if nt["outcome"] == "placed" else "not_in_slot", "why": nt["note"]}
                     noted = {k: nt[k] for k in ("n", "file", "i", "outcome", "ended", "retried", "note")} | \
                             {"attempts": len(nt["takes"])}
+            if stage == "no_grasp" and (chk or {}).get("picked_up"):
+                stage = "carried"  # the scorer missed the grasp, but a person saw the right vial picked up
             if stage == "released" and (chk or {}).get("vial") == "not_in_slot":
                 stage = "carried"  # the arm let go at the asked slot, but a person saw the vial was not in it: a failure
             takes.append({"id": tid, "take": r["take"], "secs": round(r["secs"], 1), "checked": chk,

@@ -6,6 +6,7 @@ Newest first:
 
 | Date | Note | What it records |
 |---|---|---|
+| 2026-12-04 | [Arm test: Isaac 0.5 Expert on five cameras, 26,000 steps](2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md) | The plan and the offline check of the five-camera fine-tune; the session at the arm is still to come |
 | 2026-11-09 | [Arm test: π0.5 A at 16000 steps, against B](2026-11-09-a16000-arm-test/a16000-arm-test.md) | A, trained from the pi05 base, on the same 31 moves as B; the probes and the camera check |
 | 2026-11-08 | [Arm test: π0.5 B at 16000 steps](2026-11-08-b16000-arm-test/b16000-arm-test.md) | B at 16000 steps on the arm |
 | 2026-11-07 | [Retraining π0.5 on a university cluster](2026-11-07-retrains-on-the-cluster/retrains-on-the-cluster.md) | The two full fine-tunes on the 220 demonstrations |
@@ -19,16 +20,22 @@ Until 2026-11-28 these four notes were pages of the public website, written as M
 
 ## What these records lack
 
-A record of an experiment keeps its protocol, producing code, inputs and run output in its own folder, so that a claim can be checked again. These four hold the write-up only. What they cite lives in the `~/lerobot` checkout on the workstation, which is not in this repository and was not available when they moved:
+A record of an experiment keeps its protocol, producing code, inputs and run output in its own folder, so that a claim can be checked again. These four hold the write-up. Since 2026-12-04 each also has a section "Inputs and run output" and a list, `inputs-and-run-output.sha256`, giving where each file the note rests on is on the workstation, in `~/lerobot`, and its SHA-256.
 
-| Cited in the notes | State |
+| Cited in the notes | State on 2026-12-04 |
 |---|---|
-| `ee/ROLLOUT_ws220_B16000_8nov.md`, `ee/CLUSTER_CLAUSTHAL.md` | Not in this repository; not found in the remote `Cognitive-Software-Labs/lerebot` file list of 2026-11-28 by name search for October and November work |
-| `tools/assess_rollouts.py`, `tools/pin_quantiles.py` | Not in this repository; the remote has no `tools/` folder |
-| `outputs/pi05_full_vial-sort-ws220_canon_base16k/checkpoints/016000` and the two `…_ft012000…` checkpoints | Training outputs on the workstation or cluster; whether the published Hugging Face models are the same files was not checked |
-| The session logs and recordings each note counts rollouts from | Not in this repository |
+| `ee/ROLLOUT_ws220_B16000_8nov.md`, `ee/CLUSTER_CLAUSTHAL.md` | On the workstation in `~/lerobot/ee/`, listed in the 8 Nov and 7 Nov folders. The cluster notes hold access details and stay out of this repository |
+| `tools/assess_rollouts.py`, `tools/pin_quantiles.py` | On the workstation in `~/lerobot/tools/`. `assess_rollouts.py` changed on 25 Nov, after the notes; the version that ran is not kept |
+| `outputs/pi05_full_vial-sort-ws220_canon_base16k/checkpoints/016000` and the two `…_ft012000…` checkpoints | On the workstation, and the same files as the Hugging Face models each note names |
+| The session logs and recordings each note counts rollouts from | The recordings are on the workstation and the same files as on Hugging Face. The session logs and the scoring of each rollout are on the workstation only |
 
-So no number in these notes was checked against its source during the move. They are kept as written. The [code migration](../topics/code-migration/code-migration.md#step-4-move-in-slices) brings the evaluation tools and sheets here; after that, each note's folder can receive its inputs and run output, or a statement of where they are and how to check they are the same files.
+What is still missing:
+
+- The files that exist only on the workstation are not in this repository: session logs, scoring, operator notes, job logs and code, from 0.16 MB to 2.8 MB of text per note. Sari Abdan decided on 2026-12-04 to keep them on the workstation; each note's list says where they are and how to check they are the same files.
+- Some output was never kept, such as the probe logs that stayed on the cluster. Each note's section lists what.
+- Some of the code that produced the run output changed later, so the lists hash today's files.
+
+The notes are kept as written. Where their counts differ from the site's data, the records for [evaluation](../topics/evaluation/evaluation.md#where-sources-disagree) and [results](../topics/results/results.md#where-sources-disagree) say why. The [code migration](../topics/code-migration/code-migration.md#step-4-move-in-slices) brings the evaluation tools and sheets into this repository.
 
 ## Writing a new note
 

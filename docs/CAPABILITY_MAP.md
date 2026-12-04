@@ -32,3 +32,4 @@ there.
 ## Seen but not built
 
 - A check in the deploy workflow that the built pages pass `scripts/check_text.py`. Seen 2026-11-28 while documenting the build: the workflow builds and publishes without it. No decision yet.
+- Record one camera of the rig at its full resolution beside a robot session, with wall-clock times, so a take can be cut from it later. Seen 2026-12-04 for the hero video: the session recordings hold every camera at 640 × 480. Sari Abdan chose to record the hero this way. Built as the minimum: one `ffmpeg` command in the [website record](topics/website/website.md#hero-video), not a tool.

@@ -210,24 +210,24 @@ toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-buil
 <li>A rollout it scores as in the asked slot that a person saw outside it becomes "Picked up, not in the asked slot".</li>
 </ul></div>
 <figure id="fig-eye-checks">
-<svg class="inline-fig" viewBox="0 0 520 166" role="img" aria-label="Of 53 rollouts scored from the arm that a person watched, the vial was in the slot in 11, not in it in 39, and could not be told in 3.">
+<svg class="inline-fig" viewBox="0 0 520 166" role="img" aria-label="Of 56 rollouts scored from the arm that a person watched, the vial was in the slot in 11, not in it in 42, and could not be told in 3.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<text x="10" y="26" font-size="22" fill="#a9b4c2">53 rollouts that a person watched</text>
-<rect x="10" y="42" width="103.774" height="40" rx="0" fill="#39d2c0"/>
-<rect x="113.774" y="42" width="367.925" height="40" rx="0" fill="#ff7b72"/>
-<rect x="481.698" y="42" width="28.3019" height="40" rx="0" fill="#7d8896"/>
+<text x="10" y="26" font-size="22" fill="#a9b4c2">56 rollouts that a person watched</text>
+<rect x="10" y="42" width="98.214" height="40" rx="0" fill="#39d2c0"/>
+<rect x="108.214" y="42" width="375" height="40" rx="0" fill="#ff7b72"/>
+<rect x="483.214" y="42" width="26.786" height="40" rx="0" fill="#7d8896"/>
 <text x="10" y="116" font-size="22" fill="#39d2c0" font-weight="600">11 in the slot</text>
-<text x="297.736" y="116" font-size="22" fill="#ff7b72" text-anchor="middle" font-weight="600">39 not in it</text>
-<path d="M495.849 84L495.849 132" stroke="#7d8896" stroke-width="2"/>
+<text x="295.714" y="116" font-size="22" fill="#ff7b72" text-anchor="middle" font-weight="600">42 not in it</text>
+<path d="M496.607 84L496.607 132" stroke="#7d8896" stroke-width="2"/>
 <text x="510" y="154" font-size="22" fill="#a9b4c2" text-anchor="end">3 could not be told</text>
 </g>
 </svg>
-<figcaption><b>Figure 4.</b> The eye checks of rollouts scored from the arm (<code>eye</code> in <code>src/data/results.json</code>, at commit <code>8065309</code>). Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 4.</b> The eye checks of rollouts scored from the arm (<code>eye</code> in <code>src/data/results.json</code>, as rebuilt on 2026-12-04, after the 4 Nov notes were moved to the right rollouts and a missed grasp was corrected). Drawn in the page source from the record.</figcaption>
 </figure>
 </div>
 </div>
 
-[Figure 4](#fig-eye-checks) is why a score from the arm is weaker evidence than one from notes: of the 53 rollouts a person watched, the vial was outside the slot in 39. The scorer and the rollout program are in the `~/lerobot` checkout, so what is known of them comes from the website's pages and the comments in `scripts/build_data.py` ([how a rollout is scored](evaluation-record.html#how-a-rollout-is-scored)).
+[Figure 4](#fig-eye-checks) is why a score from the arm is weaker evidence than one from notes: of the 56 rollouts a person watched, the vial was outside the slot in 42. The scorer and the rollout program are in the `~/lerobot` checkout, so what is known of them comes from the website's pages and the comments in `scripts/build_data.py` ([how a rollout is scored](evaluation-record.html#how-a-rollout-is-scored)).
 
 <!-- fold: code How the operator writes a note -->
 
@@ -337,30 +337,30 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 <section class="card" id="the-12-move-gate">
 <span id="the-offline-gate"></span>
 
-## Plain Bagel met the 12-move gate with no margin; Mango Pudding did not
+## No model passed the 12-move gate once a missed drop counts as a failure
 
 <p class="bs-lead">The 12-move gate keeps the vial layout fixed and changes only the destination in the command, so a model that reads the destination off the cameras cannot pass.</p>
 
 <div class="fig-cols">
 <figure id="fig-gate">
-<svg class="inline-fig" viewBox="0 0 520 480" role="img" aria-label="The 12-move gate in the Lab notes. Mango Pudding: placed right 5 of 12, right slot counting missed drops 7 of 12 against a pass of 9, right vial picked up 10 of 12 against a pass of 11. Plain Bagel: 7, 9 and 11 of 12.">
+<svg class="inline-fig" viewBox="0 0 520 480" role="img" aria-label="The 12-move gate, restated so that a missed drop is a failure. In the right slot, against a pass of 9: Mango Pudding 5 of 12, Plain Bagel 7 of 12. Counting missed drops, as the Lab notes did: 7 and 9 of 12. Right vial picked up, against a pass of 11: 10 and 11 of 12.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<text x="10" y="30" font-size="22" fill="#a9b4c2">placed right</text>
+<text x="10" y="30" font-size="22" fill="#a9b4c2">in the right slot: the verdict</text>
+<path d="M425 38L425 126" stroke="#ffa657" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="419" y="148" font-size="22" fill="#ffa657" text-anchor="end" font-weight="600">pass ≥ 9</text>
 <rect x="200" y="42" width="125" height="34" rx="3" fill="#bc8cff"/>
 <text x="10" y="67" font-size="22" fill="#bc8cff" font-weight="600">Mango Pudding</text>
 <text x="317" y="67" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">5</text>
 <rect x="200" y="86" width="175" height="34" rx="3" fill="#39d2c0"/>
 <text x="10" y="111" font-size="22" fill="#39d2c0" font-weight="600">Plain Bagel</text>
 <text x="367" y="111" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">7</text>
-<text x="10" y="170" font-size="22" fill="#a9b4c2">right slot, counting missed drops</text>
+<text x="10" y="176" font-size="22" fill="#a9b4c2">counting missed drops, as the Lab notes did</text>
 <rect x="200" y="182" width="175" height="34" rx="3" fill="#bc8cff"/>
 <text x="10" y="207" font-size="22" fill="#bc8cff" font-weight="600">Mango Pudding</text>
 <text x="367" y="207" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">7</text>
 <rect x="200" y="226" width="225" height="34" rx="3" fill="#39d2c0"/>
 <text x="10" y="251" font-size="22" fill="#39d2c0" font-weight="600">Plain Bagel</text>
 <text x="417" y="251" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">9</text>
-<path d="M425 178L425 266" stroke="#ffa657" stroke-width="3" stroke-dasharray="6 5"/>
-<text x="419" y="284" font-size="22" fill="#ffa657" text-anchor="end" font-weight="600">pass ≥ 9</text>
 <text x="10" y="310" font-size="22" fill="#a9b4c2">right vial picked up</text>
 <rect x="200" y="322" width="250" height="34" rx="3" fill="#bc8cff"/>
 <text x="10" y="347" font-size="22" fill="#bc8cff" font-weight="600">Mango Pudding</text>
@@ -374,7 +374,7 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 <path d="M200 440L500 440" stroke="#2f3b4a" stroke-width="2"/>
 </g>
 </svg>
-<figcaption><b>Figure 7.</b> The 12-move gate as the Lab notes applied it: Mango Pudding on 8–9 Nov, Plain Bagel on 9 Nov. "Right slot" counts a missed drop at the right slot as reaching it, which the score does not. Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 7.</b> The 12-move gate: Mango Pudding on 8–9 Nov, Plain Bagel on 9 Nov. Since 4 December a missed drop counts as a failure, so the pass of 9 applies to the vials in the right slot. The middle bars are the Lab notes' count, which took a missed drop at the right slot as reaching it. Drawn in the page source from the record.</figcaption>
 </figure>
 <div>
 <div class="scroll" role="region" aria-label="The three blocks of the 12-move gate" tabindex="0" data-reader-horizontal>
@@ -389,13 +389,13 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 </div>
 <div class="bs-part bs-muted"><span class="bs-label">Not part of the score</span><ul>
 <li>The gate is a protocol of the November sessions, written in the Lab note of 4 Nov. The website does not show it.</li>
-<li>On strict first tries Plain Bagel is 8 of 12 right slot, one short. L1 → L6 is in none of the 220 demonstrations; without it Mango Pudding still fails.</li>
+<li>Counting missed drops, as the Lab notes did, Plain Bagel had 9 of 12 and met the gate with no margin; on strict first tries 8 of 12. L1 → L6 is in none of the 220 demonstrations; without it Mango Pudding still fails.</li>
 <li>The offline gate, a checkpoint shown recorded frames without the robot, is a different test; <a href="training.html">Training</a> owns it.</li>
 </ul></div>
 </div>
 </div>
 
-[Figure 7](#fig-gate) shows both sessions against the two pass marks, at least 9 of 12 right slot and at least 11 of 12 right vial. Mango Lassi on 4 Nov was "not met", over all 35 rollouts. Isaac's notes carry a stopping rule of the same kind; 6 of its 16 held-out moves in blocks 1–4 ended in the asked slot, and the test went on ([the 12-move gate](evaluation-record.html#the-12-move-gate)).
+[Figure 7](#fig-gate) shows both sessions against the two pass marks, at least 9 of 12 right slot and at least 11 of 12 right vial. Restated on 4 December, with a missed drop as a failure, neither passes: Plain Bagel put 7 of 12 in the right slot and Mango Pudding 5. Mango Lassi on 4 Nov was "not met", over all 35 rollouts. Isaac's notes carry a stopping rule of the same kind; 6 of its 16 held-out moves in blocks 1–4 ended in the asked slot, and the test went on ([the 12-move gate](evaluation-record.html#the-12-move-gate)).
 
 </section>
 
@@ -410,7 +410,7 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 <div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>Not controlled</b><span>The runs differ in training data, length and mode.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>Not planned</b><span>49 sessions, uneven in the moves tried, with no fixed number of rollouts per move.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>Not comparable with August</b><span>The August pages show a person-scored evaluation of a different, earlier system, 79 rollouts.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>The scorer cannot see the vial</b><span>For the 19 runs scored from the arm, of the 53 rollouts a person watched, 39 had the vial outside the slot.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>The scorer cannot see the vial</b><span>For the 19 runs scored from the arm, of the 56 rollouts a person watched, 42 had the vial outside the slot.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>One person's reading</b><span>The notes are the operator's reading at the robot, turned into outcomes by fixed rules; a misreading is fixed by hand in the yaml.</span></div>
 </div>
 
@@ -421,14 +421,16 @@ The list is the Testing page's "What the numbers cannot say" and the home page's
 <section class="card" id="where-sources-disagree">
 <span id="not-verified"></span><span id="where-these-facts-come-from"></span>
 
-## Three disagreements stay open, and the scorer's own code was not read
+## The disagreements are settled; the scorer's own code was not read
 
 <p class="bs-lead">The scorer and the rollout program are not in this repository, so this page describes them as the website and the code comments do, and lists where sources disagree.</p>
 
 <div class="bs-grid g2">
 <div class="bs-part bs-orange"><span class="bs-label">Where sources disagree</span><ul>
-<li><b>Reaching the slot</b>: the 12-move gate counts a missed drop at the right slot as the right slot; the score, since "the operator's rule, 24 Nov", does not.</li>
-<li><b>Rollout counts of 4 Nov</b>: the Lab note counts 35 rollouts for B at 4000, 10 for <code>004000_q37</code> and 4 for <code>004000_q37g</code>; the data has 37 for Mango Lassi, 11 for Mango Sorbet and 7 for Mango Chutney. Not traced.</li>
+<li><b>Reaching the slot</b>: the Lab notes' 12-move gate counted a missed drop at the right slot as the right slot; the score, since "the operator's rule, 24 Nov", does not. Settled on 4 December: the gate follows the rule too, so Plain Bagel does not pass it.</li>
+<li><b>Two missed grasps</b>, corrected on 4 December: in one Mango Sorbet and one Pretzel Two rollout the scorer read no grasp of the right vial, though the operator's notes and the last frame show one. <code>curation.yaml</code> can now say so (<code>picked_up</code>), and both count as picked up, not in the asked slot.</li>
+<li><b>Rollout counts of 4 Nov</b>, traced on 4 December: the Lab note numbers the operator's moves (35, 10 and 4), and the data counts every recorded rollout of 3 s or more (37, 11 and 7), with restarts and rollouts recorded after the note.</li>
+<li><b>The 4 Nov notes</b> sat partly on the wrong rollouts in <code>curation.yaml</code>. Corrected on 4 December by move and end frame; Mango Lassi still has 6 in the asked slot.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>The scorer, the rollout program and the eye checks were not read; the first two are in the <code>~/lerobot</code> checkout.</li>

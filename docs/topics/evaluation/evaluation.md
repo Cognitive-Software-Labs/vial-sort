@@ -111,7 +111,7 @@ In `scripts/build_data.py` (`ws_stage`) a take whose source and destination both
 
 ### Eye checks
 
-Because the scorer reads the arm and not the vial, a person also watched 53 of the rollouts scored from the arm: the vial was in the slot in 11, not in it in 39, and could not be told in 3 (`eye` in `src/data/results.json`). A rollout the arm scored as in the asked slot that a person saw outside it becomes "Picked up, not in the asked slot" (`scripts/build_data.py`, `rollouts`). Rollouts scored from the operator's notes are not counted as eye checks: there the note is the score. The checks are recorded in `curation.yaml` (`checked`), per the comment in `scripts/build_data.py`.
+Because the scorer reads the arm and not the vial, a person also watched 56 of the rollouts scored from the arm: the vial was in the slot in 11, not in it in 42, and could not be told in 3 (`eye` in `src/data/results.json`; 53 and 39 until the corrections of 2026-12-04 below). A rollout the arm scored as in the asked slot that a person saw outside it becomes "Picked up, not in the asked slot" (`scripts/build_data.py`, `rollouts`). Since 2026-12-04 the other direction is possible too: where the scorer read no grasp but a person saw the right vial picked up, `picked_up: true` in `curation.yaml` makes the rollout "Picked up, not in the asked slot". Rollouts scored from the operator's notes are not counted as eye checks: there the note is the score. The checks are recorded in `curation.yaml` (`checked`), per the comment in `scripts/build_data.py`.
 
 ### From the operator's notes
 
@@ -300,7 +300,7 @@ Verdict: Disqualified: under 10 rollouts at 12 of 12 slots. Pooled over the rack
 
 ### The fixed slot split and the training sets
 
-`src/lib/score.ts` splits trained and held-out slots the same fixed way for every run. The per-destination demonstration counts in `demo_sets` of `src/data/results.json` show that each of the three training sets, `vial-sort-slots-100`, `vial-sort-slots-220` and `vial-sort-slots-220 minus 8 held out` (Isaac's), has destinations L1, L3, L6, R1, R3, R6 and the bin only, so the fixed split matches every set as recorded there. The Results page's dashed vials, by contrast, are drawn from the run's own training set (`src/components/SlotVials.astro`): a slot with no demonstration in that role is drawn as held out. For sources that is slots 2 and 5, for destinations 2, 4 and 5, in all three sets.
+`src/lib/score.ts` splits trained and held-out slots the same fixed way for every run. The per-destination demonstration counts in `demo_sets` of `src/data/results.json` show that each of the three training sets, `vial-sort-slots-100`, `vial-sort-slots-220` and `vial-sort-slots-220 minus 8 set aside for the offline check` (Isaac's), has destinations L1, L3, L6, R1, R3, R6 and the bin only, so the fixed split matches every set as recorded there. On 2026-12-04 the destinations were counted again from the datasets themselves in the workstation's `~/lerobot/data/` (`vial-sort-ws212_isaac`, `vial-sort-ws220_canon` and `vial-sort-ws100_trim_canon`, read from each `meta/episodes`): the same counts per destination, and no demonstration ends at slot 2, 4 or 5. The Results page's dashed vials, by contrast, are drawn from the run's own training set (`src/components/SlotVials.astro`): a slot with no demonstration in that role is drawn as held out. For sources that is slots 2 and 5, for destinations 2, 4 and 5, in all three sets.
 
 ## The 12-move gate
 
@@ -314,13 +314,13 @@ A pass test for the π0.5 retrains on the 220 demonstrations, written in the Lab
 | B: the same, other rack | vial at L3 | `/t L3 R1`, `/t L3 R3`, `/t L3 R6`, `/t L3 bin` |
 | C: same rack | as needed | `/t R6 R1`, `/t R1 R6`, `/t L1 L6`, `/t L6 L1` |
 
-**Pass, "from the plan"**: destination right in at least 9 of 12, source right in at least 11 of 12. In the applications below "right slot" counts missed drops at the right slot as reaching it, which the score does not.
+**Pass, "from the plan"**: destination right in at least 9 of 12, source right in at least 11 of 12. In the applications below, the Lab notes' "right slot" counts missed drops at the right slot as reaching it, which the score does not. Sari Abdan decided on 2026-12-04 that the gate follows the rule of 24 Nov, in their words "restate them cuz fall means failed!": a missed drop is a failure, so the right slot is the count placed right. Restated, no model passed the gate.
 
-| Session | Placed right | Right slot, counting missed drops (pass ≥ 9) | Right vial picked (pass ≥ 11) | Verdict as written | Source |
-|---|---|---|---|---|---|
-| 4 Nov, Mango Lassi (B at 4000), over all 35 rollouts | 6 of 35 | not stated as a 12-move count | not stated as a 12-move count | "not met" | `docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md` |
-| 8–9 Nov, Mango Pudding (B at 16000) | 5 of 12 | 7 of 12 | 10 of 12 | not passed | `docs/experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md` |
-| 9 Nov, Plain Bagel (A at 16000) | 7 of 12 | 9 of 12 | 11 of 12 | meets it, with no margin; on strict first tries 8 of 12 right slot, one short | `docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md` |
+| Session | Placed right: the right slot since 2026-12-04 (pass ≥ 9) | Right slot, counting missed drops, as the Lab notes did | Right vial picked (pass ≥ 11) | Verdict as written | Verdict restated on 2026-12-04 | Source |
+|---|---|---|---|---|---|---|
+| 4 Nov, Mango Lassi (B at 4000), over all 35 rollouts | 6 of 35 | not stated as a 12-move count | not stated as a 12-move count | "not met" | not met | `docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md` |
+| 8–9 Nov, Mango Pudding (B at 16000) | 5 of 12 | 7 of 12 | 10 of 12 | not passed | not passed: 5 of 12 in the right slot, 10 of 12 right vial | `docs/experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md` |
+| 9 Nov, Plain Bagel (A at 16000) | 7 of 12 | 9 of 12 | 11 of 12 | meets it, with no margin; on strict first tries 8 of 12 right slot, one short | not passed: 7 of 12 in the right slot against 9 | `docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md` |
 
 Caveat written with the 8 Nov result: L1 → L6 is in none of the 220 training demonstrations; without it the gate still fails.
 
@@ -338,13 +338,15 @@ From the Testing page (`src/pages/method.astro`, "What the numbers cannot say") 
 - **Not a controlled comparison.** The runs differ in training data, length and mode.
 - **Not a planned evaluation.** These were test runs made during development: 49 sessions (the distinct sessions of the rows in `src/data/experiments.json`), uneven in the moves tried, with no fixed number of rollouts per move.
 - **Not comparable with August.** A person-scored evaluation of a different, earlier system (79 human-scored rollouts, `scripts/build_data.py` header) is on the site's August pages; the two should not be compared.
-- **The scorer cannot see the vial.** For the 19 runs scored from the arm, "in the asked slot" means the arm let go at the asked slot within half a slot. Of the 53 such rollouts a person watched, 39 had the vial outside the slot (`eye` in `src/data/results.json`).
+- **The scorer cannot see the vial.** For the 19 runs scored from the arm, "in the asked slot" means the arm let go at the asked slot within half a slot. Of the 56 such rollouts a person watched, 42 had the vial outside the slot (`eye` in `src/data/results.json`).
 - **The notes are one person's reading at the robot**, turned into outcomes by the regular expressions above; a misreading is fixed by hand in the yaml (`scripts/notes_to_yaml.py`).
 
 ## Where sources disagree
 
-- **What counts as reaching the slot.** The 12-move gate of the Lab notes counts a missed drop at the right slot as "right slot"; the score, and every stage count since "the operator's rule, 24 Nov" (`scripts/build_data.py`), counts it as not in the asked slot.
-- **Rollout counts of 4 Nov.** The Lab note counts 35 rollouts for B at 4000 (6 full successes, 14 failed at the grasp), 10 for `004000_q37` and 4 for `004000_q37g`. The data, scored from the arm, has 37 for Mango Lassi (6 in the asked slot, 16 never picked it up), 11 for Mango Sorbet and 7 for Mango Chutney (`src/data/results.json`). The Lab note scores from the operator's words; the data from the scorer, which also counts takes the note numbers once. The difference was not traced.
+- **What counts as reaching the slot.** The 12-move gate of the Lab notes counts a missed drop at the right slot as "right slot"; the score, and every stage count since "the operator's rule, 24 Nov" (`scripts/build_data.py`), counts it as not in the asked slot. Settled on 2026-12-04: Sari Abdan decided that the gate follows the rule of 24 Nov too, so [the 12-move gate](#the-12-move-gate) is restated. Plain Bagel has the 7 of 12 it actually placed and misses the pass of 9; Mango Pudding has 5 of 12.
+- **Rollout counts of 4 Nov.** The Lab note counts 35 rollouts for B at 4000 (6 full successes, 14 failed at the grasp), 10 for `004000_q37` and 4 for `004000_q37g`. The data, scored from the arm, has 37 for Mango Lassi (6 in the asked slot, 16 never picked it up), 11 for Mango Sorbet and 7 for Mango Chutney (`src/data/results.json`). Traced on 2026-12-04 from the session logs: the note numbers the operator's moves, and the data counts every recorded rollout of 3 s or more. Mango Lassi: the note's #8, three shutdowns each under 1.5 s, is left out as too short, and three rollouts the note does not number are in (a restarted L6→R3 and two R3→L1). Its 14 grasp failures are among the data's 16; the other two are two of those three. Mango Sorbet: one more rollout, L3→bin at 20:04, after the note's tenth. Mango Chutney: three more rollouts from 23:31 to 23:35, after the note was last written at 22:46, among them its one success, R6→L6. The note calls #8 and #9 "not valid data" because of a failing USB hub; #9 ran for 12.9 s and stays in the 37 as picked up, not in the asked slot, because n counts every rollout.
+- **Which 4 Nov rollout each note belongs to.** `curation.yaml` puts the operator's 4 Nov notes on the recorded rollouts. Until 2026-12-04 the notes for moves #1 to #7 and #10 to #12 were partly on the wrong rollouts: a success sat on the R3→L6 rollout whose end frame shows the vial on the table, and a failed pickup on the R6→L1 rollout that put the vial in L1. They now follow the moves and the end frames. Mango Lassi still has 6 rollouts in the asked slot, but one of them is now R6→L1, not R3→L6.
+- **Two grasps the scorer missed.** In `004000_q37_20261104_194544_t3` (Mango Sorbet, R1→L6) the operator noted a good grasp and a vial put in slot 4, and in `000500_20261019_185110_t0` (Pretzel Two, R1→bin) the end frame shows R1 empty and the vial held over the bin. The scorer read no grasp in the first and a grasp at R2 in the second, so the data had both as never picked up. Corrected on 2026-12-04, on Sari Abdan's go-ahead: `curation.yaml` gained `picked_up: true` for a grasp the scorer missed, and both rollouts now count as picked up, not in the asked slot. Mango Sorbet picked up the right vial in 10 of 11 rollouts, not 9, and Pretzel Two in 7 of 17, not 6.
 
 ## Not verified
 
@@ -353,4 +355,4 @@ From the Testing page (`src/pages/method.astro`, "What the numbers cannot say") 
 - π0.5's actions per replan and rate in RTC mode are not stated in this repository; nor the replan interval of the October π0.5 sync sessions.
 - The 60 s maximum per rollout is stated only for the 8–9 Nov session; whether it applied to other sessions is not stated in this repository.
 - Which rollouts were eye-checked, and by whom, is not stated in this repository beyond the counts.
-- The "operator's rule, 24 Nov" is cited in a code comment; its wording at the time is not in this repository.
+- The "operator's rule, 24 Nov" is cited in a code comment and in commit `4d3e337` of 24 Nov, "Count a vial dropped beside the asked slot as a failure". Its wording at the time is not kept, here or on the workstation.

@@ -94,7 +94,7 @@ That is exactly "failed pickup (but not missed)" and "barely picked up but didnt
 the right place and the jaws do not close far enough. 4000 steps at LR 1e-5 (0.57 of one pass) was not
 enough to recalibrate.
 
-**Where the wider span comes from:** lerobot's merge does not recompute percentiles — it rollouts a
+**Where the wider span comes from:** lerobot's merge does not recompute percentiles — it takes a
 min/max envelope over the per-episode stats. 15 episodes out of 220 (9 from the 28 Oct contrast set,
 6 from the depth set) open the gripper past 37.4°, up to 50.9°, and those 15 set the scale for all 220.
 The true 99th percentile over the merged frames is 36.5°, not 50.8°.
@@ -300,3 +300,40 @@ grasp failed every time.
 - Pin **all six joints** in the dataset before retraining (`tools/pin_quantiles.py` does that by
   default -- do NOT pass `--joints 5`).
 - The earlier suggestion to pin only the gripper is withdrawn: it is the worst of the three options.
+
+
+## Inputs and run output
+
+Added on 2026-12-04. Everything above is as written on 4 Nov.
+
+The files this note rests on are on the workstation, in its `~/lerobot` checkout; none of them is in this repository. [`inputs-and-run-output.sha256`](inputs-and-run-output.sha256), in this folder, lists the 306 files with their SHA-256 as read on 2026-12-04. To check them, run `sha256sum -c` with that list from `~/lerobot`.
+
+| What | Where, in `~/lerobot` | On Hugging Face |
+|---|---|---|
+| B at 4000 steps (Mango Lassi) | `outputs/pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000/pretrained_model` | [`sari-abdan/vial-sort-pi05-ws220-b-v1-4000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-b-v1-4000), uploaded on 3 Dec |
+| `004000_q37` and `004000_q37g` (Mango Sorbet and Mango Chutney) | `checkpoints/004000_q37` and `checkpoints/004000_q37g` in the same run folder: the 004000 files with the two normalisation files changed, and a `.bak` copy of each | The same repository, in `variants/` |
+| base12k at 12,000 steps, whose ranges `004000_q37` copies | `outputs/pi05_full_vial-sort-ws100_canon_base12k/checkpoints/012000/pretrained_model` | [`sari-abdan/vial-sort-pi05-ws100-canon-12000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws100-canon-12000) |
+| The recordings of the 11 sessions with rollouts | `outputs/pi05_rollouts/<session>`: the eight `004000_20261104_*`, `004000_q37_20261104_194544`, and `004000_q37g_20261104_201621` and `_233013` | `sari-abdan/rollout_pi05_<session>`, one dataset each |
+| The session logs | `outputs/pi05_rollouts/_sessions/<session>/`: the 11 sessions above, and `004000_q37_20261104_201517`, which ended at launch with no rollout | No |
+| The scoring of each rollout, written on 10 Nov | `outputs/rollout_reports/20261104/` (`report.json`, `report.md` and the last frame of each rollout) and `outputs/assess_20261104.txt` | No |
+| The operator's notes this note was written from | `ee/ROLLOUT_ws220_ft4000_4nov.md`, last changed at 22:46 | No |
+| The normalisation statistics | `data/vial-sort-ws220_canon_trim/meta/stats.json.bak` (the merged ranges B trained with), `stats.json` beside it (pinned on 5 Nov) and `data/vial-sort-ws100_trim_canon/meta/stats.json` (base12k's) | No |
+| B's training log | `outputs/pi05_full_vial-sort-ws220_canon_ft012000.log` | No |
+| The demonstration sheets | `ee/EPISODE_SOURCES_ws220.csv` and `ee/SORT_SHEET_WS_CONTRAST.txt` | No |
+| Code | `tools/pin_quantiles.py`, `tools/pi05/train.sh`, `tools/pi05/rollout.sh`, `tools/pi05/probe_*.py` and `tools/assess_rollouts.py` | No |
+
+Checked on 2026-12-04:
+
+- Every model and recording file in the table is the same file as on Hugging Face, by SHA-256. Hugging Face adds only its own `README.md`, `.gitattributes` and, for models, `NOTICE`, and `BACKUP.json` for B at 4000.
+- The gripper and wrist numbers, from the statistics above. The gripper's 99th percentile is 37.37557 for base12k and 50.80974 for the merged data: 1.359 times, so 36% wider. The wrist_flex spans are 146.45° (−103.25275 to 43.19720) and 134.86° (−103.34066 to 31.51984). The 146.5 and 134.8 further up subtract percentiles already rounded to one decimal.
+- Three code files changed after this session: `tools/pi05/train.sh` on 5 Nov, `tools/pi05/rollout.sh` on 24 Nov and `tools/assess_rollouts.py` on 25 Nov. The versions that ran are not kept, so the list holds today's files.
+- The site counts 37, 11 and 7 rollouts for the three models where this note counts 35, 10 and 4. The [Evaluation record](../../topics/evaluation/evaluation.md#where-sources-disagree) traces each difference.
+
+Not kept anywhere on the workstation:
+
+- The USB diagnosis, "devices on hub `9-2` re-enumerated ~66 times": it is only in this note and its source.
+- The operator's words for `004000_q37`, `004000_q37g`, #33b and #34: only in this note, its source and the session's chat transcript.
+- The output of the normalisation analysis: the true 99th percentile of 36.5° and the 15 episodes past 37.4°. Both can be computed again from `stats.json.bak` and the dataset.
+- Output of the proposed probes of B at 2000 and 4000: none.
+
+The files that exist only on the workstation stay there: Sari Abdan decided on 2026-12-04 not to copy them into this repository. The list above names them and lets anyone on the workstation check they are still the same files.

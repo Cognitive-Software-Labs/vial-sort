@@ -69,7 +69,7 @@ const runs = training.runs.map((run, i) => ({ run, m: reg(run.id)!, color: color
         <section data-p="loss" id="loss">
           <p class="note lead-in">
             One chart per kind of model, because each kind measures its loss differently; runs of one kind share an axis.
-            There is no validation loss: every demonstration has its own wording, so a curve cannot show when a model starts to memorise. The robot is the only test.
+            There is no validation loss: no run set demonstrations aside to measure one. On the first 100 it was not possible, because LeRobot sets aside one demonstration per wording and each had its own; the later runs kept the setting. So a curve cannot show when a model starts to memorise. The robot is the only test.
           </p>
           <div class="charts" data-loss style="min-height: 220px"></div>
           <p class="note empty" data-loss-empty hidden>Nothing is ticked. Tick a run in the list.</p>
@@ -129,7 +129,7 @@ const runs = training.runs.map((run, i) => ({ run, m: reg(run.id)!, color: color
                 <thead><tr><th>Check</th>{gc.map((g) => <th class="r">{g.step / 1000}k</th>)}</tr></thead>
                 <tbody>
                   <tr>
-                    <th scope="row" title="Shown the first frame of nine real rollouts, with the arm at home, does it predict a move away? Counted when all three random seeds do. Frames from the start of a demonstration move 55 to 90°; a model that will sit still moves a few degrees.">Leaves home</th>
+                    <th scope="row" title="Shown nine frames with the arm at home, the first frame of seven real rollouts and of two demonstrations, does it predict a move away? Counted when all four random seeds do. Frames from the start of a demonstration move 55 to 90°; a model that will sit still moves a few degrees.">Leaves home</th>
                     {gc.map((g) => <td class="r"><span class={g.go_ok === g.go_of ? 'ok' : 'bad'}>{g.go_ok}/{g.go_of}</span></td>)}
                   </tr>
                   <tr>

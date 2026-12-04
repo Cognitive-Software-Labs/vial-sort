@@ -104,7 +104,7 @@ toc = [["No run passed", "#readings-at-commit-8065309"], ["100 against 220", "#t
 
 [Figure 2](#fig-three-runs) shows what the home page compares: one run of the model trained on the first 100 demonstrations and two of the models trained on the 220. The first 100 were recorded one destination per sitting, so the first model took the destination from the camera images; in the newer demonstrations one layout is recorded three times, to three destinations, so only the command can tell them apart ([Demonstrations](demonstrations.html)). The numbers of these three runs are on the website's [Results page](https://cognitive-software-labs.github.io/vial-sort/results/), under the preset "π0.5: 100 → 220 demonstrations".
 
-[Figure 3](#fig-paired) is the cleanest comparison in the repository, because both models ran the same moves ([Arm test, 9 Nov](a16000-arm-test-9nov.html)). Whether either passed the 12-move gate is in [Evaluation](evaluation.html). The home page's "In short" band describes the run with the latest test day; at commit `8065309` that was Isaac 0.5 Expert · 21k · sync ([what the home page compares](results-record.html#what-the-home-page-compares-π05-on-the-100-demonstrations-versus-the-220)).
+[Figure 3](#fig-paired) is the cleanest comparison in the repository, because both models ran the same moves ([Arm test, 9 Nov](a16000-arm-test-9nov.html)). Neither passed the 12-move gate once a missed drop counts as a failure ([Evaluation](evaluation.html)). The home page's "In short" band describes the run with the latest test day; at commit `8065309` that was Isaac 0.5 Expert · 21k · sync ([what the home page compares](results-record.html#what-the-home-page-compares-π05-on-the-100-demonstrations-versus-the-220)).
 
 </section>
 
@@ -183,23 +183,23 @@ The first four points are the home page's own list, with its numbers filled from
 
 ## The written accounts and the scored data disagree in six places
 
-<p class="bs-lead">Where a model's written account or a Lab note gives other counts than the scored data, the difference is listed, not resolved: which side is right needs the logs and recordings on the workstation.</p>
+<p class="bs-lead">Where a model's written account or a Lab note gives other counts than the scored data, both are listed. On 4 December each case was traced on the workstation: mostly both sides were right and counted different things.</p>
 
 <div class="scroll" role="region" aria-label="Where the written accounts and the data disagree" tabindex="0" data-reader-horizontal>
 <table>
-<thead><tr><th>Where</th><th>The written source says</th><th>The data says</th></tr></thead>
+<thead><tr><th>Where</th><th>The written source says</th><th>The data says</th><th>Checked on 4 December</th></tr></thead>
 <tbody>
-<tr><th>Rollouts of 4 Nov</th><td>The Lab note: 35 rollouts for B at 4000 (6 full successes, 14 failed at the grasp), 10 for <code>004000_q37</code> (9 picked up, 1 placed), 4 for <code>004000_q37g</code> (0 grasped).</td><td>Mango Lassi 37 rollouts (21 picked up, 6 in the asked slot), Mango Sorbet 11 (9, 1), Mango Chutney 7 (1, 1).</td></tr>
-<tr><th>Mango Rice, sync</th><td>Two of six in the asked slot, both slot 3; the right vial every time the command was worded as in training.</td><td>Two sync runs: 12k with 1 of 6 (at L3), 10k with 1 of 2 (at R3). Right vial in 4 of 6 and 2 of 2; the wording is not recorded.</td></tr>
-<tr><th>Crispy Falafel, 30k</th><td>Grasped the asked vial in 4 of 4 grasps.</td><td>2 of 4 rollouts picked up the right vial.</td></tr>
-<tr><th>Isaac, slot 4</th><td>The vial went to slot 4 five times.</td><td>Slot 4 three times, plus one dropped behind R4 and one wrong vial put in R4, counted as never picked up.</td></tr>
-<tr><th>Reaching the slot</th><td>The Lab notes' 12-move gate counts a missed drop at the right slot as the right slot.</td><td>A missed drop is not in the asked slot.</td></tr>
-<tr><th>Pretzel Two</th><td>Its account describes a table-top test.</td><td>That test is separate from the scored rollouts and has no counts.</td></tr>
+<tr><th>Rollouts of 4 Nov</th><td>The Lab note: 35 rollouts for B at 4000 (6 full successes, 14 failed at the grasp), 10 for <code>004000_q37</code> (9 picked up, 1 placed), 4 for <code>004000_q37g</code> (0 grasped).</td><td>Mango Lassi 37 rollouts (21 picked up, 6 in the asked slot), Mango Sorbet 11 (10, 1), Mango Chutney 7 (1, 1).</td><td>Both right. The note numbers the operator's moves; the data counts every recorded rollout of 3 s or more, with restarts and rollouts after the note.</td></tr>
+<tr><th>Mango Rice, sync</th><td>Two of six in the asked slot, both slot 3; the right vial every time the command was worded as in training.</td><td>Two sync runs: 12k with 1 of 6 (at L3), 10k with 1 of 2 (at R3). Right vial in 4 of 6 and 2 of 2.</td><td>Both right. The account counted both runs together; the 6 rollouts worded as in training all took the right vial.</td></tr>
+<tr><th>Crispy Falafel, 30k</th><td>Grasped the asked vial in 4 of 4 grasps.</td><td>2 of 4 rollouts picked up the right vial.</td><td>Both right. The 4 grasps came from 7 rollouts with raw and EMA weights; the data's row is raw only.</td></tr>
+<tr><th>Isaac, slot 4</th><td>The vial went to slot 4 five times.</td><td>Slot 4 three times, plus one dropped behind R4 and one wrong vial put in R4, counted as never picked up.</td><td>Both right. The account counts where the vial ended; the matrix sorts by outcome.</td></tr>
+<tr><th>Reaching the slot</th><td>The Lab notes' 12-move gate counts a missed drop at the right slot as the right slot.</td><td>A missed drop is not in the asked slot.</td><td>Settled: the gate follows the data's rule too, so Plain Bagel does not pass it.</td></tr>
+<tr><th>Pretzel Two</th><td>Its account describes a "separate" table-top test.</td><td>Five of the test's six rollouts never picked up the vial; one took R1 and held it over the bin.</td><td>The test is the last six of its 17 scored rollouts. The scorer had missed the grasp in that one; corrected.</td></tr>
 </tbody>
 </table>
 </div>
 
-The table lists the disagreements in the record's words ([where sources disagree](results-record.html#where-sources-disagree)). None of them was traced: a Lab note scores from the operator's words, the data from the scorer. Until they are, quote the data's counts as the scored ones and the accounts as what was written.
+The table lists the disagreements in the record's words ([where sources disagree](results-record.html#where-sources-disagree)). Quote the data's counts as the scored ones and the accounts as what was written: they count different things.
 
 </section>
 

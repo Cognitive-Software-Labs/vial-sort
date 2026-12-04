@@ -48,3 +48,31 @@ B had first been trained for 4,000 steps on the merged dataset and lost its gras
 - [`vial-sort-slots-220`](https://huggingface.co/datasets/sari-abdan/vial-sort-slots-220): the 220 demonstrations both runs trained on
 - [`vial-sort-contrast-51`](https://huggingface.co/datasets/sari-abdan/vial-sort-contrast-51) and [`vial-sort-contrast-99-depth`](https://huggingface.co/datasets/sari-abdan/vial-sort-contrast-99-depth): the 150 new demonstrations on their own, the second sitting with depth
 - [`vial-sort-pi05-ws220-a-16000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-a-16000) (A) and [`vial-sort-pi05-ws220-b-16000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-b-16000) (B)
+
+
+## Inputs and run output
+
+Added on 2026-12-04. Everything above is as written on 7 Nov.
+
+The files this note rests on are on the workstation, in its `~/lerobot` checkout; none of them is in this repository. [`inputs-and-run-output.sha256`](inputs-and-run-output.sha256), in this folder, lists the 77 files with their SHA-256 as read on 2026-12-04. To check them, run `sha256sum -c` with that list from `~/lerobot`.
+
+| What | Where, in `~/lerobot` | On Hugging Face |
+|---|---|---|
+| B at 16,000 steps (Mango Pudding) | `outputs/pi05_full_vial-sort-ws220_canon_ft012000_v2/checkpoints/016000/pretrained_model` | [`sari-abdan/vial-sort-pi05-ws220-b-16000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-b-16000) |
+| A at 16,000 steps (Plain Bagel) | `outputs/pi05_full_vial-sort-ws220_canon_base16k/checkpoints/016000/pretrained_model` | [`sari-abdan/vial-sort-pi05-ws220-a-16000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws220-a-16000) |
+| B's starting point, base12k at 12,000 steps | `outputs/pi05_full_vial-sort-ws100_canon_base12k/checkpoints/012000/pretrained_model` | [`sari-abdan/vial-sort-pi05-ws100-canon-12000`](https://huggingface.co/sari-abdan/vial-sort-pi05-ws100-canon-12000). A started from the public `lerobot/pi05_base`, which is not listed |
+| The training data | `data/vial-sort-ws220_canon_trim/`: its statistics, pinned on 5 Nov, and its list of commands are in the list; it is the trimmed copy of `data/vial-sort-ws220_canon` | The trimmed copy is not. Its parent is the same 336 files as [`sari-abdan/vial-sort-slots-220`](https://huggingface.co/datasets/sari-abdan/vial-sort-slots-220) |
+| The rollouts whose start frames replace the operator in training | `outputs/pi05_rollouts/007000_20261016_122204`, `012000_20261019_132219` and `009000_20261019_152150`, rollouts where π0.5 sat at home | `sari-abdan/rollout_pi05_<session>`, one dataset each |
+| The job logs, copied from the cluster on 10 Nov | `outputs/cluster_logs/slurm-pi05-b-37157.out` and `-37256.out` (B), `slurm-pi05-a-37335.out` and `-37336.out` (A) | No |
+| The cluster notes | `ee/CLUSTER_CLAUSTHAL.md` | No |
+| Code | `tools/pi05/`: `train.sh`, `train_noop.py`, `noop_start.py`, `slurm_train_a.sbatch`, `slurm_train_b.sbatch`, `slurm_probes.sbatch`, `progress_cluster.sh` and `probe_*.py`; `tools/build_ws220.py` and `.sh`; `outputs/_memtest/memtest.py` | No |
+
+Checked on 2026-12-04:
+
+- Every model and recording file in the table is the same file as on Hugging Face, by SHA-256. Hugging Face adds only its own `README.md`, `.gitattributes` and, for models, `NOTICE`. The same holds for the 220 demonstrations and the three rollouts.
+- The job logs agree with the run times, speed and memory above. Each run logged 21.5 hours of training steps, with a median of 4.81 seconds a step and a peak of 37.84 GB (`mem_gb` in the log). The start and finish times in the table add about 7 minutes to that, for starting the first job and handing over to the second.
+- `tools/pi05/noop_start.py` changed on 25 Nov, after these runs. The version that trained is not kept, so the list holds today's file.
+
+Not on the workstation: the logs of each run's job chain and of the 40-step test jobs, the probe logs, the memory test's output (only its table in the cluster notes), and checkpoints 1,000 to 15,000 of both runs. They were left on the cluster or not kept. "The offline probes were flat across checkpoints" rests on the probe logs.
+
+The files that exist only on the workstation stay there: Sari Abdan decided on 2026-12-04 not to copy them into this repository. The list above names them and lets anyone on the workstation check they are still the same files.

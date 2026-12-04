@@ -209,7 +209,7 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <figcaption><b>Figure 2.</b> The offline gate of Mango Rice, one row per checkpoint (<code>checkpoints</code> in <code>src/data/gate.json</code>, readings at commit <code>8065309</code>). Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-teal"><span class="bs-label">The four checks</span><ul>
-<li><b>Home</b>: shown the first frame of nine real rollouts at home, does it predict a move away, on all three random seeds?</li>
+<li><b>Home</b>: shown nine frames with the arm at home, the first frames of seven real rollouts and of two demonstrations, does it predict a move away, on all four random seeds?</li>
 <li><b>Source</b>: with vials in right-rack slots 1, 3 and 6, does the predicted shoulder angle order the slots as the demonstrations do, by at least 15°?</li>
 <li><b>Roles</b>: does "from position 3 … to slot 1" reach differently from "from position 1 … to slot 3", by at least 8°?</li>
 <li><b>Destination</b>: one second after a grasp, is the reach ordered by the asked destination, by at least 10°, on at least 4 of 7 frames?</li>
@@ -449,7 +449,7 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 </figure>
 <div class="bs-part bs-muted"><span class="bs-label">What a curve cannot say</span><ul>
 <li>There is no validation loss for the π0.5 and FLUX runs: every demonstration is used for training, so a curve cannot show when a model starts to memorise. The robot is the only test.</li>
-<li>Isaac 0.5 Expert is the exception: 8 demonstrations were held out and scored offline.</li>
+<li>Isaac 0.5 Expert is the exception: 8 demonstrations were set aside for the offline check, left out of training and scored offline.</li>
 <li>Crispy Falafel's loss was flat from about 8,000 steps.</li>
 <li>Runs with more than one log were stopped and resumed from a saved checkpoint: Plain Bagel and Mango Pudding from 8,000, Spicy Chicken from 7,000 and again from 8,000, Crispy Falafel from 10,000.</li>
 </ul></div>
@@ -497,19 +497,19 @@ The table lists what training used; the trims and wordings as data belong to [De
 <section class="card" id="where-sources-disagree">
 <span id="not-verified"></span>
 
-## Some losses, dates and checks are stated differently in two sources, and no number was checked against the logs
+## Two sources stated some losses, dates and checks differently; the logs settled them
 
-<p class="bs-lead">The training logs, probe outputs and configs are on the workstation, so where the sources disagree the record lists both sides.</p>
+<p class="bs-lead">On 4 December each case was checked against the training logs, configs and gate output on the workstation. Most were two right numbers that measure different things.</p>
 
 <div class="bs-grid g2">
-<div class="bs-part bs-orange"><span class="bs-label">Where sources disagree, for example</span><ul>
-<li><b>Crispy Falafel's loss</b>: 0.249 to 0.087 in <code>models.yaml</code>; 0.2342 to 0.088 in the data.</li>
-<li><b>Sweet Corn's loss</b>: 0.345 to 0.089 in <code>models.yaml</code>; 0.2668 to 0.085 in the data.</li>
-<li><b>Seeds of the leaves-home check</b>: all three random seeds for Mango Rice's gate; 4 of 4 seeds for the cluster probe. They may be two versions of the check.</li>
-<li><b>The two retrains' run facts</b>: exactly 21.5 h each in the data; about 21.6 h each from the Lab note's timestamps.</li>
+<div class="bs-part bs-orange"><span class="bs-label">Settled on 4 December, for example</span><ul>
+<li><b>Crispy Falafel's and Sweet Corn's loss</b>: 0.249 to 0.087 and 0.345 to 0.089 in <code>models.yaml</code> are the first and the last logged readings; the data's 0.2342 to 0.088 and 0.2668 to 0.085 are means over 100 steps. Both right.</li>
+<li><b>Seeds of the leaves-home check</b>: one check with four seeds. The Training page said three; it now says four.</li>
+<li><b>The two retrains' run facts</b>: 21.5 h of logged steps each in the data; the Lab note's 21.6 h also counts starting the job and handing over between jobs.</li>
+<li><b>No validation split</b>: on the first 100 demonstrations it was not possible, since each had its own wording; the later runs kept the setting. The page now says so.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
-<li>No loss, duration, memory figure or probe result was checked against the logs or probe outputs.</li>
+<li>Losses, durations, memory figures and probe results other than the disagreements, against the logs. The cluster probe outputs were not kept.</li>
 <li>The training dates of Mango Rice, Mango Lassi and Sweet Corn, and the hardware of Mango Lassi and the two probes, are not stated.</li>
 <li>The probe scripts, <code>tools/pin_quantiles.py</code> and <code>train.sh</code> are cited but not in this repository.</li>
 <li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
