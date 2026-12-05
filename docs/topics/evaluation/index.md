@@ -421,9 +421,9 @@ The list is the Testing page's "What the numbers cannot say" and the home page's
 <section class="card" id="where-sources-disagree">
 <span id="not-verified"></span><span id="where-these-facts-come-from"></span>
 
-## The disagreements are settled; the scorer's own code was not read
+## The disagreements are settled; the scorer is in this repository now, the rollout program not yet
 
-<p class="bs-lead">The scorer and the rollout program are not in this repository, so this page describes them as the website and the code comments do, and lists where sources disagree.</p>
+<p class="bs-lead">The scorer moved into this repository on 5 December, <code>lab/evaluation/assess_rollouts.py</code>, and scores exactly as before. The rollout program is still on the workstation, so this page describes both as the website and the code comments do, and lists where sources disagree.</p>
 
 <div class="bs-grid g2">
 <div class="bs-part bs-orange"><span class="bs-label">Where sources disagree</span><ul>
@@ -433,7 +433,7 @@ The list is the Testing page's "What the numbers cannot say" and the home page's
 <li><b>The 4 Nov notes</b> sat partly on the wrong rollouts in <code>curation.yaml</code>. Corrected on 4 December by move and end frame; Mango Lassi still has 6 in the asked slot.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
-<li>The scorer, the rollout program and the eye checks were not read; the first two are in the <code>~/lerobot</code> checkout.</li>
+<li>The scorer's code, now in <code>lab/evaluation/</code>, was not re-read line by line; the rollout program is still in the <code>~/lerobot</code> checkout; the eye checks were not read.</li>
 <li><code>scripts/notes_to_yaml.py</code> and <code>scripts/build_data.py</code> were read, not run; whether the yaml files carry hand fixes is not known.</li>
 <li>π0.5's rate in RTC mode, the October replan interval and whether the 60 s limit applied beyond 8–9 Nov are not stated.</li>
 <li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>

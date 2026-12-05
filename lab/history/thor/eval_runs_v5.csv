@@ -1,0 +1,80 @@
+task,prompt,source,dest,trained_source,missed_drop,missed_pickup,collision,complete_success,note
+1,L1->R1,L1,R1,1,0,0,0,1,perfect
+1,L1->R1,L1,R1,1,0,0,0,0,picked wrong vial from source
+1,L1->R1,L1,R1,1,0,1,0,0,missed then picked but time ended
+1,L1->R1,L1,R1,1,0,1,0,0,missed then picked but time ended
+1,L1->R1,L1,R1,1,0,1,0,0,did not pick up
+1,L1->R1,L1,R1,1,0,1,0,0,did not pick up
+1,L1->R1,L1,R1,1,0,1,0,0,did not pick up
+2,L1->R3,L1,R3,1,1,0,0,0,
+2,L1->R3,L1,R3,1,1,0,0,0,
+2,L1->R3,L1,R3,1,1,0,1,0,
+2,L1->R3,L1,R3,1,0,1,0,0,
+2,L1->R3,L1,R3,1,0,1,1,0,
+2,L1->R3,L1,R3,1,0,1,1,0,
+2,L1->R3,L1,R3,1,1,0,0,0,
+3,L5->R3,L5,R3,0,0,1,0,0,
+3,L5->R3,L5,R3,0,0,1,0,1,missed then recovered and completed
+3,L5->R3,L5,R3,0,0,0,0,1,went to slot 2 right (labeled success)
+3,L5->R3,L5,R3,0,0,1,0,0,homed with arm
+3,L5->R3,L5,R3,0,1,0,0,0,
+4,L3->R1,L3,R1,1,0,1,1,0,
+4,L3->R1,L3,R1,1,0,1,1,0,
+4,L3->R1,L3,R1,1,0,1,0,0,
+4,L3->R1,L3,R1,1,0,0,0,1,perfect
+4,L3->R1,L3,R1,1,1,0,1,0,
+5,L3->R3,L3,R3,1,0,1,1,0,
+5,L3->R3,L3,R3,1,0,1,1,0,
+5,L3->R3,L3,R3,1,1,0,1,0,
+5,L3->R3,L3,R3,1,0,1,0,0,homed with it
+5,L3->R3,L3,R3,1,0,1,0,0,homed with arm
+6,L4->R1,L4,R1,1,0,1,0,0,
+6,L4->R1,L4,R1,1,0,1,0,1,missed then recovered and completed
+6,L4->R1,L4,R1,1,0,1,0,0,
+6,L4->R1,L4,R1,1,0,1,0,0,missed then picked wrong vial and homed
+6,L4->R1,L4,R1,1,1,0,0,0,
+7,L4->R3,L4,R3,1,0,1,0,0,
+7,L4->R3,L4,R3,1,0,1,0,0,then picked and homed
+7,L4->R3,L4,R3,1,0,0,0,1,perfect
+7,L4->R3,L4,R3,1,0,0,0,0,moved L6 to R2 (wrong)
+7,L4->R3,L4,R3,1,0,1,0,0,
+8,L6->R6,L6,R6,1,0,0,0,1,
+8,L6->R6,L6,R6,1,0,0,0,1,
+8,L6->R6,L6,R6,1,0,0,0,1,
+8,L6->R6,L6,R6,1,0,1,0,1,missed then recovered; not recorded
+8,L6->R6,L6,R6,1,0,1,0,0,homed with it
+9,L3->L6,L3,L6,1,0,1,0,0,
+9,L3->L6,L3,L6,1,0,0,0,1,
+9,L3->L6,L3,L6,1,0,1,0,0,
+9,L3->L6,L3,L6,1,0,0,0,0,homed with it
+9,L3->L6,L3,L6,1,0,1,0,0,
+10,L4->bin,L4,bin,1,0,1,0,0,
+10,L4->bin,L4,bin,1,0,1,0,0,
+10,L4->bin,L4,bin,1,1,1,0,0,
+10,L4->bin,L4,bin,1,0,1,0,0,
+10,L4->bin,L4,bin,1,1,0,0,0,
+11,R2->bin,R2,bin,0,1,0,0,0,
+11,R2->bin,R2,bin,0,0,0,0,1,perfect
+11,R2->bin,R2,bin,0,0,0,0,1,perfect
+11,R2->bin,R2,bin,0,1,0,0,0,
+11,R2->bin,R2,bin,0,0,1,0,0,
+12,R1->L3,R1,L3,1,0,0,0,1,perfect
+12,R1->L3,R1,L3,1,0,0,0,1,perfect
+12,R1->L3,R1,L3,1,1,0,1,0,
+12,R1->L3,R1,L3,1,0,0,0,1,dropped in right spot after homing
+12,R1->L3,R1,L3,1,0,1,0,0,was put in L4
+13,R3->L3,R3,L3,1,0,0,0,0,was put in R4
+13,R3->L3,R3,L3,1,0,0,0,0,was put in R4
+13,R3->L3,R3,L3,1,0,0,0,0,was put in R4
+13,R3->L3,R3,L3,1,0,0,0,1,perfect
+13,R3->L3,R3,L3,1,1,0,0,0,
+14,R3->L6,R3,L6,1,0,0,0,1,perfect
+14,R3->L6,R3,L6,1,1,0,0,0,
+14,R3->L6,R3,L6,1,0,1,0,0,
+14,R3->L6,R3,L6,1,0,1,0,1,missed then recovered and completed
+14,R3->L6,R3,L6,1,0,0,0,1,perfect
+15,R6->L6,R6,L6,1,0,1,0,0,picked wrong vial R3
+15,R6->L6,R6,L6,1,0,1,0,0,
+15,R6->L6,R6,L6,1,0,1,0,0,
+15,R6->L6,R6,L6,1,0,1,0,0,then picked and homed
+15,R6->L6,R6,L6,1,0,1,0,0,

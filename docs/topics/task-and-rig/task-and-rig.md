@@ -52,7 +52,7 @@ What was demonstrated is in the [demonstrations record](../demonstrations/demons
 | Model | SO-101, a 3D-printed six-joint design | `src/pages/index.astro`, chapter 01 |
 | Build | A leader and a follower. A person moves the leader; the follower copies it during a demonstration and does the work in a rollout. | `src/pages/index.astro`, `src/lib/glossary.ts`, `src/pages/method.astro` |
 | Where the follower sits in the photograph of the current rig | On the left, with the leader arm in the foreground | alt text of `public/img/setup_current.webp` in `src/pages/index.astro` |
-| Joints named in the sources | gripper, wrist_flex (wrist pitch), and in a release-pose table pan, lift, elbow, wflex. The b4000 Lab note speaks of "the other four" besides gripper and wrist_flex. The name of the sixth joint is not stated in this repository. | [Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md), [Arm test, 9 Nov](../../experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md) |
+| Joints named in the sources | gripper, wrist_flex (wrist pitch), and in a release-pose table pan, lift, elbow, wflex. The b4000 Lab note speaks of "the other four" besides gripper and wrist_flex. The six, in order, are `shoulder_pan`, `shoulder_lift`, `elbow_flex`, `wrist_flex`, `wrist_roll` and `gripper` (the joint names of the offline check of 2026-12-04, `docs/experiments/2026-12-04-isaac-5cam-arm-test/offline-check/`), so the sixth is `wrist_roll`. | [Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md), [Arm test, 9 Nov](../../experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md) |
 | Gripper on a vial | A vial between the jaws stops them at about 8° (5.8–10.2°); empty jaws close to 0.4–4.5°. | [Arm test, 8–9 Nov](../../experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md) |
 | Computer | "The workstation"; the August work ran on a Jetson Thor rig instead (see [Earlier rigs](#earlier-rigs)). The workstation's hardware is not stated in this repository. | `src/pages/method.astro`, `src/pages/previous/index.astro` |
 
@@ -110,7 +110,7 @@ All five record at 30 frames a second (`src/pages/datasets.astro`; `fps` 30 in `
 
 The photograph of the current rig shows the right, top-down, left-top and left-bottom cameras on stands and the wrist camera on the follower arm (alt text in `src/pages/index.astro`).
 
-Image size: the camera stills on the site are 640 × 480 (`src/pages/datasets.astro`, made by `scripts/make_cams.py` from one demonstration frame); the 9 Nov Lab note compares camera frames at 640×480 and gives the model's input as 224×224. The recording resolution of each camera is not otherwise stated in this repository.
+Image size: the camera stills on the site are 640 × 480 (`src/pages/datasets.astro`, made by `scripts/make_cams.py` from one demonstration frame); the 9 Nov Lab note compares camera frames at 640×480 and gives the model's input as 224×224. The rig records every camera at 640 × 480 and 30 frames a second: MJPG for `top_down` and `wrist`, YUYV for `left_top`, `left_bottom` and `right` (the camera settings `ee/ws_cams.py json` printed on the workstation on 2026-12-04, as the rollout and teleoperation open them).
 
 ### Camera position changes
 
@@ -142,7 +142,7 @@ A command names the source slot and rack, then the destination slot and rack, or
 
 The glossary uses the same sentence as its example. The demonstrations use many wordings of each move, drawn from pools of verbs, object names, slot forms, rack forms, bin forms and sentence forms; the pools, their sizes and how a wording was chosen are in the [demonstrations record](../demonstrations/demonstrations.md#how-the-commands-are-worded).
 
-At the robot, the Lab notes write a rollout as `/t <source> <destination>` (for example `/t R3 L1`, `/t L3 bin`) and the operator's observation as `/note <what happened>`, which `tools/assess_rollouts.py` reads back ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md)). The rollout program itself is not in this repository.
+At the robot, the Lab notes write a rollout as `/t <source> <destination>` (for example `/t R3 L1`, `/t L3 bin`) and the operator's observation as `/note <what happened>`, which the scorer, `lab/evaluation/assess_rollouts.py`, reads back ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md)). The rollout program itself is not in this repository.
 
 ## Earlier rigs
 
@@ -164,9 +164,7 @@ The early-October layout is known only from three rollout recordings of 2026-10-
 ## Not verified
 
 - No fact here was checked on the rig. Everything is read from the website, its generated data and the Lab notes; the robot, the recordings and the rollout program are not in this repository.
-- The numbers from `src/data/` were not re-derived: the scripts that wrote them need the `~/lerobot` checkout, which is not on the development machine.
-- The name of the sixth joint of the arm is not stated in this repository.
-- The recording resolution of each camera is not stated; 640 × 480 is the size of the site's stills and of the frames the 9 Nov Lab note compared.
+- The numbers from `src/data/` were re-derived on 2026-12-04: the scripts ran on the workstation and wrote the same data the site uses ([website record](../website/website.md#checked-on-the-workstation)).
 - Whether the August rig used the same physical SO-101 arm, racks or vials as the current one is not stated.
 - Whether the `left_top` camera was put back after the bump of 2026-11-04, and whether the USB hub was rewired after the same day, is not stated.
 - The early-October camera layout (`left`, `wrist`) is described only by camera keys and one note ("re-aimed high"); its placement is not stated.

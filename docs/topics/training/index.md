@@ -511,7 +511,7 @@ The table lists what training used; the trims and wordings as data belong to [De
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>Losses, durations, memory figures and probe results other than the disagreements, against the logs. The cluster probe outputs were not kept.</li>
 <li>The training dates of Mango Rice, Mango Lassi and Sweet Corn, and the hardware of Mango Lassi and the two probes, are not stated.</li>
-<li>The probe scripts, <code>tools/pin_quantiles.py</code> and <code>train.sh</code> are cited but not in this repository.</li>
+<li><code>tools/pin_quantiles.py</code> and <code>train.sh</code> are cited but not in this repository yet; the probe scripts are, in <code>lab/evaluation/probes/</code>.</li>
 <li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
 </ul></div>
 </div>

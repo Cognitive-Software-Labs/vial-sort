@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """From the operator's notes to the live site in one command, with the checks in between.
 
-    ~/lerobot/.venv/bin/python scripts/update_site.py               # check, rebuild, publish (push to main)
-    ~/lerobot/.venv/bin/python scripts/update_site.py --no-deploy   # check and rebuild only
+    lab/.venv/bin/python scripts/update_site.py               # check, rebuild, publish (push to main)
+    lab/.venv/bin/python scripts/update_site.py --no-deploy   # check and rebuild only
 
 Run it after writing notes in notes/<X>.txt: one line per move as written at the robot, "N: SRC DST: what happened",
 with the model's name on the first line ("A 16000: plain bagel"). It stops at the first error:
-  1. rollout days whose recordings are newer than their report: ~/lerobot/tools/assess_rollouts.py --day D --json
+  1. rollout days whose recordings are newer than their report: lab/evaluation/assess_rollouts.py --day D --json
   2. scripts/build_data.py --rollouts-only: the recorded takes, for the notes to be matched against
   3. every notes/*.txt -> notes/*.yaml (scripts/notes_to_yaml.py). The txt is the source: a yaml is rewritten each run.
      The model is the one the txt's first line names, else the one its yaml already has.
@@ -138,7 +138,7 @@ def check_notes_text(txt):
 
 
 def check_against_arm(y):
-    """Notes whose slot disagrees with where the arm let go (tools/assess_rollouts.py), by more than 0.75 slot."""
+    """Notes whose slot disagrees with where the arm let go (lab/evaluation/assess_rollouts.py), by more than 0.75 slot."""
     reps = {}
     for day in {s.split("_")[-2] for s in y["sessions"]}:
         p = LR / f"outputs/rollout_reports/{day}/report.json"
@@ -261,13 +261,14 @@ def main():
     try:
         import pandas, pyarrow  # noqa: F401  (build_data.py needs them: run this with the lerobot venv's python)
     except ImportError:
-        sys.exit("run it with the lerobot venv:  ~/lerobot/.venv/bin/python scripts/update_site.py")
+        sys.exit("run it with the lab venv:  lab/.venv/bin/python scripts/update_site.py  (lab/README.md sets it up)")
 
     step("1. new recordings -> reports")
     days = stale_days()
     for day in days:
         print(f"  assessing {day}", flush=True)
-        run([LR / ".venv/bin/python", "tools/assess_rollouts.py", "--day", day, "--json"], cwd=LR, quiet=True)
+        run([SITE / "lab/.venv/bin/python", SITE / "lab/evaluation/assess_rollouts.py", "--day", day, "--json"], cwd=LR,
+            env={**os.environ, "LAB_DATA": str(LR)}, quiet=True)
     if not days:
         print("  every rollout day's report is up to date")
 

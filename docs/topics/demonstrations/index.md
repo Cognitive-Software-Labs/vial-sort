@@ -468,7 +468,7 @@ The table gives the published sets as read at commit `8065309` ([where the data 
 
 ## The sources disagree on which runs were dark, and no number was checked by hand against the recordings
 
-<p class="bs-lead">The recordings and the recording sheets are on the workstation, so where the website's pages and the data disagree the record lists both sides.</p>
+<p class="bs-lead">The recordings are on the workstation; the recording sheets are in this repository since 5 December, in <code>lab/recording/sheets/</code>. Where the website's pages and the data disagree, the record lists both sides.</p>
 
 <div class="bs-grid g2">
 <div class="bs-part bs-orange"><span class="bs-label">Where the sources disagree</span><ul>

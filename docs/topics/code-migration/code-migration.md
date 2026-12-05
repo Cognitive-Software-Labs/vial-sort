@@ -4,7 +4,7 @@
 
 A plan. The project owner decided on 2026-11-28 that the project's code moves into this repository and is documented here, in their words: "all the code from the repo needs to be moved and dcoumented here (big task break it down a bit)". This document breaks that into steps and names the decisions that are the person's. It is deleted when the move has landed and its lasting content is in the owning records.
 
-Steps 1 and 2 were done on 2026-12-04. Steps 3 to 5 have not been started.
+Steps 1 and 2 were done on 2026-12-04, step 3 on 2026-12-05. Steps 4 and 5 are under way.
 
 ## What is known
 
@@ -150,6 +150,37 @@ Each is a choice that shapes the rest; none is made.
 - **Repository name.** This repository is called `vial-sort` and is published as a site at `/vial-sort/`. Holding all code here keeps that name and address.
 - **The old documents.** Which of the working notes become topic records here, and which stay behind as history.
 
+**Decided on 2026-12-05** by Sari Abdan:
+
+| Question | Decision |
+|---|---|
+| What moves | The project's own code, reorganised by what it does, in this repository, and runnable from here. In their words: "i would want a restructuring of everything cuz ee is endeffector and i want teh files to be in a dir in which it would make sense and the whole thing wont be like a spaghetti, adn also i want teh files that would make this runnable! so u can do this in /vial-sort as a subdir inside so that i do a repo for both of em". LeRobot's own source and tests are not copied |
+| How LeRobot is depended on | The exact fork the workstation runs: `lerebot` at commit `7f75b99a`, declared in `lab/pyproject.toml` |
+| History | The files are copied, and `lerebot` at `7f75b99a` is cited as their source; its own history stays there |
+| Layout | The site stays at the root; the code goes in `lab/`, in the layout below |
+| Cluster job scripts | Included, with the cluster's account and host names in a local settings file that is never committed |
+| Repository name | `vial-sort`, unchanged |
+| The old documents | The 44 old working notes go to `lab/history/notes/`, marked historical. The documents still in use go with their code. The old media (alignment pictures, episode clips, presentation videos, 28 MB) stay in `lerebot`, cited, because nothing runs from them |
+
+```
+lab/
+  README.md        setup, how to run, old path -> new path
+  pyproject.toml + uv.lock   LeRobot pinned to lerebot@7f75b99a
+  config/          cameras.json, calibration/
+  rig/             ws_cams, ws_devices, teleop_ws.sh, home_arm, camera alignment
+  quest/           Meta Quest teleoperation (was meta_quest/)
+  recording/       record_*.sh, sort sheets and generators, relabel and paraphrase prompts,
+                   dataset fixes, build_ws220
+  training/        pi05/  flux/  isaac/  cluster/
+  rollout/         rollout.sh menu, rollout_logged, pi05.sh, flux.sh, isaac.sh and the Isaac server
+  evaluation/      assess_rollouts, vial_prompts, probes, the Isaac offline check
+  publishing/      Hugging Face uploads and backups
+  arm_lab/         the 3D arm viewer
+  history/         thor/  isaac_sim/  robometer/  notes/   (the first campaign, as it was)
+```
+
+Datasets, recordings, checkpoints and logs stay in the workstation's `~/lerobot` and on Hugging Face; one setting, `LAB_DATA`, names that folder. The Isaac 0.5 environment is Perceptron's LeRobot (`perceptron-ai-inc/lerobot` at `7c129e7c`), installed in its own folder and documented, not copied.
+
 ## Step 4: move in slices
 
 Each slice is one deliverable: the code, its record under `docs/topics/<topic>/`, its rows in the [capability map](../../CAPABILITY_MAP.md) and a worklog entry. A slice lands only when what it needs runs from this repository.
@@ -162,6 +193,25 @@ Each slice is one deliverable: the code, its record under `docs/topics/<topic>/`
 6. **Earlier campaigns.** The August Thor work, kept as history with its original commands and results.
 
 The order puts first what removes the dependency of the site on a second checkout.
+
+After the decisions of 2026-12-05 the slices follow the layout of `lab/`, in five landings:
+
+| # | Landing | State |
+|---|---|---|
+| 0 | `lab/` with its guide `lab/lab.md`, its environment (`pyproject.toml`, `uv.lock`) and the data folder setting `LAB_DATA` | done 2026-12-05 |
+| 1 | `evaluation/`, and the files the site reads: the recording sheets, `relabel_positions.py`, `robometer_runs.csv`, `eval_runs_v5.csv` | done 2026-12-05 |
+| 2 | `config/`, `rig/`, `quest/` and `rollout/` | next; needs a check at the arm |
+| 3 | `training/`, the cluster jobs with their settings kept out of Git | to do |
+| 4 | the rest of `recording/`, `publishing/`, `arm_lab/` and `history/` | to do |
+
+**Landing 0.** `uv sync` in `lab/` built `lab/.venv`, and `uv pip freeze` shows the same 180 packages at the same versions as the workstation's `~/lerobot/.venv`. Only LeRobot's line differs: the fork at `7f75b99a` instead of the local checkout. torch 2.11 sees the GPU, and the RealSense, NATTEN and Feetech packages import.
+
+**Landing 1.** Ten files moved, each the same bytes as on the branch before its paths were changed: `assess_rollouts.py`, `vial_prompts.py` and the three probes into `lab/evaluation/`; `relabel_positions.py` and the two recording sheets into `lab/recording/`; `robometer_runs.csv` and `eval_runs_v5.csv` into `lab/history/`. `scripts/build_data.py` and `scripts/update_site.py` take them from `lab/`, and `update_site.py` runs the scorer with `lab/.venv`. Checks:
+
+- The moved scorer and the original scored the recordings of 9 Nov, each into its own empty output folder. All 68 files they wrote, the reports and every take's frame strip, are the same byte for byte.
+- `scripts/update_site.py --no-deploy`, run with `lab/.venv` in a clean copy of the repository, passed every step. Of what it writes, `src/data/`, `notes/` and `public/media/` came out as the repository holds them. The one exception is the list of model repositories in `src/data/datasets.json`, which no page reads: Hugging Face holds 21 now, the committed file 9.
+
+The files the site's scripts read from the data folder stay there: the Robometer captures in `ee/robometer_runs/`, the recordings, logs and reports in `outputs/`, the datasets in `data/` and the rig photo.
 
 ## Step 5: repoint and retire
 

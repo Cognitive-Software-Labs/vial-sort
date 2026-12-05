@@ -2,6 +2,26 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-05: The code starts moving into lab/: decisions, environment, evaluation
+
+Sari Abdan decided step 3 of the [code migration](topics/code-migration/code-migration.md#step-3-decisions-for-the-person):
+- the project's own code, reorganised by what it does, goes into `lab/` of this repository, runnable from there;
+- LeRobot stays the fork the workstation runs, pinned to `lerebot` at `7f75b99a`;
+- files are copied, with that commit cited as their source.
+
+Two landings of step 4 followed:
+
+- **`lab/` and its environment.** `lab/pyproject.toml` and `uv.lock` pin LeRobot to the fork, and every other package to the version on the workstation. `lab/.venv` came out the same as `~/lerobot/.venv`, package for package, except for LeRobot's source. `LAB_DATA` names the data folder. The guide is [`lab/lab.md`](../lab/lab.md).
+- **Evaluation.** The scorer, the command parser and the three π0.5 probes are now in `lab/evaluation/`. The recording sheets and their reader are in `lab/recording/`, and the two first-campaign tables the site reads are in `lab/history/`. The site's scripts take them from there. For 9 Nov, the moved scorer wrote the same 68 files as the original. The site's pipeline, run from `lab/`, rebuilt the data as the repository holds it, except for the list of model repositories that no page reads.
+
+The records now point to the new places, and the capability map has rows for `lab/evaluation/` and `lab/recording/`. For the review by a person, the [Task and rig record](topics/task-and-rig/task-and-rig.md) settles three of its seven open facts from these checks: the sixth joint is `wrist_roll`, every camera records at 640 × 480 and 30 frames a second, and the site's numbers were re-derived on 4 Dec. Still open: landings 2 to 4, step 5, and the rest of the review.
+
+Checks:
+- `docsite.py build`, `lint --strict` with 0 warnings, and `build --check-reader`;
+- `astro build`, and `scripts/check_text.py` on its output.
+
+The commit that contains this entry is its identity.
+
 ## 2026-12-04: The workstation's code on GitHub; counts traced, gate restated, Lab-note inputs listed
 
 The open points that needed the workstation were checked there, in `~/lerobot`, against commit `2ddc7d2`, and Sari Abdan answered the questions that came out of it. Records, pages, `models.yaml`, `curation.yaml`, `scripts/build_data.py`, `src/lib/site.ts` and the rebuilt `src/data/` changed together:

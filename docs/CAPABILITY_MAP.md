@@ -9,10 +9,10 @@ and what each column holds.
 The Imported by column is generated from Python imports; never type it.
 `python .docs-kit/docsite.py capability-map --project .` rewrites it.
 
-All scripts except `check_text.py` and `shoot.mjs` read a `~/lerobot` checkout
-and its recordings. That checkout is not on the Windows development machine,
-so "exists" below means the script is in the repository; none of them was run
-there.
+All scripts except `check_text.py` and `shoot.mjs` read the data folder, the
+workstation's `~/lerobot`, with its datasets, recordings and outputs. Since
+2026-12-05 the project's own code moves into `lab/`, one folder at a time
+([`lab/lab.md`](../lab/lab.md)); the rows below for `lab/` were run there.
 
 ## Capabilities
 
@@ -28,6 +28,11 @@ there.
 | Publish checkpoints and robot sessions to Hugging Face | [`scripts/upload_hf.py`](../scripts/upload_hf.py) | exists | no Python imports |
 | Catch glued words and leaked private paths in the built pages | [`scripts/check_text.py`](../scripts/check_text.py) | exists | no Python imports |
 | Screenshot the built site in light and dark, desktop and phone width, and report console errors and sideways scroll | [`scripts/shoot.mjs`](../scripts/shoot.mjs) | exists | not scanned: no Python code |
+| Score each recorded rollout from the arm's motion: where it grasped and let go, and whether that was what the command asked | [`lab/evaluation/assess_rollouts.py`](../lab/evaluation/assess_rollouts.py) | exists | `lab/evaluation/probes/` |
+| Turn a command into the move it names, and a move into its command | [`lab/evaluation/vial_prompts.py`](../lab/evaluation/vial_prompts.py) | exists | `lab/evaluation/assess_rollouts.py`, `lab/evaluation/probes/`, `scripts/build_data.py` |
+| Test a π0.5 checkpoint offline: whether it leaves home, reads the slot digits, and follows the command rather than the scene | [`lab/evaluation/probes/`](../lab/evaluation/probes/) | exists | no Python imports |
+| Read a recording sheet, and rewrite a recorded dataset's commands from it | [`lab/recording/relabel_positions.py`](../lab/recording/relabel_positions.py) | exists | `lab/evaluation/assess_rollouts.py`, `lab/evaluation/probes/`, `scripts/build_data.py` |
+| Record which move each demonstration was | [`lab/recording/sheets/`](../lab/recording/sheets/) | exists | not scanned: no Python code |
 
 ## Seen but not built
 

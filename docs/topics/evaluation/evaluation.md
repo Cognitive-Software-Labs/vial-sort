@@ -350,7 +350,7 @@ From the Testing page (`src/pages/method.astro`, "What the numbers cannot say") 
 
 ## Not verified
 
-- The scorer (`tools/assess_rollouts.py`), the rollout program (`tools/rollout_logged.py`) and `curation.yaml`'s eye checks were not read: the first two are in the `~/lerobot` checkout, which is not in this repository. Their behaviour here is as the site, the glossary and the comments in `scripts/build_data.py` describe it.
+- The scorer is in this repository since 2026-12-05, `lab/evaluation/assess_rollouts.py`; moved, it scored the recordings of 9 Nov exactly as before, every report and frame strip the same. Its behaviour here is still as the site, the glossary and the comments in `scripts/build_data.py` describe it, not re-read line by line. The rollout program (`tools/rollout_logged.py`) is still in the `~/lerobot` checkout, and `curation.yaml`'s eye checks were not read.
 - `scripts/notes_to_yaml.py` and `scripts/build_data.py` were read, not run. That the yaml files in `notes/` are what the script wrote, with or without hand fixes, is not known.
 - π0.5's actions per replan and rate in RTC mode are not stated in this repository; nor the replan interval of the October π0.5 sync sessions.
 - The 60 s maximum per rollout is stated only for the 8–9 Nov session; whether it applied to other sessions is not stated in this repository.

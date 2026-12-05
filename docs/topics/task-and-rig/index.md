@@ -116,7 +116,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <div class="bs-part bs-teal"><span class="bs-label">The arm</span><h3>A 3D-printed SO-101 with six joints</h3><ul>
 <li>The pair is a leader and a follower. The follower does the work in a rollout; in the photograph of the current rig it is on the left, with the leader in the foreground.</li>
 <li>A vial between the gripper's jaws stops them at about 8° (5.8–10.2°); empty jaws close to 0.4–4.5°.</li>
-<li>The sources name the gripper and the wrist pitch (<code>wrist_flex</code>), and pan, lift and elbow. The name of the sixth joint is not stated.</li>
+<li>The six joints, in order: <code>shoulder_pan</code>, <code>shoulder_lift</code>, <code>elbow_flex</code>, <code>wrist_flex</code> (the wrist pitch), <code>wrist_roll</code> and <code>gripper</code>.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">The computer</span><h3>The workstation, hardware not stated</h3><ul>
 <li>The current rig runs on a computer the sources call "the workstation"; its hardware is not stated in this repository.</li>
@@ -260,7 +260,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <div class="bs-grid g2">
 <div class="bs-part bs-violet"><span class="bs-label">At the robot</span><h3>The operator starts a rollout with <code>/t</code></h3><ul>
 <li>The Lab notes write a rollout as <code>/t &lt;source&gt; &lt;destination&gt;</code>, for example <code>/t R3 L1</code> or <code>/t L3 bin</code>.</li>
-<li>The operator's observation is <code>/note &lt;what happened&gt;</code>, which <code>tools/assess_rollouts.py</code> reads back.</li>
+<li>The operator's observation is <code>/note &lt;what happened&gt;</code>, which the scorer, <code>lab/evaluation/assess_rollouts.py</code>, reads back.</li>
 <li>The rollout program itself is not in this repository.</li>
 </ul></div>
 <div class="bs-part bs-muted" id="the-vials"><span class="bs-label">The vials</span><h3>Translucent plastic, three colours</h3><ul>
@@ -316,9 +316,9 @@ The table puts the three rigs in order, oldest first. The change that matters mo
 
 <div class="bs-board">
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Review by a person</b><span>The record was written by AI agents from the repository's files and checked only by the documentation build and lint. It waits for a <a href="docs.open.human-review.md.html">review by someone who knows the rig</a>.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Generated numbers</b><span>Numbers from <code>src/data/</code> are as recorded at commit <code>8065309</code> (2026-11-28) and were not re-derived: the scripts need the <code>~/lerobot</code> checkout.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>The arm</b><span>The name of the sixth joint is not stated.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>The cameras</b><span>The recording resolution of each camera is not stated; 640 × 480 is the size of the website's stills.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>Generated numbers</b><span>On 4 December the scripts ran on the workstation and wrote the same data the site uses.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>The arm</b><span>Its sixth joint is <code>wrist_roll</code>.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>The cameras</b><span>Every camera records at 640 × 480 and 30 frames a second.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Open</span><b>After 4 November</b><span>Whether <code>left_top</code> was put back and whether the USB hub was rewired are not stated.</span></div>
 </div>
 

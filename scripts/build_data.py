@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Turn the raw vial-sort files into the JSON the site reads. CPU only; network only for the HF API.
 
-    ~/lerobot/.venv/bin/python scripts/build_data.py              # LEROBOT defaults to ~/lerobot
-    ~/lerobot/.venv/bin/python scripts/build_data.py --offline    # HF answers from build/cache
+    lab/.venv/bin/python scripts/build_data.py              # LEROBOT, the data folder, defaults to ~/lerobot
+    lab/.venv/bin/python scripts/build_data.py --offline    # HF answers from build/cache
 
-Reads, never writes, the lerobot checkout:
-  ee/eval_runs_v5.csv          the 79 human-scored v5 rollouts (the paper's evaluation)
-  ee/robometer_runs.csv        run log of the same sessions: which capture belongs to which move
+Reads, in lab/ of this repository:
+  lab/history/thor/eval_runs_v5.csv          the 79 human-scored v5 rollouts (the paper's evaluation)
+  lab/history/robometer/robometer_runs.csv   run log of the same sessions: which capture belongs to which move
+  lab/recording/sheets/SORT_SHEET_WS.txt     the recording sheet of the 100 demonstrations
+Reads, never writes, the data folder (the lerobot checkout):
   outputs/*.log                pi0.5 and FLUX training logs
-  outputs/rollout_reports/<day>/report.json   tools/assess_rollouts.py --json, one per rollout day
+  outputs/rollout_reports/<day>/report.json   lab/evaluation/assess_rollouts.py --json, one per rollout day
   outputs/*_rollouts/*/meta    the recordings themselves (for takes assess_rollouts cannot read)
   data/*/meta                  local datasets; the HF Hub API for the public ones
 Writes src/data/*.json for the pages and build/clips.json for scripts/make_clips.py. Local paths
@@ -31,23 +33,24 @@ import pandas as pd
 import yaml
 
 SITE = Path(__file__).resolve().parents[1]
-LR = Path(os.environ.get("LEROBOT", Path.home() / "lerobot"))
-sys.path.insert(0, str(LR / "tools"))
-sys.path.insert(0, str(LR / "ee"))
+LR = Path(os.environ.get("LEROBOT", Path.home() / "lerobot"))  # the data folder: datasets, recordings, outputs
+LAB = SITE / "lab"
+sys.path.insert(0, str(LAB / "evaluation"))
+sys.path.insert(0, str(LAB / "recording"))
 from relabel_positions import parse_sheet  # noqa: E402
 from vial_prompts import code, parse_move, place_code  # noqa: E402
 
 OUT, BUILD = SITE / "src/data", SITE / "build"
 HF_USER = "sari-abdan"
 FPS = 30
-SHORT_TAKE_S = 3  # same cut as tools/assess_rollouts.py: shorter takes ended before the policy moved
+SHORT_TAKE_S = 3  # same cut as lab/evaluation/assess_rollouts.py: shorter takes ended before the policy moved
 
 # The 79 scored rollouts start with task 1 (L1 -> R1) at 18:50 on Aug 22; earlier runs of the
 # same moves in ee/robometer_runs.csv were warm-ups. Runs shorter than this were aborted.
 EVAL_FROM, ABORTED_S = "2026-08-22T18:50", 20
 
 # How far a take got, worst to best. v5 uses the report's four outcomes (ee/plot_eval_v5.py),
-# the WS100 takes the four stages tools/assess_rollouts.py can read off the arm.
+# the WS100 takes the four stages lab/evaluation/assess_rollouts.py can read off the arm.
 V5_STAGES = [("missed_pickup", "Missed the pickup"), ("wrong_target", "Wrong vial or slot"),
              ("missed_drop", "Missed the drop"), ("complete", "Complete")]
 # How far a rollout got, worst to best. The last stage is success: the vial ended in the asked slot. A vial dropped
@@ -157,7 +160,7 @@ def v5_stage(r):
 def eval_captures():
     """{move: [run, ...]} for every full-length run of the scored sessions, oldest first."""
     runs = defaultdict(list)
-    for r in list(csv.reader(open(LR / "ee/robometer_runs.csv")))[1:]:
+    for r in list(csv.reader(open(LAB / "history/robometer/robometer_runs.csv")))[1:]:
         if r[0] < EVAL_FROM or not re.fullmatch(r"\d{8}-\d{6}", r[1]):
             continue
         rid, move = r[1], parse_move(r[2])
@@ -172,7 +175,7 @@ def eval_captures():
 
 def evals(clips):
     flags = ("trained_source", "missed_drop", "missed_pickup", "collision", "complete_success")
-    rows = [{k: (int(v) if k in flags else v) for k, v in r.items()} for r in csv.DictReader(open(LR / "ee/eval_runs_v5.csv"))]
+    rows = [{k: (int(v) if k in flags else v) for k, v in r.items()} for r in csv.DictReader(open(LAB / "history/thor/eval_runs_v5.csv"))]
     caps = eval_captures()
     scen, trials = [], []
     for task in sorted({int(r["task"]) for r in rows}):
@@ -345,7 +348,7 @@ def ws100_coverage():
     """The 100 demonstrations the October runs trained on: how many per move, source and destination,
     and the wording pools the labels were drawn from (imported, not retyped)."""
     import relabel_positions as rp
-    sheet = parse_sheet(LR / "ee/SORT_SHEET_WS.txt")
+    sheet = parse_sheet(LAB / "recording/sheets/SORT_SHEET_WS.txt")
     demos = Counter(f"{place_code(s)}->{place_code(d)}" for s, d in sheet.values())
     src, dst = Counter(), Counter()
     for mv, n in demos.items():
@@ -603,7 +606,7 @@ def confusion_of(moves, by_dst, where):
 def october(gate_rows, runs_json):
     """Registry (one entry per model), results (one row per model + checkpoint + mode), and per-model
     experiments (hyperparameters, checkpoint rows, move tables). Scored rollouts are every rollout over 3 s
-    with a readable command (the cuts tools/assess_rollouts.py makes), moves the model never trained on
+    with a readable command (the cuts lab/evaluation/assess_rollouts.py makes), moves the model never trained on
     included: n is the total, and each row also says how many were on untrained moves. A session with
     operator's notes counts each noted move once, scored from the note (rollouts()); its restarts are left
     out, counted as such."""
@@ -896,7 +899,7 @@ def run_of(policy, day, step, name=None):
 
 
 def ws_stage(r, check=None):
-    """How far a take got, read off the arm by tools/assess_rollouts.py (it cannot see the vial)."""
+    """How far a take got, read off the arm by lab/evaluation/assess_rollouts.py (it cannot see the vial)."""
     if r["src_ok"] and r["dst_ok"]:
         return "released"
     if r["src_ok"] and r["lifted"]:

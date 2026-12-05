@@ -270,7 +270,7 @@ Readings recorded in the note:
 - A's 13,000 to 15,000 score one frame more than 16,000; that is one frame crossing the 10° line (episode 50: 33/30/22 at 13,000 against 32/29/22 at 16,000), "noise, not a reason to switch".
 - `probe_shortcut` asks the model to change destination mid-carry, when the arm is already moving toward the recorded one. It was built for the failure of the 100-demonstration models, where the scene named the destination, and on the contrastive data it does not separate A from B. On the arm, with the prompt there from the start, A went where the digit said within one unchanged scene. A cleaner version would compare the three rollouts of one triplet at the start frame.
 
-The probe scripts (`tools/pi05/probe_shortcut.py`, `probe_digits.py`, `probe_go.py`) are cited in the 4 Nov Lab note and are not in this repository.
+The probe scripts, cited in the 4 Nov Lab note as `tools/pi05/probe_shortcut.py`, `probe_digits.py` and `probe_go.py`, are in this repository since 2026-12-05, in `lab/evaluation/probes/`.
 
 ## Why the first models read the destination off the picture
 
@@ -319,4 +319,4 @@ Each row was checked on 2026-12-04 against the logs, configs and gate output in 
 - The hardware of Spicy Chicken, Mango Rice and Crispy Falafel comes from the Hugging Face card text in `scripts/upload_hf.py`, not from a log.
 - Whether the probes proposed in the 4 Nov Lab note for Mango Lassi were run is not stated.
 - The 21 Oct probe and the 19 Oct freeze probe are described in the project notes, which are not in this repository; only their summaries in `src/lib/probe.ts`, `models.yaml` and the Training page are here.
-- `tools/pin_quantiles.py`, the probe scripts, `train.sh`, `prepare_base.py` and `ee/CLUSTER_CLAUSTHAL.md` are cited but not in this repository. The Lab notes list where they are on the workstation.
+- `tools/pin_quantiles.py`, `train.sh`, `prepare_base.py` and `ee/CLUSTER_CLAUSTHAL.md` are cited but not in this repository yet; the Lab notes list where they are on the workstation. The probe scripts are in `lab/evaluation/probes/`.

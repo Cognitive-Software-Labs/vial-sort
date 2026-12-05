@@ -5,7 +5,7 @@ A low-cost SO-101 arm moves small vials between two racks and a bin, following a
 - Website, with the data, models, training and results: https://cognitive-software-labs.github.io/vial-sort/
 - Documentation, with the project's records and Lab notes: https://cognitive-software-labs.github.io/vial-sort/docs/
 
-This repository holds the project's records (`docs/`), the generated data of every run, the operator's notes, the model descriptions, and the website. The training, evaluation and robot code lives in a separate repository for now.
+This repository holds the project's records (`docs/`), the generated data of every run, the operator's notes, the model descriptions, and the website. The training, evaluation and robot code is moving into `lab/` ([`lab/lab.md`](lab/lab.md)); what has not moved yet still lives in a separate repository.
 
 ## Run the website
 

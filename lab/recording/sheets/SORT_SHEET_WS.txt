@@ -1,0 +1,260 @@
+==============================================================================
+ SORT_SHEET_WS -- workstation vial-sort recording sheet (generated, seed=42)
+==============================================================================
+
+VLA learns ONE atomic skill: "move the vial FROM a slot TO a destination". The
+target is named by WHERE IT IS, never by colour -- a VLM upstream does the colour
+reasoning and calls this skill. Two vials of the same colour are therefore fine,
+and scenes are built to contain some on purpose.
+100 eps = 20 runs x 5. One run = one DESTINATION.
+Destinations: 6 rack anchors + the bin. Source rack is always the OTHER
+rack, so every rack move is CROSS-rack (within-one-rack moves: next dataset).
+Rack slots 2/4/5 are never destinations and 2/5 are never sources: HELD OUT on
+purpose so you can benchmark generalisation to unseen slots.
+Episodes are 0-indexed = lerobot episode_index.
+
+HOW TO READ:  ep 000 | L: R* .  G  .  .  .  | R: .  C  .  .  .  . | -> RIGHT pos 3
+  6 cols/rack = slots 1..6.  . = empty.  R=red C=cyan G=dark-green.
+  * = the TARGET (grasp THIS one).  '-> DEST' = where to place it.
+  The target's colour is NOT unique -- there is usually another vial of the same
+  colour in the same rack. Go by the SLOT, exactly like the policy has to.
+  HOME the arm before EVERY episode. Set the vials EXACTLY as shown.
+
+THE LABEL IS WRITTEN TWICE. While recording, the run's prompt carries only the
+DESTINATION ("Move a vial to position 6 of the left rack.") -- lerobot-record
+takes one label per run but the source slot changes every episode. AFTER run 20,
+once:
+    .venv/bin/python ee/relabel_positions.py --root ./data/vial-sort-ws100 \
+        --repo-id sari-abdan/vial-sort-ws100 --sheet ee/SORT_SHEET_WS.txt
+rewrites every episode to the full grammar, a different paraphrase each time:
+    "Move the vial from position 3 of the right rack to slot 6 of the left rack."
+Metadata only -- no re-recording, no video re-encode. Run it ONCE (it re-reads the
+old label to check the sheet is still in sync, and a relabelled one won't parse).
+
+PERSPECTIVE (2026-10-14) -- defined from the FOLLOWER ARM, read off the
+top_down camera. NOTE this is NOT the side-camera convention SORT_SHEET_v5
+used; check your rack tape matches before you start:
+  * LEFT rack  = the rack to the LEFT of the follower arm
+                 = the TOP rack in the top_down image.
+  * RIGHT rack = the rack to the RIGHT of the follower arm
+                 = the BOTTOM rack in the top_down image.
+  * Slot 1 = NEAREST the arm = LEFTMOST hole in top_down.
+    Slot 6 = FARTHEST        = RIGHTMOST hole in top_down.
+  Verify any time with:  .venv/bin/python ee/ws_cams.py snap   -> ee/cam_ref/
+
+THE BIN moves on TWO levels:
+  COARSE -- once per block of 10 episodes, put it in a different general AREA and
+     write that area on the block's BIN line below. It is a human note, so a word
+     or two is plenty: "middle", "left of the racks", "far side". The tiles
+     carry an A-F / 1-4 grid if you'd rather write "D2".
+  FINE -- every couple of episodes, while you are resetting the vials anyway,
+     nudge it a few cm so no two episodes have it in exactly the same spot.
+     Nothing to write down for these.
+Rules either way: it stays FULLY inside the top_down frame, stays within reach,
+and never covers a rack hole -- the policy has to SEE the slots to ground
+"position 3", so the bin must not sit on top of either rack.
+Every nudge is recorded for you. ee/bin_frames.py pulls frame 0 of every episode
+out of the top_down video (that frame IS the scene as you set it up, bin
+included) into ee/bin_ref/epNNN.jpg, tiles each block into block_NN.jpg -- one
+image showing every bin position in that block -- and adds the '@frames:' line
+under each BLOCK header. record_sort_ws.sh runs it after every run.
+
+
+------------------------------------------------------------------------------
+  BLOCK 01  (eps 000-009)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_01.jpg  eps 000-009 (10/10)
+------------------------------------------------------------------------------
+
+RUN 01/20   "Put the cyan vial in the bin."      [RECORDED 2026-10-14]
+  ep 000 | L: C* .  .  .  R  . | R: .  G  .  .  .  R | -> BIN
+  ep 001 | L: .  .  G  .  R  . | R: .  .  .  C* .  . | -> BIN
+  ep 002 | L: G  .  .  C* .  G | R: R  .  .  .  R  . | -> BIN
+  ep 003 | L: .  .  .  .  .  G | R: C* .  .  .  .  R | -> BIN
+  ep 004 | L: .  .  .  C* .  . | R: .  .  R  .  .  G | -> BIN
+
+RUN 02/20   "Move a vial to position 3 of the left rack."
+  ep 005 | L: C  .  .  .  .  C | R: .  .  G* .  .  G | -> LEFT pos 3
+  ep 006 | L: .  .  .  .  .  . | R: R* .  G  .  R  . | -> LEFT pos 3
+  ep 007 | L: G  .  .  .  R  . | R: .  C  .  C* .  C | -> LEFT pos 3
+  ep 008 | L: .  .  .  .  .  . | R: .  G  .  C  .  G* | -> LEFT pos 3
+  ep 009 | L: .  .  .  .  G  . | R: G  .  .  G* .  C | -> LEFT pos 3
+
+------------------------------------------------------------------------------
+  BLOCK 02  (eps 010-019)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_02.jpg  eps 010-019 (10/10)
+------------------------------------------------------------------------------
+
+RUN 03/20   "Move a vial to position 3 of the right rack."
+  ep 010 | L: G  .  G* .  .  G | R: .  .  .  .  .  C | -> RIGHT pos 3
+  ep 011 | L: R  .  .  R* .  . | R: .  .  .  .  .  C | -> RIGHT pos 3
+  ep 012 | L: .  .  G  .  .  G* | R: .  .  .  .  R  . | -> RIGHT pos 3
+  ep 013 | L: R* .  .  .  R  . | R: .  .  .  .  R  . | -> RIGHT pos 3
+  ep 014 | L: G* .  G  .  .  . | R: R  .  .  .  G  . | -> RIGHT pos 3
+
+RUN 04/20   "Move a vial to the bin."
+  ep 015 | L: .  R  .  .  .  R* | R: .  C  .  .  G  . | -> BIN
+  ep 016 | L: .  .  C  .  C  . | R: R  .  R* .  .  R | -> BIN
+  ep 017 | L: .  C  .  .  .  . | R: R  .  R  .  .  R* | -> BIN
+  ep 018 | L: G  .  R* .  R  . | R: .  .  .  R  .  . | -> BIN
+  ep 019 | L: .  .  C* .  C  . | R: G  .  .  R  .  C | -> BIN
+
+------------------------------------------------------------------------------
+  BLOCK 03  (eps 020-029)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_03.jpg  eps 020-029 (10/10)
+------------------------------------------------------------------------------
+
+RUN 05/20   "Move a vial to position 6 of the right rack."
+  ep 020 | L: R  .  .  .  .  R* | R: .  .  .  R  .  . | -> RIGHT pos 6
+  ep 021 | L: C* .  C  .  R  . | R: R  .  G  .  .  . | -> RIGHT pos 6
+  ep 022 | L: .  .  G* .  G  . | R: G  .  .  .  .  . | -> RIGHT pos 6
+  ep 023 | L: R  .  .  R* .  G | R: C  .  .  R  .  . | -> RIGHT pos 6
+  ep 024 | L: C  .  C* .  .  . | R: .  .  .  G  .  . | -> RIGHT pos 6
+
+RUN 06/20   "Move a vial to position 1 of the left rack."
+  ep 025 | L: .  .  .  G  .  C | R: R* .  R  .  C  . | -> LEFT pos 1
+  ep 026 | L: .  .  .  C  .  . | R: R  .  R* .  R  . | -> LEFT pos 1
+  ep 027 | L: .  .  R  .  G  . | R: .  G  .  G* .  R | -> LEFT pos 1
+  ep 028 | L: .  .  .  .  .  . | R: C  .  .  G  .  G* | -> LEFT pos 1
+  ep 029 | L: .  .  C  .  C  . | R: G  .  G* .  .  C | -> LEFT pos 1
+
+------------------------------------------------------------------------------
+  BLOCK 04  (eps 030-039)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_04.jpg  eps 030-039 (10/10)
+------------------------------------------------------------------------------
+
+RUN 07/20   "Move a vial to position 1 of the left rack."
+  ep 030 | L: .  .  .  C  .  . | R: C* .  .  G  .  C | -> LEFT pos 1
+  ep 031 | L: .  .  .  .  C  . | R: .  .  .  G  .  G* | -> LEFT pos 1
+  ep 032 | L: .  .  .  .  .  . | R: .  R  .  R* .  G | -> LEFT pos 1
+  ep 033 | L: .  .  .  G  .  G | R: .  .  R* .  R  . | -> LEFT pos 1
+  ep 034 | L: .  .  .  .  C  . | R: G  .  .  C  .  C* | -> LEFT pos 1
+
+RUN 08/20   "Move a vial to position 3 of the right rack."
+  ep 035 | L: R  .  R* .  C  . | R: C  .  .  .  .  R | -> RIGHT pos 3
+  ep 036 | L: G  .  .  G* .  G | R: .  .  .  .  C  . | -> RIGHT pos 3
+  ep 037 | L: C  .  .  C  .  C* | R: G  .  .  .  .  . | -> RIGHT pos 3
+  ep 038 | L: G* .  C  .  G  . | R: C  .  .  .  R  . | -> RIGHT pos 3
+  ep 039 | L: G  .  .  G* .  G | R: .  .  .  .  .  R | -> RIGHT pos 3
+
+------------------------------------------------------------------------------
+  BLOCK 05  (eps 040-049)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_05.jpg  eps 040-049 (10/10)
+------------------------------------------------------------------------------
+
+RUN 09/20   "Move a vial to the bin."
+  ep 040 | L: .  G  .  .  R  . | R: C  .  R* .  R  . | -> BIN
+  ep 041 | L: R  .  C  .  C  . | R: .  R  .  R* .  . | -> BIN
+  ep 042 | L: .  G  .  .  .  C | R: R* .  R  .  .  . | -> BIN
+  ep 043 | L: C  .  .  .  .  C* | R: G  .  .  R  .  G | -> BIN
+  ep 044 | L: R* .  .  .  R  . | R: .  R  .  .  .  G | -> BIN
+
+RUN 10/20   "Move a vial to position 1 of the left rack."
+  ep 045 | L: .  .  .  G  .  . | R: .  R  .  R* .  G | -> LEFT pos 1
+  ep 046 | L: .  .  .  .  .  . | R: C* .  C  .  .  R | -> LEFT pos 1
+  ep 047 | L: .  .  .  .  .  G | R: C  .  .  C* .  C | -> LEFT pos 1
+  ep 048 | L: .  .  .  .  .  G | R: G  .  C  .  .  G* | -> LEFT pos 1
+  ep 049 | L: .  .  .  .  .  . | R: G  .  C* .  C  . | -> LEFT pos 1
+
+------------------------------------------------------------------------------
+  BLOCK 06  (eps 050-059)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_06.jpg  eps 050-059 (10/10)
+------------------------------------------------------------------------------
+
+RUN 11/20   "Move a vial to position 1 of the right rack."
+  ep 050 | L: .  .  C  .  .  C* | R: .  .  .  R  .  . | -> RIGHT pos 1
+  ep 051 | L: C  .  .  C* .  . | R: .  .  .  C  .  G | -> RIGHT pos 1
+  ep 052 | L: R* .  R  .  .  G | R: .  .  .  .  .  C | -> RIGHT pos 1
+  ep 053 | L: .  .  G* .  G  . | R: .  .  G  .  C  . | -> RIGHT pos 1
+  ep 054 | L: R* .  R  .  .  G | R: .  .  .  C  .  R | -> RIGHT pos 1
+
+RUN 12/20   "Move a vial to position 6 of the left rack."
+  ep 055 | L: R  .  .  .  .  . | R: .  .  C* .  .  C | -> LEFT pos 6
+  ep 056 | L: G  .  .  R  .  . | R: C* .  .  .  C  . | -> LEFT pos 6
+  ep 057 | L: .  .  R  .  .  . | R: C  .  G  .  .  G* | -> LEFT pos 6
+  ep 058 | L: .  .  .  C  .  . | R: G  .  .  G* .  . | -> LEFT pos 6
+  ep 059 | L: C  .  R  .  .  . | R: G  .  .  G  .  G* | -> LEFT pos 6
+
+------------------------------------------------------------------------------
+  BLOCK 07  (eps 060-069)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_07.jpg  eps 060-069 (10/10)
+------------------------------------------------------------------------------
+
+RUN 13/20   "Move a vial to position 3 of the left rack."
+  ep 060 | L: R  .  .  .  .  . | R: C  .  .  G  .  C* | -> LEFT pos 3
+  ep 061 | L: C  .  .  .  C  . | R: C  .  G* .  G  . | -> LEFT pos 3
+  ep 062 | L: C  .  .  .  .  G | R: C* .  .  .  .  C | -> LEFT pos 3
+  ep 063 | L: R  .  .  .  .  . | R: .  G  .  R  .  R* | -> LEFT pos 3
+  ep 064 | L: .  .  .  .  .  . | R: C* .  R  .  .  C | -> LEFT pos 3
+
+RUN 14/20   "Move a vial to the bin."
+  ep 065 | L: .  .  .  .  .  C | R: .  .  .  R  .  R* | -> BIN
+  ep 066 | L: .  .  R  .  .  C | R: G  .  .  R  .  G* | -> BIN
+  ep 067 | L: G  .  .  .  .  C | R: .  R  .  R* .  G | -> BIN
+  ep 068 | L: .  G  .  .  .  . | R: R  .  R* .  .  R | -> BIN
+  ep 069 | L: .  G  .  G* .  C | R: C  .  G  .  .  . | -> BIN
+
+------------------------------------------------------------------------------
+  BLOCK 08  (eps 070-079)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_08.jpg  eps 070-079 (10/10)
+------------------------------------------------------------------------------
+
+RUN 15/20   "Move a vial to position 6 of the left rack."
+  ep 070 | L: .  .  .  G  .  . | R: G* .  G  .  .  C | -> LEFT pos 6
+  ep 071 | L: .  R  .  G  .  . | R: C  .  G* .  .  G | -> LEFT pos 6
+  ep 072 | L: .  R  .  .  .  . | R: .  R  .  R* .  . | -> LEFT pos 6
+  ep 073 | L: .  .  C  .  .  . | R: .  .  R* .  .  R | -> LEFT pos 6
+  ep 074 | L: .  .  .  .  .  . | R: .  G  .  G* .  G | -> LEFT pos 6
+
+RUN 16/20   "Move a vial to position 6 of the right rack."
+  ep 075 | L: G* .  .  .  G  . | R: .  .  .  G  .  . | -> RIGHT pos 6
+  ep 076 | L: .  C  .  C* .  C | R: .  G  .  .  .  . | -> RIGHT pos 6
+  ep 077 | L: .  C  .  G  .  C* | R: .  R  .  .  .  . | -> RIGHT pos 6
+  ep 078 | L: G  .  G* .  .  . | R: G  .  R  .  .  . | -> RIGHT pos 6
+  ep 079 | L: C* .  .  C  .  . | R: .  .  .  G  .  . | -> RIGHT pos 6
+
+------------------------------------------------------------------------------
+  BLOCK 09  (eps 080-089)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_09.jpg  eps 080-089 (10/10)
+------------------------------------------------------------------------------
+
+RUN 17/20   "Move a vial to position 1 of the right rack."
+  ep 080 | L: R  .  .  R* .  G | R: .  .  .  G  .  R | -> RIGHT pos 1
+  ep 081 | L: G  .  R  .  .  G* | R: .  .  .  .  .  . | -> RIGHT pos 1
+  ep 082 | L: G  .  C* .  .  C | R: .  .  .  G  .  . | -> RIGHT pos 1
+  ep 083 | L: C  .  C* .  R  . | R: .  .  .  C  .  . | -> RIGHT pos 1
+  ep 084 | L: C  .  .  G  .  C* | R: .  .  .  C  .  G | -> RIGHT pos 1
+
+RUN 18/20   "Move a vial to position 3 of the right rack."
+  ep 085 | L: C  .  C* .  C  . | R: R  .  .  .  .  . | -> RIGHT pos 3
+  ep 086 | L: C  .  .  R  .  C* | R: .  .  .  .  .  . | -> RIGHT pos 3
+  ep 087 | L: G  .  G* .  C  . | R: .  .  .  .  .  G | -> RIGHT pos 3
+  ep 088 | L: G  .  .  G* .  C | R: C  .  .  .  .  . | -> RIGHT pos 3
+  ep 089 | L: G* .  C  .  .  G | R: R  .  .  .  .  R | -> RIGHT pos 3
+
+------------------------------------------------------------------------------
+  BLOCK 10  (eps 090-099)   BIN: ______________________________________
+  @frames: ee/bin_ref/block_10.jpg  eps 090-099 (10/10)
+------------------------------------------------------------------------------
+
+RUN 19/20   "Move a vial to the bin."
+  ep 090 | L: C  .  .  G  .  C* | R: .  .  .  .  .  R | -> BIN
+  ep 091 | L: R  .  R* .  C  . | R: .  G  .  .  .  . | -> BIN
+  ep 092 | L: C  .  .  .  R  . | R: R* .  R  .  .  . | -> BIN
+  ep 093 | L: C* .  .  C  .  G | R: .  .  .  C  .  . | -> BIN
+  ep 094 | L: .  .  .  C  .  . | R: R  .  G* .  G  . | -> BIN
+
+RUN 20/20   "Move a vial to position 6 of the right rack."
+  ep 095 | L: C  .  .  C* .  . | R: .  C  .  .  .  . | -> RIGHT pos 6
+  ep 096 | L: G  .  .  C  .  G* | R: C  .  .  C  .  . | -> RIGHT pos 6
+  ep 097 | L: C  .  .  .  .  C* | R: .  C  .  .  .  . | -> RIGHT pos 6
+  ep 098 | L: G* .  .  .  G  . | R: .  G  .  C  .  . | -> RIGHT pos 6
+  ep 099 | L: R  .  .  R* .  . | R: C  .  .  G  .  . | -> RIGHT pos 6
+
+==============================================================================
+  TOTAL: 100 episodes, 20 runs, 10 bin blocks.
+  -> BIN 25 | CROSS-rack 75 | SAME-rack 0 (by design)
+  -> 32/32 source->dest combos covered
+  After run 20, write the real per-episode prompts (no re-encode):
+     .venv/bin/python ee/relabel_positions.py --root ./data/vial-sort-ws100 \
+         --repo-id sari-abdan/vial-sort-ws100 --sheet ee/SORT_SHEET_WS.txt
+==============================================================================
