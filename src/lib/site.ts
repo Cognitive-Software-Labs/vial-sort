@@ -31,8 +31,8 @@ export const CAMERA_NAMES: Record<string, string> = {
 };
 
 export const HF = 'https://huggingface.co';
-// the branch with the code as it was on the workstation on 2026-12-04; main lacks the October and November work
-export const CODE = 'https://github.com/Cognitive-Software-Labs/lerebot/tree/workstation-state-2026-12-04';
+// the project's code, in this repository since 2026-12-06; lerebot, where it came from, is private
+export const CODE = 'https://github.com/Cognitive-Software-Labs/vial-sort/tree/main/lab';
 
 /** One episode of a public LeRobot dataset in the Hugging Face visualizer. */
 export const visualizer = (repo: string, episode = 0) =>

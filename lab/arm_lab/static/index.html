@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm Lab</title>
+<style>
+  :root { --bg:#16181d; --panel:#1f2229; --line:#30343d; --text:#e6e6e6; --muted:#9aa0aa;
+          --ok:#3fb950; --warn:#d29922; --bad:#f85149; --accent:#ffd23f; --ghost:#3fa9f5; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
+               font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display:flex; height:100vh; }
+  #view { position:relative; flex:1; min-width:0; }
+  #c { width:100%; height:100%; display:block; }
+  #legend { position:absolute; left:12px; bottom:10px; color:var(--muted); background:#0008; padding:6px 10px; border-radius:6px; }
+  #legend b.sim { color:var(--accent); } #legend b.real { color:var(--ghost); }
+  #panel { width:440px; overflow-y:auto; background:var(--panel); border-left:1px solid var(--line); padding:12px 14px; }
+  h2 { font-size:14px; margin:14px 0 8px; } h2:first-child { margin-top:0; }
+  section { border-bottom:1px solid var(--line); padding-bottom:10px; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; }
+  button { background:#2d333b; color:var(--text); border:1px solid #444c56; border-radius:6px; padding:6px 10px; cursor:pointer; }
+  button:hover:not(:disabled) { background:#373e47; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.warn { border-color:var(--warn); }
+  button.stop { width:100%; background:#8b1a1a; border-color:var(--bad); font-weight:700; padding:10px; font-size:14px; }
+  button.stop:hover { background:#a82020 !important; }
+  .status { padding:6px 8px; border-radius:6px; background:#0004; font-family:ui-monospace, monospace; font-size:12px; white-space:pre-wrap; }
+  .status.teleop { outline:2px solid var(--warn); }
+  .muted { color:var(--muted); }
+  .slider { display:grid; grid-template-columns: 92px 1fr 62px; gap:6px; align-items:center; margin:3px 0; }
+  .slider input[type=range] { width:100%; }
+  .slider input[type=number] { width:62px; background:#0004; color:var(--text); border:1px solid #444c56; border-radius:4px; padding:2px 4px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { padding:3px 4px; text-align:left; }
+  th { color:var(--muted); font-weight:500; }
+  td.num { font-family:ui-monospace, monospace; text-align:right; white-space:nowrap; }
+  .bar { position:relative; height:10px; background:#0006; border-radius:3px; min-width:90px; }
+  .bar .band { position:absolute; top:0; bottom:0; left:41.667%; width:16.667%; background:#3fb95040; }
+  .bar .mark { position:absolute; top:-2px; width:4px; height:14px; margin-left:-2px; border-radius:2px; }
+  .ok { color:var(--ok); } .warnc { color:var(--warn); } .bad { color:var(--bad); }
+  #log { margin-top:10px; font-family:ui-monospace, monospace; font-size:11px; color:var(--muted); max-height:140px; overflow-y:auto; white-space:pre-wrap; }
+  label { margin-right:10px; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "/static/vendor/three.module.js",
+    "three/examples/jsm/": "/static/vendor/jsm/",
+    "urdf-loader": "/static/vendor/urdf-loader/URDFLoader.js"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="view">
+    <canvas id="c"></canvas>
+    <div id="legend"><b class="sim">yellow</b> = 3D model (what you command) &nbsp;·&nbsp; <b class="real">blue ghost</b> = real arm
+      &nbsp;·&nbsp; drag the ball to move the gripper &nbsp;·&nbsp; right-drag to pan</div>
+  </div>
+  <aside id="panel">
+    <section>
+      <h2>Real arm (follower)</h2>
+      <div id="armStatus" class="status">connecting to the server…</div>
+      <div class="row">
+        <button id="bConnect" title="Opens the serial port and reads positions. Writes nothing; torque is left as it is.">Connect (read-only)</button>
+        <button id="bDisconnect">Disconnect</button>
+      </div>
+      <div class="row">
+        <button id="bTeleop" class="warn">Teleoperate real arm…</button>
+        <button id="bReturn">Go to rest pose &amp; release torque…</button>
+      </div>
+      <button id="bStop" class="stop">STOP — hold position (Space)</button>
+      <div id="cmp" class="muted" style="margin-top:8px"></div>
+      <div id="health" style="margin-top:8px"></div>
+    </section>
+
+    <section>
+      <h2>3D model</h2>
+      <div class="row">
+        <button id="bFromReal">Model ← real arm</button>
+        <button id="bRest" title="Median first frame of your dataset's episodes">Rest pose</button>
+        <button id="bZero" title="All joints at the middle of their calibrated range">All zero</button>
+      </div>
+      <div id="sliders"></div>
+      <div id="ikInfo" class="muted"></div>
+    </section>
+
+    <section>
+      <h2>What FLUX sees</h2>
+      <p class="muted">FLUX turns each joint into <b>2·(x − q01)/(q99 − q01) − 1</b> before the model sees it.
+        Values inside the green band (−1…1) are within the range used for normalisation; FLUX clips at ±6.
+        Bars span −6…6.</p>
+      <div class="row">
+        <label><input type="radio" name="fsrc" value="model" checked> 3D model</label>
+        <label><input type="radio" name="fsrc" value="real"> real arm</label>
+      </div>
+      <div id="flux"></div>
+      <div id="fluxNotes" class="muted" style="margin-top:6px"></div>
+    </section>
+    <div id="log"></div>
+  </aside>
+</div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

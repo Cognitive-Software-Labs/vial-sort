@@ -1,0 +1,318 @@
+==============================================================================
+ SORT_SHEET_WS_CONTRAST -- contrastive vial-sort sheet (generated, seed=7)
+ adds to the 100 episodes of SORT_SHEET_WS: same racks, slots, prompt grammar
+==============================================================================
+
+WHY: in SORT_SHEET_WS every run had ONE destination and the bin/light changed
+between runs, so the camera picture told pi05 where to go and it never read the
+destination in the prompt (tools/pi05/probe_shortcut.py, 2026-10-21). Here the
+SAME scene goes to DIFFERENT places, so only the prompt can tell them apart.
+
+ONE RUN = ONE TRIPLET = 3 episodes:
+  * set the vials ONCE, exactly as shown -- the three lines are the same scene
+  * episode 1: move the * vial to the first destination
+  * PUT THAT VIAL BACK in its * slot, HOME the arm
+  * episode 2: same vial, second destination. Put it back, home.
+  * episode 3: same vial, third destination
+Every triplet has a SAME-rack move, the SAME number on the other rack, and the
+bin or another number. The order inside a triplet is shuffled: go by the line.
+
+KEEP FIXED for every episode of every sitting (and for the rollouts later):
+  * racks AND the BIN taped down -- the bin does NOT move in this sheet
+  * light: the same lamps on, blinds closed, no daylight
+  * cameras untouched; check with  .venv/bin/python ee/ws_cams.py snap
+  * you: teleoperate from ONE spot outside the wrist and left_bottom views
+    (pi05 learned 'operator leans in = go' from the last recording)
+
+50 triplets = 150 episodes in 2 sittings. Every sitting has every
+destination, colour and source in it, so a break between sittings (or a different
+day) can't line up with any destination.
+Episodes are 0-indexed = lerobot episode_index.
+
+HOW TO READ:  ep 000 | L: R* .  G  .  .  .  | R: .  C  .  .  .  . | -> RIGHT pos 3
+  6 cols/rack = slots 1..6.  . = empty.  R=red C=cyan G=dark-green.
+  * = the vial to grasp.  '-> DEST' = where it goes THIS episode.
+  The * vial's colour is NOT unique -- go by the SLOT, like the policy has to.
+
+PERSPECTIVE (same as SORT_SHEET_WS, from the FOLLOWER ARM):
+  LEFT rack  = left of the arm  = TOP rack in top_down.
+  RIGHT rack = right of the arm = BOTTOM rack in top_down.
+  Slot 1 = nearest the arm (leftmost in top_down), slot 6 = farthest.
+
+LABELS: the recorded label is the run's SOURCE only. After the last run, once:
+    .venv/bin/python tools/relabel_prompts.py data/<new> data/<new>_canon \
+        --sheet ee/SORT_SHEET_WS_CONTRAST.txt
+writes "Move the vial from position S of the X rack to slot D of the Y rack."
+(or "... to the bin.") per episode. Screen it before any training:
+    .venv/bin/python tools/pi05/probe_shortcut.py --data-only \
+        --root data/<new>_canon --sheet ee/SORT_SHEET_WS_CONTRAST.txt
+
+------------------------------------------------------------------------------
+  SITTING 1  (runs 01-25, eps 000-074)
+------------------------------------------------------------------------------
+
+RUN 01/50   "Move the vial from position 4 of the right rack."   [SITTING 1]
+  ep 000 | L: .  .  .  .  .  G | R: .  .  .  R* .  R | -> BIN
+  ep 001 | L: .  .  .  .  .  G | R: .  .  .  R* .  R | -> RIGHT pos 1
+  ep 002 | L: .  .  .  .  .  G | R: .  .  .  R* .  R | -> LEFT pos 1
+
+RUN 02/50   "Move the vial from position 3 of the right rack."   [SITTING 1]
+  ep 003 | L: C  .  .  .  .  . | R: C  .  C* .  .  . | -> RIGHT pos 6
+  ep 004 | L: C  .  .  .  .  . | R: C  .  C* .  .  . | -> LEFT pos 3
+  ep 005 | L: C  .  .  .  .  . | R: C  .  C* .  .  . | -> LEFT pos 6
+
+RUN 03/50   "Move the vial from position 1 of the right rack."   [SITTING 1]
+  ep 006 | L: .  .  .  .  .  C | R: G* .  .  .  .  G | -> RIGHT pos 3
+  ep 007 | L: .  .  .  .  .  C | R: G* .  .  .  .  G | -> BIN
+  ep 008 | L: .  .  .  .  .  C | R: G* .  .  .  .  G | -> LEFT pos 3
+
+RUN 04/50   "Move the vial from position 4 of the left rack."   [SITTING 1]
+  ep 009 | L: .  R  .  R* .  . | R: C  .  .  .  .  . | -> LEFT pos 6
+  ep 010 | L: .  R  .  R* .  . | R: C  .  .  .  .  . | -> RIGHT pos 6
+  ep 011 | L: .  R  .  R* .  . | R: C  .  .  .  .  . | -> RIGHT pos 3
+
+RUN 05/50   "Move the vial from position 1 of the left rack."   [SITTING 1]
+  ep 012 | L: C* .  .  .  .  C | R: .  .  .  .  G  . | -> LEFT pos 3
+  ep 013 | L: C* .  .  .  .  C | R: .  .  .  .  G  . | -> RIGHT pos 1
+  ep 014 | L: C* .  .  .  .  C | R: .  .  .  .  G  . | -> RIGHT pos 3
+
+RUN 06/50   "Move the vial from position 6 of the right rack."   [SITTING 1]
+  ep 015 | L: .  .  .  .  C  . | R: .  .  C  .  .  C* | -> RIGHT pos 1
+  ep 016 | L: .  .  .  .  C  . | R: .  .  C  .  .  C* | -> LEFT pos 1
+  ep 017 | L: .  .  .  .  C  . | R: .  .  C  .  .  C* | -> BIN
+
+RUN 07/50   "Move the vial from position 3 of the left rack."   [SITTING 1]
+  ep 018 | L: G  .  G* .  .  . | R: R  .  G  .  .  . | -> LEFT pos 6
+  ep 019 | L: G  .  G* .  .  . | R: R  .  G  .  .  . | -> BIN
+  ep 020 | L: G  .  G* .  .  . | R: R  .  G  .  .  . | -> RIGHT pos 6
+
+RUN 08/50   "Move the vial from position 6 of the left rack."   [SITTING 1]
+  ep 021 | L: .  .  G  .  .  G* | R: .  .  R  .  .  . | -> LEFT pos 1
+  ep 022 | L: .  .  G  .  .  G* | R: .  .  R  .  .  . | -> RIGHT pos 1
+  ep 023 | L: .  .  G  .  .  G* | R: .  .  R  .  .  . | -> RIGHT pos 6
+
+RUN 09/50   "Move the vial from position 3 of the right rack."   [SITTING 1]
+  ep 024 | L: R  .  .  .  .  . | R: R  .  R* .  .  . | -> LEFT pos 6
+  ep 025 | L: R  .  .  .  .  . | R: R  .  R* .  .  . | -> LEFT pos 3
+  ep 026 | L: R  .  .  .  .  . | R: R  .  R* .  .  . | -> RIGHT pos 6
+
+RUN 10/50   "Move the vial from position 3 of the left rack."   [SITTING 1]
+  ep 027 | L: .  .  G* .  .  G | R: .  .  .  .  .  R | -> RIGHT pos 3
+  ep 028 | L: .  .  G* .  .  G | R: .  .  .  .  .  R | -> LEFT pos 1
+  ep 029 | L: .  .  G* .  .  G | R: .  .  .  .  .  R | -> RIGHT pos 1
+
+RUN 11/50   "Move the vial from position 6 of the right rack."   [SITTING 1]
+  ep 030 | L: .  .  .  .  .  G | R: R  .  .  .  .  R* | -> LEFT pos 1
+  ep 031 | L: .  .  .  .  .  G | R: R  .  .  .  .  R* | -> LEFT pos 3
+  ep 032 | L: .  .  .  .  .  G | R: R  .  .  .  .  R* | -> RIGHT pos 3
+
+RUN 12/50   "Move the vial from position 1 of the right rack."   [SITTING 1]
+  ep 033 | L: G  .  .  G  .  . | R: C* .  C  .  .  . | -> RIGHT pos 6
+  ep 034 | L: G  .  .  G  .  . | R: C* .  C  .  .  . | -> LEFT pos 6
+  ep 035 | L: G  .  .  G  .  . | R: C* .  C  .  .  . | -> BIN
+
+RUN 13/50   "Move the vial from position 6 of the left rack."   [SITTING 1]
+  ep 036 | L: .  .  R  .  .  R* | R: .  .  .  C  .  R | -> LEFT pos 1
+  ep 037 | L: .  .  R  .  .  R* | R: .  .  .  C  .  R | -> BIN
+  ep 038 | L: .  .  R  .  .  R* | R: .  .  .  C  .  R | -> RIGHT pos 1
+
+RUN 14/50   "Move the vial from position 4 of the right rack."   [SITTING 1]
+  ep 039 | L: C  .  .  .  .  . | R: .  G  .  G* .  . | -> RIGHT pos 6
+  ep 040 | L: C  .  .  .  .  . | R: .  G  .  G* .  . | -> LEFT pos 6
+  ep 041 | L: C  .  .  .  .  . | R: .  G  .  G* .  . | -> LEFT pos 3
+
+RUN 15/50   "Move the vial from position 1 of the left rack."   [SITTING 1]
+  ep 042 | L: C* .  .  .  C  . | R: .  .  .  .  R  . | -> RIGHT pos 3
+  ep 043 | L: C* .  .  .  C  . | R: .  .  .  .  R  . | -> RIGHT pos 1
+  ep 044 | L: C* .  .  .  C  . | R: .  .  .  .  R  . | -> LEFT pos 3
+
+RUN 16/50   "Move the vial from position 4 of the left rack."   [SITTING 1]
+  ep 045 | L: .  R  .  R* .  . | R: C  .  .  .  .  . | -> RIGHT pos 6
+  ep 046 | L: .  R  .  R* .  . | R: C  .  .  .  .  . | -> RIGHT pos 3
+  ep 047 | L: .  R  .  R* .  . | R: C  .  .  .  .  . | -> LEFT pos 6
+
+RUN 17/50   "Move the vial from position 1 of the left rack."   [SITTING 1]
+  ep 048 | L: G* .  .  .  .  G | R: .  .  .  .  G  . | -> BIN
+  ep 049 | L: G* .  .  .  .  G | R: .  .  .  .  G  . | -> RIGHT pos 3
+  ep 050 | L: G* .  .  .  .  G | R: .  .  .  .  G  . | -> LEFT pos 3
+
+RUN 18/50   "Move the vial from position 3 of the right rack."   [SITTING 1]
+  ep 051 | L: .  .  C  .  .  . | R: .  .  C* .  C  . | -> RIGHT pos 1
+  ep 052 | L: .  .  C  .  .  . | R: .  .  C* .  C  . | -> LEFT pos 1
+  ep 053 | L: .  .  C  .  .  . | R: .  .  C* .  C  . | -> BIN
+
+RUN 19/50   "Move the vial from position 6 of the left rack."   [SITTING 1]
+  ep 054 | L: .  .  .  G  .  G* | R: .  .  C  .  .  . | -> RIGHT pos 1
+  ep 055 | L: .  .  .  G  .  G* | R: .  .  C  .  .  . | -> RIGHT pos 6
+  ep 056 | L: .  .  .  G  .  G* | R: .  .  C  .  .  . | -> LEFT pos 1
+
+RUN 20/50   "Move the vial from position 6 of the right rack."   [SITTING 1]
+  ep 057 | L: C  .  .  .  .  . | R: C  .  .  .  .  C* | -> LEFT pos 3
+  ep 058 | L: C  .  .  .  .  . | R: C  .  .  .  .  C* | -> RIGHT pos 3
+  ep 059 | L: C  .  .  .  .  . | R: C  .  .  .  .  C* | -> LEFT pos 6
+
+RUN 21/50   "Move the vial from position 1 of the right rack."   [SITTING 1]
+  ep 060 | L: C  .  R  .  .  . | R: R* .  .  R  .  . | -> RIGHT pos 6
+  ep 061 | L: C  .  R  .  .  . | R: R* .  .  R  .  . | -> BIN
+  ep 062 | L: C  .  R  .  .  . | R: R* .  .  R  .  . | -> LEFT pos 6
+
+RUN 22/50   "Move the vial from position 4 of the right rack."   [SITTING 1]
+  ep 063 | L: .  .  G  .  .  C | R: .  .  .  R* .  R | -> RIGHT pos 1
+  ep 064 | L: .  .  G  .  .  C | R: .  .  .  R* .  R | -> BIN
+  ep 065 | L: .  .  G  .  .  C | R: .  .  .  R* .  R | -> LEFT pos 1
+
+RUN 23/50   "Move the vial from position 4 of the left rack."   [SITTING 1]
+  ep 066 | L: C  .  .  C* .  . | R: G  .  .  .  .  . | -> RIGHT pos 6
+  ep 067 | L: C  .  .  C* .  . | R: G  .  .  .  .  . | -> LEFT pos 6
+  ep 068 | L: C  .  .  C* .  . | R: G  .  .  .  .  . | -> RIGHT pos 3
+
+RUN 24/50   "Move the vial from position 3 of the left rack."   [SITTING 1]
+  ep 069 | L: .  .  C* .  .  C | R: .  .  .  R  .  C | -> RIGHT pos 1
+  ep 070 | L: .  .  C* .  .  C | R: .  .  .  R  .  C | -> LEFT pos 1
+  ep 071 | L: .  .  C* .  .  C | R: .  .  .  R  .  C | -> BIN
+
+RUN 25/50   "Move the vial from position 1 of the right rack."   [SITTING 1]
+  ep 072 | L: .  .  .  .  .  C | R: G* .  .  .  G  . | -> LEFT pos 3
+  ep 073 | L: .  .  .  .  .  C | R: G* .  .  .  G  . | -> RIGHT pos 3
+  ep 074 | L: .  .  .  .  .  C | R: G* .  .  .  G  . | -> LEFT pos 1
+
+------------------------------------------------------------------------------
+  SITTING 2  (runs 26-50, eps 075-149)
+------------------------------------------------------------------------------
+
+RUN 26/50   "Move the vial from position 1 of the left rack."   [SITTING 2]
+  ep 075 | L: R* .  .  .  .  R | R: C  .  .  .  .  . | -> RIGHT pos 6
+  ep 076 | L: R* .  .  .  .  R | R: C  .  .  .  .  . | -> RIGHT pos 3
+  ep 077 | L: R* .  .  .  .  R | R: C  .  .  .  .  . | -> LEFT pos 3
+
+RUN 27/50   "Move the vial from position 3 of the right rack."   [SITTING 2]
+  ep 078 | L: .  .  .  R  .  . | R: .  .  G* .  .  G | -> RIGHT pos 1
+  ep 079 | L: .  .  .  R  .  . | R: .  .  G* .  .  G | -> LEFT pos 6
+  ep 080 | L: .  .  .  R  .  . | R: .  .  G* .  .  G | -> LEFT pos 1
+
+RUN 28/50   "Move the vial from position 4 of the right rack."   [SITTING 2]
+  ep 081 | L: R  .  G  .  .  . | R: G  .  .  G* .  . | -> BIN
+  ep 082 | L: R  .  G  .  .  . | R: G  .  .  G* .  . | -> LEFT pos 6
+  ep 083 | L: R  .  G  .  .  . | R: G  .  .  G* .  . | -> RIGHT pos 6
+
+RUN 29/50   "Move the vial from position 4 of the left rack."   [SITTING 2]
+  ep 084 | L: .  .  .  R* .  R | R: .  .  .  .  .  C | -> LEFT pos 1
+  ep 085 | L: .  .  .  R* .  R | R: .  .  .  .  .  C | -> RIGHT pos 1
+  ep 086 | L: .  .  .  R* .  R | R: .  .  .  .  .  C | -> RIGHT pos 3
+
+RUN 30/50   "Move the vial from position 3 of the left rack."   [SITTING 2]
+  ep 087 | L: C  .  C* .  .  . | R: R  .  R  .  .  . | -> RIGHT pos 6
+  ep 088 | L: C  .  C* .  .  . | R: R  .  R  .  .  . | -> BIN
+  ep 089 | L: C  .  C* .  .  . | R: R  .  R  .  .  . | -> LEFT pos 6
+
+RUN 31/50   "Move the vial from position 6 of the right rack."   [SITTING 2]
+  ep 090 | L: C  .  .  .  G  . | R: G  .  .  .  .  G* | -> RIGHT pos 3
+  ep 091 | L: C  .  .  .  G  . | R: G  .  .  .  .  G* | -> LEFT pos 3
+  ep 092 | L: C  .  .  .  G  . | R: G  .  .  .  .  G* | -> BIN
+
+RUN 32/50   "Move the vial from position 6 of the left rack."   [SITTING 2]
+  ep 093 | L: R  .  .  .  .  R* | R: .  .  .  .  .  R | -> RIGHT pos 1
+  ep 094 | L: R  .  .  .  .  R* | R: .  .  .  .  .  R | -> RIGHT pos 3
+  ep 095 | L: R  .  .  .  .  R* | R: .  .  .  .  .  R | -> LEFT pos 3
+
+RUN 33/50   "Move the vial from position 1 of the right rack."   [SITTING 2]
+  ep 096 | L: .  .  .  R  .  . | R: C* .  .  C  .  . | -> LEFT pos 1
+  ep 097 | L: .  .  .  R  .  . | R: C* .  .  C  .  . | -> LEFT pos 6
+  ep 098 | L: .  .  .  R  .  . | R: C* .  .  C  .  . | -> RIGHT pos 6
+
+RUN 34/50   "Move the vial from position 3 of the left rack."   [SITTING 2]
+  ep 099 | L: .  .  R* .  .  R | R: .  .  R  .  C  . | -> BIN
+  ep 100 | L: .  .  R* .  .  R | R: .  .  R  .  C  . | -> LEFT pos 1
+  ep 101 | L: .  .  R* .  .  R | R: .  .  R  .  C  . | -> RIGHT pos 1
+
+RUN 35/50   "Move the vial from position 6 of the right rack."   [SITTING 2]
+  ep 102 | L: R  .  .  .  .  . | R: R  .  .  .  .  R* | -> LEFT pos 3
+  ep 103 | L: R  .  .  .  .  . | R: R  .  .  .  .  R* | -> LEFT pos 6
+  ep 104 | L: R  .  .  .  .  . | R: R  .  .  .  .  R* | -> RIGHT pos 3
+
+RUN 36/50   "Move the vial from position 1 of the left rack."   [SITTING 2]
+  ep 105 | L: C* .  .  .  .  C | R: R  .  .  .  .  . | -> RIGHT pos 6
+  ep 106 | L: C* .  .  .  .  C | R: R  .  .  .  .  . | -> LEFT pos 3
+  ep 107 | L: C* .  .  .  .  C | R: R  .  .  .  .  . | -> RIGHT pos 3
+
+RUN 37/50   "Move the vial from position 4 of the right rack."   [SITTING 2]
+  ep 108 | L: .  .  C  .  .  G | R: .  .  .  G* .  G | -> LEFT pos 1
+  ep 109 | L: .  .  C  .  .  G | R: .  .  .  G* .  G | -> RIGHT pos 1
+  ep 110 | L: .  .  C  .  .  G | R: .  .  .  G* .  G | -> BIN
+
+RUN 38/50   "Move the vial from position 6 of the left rack."   [SITTING 2]
+  ep 111 | L: .  .  C  .  .  C* | R: .  .  R  .  .  . | -> LEFT pos 1
+  ep 112 | L: .  .  C  .  .  C* | R: .  .  R  .  .  . | -> RIGHT pos 6
+  ep 113 | L: .  .  C  .  .  C* | R: .  .  R  .  .  . | -> RIGHT pos 1
+
+RUN 39/50   "Move the vial from position 3 of the right rack."   [SITTING 2]
+  ep 114 | L: R  .  .  .  .  . | R: G  .  G* .  .  . | -> RIGHT pos 6
+  ep 115 | L: R  .  .  .  .  . | R: G  .  G* .  .  . | -> LEFT pos 3
+  ep 116 | L: R  .  .  .  .  . | R: G  .  G* .  .  . | -> LEFT pos 6
+
+RUN 40/50   "Move the vial from position 4 of the left rack."   [SITTING 2]
+  ep 117 | L: .  .  .  C* .  C | R: .  .  .  .  R  . | -> RIGHT pos 1
+  ep 118 | L: .  .  .  C* .  C | R: .  .  .  .  R  . | -> BIN
+  ep 119 | L: .  .  .  C* .  C | R: .  .  .  .  R  . | -> LEFT pos 1
+
+RUN 41/50   "Move the vial from position 1 of the right rack."   [SITTING 2]
+  ep 120 | L: C  .  .  .  .  . | R: G* .  .  .  .  G | -> LEFT pos 3
+  ep 121 | L: C  .  .  .  .  . | R: G* .  .  .  .  G | -> RIGHT pos 3
+  ep 122 | L: C  .  .  .  .  . | R: G* .  .  .  .  G | -> LEFT pos 6
+
+RUN 42/50   "Move the vial from position 6 of the right rack."   [SITTING 2]
+  ep 123 | L: R  .  .  .  .  G | R: C  .  .  .  .  C* | -> LEFT pos 3
+  ep 124 | L: R  .  .  .  .  G | R: C  .  .  .  .  C* | -> BIN
+  ep 125 | L: R  .  .  .  .  G | R: C  .  .  .  .  C* | -> RIGHT pos 3
+
+RUN 43/50   "Move the vial from position 3 of the right rack."   [SITTING 2]
+  ep 126 | L: .  .  R  .  .  . | R: R  .  R* .  .  . | -> LEFT pos 1
+  ep 127 | L: .  .  R  .  .  . | R: R  .  R* .  .  . | -> RIGHT pos 6
+  ep 128 | L: .  .  R  .  .  . | R: R  .  R* .  .  . | -> LEFT pos 6
+
+RUN 44/50   "Move the vial from position 3 of the left rack."   [SITTING 2]
+  ep 129 | L: .  .  G* .  G  . | R: .  .  R  .  C  . | -> RIGHT pos 1
+  ep 130 | L: .  .  G* .  G  . | R: .  .  R  .  C  . | -> LEFT pos 1
+  ep 131 | L: .  .  G* .  G  . | R: .  .  R  .  C  . | -> BIN
+
+RUN 45/50   "Move the vial from position 1 of the left rack."   [SITTING 2]
+  ep 132 | L: R* .  .  .  .  R | R: C  .  .  .  .  . | -> RIGHT pos 3
+  ep 133 | L: R* .  .  .  .  R | R: C  .  .  .  .  . | -> RIGHT pos 6
+  ep 134 | L: R* .  .  .  .  R | R: C  .  .  .  .  . | -> LEFT pos 3
+
+RUN 46/50   "Move the vial from position 4 of the left rack."   [SITTING 2]
+  ep 135 | L: G  .  .  G* .  . | R: .  .  .  C  .  . | -> RIGHT pos 1
+  ep 136 | L: G  .  .  G* .  . | R: .  .  .  C  .  . | -> LEFT pos 6
+  ep 137 | L: G  .  .  G* .  . | R: .  .  .  C  .  . | -> RIGHT pos 6
+
+RUN 47/50   "Move the vial from position 6 of the left rack."   [SITTING 2]
+  ep 138 | L: C  .  .  .  .  C* | R: C  .  .  .  .  . | -> RIGHT pos 3
+  ep 139 | L: C  .  .  .  .  C* | R: C  .  .  .  .  . | -> LEFT pos 3
+  ep 140 | L: C  .  .  .  .  C* | R: C  .  .  .  .  . | -> BIN
+
+RUN 48/50   "Move the vial from position 4 of the right rack."   [SITTING 2]
+  NOTE 3 Nov: ep 141 was recorded as R4 -> R3 (the sheet said LEFT pos 6); verified from the arm trajectory.
+  ep 141 | L: .  .  .  R  .  . | R: .  .  .  R* .  R | -> RIGHT pos 3
+  ep 142 | L: .  .  .  R  .  . | R: .  .  .  R* .  R | -> RIGHT pos 1
+  ep 143 | L: .  .  .  R  .  . | R: .  .  .  R* .  R | -> LEFT pos 1
+
+RUN 49/50   "Move the vial from position 1 of the right rack."   [SITTING 2]
+  ep 144 | L: .  C  .  C  .  . | R: R* .  .  R  .  . | -> LEFT pos 6
+  ep 145 | L: .  C  .  C  .  . | R: R* .  .  R  .  . | -> BIN
+  ep 146 | L: .  C  .  C  .  . | R: R* .  .  R  .  . | -> RIGHT pos 6
+
+RUN 50/50   "Move the vial from position 4 of the right rack."   [SITTING 2]
+  ep 147 | L: .  .  .  .  .  G | R: .  .  .  C* .  C | -> LEFT pos 3
+  ep 148 | L: .  .  .  .  .  G | R: .  .  .  C* .  C | -> LEFT pos 1
+  ep 149 | L: .  .  .  .  .  G | R: .  .  .  C* .  C | -> RIGHT pos 1
+
+==============================================================================
+  TOTAL: 150 episodes, 50 triplets, 2 sittings
+              LEFT1 LEFT3 LEFT6 RIGHT1 RIGHT3 RIGHT6   BIN
+  sitting 1     11    10    10    11    11    11    11
+  sitting 2     11    11    11    11    10    11    10
+  all            22    21    21    22    21    22    21
+  moves: 50 same-rack | 79 other-rack | 21 bin
+  target colour per destination: R 8/6/8/7/8/8/6 | C 7/8/6/8/7/7/8 | G 7/7/7/7/6/7/7
+  same-colour decoy on the source rack at a destination's number: 10/50 triplets
+==============================================================================

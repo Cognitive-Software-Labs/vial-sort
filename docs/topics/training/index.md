@@ -511,7 +511,7 @@ The table lists what training used; the trims and wordings as data belong to [De
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>Losses, durations, memory figures and probe results other than the disagreements, against the logs. The cluster probe outputs were not kept.</li>
 <li>Where Mango Lassi and the two probes trained is inferred from where their logs are: the workstation.</li>
-<li><code>tools/pin_quantiles.py</code> and <code>train.sh</code> are cited but not in this repository yet; the probe scripts are, in <code>lab/evaluation/probes/</code>.</li>
+<li><code>tools/pin_quantiles.py</code> and <code>train.sh</code> are in this repository since 6 December, in <code>lab/training/</code>; the probe scripts are in <code>lab/evaluation/probes/</code>.</li>
 <li>Sari Abdan reviewed the record on 6 December. Most of what they did not know was settled from the logs, the cluster notes and the workstation's boot record.</li>
 </ul></div>
 </div>

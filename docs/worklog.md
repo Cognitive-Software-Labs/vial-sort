@@ -2,6 +2,55 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-06: Landing 4: the rest of the code is in lab/
+
+Landing 4, the last of the [code migration](topics/code-migration/code-migration.md#step-4-move-in-slices)'s step 4, moved 197 files, 3.2 MB, each keeping its source's modification time:
+- `lab/recording/`: recording, the sheet generators, the command rewriting, the dataset fixes and the build of the 220; the contrast sheet, its recording log and the 220's episode sources into `sheets/`;
+- `lab/publishing/`: the dataset and model uploads and backups;
+- `lab/quest/`: the Meta Quest teleoperation, its README as `quest.md`. Its certificate and key stay out; it makes new ones on its first run, and `.gitignore` keeps them out;
+- `lab/arm_lab/`: the 3D arm viewer. The arm's 3D model is the public SO-ARM100 model, unchanged, so `fetch_so101.sh` fetches and checks it instead of committing 16 MB;
+- `lab/history/`: the first campaign as it was, with [its guide](../lab/history/history.md), and the first FLUX 3 Action scripts. In 10 of its files a path in the workstation's checkout is written relative to it, and in 33 the machines' local network addresses are written `<thor>` and `<workstation>` and login names `<user>`, as in the 3D viewer's `server.py`, and one scratch file in an AI agent's session folder is written `/tmp/_frame.png`; one working note on connecting the Thor to the workstation stays in `~/lerobot`.
+
+Sari Abdan made `Cognitive-Software-Labs/lerebot` private on 2026-12-06 and asked that no home-folder path and no network address be published. The site's "Code on GitHub" link now opens `lab/` in this repository instead of the `lerebot` branch, and the lab guide says `uv sync` needs access to `lerebot`.
+
+`relabel_positions.py` and `probe_shortcut.py`, moved on 2026-12-05, now take a relative `--sheet` from where they are run, as the scripts moved today do, because the sheets are in `lab/`.
+
+The lab guide, the capability map (35 rows, the tooling roots `lab/quest/` and `lab/arm_lab/`), the history guide and the records for demonstrations and the code migration now point to `lab/`. Step 4 leaves [open work](open/OPEN.md); step 5 is next.
+
+Checks:
+- Every shell file passes `bash -n` and every Python file compiles; the scripts that have one print their help; every `lab/` path the files name exists.
+- The Quest's self-test passed with the fetched model, which matched the workstation's copy. The two sheet generators write the same sheets as the originals, apart from paths.
+- Not run: recording, uploads and backups, the 3D viewer's server, the Quest on the arm or in the simulator, and the rerun of the 220's build, which would rewrite its list of episode sources; Sari Abdan runs that one.
+- `docsite.py build`, `lint --strict` with 0 warnings, and `build --check-reader`.
+
+probed whether the arm's 3D model can be fetched instead of committed → it is the public SO-ARM100 model: its URDF and 13 meshes are the same bytes in every commit from 385e8d7c to 141aea7b; pinned at aec17bbc, 15 min.
+
+probed the history copies for private text → 10 files gave full paths into the workstation's checkout, written relative to it in the copies, and one note held connection details and stays in `~/lerobot`; the originals are unchanged, 5 min.
+
+The commit that contains this entry is its identity.
+
+## 2026-12-06: Landing 3: the training code is in lab/
+
+Landing 3 of the [code migration](topics/code-migration/code-migration.md#step-4-move-in-slices) moved 27 files, each the same as its source apart from paths and the exceptions [the lab guide](../lab/lab.md#old-path-new-path) lists:
+- `lab/training/`: the training of π0.5, FLUX 3 Action and Isaac 0.5, one folder each, with the training menu and the percentile pinning;
+- `lab/training/cluster/`: the seven cluster jobs, which the branch left out because they name the cluster's hosts. The copies name none; `progress_cluster.sh` reads the names from `cluster.env`, which `.gitignore` keeps out, and `cluster.env.example` is committed in its place;
+- `lab/evaluation/isaac/offline_check.py`, from the workstation, matching the SHA-256 in the five-camera Lab note;
+- `lab/rig/flux_view.py`, the picture FLUX 3 Action gets from the cameras.
+
+The lab guide, the capability map (9 rows, the tooling root `lab/training/`) and the records for training, models, demonstrations and the five-camera Lab note now point to `lab/`. The task and rig record and its page no longer say the robot code is not in this repository.
+
+Checks, without the GPU, which another user's jobs held:
+- Run dry, the π0.5 `train.sh` with Plain Bagel's recipe and the FLUX `train.sh` with the top-down camera print the same commands as the originals, apart from where the code is.
+- With stand-ins for `systemctl`, `systemd-run` and `ssh`, the Isaac 0.5 launcher, the FLUX camera ablation and resume, the training menu and `progress_cluster.sh` would start the same jobs, apart from where the code is and the data folder their units get. The real unit file of the five-camera run is untouched.
+- `pin_quantiles.py --dry-run` gives the original's output byte for byte; the other tools print their help; the Isaac 0.5 fine-tune loads in its environment.
+- `docsite.py build`, `lint --strict` with 0 warnings, and `build --check-reader`.
+
+probed why a π0.5 dry run with `NOOP=0` printed nothing → `set -e` ends `train.sh` at the line that names the run when `NOOP` is not 1; the original does the same. Recorded as a known problem in the lab guide, not fixed, 10 min.
+
+probed whether moving the trimming script could rebuild a dataset → yes: `train.sh` deletes and rebuilds a trimmed copy when `trim_idle.py` is newer than it, so the moved script keeps its original date, 5 min.
+
+The commit that contains this entry is its identity.
+
 ## 2026-12-06: Landing 2: the rig and the rollout run from lab/
 
 Landing 2 of the [code migration](topics/code-migration/code-migration.md#step-4-move-in-slices) moved 28 files into `lab/`, each the same as its source apart from paths; two also gained the `import os` their new path line needs:

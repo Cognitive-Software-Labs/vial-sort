@@ -27,7 +27,7 @@ Until 2026-12-04 the Isaac rollout sent the model two cameras, `wrist` into Isaa
 - `isaac_server.py` checks the slots against the checkpoint and feeds them all;
 - `offline_check.py` feeds them all too.
 
-Since 2026-12-06 the first four are in `lab/rollout/isaac/`, the same files apart from paths; `offline_check.py` is still in `~/lerobot`. For the two-camera checkpoints the list is `top`, `side`, as before. All five cameras resolve on the rig at 640 × 480 and 30 frames a second, as in the recordings the model trained on.
+Since 2026-12-06 the first four are in `lab/rollout/isaac/`, the same files apart from paths; `offline_check.py` followed the same day, to `lab/evaluation/isaac/`, the same file apart from paths. For the two-camera checkpoints the list is `top`, `side`, as before. All five cameras resolve on the rig at 640 × 480 and 30 frames a second, as in the recordings the model trained on.
 
 ## The offline check, before the arm
 

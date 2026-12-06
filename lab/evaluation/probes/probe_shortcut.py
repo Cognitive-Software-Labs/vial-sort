@@ -256,6 +256,7 @@ def source_check(M, E, scenes):
 
 
 if __name__ == "__main__":
+    here = os.getcwd()  # a relative --sheet is from where you are: the sheets are in lab/
     os.chdir(DATA)  # RUN_DIR, --root and the paths given are inside the data folder, as before
     ap = argparse.ArgumentParser()
     ap.add_argument("checkpoints", nargs="*", default=["12000"])
@@ -265,6 +266,7 @@ if __name__ == "__main__":
     ap.add_argument("--data-only", action="store_true",
                     help="only part 1 -- screen a NEW recording before training: 'same destination' must be near chance")
     a = ap.parse_args()
+    a.sheet = os.path.join(here, a.sheet)
     scenes = sheet_scenes(a.sheet)
     E = Episodes(a.root)
     if not a.skip_data:

@@ -35,7 +35,7 @@ Before pushing, check what is untracked or ignored there: recordings, checkpoint
 
 Done when: the remote has the files in the table above and the October training and evaluation scripts.
 
-**Done on 2026-12-04.** Sari Abdan chose to publish the code only, on a new branch, and to keep the cluster scripts out. The branch is [`workstation-state-2026-12-04`](https://github.com/Cognitive-Software-Labs/lerebot/tree/workstation-state-2026-12-04) of `Cognitive-Software-Labs/lerebot`; `main` is unchanged. It adds two commits to `main` (`8c0fb52`):
+**Done on 2026-12-04.** Sari Abdan chose to publish the code only, on a new branch, and to keep the cluster scripts out. The branch is [`workstation-state-2026-12-04`](https://github.com/Cognitive-Software-Labs/lerebot/tree/workstation-state-2026-12-04) of `Cognitive-Software-Labs/lerebot`; `main` is unchanged. Sari Abdan made `lerebot` private on 2026-12-06, so the link opens only for those with access. It adds two commits to `main` (`8c0fb52`):
 
 - `e90bedd2`: the workstation's commit `f0734d91`, LeRobot 0.6.2 with FLUX 3 Action support, with its author and date (2026-09-30).
 - `7f75b99a`: 114 files, 3.52 MB, copied from `~/lerobot` as they were on 2026-12-04, each the same bytes as the workstation's file: `tools/` (65 files), the scripts and sheets of `ee/` (22), `meta_quest/` (22), `vla_server.py`, `rollout.sh`, `pyproject.toml`, `uv.lock` and `src/lerobot/scripts/lerobot_record.py`.
@@ -56,7 +56,7 @@ Before the push, every file that differs from `main`, 557 of them, was scanned f
 - the workstation's host name;
 - network addresses.
 
-No key, token or password was found. The only e-mail addresses are those of LeRobot's authors in `pyproject.toml`. The only network addresses are on the lab's local network, and 33 files on `main` already carry them. After the push, the five files in the table above were read back from GitHub, and `tools/pi05/`, `tools/flux/` and `tools/isaac/` are on the branch.
+No key, token or password was found. The only e-mail addresses are those of LeRobot's authors in `pyproject.toml`. Network addresses were left in, because files on `main` already carried them; on 2026-12-06 Sari Abdan asked for no addresses in public, made `lerebot` private, and the copies in `lab/` write them as placeholders (Landing 4). After the push, the five files in the table above were read back from GitHub, and `tools/pi05/`, `tools/flux/` and `tools/isaac/` are on the branch.
 
 ## Step 2: inventory
 
@@ -201,8 +201,8 @@ After the decisions of 2026-12-05 the slices follow the layout of `lab/`, in fiv
 | 0 | `lab/` with its guide `lab/lab.md`, its environment (`pyproject.toml`, `uv.lock`) and the data folder setting `LAB_DATA` | done 2026-12-05 |
 | 1 | `evaluation/`, and the files the site reads: the recording sheets, `relabel_positions.py`, `robometer_runs.csv`, `eval_runs_v5.csv` | done 2026-12-05 |
 | 2 | `config/`, `rig/` and `rollout/`, with the session upload in `publishing/` | done 2026-12-06 |
-| 3 | `training/`, the cluster jobs with their settings kept out of Git | next |
-| 4 | the rest of `recording/`, `quest/`, the rest of `publishing/`, `arm_lab/` and `history/` | to do |
+| 3 | `training/`, the cluster jobs with their settings kept out of Git | done 2026-12-06 |
+| 4 | the rest of `recording/`, `quest/`, the rest of `publishing/`, `arm_lab/` and `history/` | done 2026-12-06 |
 
 **Landing 0.** `uv sync` in `lab/` built `lab/.venv`, and `uv pip freeze` shows the same 180 packages at the same versions as the workstation's `~/lerobot/.venv`. Only LeRobot's line differs: the fork at `7f75b99a` instead of the local checkout. torch 2.11 sees the GPU, and the RealSense, NATTEN and Feetech packages import.
 
@@ -228,13 +228,46 @@ The Meta Quest teleoperation moves with landing 4. It needs the arm's 3D model, 
 
 The files the site's scripts read from the data folder stay there: the Robometer captures in `ee/robometer_runs/`, the recordings, logs and reports in `outputs/`, the datasets in `data/` and the rig photo.
 
+**Landing 3.** 27 files moved on 2026-12-06:
+
+- the training of π0.5, FLUX 3 Action and Isaac 0.5 into `lab/training/pi05/`, `flux/` and `isaac/`, with the training menu and the percentile pinning in `lab/training/`;
+- the seven cluster jobs into `lab/training/cluster/`. They were left off the branch because they name the cluster's hosts; the copies name none, and the one script that needs the names reads them from `cluster.env`, which `.gitignore` keeps out;
+- the Isaac 0.5 offline check into `lab/evaluation/isaac/`, from the workstation, matching the SHA-256 the five-camera Lab note recorded;
+- the view of what FLUX 3 Action sees into `lab/rig/`.
+
+Checks, without the GPU, which another user's jobs held:
+
+- Run dry with Plain Bagel's recipe, the π0.5 `train.sh` prints the same training command as the original, apart from where the code is; so does the FLUX `train.sh` with the top-down camera on the 100. Neither created or rebuilt a dataset.
+- The Isaac 0.5 launcher, the FLUX camera ablation and resume, and the training menu ran with stand-ins for `systemctl` and `systemd-run`: they would start the same jobs and write the same unit, apart from where the code is and the data folder they pass on.
+- The percentile pinning, run dry, gives the original's output byte for byte. The other tools print their help; the Isaac 0.5 fine-tune loads in its environment and finds the GPU unlock in `lab/rollout/isaac/`.
+- `progress_cluster.sh` with a stand-in for `ssh` fills in the host and GPU node from `cluster.env`. The cluster jobs pass `bash -n`; they were not run on the cluster.
+
+`train.sh` rebuilds a trimmed dataset when the trimming script is newer than it, so the trimming script keeps its original date when it moves.
+
+**Landing 4.** 197 files, 3.2 MB, moved on 2026-12-06, each keeping its source's modification time:
+
+- recording, the sheet generators, the command rewriting, the dataset fixes and the build of the 220 into `lab/recording/`, and three files of the workstation only, the contrast sheet, its recording log and the 220's episode sources, into `lab/recording/sheets/`;
+- the dataset and model uploads and backups into `lab/publishing/`;
+- the Meta Quest teleoperation into `lab/quest/`, its README as `quest.md`, without its certificate and key, which it makes on its first run;
+- the 3D arm viewer into `lab/arm_lab/`. The arm's 3D model, `SO101/` in `~/lerobot`, is the public model of `TheRobotStudio/SO-ARM100`, unchanged: its URDF and 13 meshes are the same bytes in every commit from `385e8d7c` to `141aea7b`. `lab/arm_lab/fetch_so101.sh` fetches it at `aec17bbc` and checks those files, so it is not committed;
+- the first campaign into `lab/history/`, as it was, with [its guide](../../../lab/history/history.md); and the first FLUX 3 Action scripts into `lab/history/flux_five/`. In 10 history files a path in the workstation's checkout is written relative to it; in 33 files, and in the 3D viewer's `server.py`, the machines' local network addresses are written `<thor>` and `<workstation>` and login names `<user>`; a scratch file in an AI agent's session folder is written `/tmp/_frame.png`; one working note on connecting the Thor to the workstation stays in `~/lerobot`.
+
+Left in `~/lerobot`: the media (`ee/align/`, `ee/episode_clips/`, `ee/presentation/`, the pictures and videos of `isaac/out/`), the Robometer checkout `ee/robometer/`, the working notes of November that the Lab notes cite with their SHA-256, the cluster notes, and the Isaac Sim server, which the Quest's simulator mode talks to.
+
+Checks:
+
+- Every shell file passes `bash -n`, every Python file compiles, and the scripts that have one print their help. Every path in `lab/` that the moved files name exists.
+- The Quest's self-test, which needs no robot and no headset, passed with the fetched 3D model, and the fetch matched the workstation's copy.
+- The two sheet generators, run into scratch folders, write the same sheets as the originals apart from the paths in the commands they print. `relabel_positions.py` reads a sheet given from the repository root.
+- Not run: recording, the uploads and backups, the 3D viewer's server, the Quest on the arm and in the simulator, and the rerun of the 220's build. With every step present that rerun only checks, but it rewrites its list of episode sources, so it waits for Sari Abdan.
+
 ## Step 5: repoint and retire
 
 - Replace the `~/lerobot` defaults in `scripts/*.py` with paths inside this repository.
-- Point the "Code on GitHub" link in `src/lib/site.ts` at this repository.
+- Point the "Code on GitHub" link in `src/lib/site.ts` at this repository. Done on 2026-12-06: it opens `lab/`.
 - Correct the deploy workflow's comment and decide whether the workflow runs the checks.
 - Rewrite `README.md` and the [project context](../../PROJECT_CONTEXT.md) for a repository that holds code and site.
-- Decide what happens to `Cognitive-Software-Labs/lerebot`: archived with a pointer here, or deleted. Archiving or deleting it is the person's action.
+- Decide what happens to `Cognitive-Software-Labs/lerebot`: archived with a pointer here, or deleted. Archiving or deleting it is the person's action. Sari Abdan made it private on 2026-12-06; whether it stays so is open.
 
 ## Risks
 

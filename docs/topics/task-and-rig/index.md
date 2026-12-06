@@ -312,7 +312,7 @@ The table puts the three rigs in order, oldest first. The change that matters mo
 
 ## Sari Abdan reviewed this on 5 December; what the review did not touch is as the files say
 
-<p class="bs-lead">The facts here come from the website's pages, its generated data and the Lab notes; the robot, the recordings and the rollout program are not in this repository.</p>
+<p class="bs-lead">The facts here come from the website's pages, its generated data and the Lab notes; the robot and the recordings are not in this repository. The rollout program and the rig's code are, since 6 December, in <code>lab/</code>.</p>
 
 <div class="bs-board">
 <div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>Review by a person</b><span>Sari Abdan reviewed the record on 5 December, statement by statement, and corrected it.</span></div>

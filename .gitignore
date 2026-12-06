@@ -34,3 +34,13 @@ __pycache__/
 .docsite-publish-*/
 .docsite-plain-*/
 _docs/
+
+# the cluster's host names, never committed (lab/training/cluster/cluster.env.example is the template)
+lab/training/cluster/cluster.env
+
+# the Quest's self-signed certificate and private key, made on its first run (lab/quest/quest/bridge.py)
+lab/quest/certs/
+# the arm's 3D model, fetched by lab/arm_lab/fetch_so101.sh
+lab/arm_lab/SO101/
+# bin_frames.py backs the sheet up before each edit
+lab/recording/sheets/*.bak

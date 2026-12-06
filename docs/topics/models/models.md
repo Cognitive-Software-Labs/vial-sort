@@ -172,7 +172,7 @@ Story:
 
 - **Notes name:** "004000_q37". Run id `pi05-b4k-q37`.
 - **Family:** π0.5.
-- **Started from:** Mango Lassi, the same weights. No training: the quantiles in the checkpoint were patched with `tools/pin_quantiles.py` (gripper q99 50.8 → 37.4°, wrist_flex q99 31.5 → 43.2), weights untouched and hardlinked (4 Nov Lab note). Both values are Mango Rice's own: the normalisation files give wrist_flex q99 43.20 and gripper q99 37.38 for Mango Rice, 31.52 and 50.81 for Mango Lassi, and 43.20 and 37.38 for this variant (read on 2026-12-06).
+- **Started from:** Mango Lassi, the same weights. No training: the quantiles in the checkpoint were patched with `tools/pin_quantiles.py`, now `lab/training/pin_quantiles.py` (gripper q99 50.8 → 37.4°, wrist_flex q99 31.5 → 43.2), weights untouched and hardlinked (4 Nov Lab note). Both values are Mango Rice's own: the normalisation files give wrist_flex q99 43.20 and gripper q99 37.38 for Mango Rice, 31.52 and 50.81 for Mango Lassi, and 43.20 and 37.38 for this variant (read on 2026-12-06).
 - **Trained on:** as Mango Lassi (`vial-sort-slots-220`).
 - **Cameras:** all five.
 - **Checkpoint:** `pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000_q37`; config `…/004000_q37/pretrained_model/train_config.json`. Settings as Mango Lassi.

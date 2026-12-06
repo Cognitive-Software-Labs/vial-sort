@@ -127,6 +127,7 @@ def _old_dest(task: str):
 
 
 def main():
+    here = os.getcwd()  # a relative --sheet is from where you are: the sheets are in lab/
     # --root and the other relative paths are inside the data folder, as when this ran from ~/lerobot
     os.chdir(Path(os.environ.get("LAB_DATA", Path.home() / "lerobot")).expanduser())
     ap = argparse.ArgumentParser()
@@ -137,7 +138,7 @@ def main():
     ap.add_argument("--force", action="store_true", help="apply even if a drift warning fires")
     args = ap.parse_args()
 
-    sheet = parse_sheet(Path(args.sheet))
+    sheet = parse_sheet(Path(here, args.sheet))
     ds = LeRobotDataset(args.repo_id, root=args.root)
     n = ds.meta.total_episodes
 

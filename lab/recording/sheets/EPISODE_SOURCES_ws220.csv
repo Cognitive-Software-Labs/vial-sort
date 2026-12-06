@@ -1,0 +1,221 @@
+merged_ep,batch,dataset,dataset_ep,sheet,sheet_ep,run,recorded_at,frames,prompt
+0,ws100,vial-sort-ws100,0,SORT_SHEET_WS.txt,0,1,,692,Move the vial from position 1 of the left rack to the bin.
+1,ws100,vial-sort-ws100,1,SORT_SHEET_WS.txt,1,1,,516,Move the vial from position 4 of the right rack to the bin.
+2,ws100,vial-sort-ws100,2,SORT_SHEET_WS.txt,2,1,,576,Move the vial from position 4 of the left rack to the bin.
+3,ws100,vial-sort-ws100,3,SORT_SHEET_WS.txt,3,1,,620,Move the vial from position 1 of the right rack to the bin.
+4,ws100,vial-sort-ws100,4,SORT_SHEET_WS.txt,4,1,,539,Move the vial from position 4 of the left rack to the bin.
+5,ws100,vial-sort-ws100,5,SORT_SHEET_WS.txt,5,2,,735,Move the vial from position 3 of the right rack to slot 3 of the left rack.
+6,ws100,vial-sort-ws100,6,SORT_SHEET_WS.txt,6,2,,809,Move the vial from position 1 of the right rack to slot 3 of the left rack.
+7,ws100,vial-sort-ws100,7,SORT_SHEET_WS.txt,7,2,,800,Move the vial from position 4 of the right rack to slot 3 of the left rack.
+8,ws100,vial-sort-ws100,8,SORT_SHEET_WS.txt,8,2,,800,Move the vial from position 6 of the right rack to slot 3 of the left rack.
+9,ws100,vial-sort-ws100,9,SORT_SHEET_WS.txt,9,2,,655,Move the vial from position 4 of the right rack to slot 3 of the left rack.
+10,ws100,vial-sort-ws100,10,SORT_SHEET_WS.txt,10,3,,683,Move the vial from position 3 of the left rack to slot 3 of the right rack.
+11,ws100,vial-sort-ws100,11,SORT_SHEET_WS.txt,11,3,,550,Move the vial from position 4 of the left rack to slot 3 of the right rack.
+12,ws100,vial-sort-ws100,12,SORT_SHEET_WS.txt,12,3,,723,Move the vial from position 6 of the left rack to slot 3 of the right rack.
+13,ws100,vial-sort-ws100,13,SORT_SHEET_WS.txt,13,3,,899,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14,ws100,vial-sort-ws100,14,SORT_SHEET_WS.txt,14,3,,873,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+15,ws100,vial-sort-ws100,15,SORT_SHEET_WS.txt,15,4,,595,Move the vial from position 6 of the left rack to the bin.
+16,ws100,vial-sort-ws100,16,SORT_SHEET_WS.txt,16,4,,498,Move the vial from position 3 of the right rack to the bin.
+17,ws100,vial-sort-ws100,17,SORT_SHEET_WS.txt,17,4,,465,Move the vial from position 6 of the right rack to the bin.
+18,ws100,vial-sort-ws100,18,SORT_SHEET_WS.txt,18,4,,501,Move the vial from position 3 of the left rack to the bin.
+19,ws100,vial-sort-ws100,19,SORT_SHEET_WS.txt,19,4,,536,Move the vial from position 3 of the left rack to the bin.
+20,ws100,vial-sort-ws100,20,SORT_SHEET_WS.txt,20,5,,672,Move the vial from position 6 of the left rack to slot 6 of the right rack.
+21,ws100,vial-sort-ws100,21,SORT_SHEET_WS.txt,21,5,,779,Move the vial from position 1 of the left rack to slot 6 of the right rack.
+22,ws100,vial-sort-ws100,22,SORT_SHEET_WS.txt,22,5,,518,Move the vial from position 3 of the left rack to slot 6 of the right rack.
+23,ws100,vial-sort-ws100,23,SORT_SHEET_WS.txt,23,5,,667,Move the vial from position 4 of the left rack to slot 6 of the right rack.
+24,ws100,vial-sort-ws100,24,SORT_SHEET_WS.txt,24,5,,743,Move the vial from position 3 of the left rack to slot 6 of the right rack.
+25,ws100,vial-sort-ws100,25,SORT_SHEET_WS.txt,25,6,,899,Move the vial from position 1 of the right rack to slot 1 of the left rack.
+26,ws100,vial-sort-ws100,26,SORT_SHEET_WS.txt,26,6,,786,Move the vial from position 3 of the right rack to slot 1 of the left rack.
+27,ws100,vial-sort-ws100,27,SORT_SHEET_WS.txt,27,6,,899,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+28,ws100,vial-sort-ws100,28,SORT_SHEET_WS.txt,28,6,,671,Move the vial from position 6 of the right rack to slot 1 of the left rack.
+29,ws100,vial-sort-ws100,29,SORT_SHEET_WS.txt,29,6,,899,Move the vial from position 3 of the right rack to slot 1 of the left rack.
+30,ws100,vial-sort-ws100,30,SORT_SHEET_WS.txt,30,7,,729,Move the vial from position 1 of the right rack to slot 1 of the left rack.
+31,ws100,vial-sort-ws100,31,SORT_SHEET_WS.txt,31,7,,744,Move the vial from position 6 of the right rack to slot 1 of the left rack.
+32,ws100,vial-sort-ws100,32,SORT_SHEET_WS.txt,32,7,,671,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+33,ws100,vial-sort-ws100,33,SORT_SHEET_WS.txt,33,7,,794,Move the vial from position 3 of the right rack to slot 1 of the left rack.
+34,ws100,vial-sort-ws100,34,SORT_SHEET_WS.txt,34,7,,766,Move the vial from position 6 of the right rack to slot 1 of the left rack.
+35,ws100,vial-sort-ws100,35,SORT_SHEET_WS.txt,35,8,,630,Move the vial from position 3 of the left rack to slot 3 of the right rack.
+36,ws100,vial-sort-ws100,36,SORT_SHEET_WS.txt,36,8,,516,Move the vial from position 4 of the left rack to slot 3 of the right rack.
+37,ws100,vial-sort-ws100,37,SORT_SHEET_WS.txt,37,8,,620,Move the vial from position 6 of the left rack to slot 3 of the right rack.
+38,ws100,vial-sort-ws100,38,SORT_SHEET_WS.txt,38,8,,523,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+39,ws100,vial-sort-ws100,39,SORT_SHEET_WS.txt,39,8,,509,Move the vial from position 4 of the left rack to slot 3 of the right rack.
+40,ws100,vial-sort-ws100,40,SORT_SHEET_WS.txt,40,9,,570,Move the vial from position 3 of the right rack to the bin.
+41,ws100,vial-sort-ws100,41,SORT_SHEET_WS.txt,41,9,,351,Move the vial from position 4 of the right rack to the bin.
+42,ws100,vial-sort-ws100,42,SORT_SHEET_WS.txt,42,9,,450,Move the vial from position 1 of the right rack to the bin.
+43,ws100,vial-sort-ws100,43,SORT_SHEET_WS.txt,43,9,,464,Move the vial from position 6 of the left rack to the bin.
+44,ws100,vial-sort-ws100,44,SORT_SHEET_WS.txt,44,9,,447,Move the vial from position 1 of the left rack to the bin.
+45,ws100,vial-sort-ws100,45,SORT_SHEET_WS.txt,45,10,,520,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+46,ws100,vial-sort-ws100,46,SORT_SHEET_WS.txt,46,10,,814,Move the vial from position 1 of the right rack to slot 1 of the left rack.
+47,ws100,vial-sort-ws100,47,SORT_SHEET_WS.txt,47,10,,707,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+48,ws100,vial-sort-ws100,48,SORT_SHEET_WS.txt,48,10,,673,Move the vial from position 6 of the right rack to slot 1 of the left rack.
+49,ws100,vial-sort-ws100,49,SORT_SHEET_WS.txt,49,10,,678,Move the vial from position 3 of the right rack to slot 1 of the left rack.
+50,ws100,vial-sort-ws100,50,SORT_SHEET_WS.txt,50,11,,459,Move the vial from position 6 of the left rack to slot 1 of the right rack.
+51,ws100,vial-sort-ws100,51,SORT_SHEET_WS.txt,51,11,,445,Move the vial from position 4 of the left rack to slot 1 of the right rack.
+52,ws100,vial-sort-ws100,52,SORT_SHEET_WS.txt,52,11,,777,Move the vial from position 1 of the left rack to slot 1 of the right rack.
+53,ws100,vial-sort-ws100,53,SORT_SHEET_WS.txt,53,11,,818,Move the vial from position 3 of the left rack to slot 1 of the right rack.
+54,ws100,vial-sort-ws100,54,SORT_SHEET_WS.txt,54,11,,737,Move the vial from position 1 of the left rack to slot 1 of the right rack.
+55,ws100,vial-sort-ws100,55,SORT_SHEET_WS.txt,55,12,,625,Move the vial from position 3 of the right rack to slot 6 of the left rack.
+56,ws100,vial-sort-ws100,56,SORT_SHEET_WS.txt,56,12,,862,Move the vial from position 1 of the right rack to slot 6 of the left rack.
+57,ws100,vial-sort-ws100,57,SORT_SHEET_WS.txt,57,12,,637,Move the vial from position 6 of the right rack to slot 6 of the left rack.
+58,ws100,vial-sort-ws100,58,SORT_SHEET_WS.txt,58,12,,618,Move the vial from position 4 of the right rack to slot 6 of the left rack.
+59,ws100,vial-sort-ws100,59,SORT_SHEET_WS.txt,59,12,,595,Move the vial from position 6 of the right rack to slot 6 of the left rack.
+60,ws100,vial-sort-ws100,60,SORT_SHEET_WS.txt,60,13,,797,Move the vial from position 6 of the right rack to slot 3 of the left rack.
+61,ws100,vial-sort-ws100,61,SORT_SHEET_WS.txt,61,13,,614,Move the vial from position 3 of the right rack to slot 3 of the left rack.
+62,ws100,vial-sort-ws100,62,SORT_SHEET_WS.txt,62,13,,620,Move the vial from position 1 of the right rack to slot 3 of the left rack.
+63,ws100,vial-sort-ws100,63,SORT_SHEET_WS.txt,63,13,,622,Move the vial from position 6 of the right rack to slot 3 of the left rack.
+64,ws100,vial-sort-ws100,64,SORT_SHEET_WS.txt,64,13,,472,Move the vial from position 1 of the right rack to slot 3 of the left rack.
+65,ws100,vial-sort-ws100,65,SORT_SHEET_WS.txt,65,14,,335,Move the vial from position 6 of the right rack to the bin.
+66,ws100,vial-sort-ws100,66,SORT_SHEET_WS.txt,66,14,,409,Move the vial from position 6 of the right rack to the bin.
+67,ws100,vial-sort-ws100,67,SORT_SHEET_WS.txt,67,14,,285,Move the vial from position 4 of the right rack to the bin.
+68,ws100,vial-sort-ws100,68,SORT_SHEET_WS.txt,68,14,,361,Move the vial from position 3 of the right rack to the bin.
+69,ws100,vial-sort-ws100,69,SORT_SHEET_WS.txt,69,14,,460,Move the vial from position 4 of the left rack to the bin.
+70,contrast,vial-sort-ws-contrast,0,SORT_SHEET_WS_CONTRAST.txt,0,1,2026-10-28 19:55:30,627,Move the vial from position 4 of the right rack to the bin.
+71,contrast,vial-sort-ws-contrast,1,SORT_SHEET_WS_CONTRAST.txt,1,1,2026-10-28 19:55:30,825,Move the vial from position 4 of the right rack to slot 1 of the right rack.
+72,contrast,vial-sort-ws-contrast,2,SORT_SHEET_WS_CONTRAST.txt,2,1,2026-10-28 19:55:30,861,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+73,contrast,vial-sort-ws-contrast,3,SORT_SHEET_WS_CONTRAST.txt,3,2,2026-10-28 20:13:39,1008,Move the vial from position 3 of the right rack to slot 6 of the right rack.
+74,contrast,vial-sort-ws-contrast,4,SORT_SHEET_WS_CONTRAST.txt,4,2,2026-10-28 20:13:39,802,Move the vial from position 3 of the right rack to slot 3 of the left rack.
+75,contrast,vial-sort-ws-contrast,5,SORT_SHEET_WS_CONTRAST.txt,5,2,2026-10-28 20:13:39,750,Move the vial from position 3 of the right rack to slot 6 of the left rack.
+76,contrast,vial-sort-ws-contrast,6,SORT_SHEET_WS_CONTRAST.txt,6,3,2026-10-28 20:17:18,667,Move the vial from position 1 of the right rack to slot 3 of the right rack.
+77,contrast,vial-sort-ws-contrast,7,SORT_SHEET_WS_CONTRAST.txt,7,3,2026-10-28 20:17:18,578,Move the vial from position 1 of the right rack to the bin.
+78,contrast,vial-sort-ws-contrast,8,SORT_SHEET_WS_CONTRAST.txt,8,3,2026-10-28 20:17:18,971,Move the vial from position 1 of the right rack to slot 3 of the left rack.
+79,contrast,vial-sort-ws-contrast,9,SORT_SHEET_WS_CONTRAST.txt,9,4,2026-10-28 20:22:02,824,Move the vial from position 4 of the left rack to slot 6 of the left rack.
+80,contrast,vial-sort-ws-contrast,10,SORT_SHEET_WS_CONTRAST.txt,10,4,2026-10-28 20:22:02,710,Move the vial from position 4 of the left rack to slot 6 of the right rack.
+81,contrast,vial-sort-ws-contrast,11,SORT_SHEET_WS_CONTRAST.txt,11,4,2026-10-28 20:22:02,1007,Move the vial from position 4 of the left rack to slot 3 of the right rack.
+82,contrast,vial-sort-ws-contrast,12,SORT_SHEET_WS_CONTRAST.txt,12,5,2026-10-28 20:25:25,566,Move the vial from position 1 of the left rack to slot 3 of the left rack.
+83,contrast,vial-sort-ws-contrast,13,SORT_SHEET_WS_CONTRAST.txt,13,5,2026-10-28 20:25:25,827,Move the vial from position 1 of the left rack to slot 1 of the right rack.
+84,contrast,vial-sort-ws-contrast,14,SORT_SHEET_WS_CONTRAST.txt,14,5,2026-10-28 20:25:25,569,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+85,contrast,vial-sort-ws-contrast,15,SORT_SHEET_WS_CONTRAST.txt,15,6,2026-10-28 20:28:13,575,Move the vial from position 6 of the right rack to slot 1 of the right rack.
+86,contrast,vial-sort-ws-contrast,16,SORT_SHEET_WS_CONTRAST.txt,16,6,2026-10-28 20:28:13,934,Move the vial from position 6 of the right rack to slot 1 of the left rack.
+87,contrast,vial-sort-ws-contrast,17,SORT_SHEET_WS_CONTRAST.txt,17,6,2026-10-28 20:28:13,359,Move the vial from position 6 of the right rack to the bin.
+88,contrast,vial-sort-ws-contrast,18,SORT_SHEET_WS_CONTRAST.txt,18,7,2026-10-28 20:31:16,731,Move the vial from position 3 of the left rack to slot 6 of the left rack.
+89,contrast,vial-sort-ws-contrast,19,SORT_SHEET_WS_CONTRAST.txt,19,7,2026-10-28 20:31:16,442,Move the vial from position 3 of the left rack to the bin.
+90,contrast,vial-sort-ws-contrast,20,SORT_SHEET_WS_CONTRAST.txt,20,7,2026-10-28 20:31:16,639,Move the vial from position 3 of the left rack to slot 6 of the right rack.
+91,contrast,vial-sort-ws-contrast,21,SORT_SHEET_WS_CONTRAST.txt,21,8,2026-10-28 20:37:15,1114,Move the vial from position 6 of the left rack to slot 1 of the left rack.
+92,contrast,vial-sort-ws-contrast,22,SORT_SHEET_WS_CONTRAST.txt,22,8,2026-10-28 20:37:15,796,Move the vial from position 6 of the left rack to slot 1 of the right rack.
+93,contrast,vial-sort-ws-contrast,23,SORT_SHEET_WS_CONTRAST.txt,23,8,2026-10-28 20:37:15,827,Move the vial from position 6 of the left rack to slot 6 of the right rack.
+94,contrast,vial-sort-ws-contrast,24,SORT_SHEET_WS_CONTRAST.txt,24,9,2026-10-28 20:40:04,589,Move the vial from position 3 of the right rack to slot 6 of the left rack.
+95,contrast,vial-sort-ws-contrast,25,SORT_SHEET_WS_CONTRAST.txt,25,9,2026-10-28 20:40:04,681,Move the vial from position 3 of the right rack to slot 3 of the left rack.
+96,contrast,vial-sort-ws-contrast,26,SORT_SHEET_WS_CONTRAST.txt,26,9,2026-10-28 20:40:04,688,Move the vial from position 3 of the right rack to slot 6 of the right rack.
+97,contrast,vial-sort-ws-contrast,27,SORT_SHEET_WS_CONTRAST.txt,27,10,2026-10-28 20:42:41,490,Move the vial from position 3 of the left rack to slot 3 of the right rack.
+98,contrast,vial-sort-ws-contrast,28,SORT_SHEET_WS_CONTRAST.txt,28,10,2026-10-28 20:42:41,877,Move the vial from position 3 of the left rack to slot 1 of the left rack.
+99,contrast,vial-sort-ws-contrast,29,SORT_SHEET_WS_CONTRAST.txt,29,10,2026-10-28 20:42:41,625,Move the vial from position 3 of the left rack to slot 1 of the right rack.
+100,contrast,vial-sort-ws-contrast,30,SORT_SHEET_WS_CONTRAST.txt,30,11,2026-10-28 20:45:28,748,Move the vial from position 6 of the right rack to slot 1 of the left rack.
+101,contrast,vial-sort-ws-contrast,31,SORT_SHEET_WS_CONTRAST.txt,31,11,2026-10-28 20:45:28,922,Move the vial from position 6 of the right rack to slot 3 of the left rack.
+102,contrast,vial-sort-ws-contrast,32,SORT_SHEET_WS_CONTRAST.txt,32,11,2026-10-28 20:45:28,535,Move the vial from position 6 of the right rack to slot 3 of the right rack.
+103,contrast,vial-sort-ws-contrast,33,SORT_SHEET_WS_CONTRAST.txt,33,12,2026-10-28 20:48:20,707,Move the vial from position 1 of the right rack to slot 6 of the right rack.
+104,contrast,vial-sort-ws-contrast,34,SORT_SHEET_WS_CONTRAST.txt,34,12,2026-10-28 20:48:20,766,Move the vial from position 1 of the right rack to slot 6 of the left rack.
+105,contrast,vial-sort-ws-contrast,35,SORT_SHEET_WS_CONTRAST.txt,35,12,2026-10-28 20:48:20,414,Move the vial from position 1 of the right rack to the bin.
+106,contrast,vial-sort-ws-contrast,36,SORT_SHEET_WS_CONTRAST.txt,36,13,2026-10-28 20:51:34,1213,Move the vial from position 6 of the left rack to slot 1 of the left rack.
+107,contrast,vial-sort-ws-contrast,37,SORT_SHEET_WS_CONTRAST.txt,37,13,2026-10-28 20:51:34,369,Move the vial from position 6 of the left rack to the bin.
+108,contrast,vial-sort-ws-contrast,38,SORT_SHEET_WS_CONTRAST.txt,38,13,2026-10-28 20:51:34,715,Move the vial from position 6 of the left rack to slot 1 of the right rack.
+109,contrast,vial-sort-ws-contrast,39,SORT_SHEET_WS_CONTRAST.txt,39,14,2026-10-28 21:01:44,575,Move the vial from position 4 of the right rack to slot 6 of the right rack.
+110,contrast,vial-sort-ws-contrast,40,SORT_SHEET_WS_CONTRAST.txt,40,14,2026-10-28 21:01:44,681,Move the vial from position 4 of the right rack to slot 6 of the left rack.
+111,contrast,vial-sort-ws-contrast,41,SORT_SHEET_WS_CONTRAST.txt,41,14,2026-10-28 21:01:44,769,Move the vial from position 4 of the right rack to slot 3 of the left rack.
+112,contrast,vial-sort-ws-contrast,42,SORT_SHEET_WS_CONTRAST.txt,42,15,2026-10-28 21:04:53,707,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+113,contrast,vial-sort-ws-contrast,43,SORT_SHEET_WS_CONTRAST.txt,43,15,2026-10-28 21:04:53,804,Move the vial from position 1 of the left rack to slot 1 of the right rack.
+114,contrast,vial-sort-ws-contrast,44,SORT_SHEET_WS_CONTRAST.txt,44,15,2026-10-28 21:04:53,864,Move the vial from position 1 of the left rack to slot 3 of the left rack.
+115,contrast,vial-sort-ws-contrast,45,SORT_SHEET_WS_CONTRAST.txt,45,16,2026-10-28 21:08:42,677,Move the vial from position 4 of the left rack to slot 6 of the right rack.
+116,contrast,vial-sort-ws-contrast,46,SORT_SHEET_WS_CONTRAST.txt,46,16,2026-10-28 21:08:42,752,Move the vial from position 4 of the left rack to slot 3 of the right rack.
+117,contrast,vial-sort-ws-contrast,47,SORT_SHEET_WS_CONTRAST.txt,47,16,2026-10-28 21:08:42,694,Move the vial from position 4 of the left rack to slot 6 of the left rack.
+118,contrast,vial-sort-ws-contrast,48,SORT_SHEET_WS_CONTRAST.txt,48,17,2026-10-28 21:10:58,424,Move the vial from position 1 of the left rack to the bin.
+119,contrast,vial-sort-ws-contrast,49,SORT_SHEET_WS_CONTRAST.txt,49,17,2026-10-28 21:10:58,535,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+120,contrast,vial-sort-ws-contrast,50,SORT_SHEET_WS_CONTRAST.txt,50,17,2026-10-28 21:10:58,590,Move the vial from position 1 of the left rack to slot 3 of the left rack.
+121,contrast+depth,vial-sort-ws-contrast-depth,0,SORT_SHEET_WS_CONTRAST.txt,51,18,2026-11-03 19:14:02,595,Move the vial from position 3 of the right rack to slot 1 of the right rack.
+122,contrast+depth,vial-sort-ws-contrast-depth,1,SORT_SHEET_WS_CONTRAST.txt,52,18,2026-11-03 19:14:02,824,Move the vial from position 3 of the right rack to slot 1 of the left rack.
+123,contrast+depth,vial-sort-ws-contrast-depth,2,SORT_SHEET_WS_CONTRAST.txt,53,18,2026-11-03 19:14:02,390,Move the vial from position 3 of the right rack to the bin.
+124,contrast+depth,vial-sort-ws-contrast-depth,3,SORT_SHEET_WS_CONTRAST.txt,54,19,2026-11-03 19:19:24,890,Move the vial from position 6 of the left rack to slot 1 of the right rack.
+125,contrast+depth,vial-sort-ws-contrast-depth,4,SORT_SHEET_WS_CONTRAST.txt,55,19,2026-11-03 19:19:24,716,Move the vial from position 6 of the left rack to slot 6 of the right rack.
+126,contrast+depth,vial-sort-ws-contrast-depth,5,SORT_SHEET_WS_CONTRAST.txt,56,19,2026-11-03 19:19:24,1053,Move the vial from position 6 of the left rack to slot 1 of the left rack.
+127,contrast+depth,vial-sort-ws-contrast-depth,6,SORT_SHEET_WS_CONTRAST.txt,57,20,2026-11-03 19:28:44,630,Move the vial from position 6 of the right rack to slot 3 of the left rack.
+128,contrast+depth,vial-sort-ws-contrast-depth,7,SORT_SHEET_WS_CONTRAST.txt,58,20,2026-11-03 19:28:44,762,Move the vial from position 6 of the right rack to slot 3 of the right rack.
+129,contrast+depth,vial-sort-ws-contrast-depth,8,SORT_SHEET_WS_CONTRAST.txt,59,20,2026-11-03 19:28:44,658,Move the vial from position 6 of the right rack to slot 6 of the left rack.
+130,contrast+depth,vial-sort-ws-contrast-depth,9,SORT_SHEET_WS_CONTRAST.txt,60,21,2026-11-03 19:39:16,792,Move the vial from position 1 of the right rack to slot 6 of the right rack.
+131,contrast+depth,vial-sort-ws-contrast-depth,10,SORT_SHEET_WS_CONTRAST.txt,61,21,2026-11-03 19:39:16,419,Move the vial from position 1 of the right rack to the bin.
+132,contrast+depth,vial-sort-ws-contrast-depth,11,SORT_SHEET_WS_CONTRAST.txt,62,21,2026-11-03 19:39:16,684,Move the vial from position 1 of the right rack to slot 6 of the left rack.
+133,contrast+depth,vial-sort-ws-contrast-depth,12,SORT_SHEET_WS_CONTRAST.txt,63,22,2026-11-03 19:42:18,793,Move the vial from position 4 of the right rack to slot 1 of the right rack.
+134,contrast+depth,vial-sort-ws-contrast-depth,13,SORT_SHEET_WS_CONTRAST.txt,64,22,2026-11-03 19:42:18,363,Move the vial from position 4 of the right rack to the bin.
+135,contrast+depth,vial-sort-ws-contrast-depth,14,SORT_SHEET_WS_CONTRAST.txt,65,22,2026-11-03 19:42:18,852,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+136,contrast+depth,vial-sort-ws-contrast-depth,15,SORT_SHEET_WS_CONTRAST.txt,66,23,2026-11-03 19:45:18,726,Move the vial from position 4 of the left rack to slot 6 of the right rack.
+137,contrast+depth,vial-sort-ws-contrast-depth,16,SORT_SHEET_WS_CONTRAST.txt,67,23,2026-11-03 19:45:18,504,Move the vial from position 4 of the left rack to slot 6 of the left rack.
+138,contrast+depth,vial-sort-ws-contrast-depth,17,SORT_SHEET_WS_CONTRAST.txt,68,23,2026-11-03 19:45:18,790,Move the vial from position 4 of the left rack to slot 3 of the right rack.
+139,contrast+depth,vial-sort-ws-contrast-depth,18,SORT_SHEET_WS_CONTRAST.txt,69,24,2026-11-03 19:48:05,448,Move the vial from position 3 of the left rack to slot 1 of the right rack.
+140,contrast+depth,vial-sort-ws-contrast-depth,19,SORT_SHEET_WS_CONTRAST.txt,70,24,2026-11-03 19:48:05,824,Move the vial from position 3 of the left rack to slot 1 of the left rack.
+141,contrast+depth,vial-sort-ws-contrast-depth,20,SORT_SHEET_WS_CONTRAST.txt,71,24,2026-11-03 19:48:05,423,Move the vial from position 3 of the left rack to the bin.
+142,contrast+depth,vial-sort-ws-contrast-depth,21,SORT_SHEET_WS_CONTRAST.txt,72,25,2026-11-03 19:52:54,913,Move the vial from position 1 of the right rack to slot 3 of the left rack.
+143,contrast+depth,vial-sort-ws-contrast-depth,22,SORT_SHEET_WS_CONTRAST.txt,73,25,2026-11-03 19:52:54,762,Move the vial from position 1 of the right rack to slot 3 of the right rack.
+144,contrast+depth,vial-sort-ws-contrast-depth,23,SORT_SHEET_WS_CONTRAST.txt,74,25,2026-11-03 19:52:54,900,Move the vial from position 1 of the right rack to slot 1 of the left rack.
+145,contrast+depth,vial-sort-ws-contrast-depth,24,SORT_SHEET_WS_CONTRAST.txt,75,26,2026-11-03 19:56:56,492,Move the vial from position 1 of the left rack to slot 6 of the right rack.
+146,contrast+depth,vial-sort-ws-contrast-depth,25,SORT_SHEET_WS_CONTRAST.txt,76,26,2026-11-03 19:56:56,572,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+147,contrast+depth,vial-sort-ws-contrast-depth,26,SORT_SHEET_WS_CONTRAST.txt,77,26,2026-11-03 19:56:56,595,Move the vial from position 1 of the left rack to slot 3 of the left rack.
+148,contrast+depth,vial-sort-ws-contrast-depth,27,SORT_SHEET_WS_CONTRAST.txt,78,27,2026-11-03 20:00:30,703,Move the vial from position 3 of the right rack to slot 1 of the right rack.
+149,contrast+depth,vial-sort-ws-contrast-depth,28,SORT_SHEET_WS_CONTRAST.txt,79,27,2026-11-03 20:00:30,830,Move the vial from position 3 of the right rack to slot 6 of the left rack.
+150,contrast+depth,vial-sort-ws-contrast-depth,29,SORT_SHEET_WS_CONTRAST.txt,80,27,2026-11-03 20:00:30,718,Move the vial from position 3 of the right rack to slot 1 of the left rack.
+151,contrast+depth,vial-sort-ws-contrast-depth,30,SORT_SHEET_WS_CONTRAST.txt,81,28,2026-11-03 20:04:32,318,Move the vial from position 4 of the right rack to the bin.
+152,contrast+depth,vial-sort-ws-contrast-depth,31,SORT_SHEET_WS_CONTRAST.txt,82,28,2026-11-03 20:04:32,471,Move the vial from position 4 of the right rack to slot 6 of the left rack.
+153,contrast+depth,vial-sort-ws-contrast-depth,32,SORT_SHEET_WS_CONTRAST.txt,83,28,2026-11-03 20:04:32,637,Move the vial from position 4 of the right rack to slot 6 of the right rack.
+154,contrast+depth,vial-sort-ws-contrast-depth,33,SORT_SHEET_WS_CONTRAST.txt,84,29,2026-11-03 20:08:55,781,Move the vial from position 4 of the left rack to slot 1 of the left rack.
+155,contrast+depth,vial-sort-ws-contrast-depth,34,SORT_SHEET_WS_CONTRAST.txt,85,29,2026-11-03 20:08:55,879,Move the vial from position 4 of the left rack to slot 1 of the right rack.
+156,contrast+depth,vial-sort-ws-contrast-depth,35,SORT_SHEET_WS_CONTRAST.txt,86,29,2026-11-03 20:08:55,535,Move the vial from position 4 of the left rack to slot 3 of the right rack.
+157,contrast+depth,vial-sort-ws-contrast-depth,36,SORT_SHEET_WS_CONTRAST.txt,87,30,2026-11-03 20:11:43,480,Move the vial from position 3 of the left rack to slot 6 of the right rack.
+158,contrast+depth,vial-sort-ws-contrast-depth,37,SORT_SHEET_WS_CONTRAST.txt,88,30,2026-11-03 20:11:43,434,Move the vial from position 3 of the left rack to the bin.
+159,contrast+depth,vial-sort-ws-contrast-depth,38,SORT_SHEET_WS_CONTRAST.txt,89,30,2026-11-03 20:11:43,475,Move the vial from position 3 of the left rack to slot 6 of the left rack.
+160,contrast+depth,vial-sort-ws-contrast-depth,39,SORT_SHEET_WS_CONTRAST.txt,90,31,2026-11-03 20:14:16,501,Move the vial from position 6 of the right rack to slot 3 of the right rack.
+161,contrast+depth,vial-sort-ws-contrast-depth,40,SORT_SHEET_WS_CONTRAST.txt,91,31,2026-11-03 20:14:16,747,Move the vial from position 6 of the right rack to slot 3 of the left rack.
+162,contrast+depth,vial-sort-ws-contrast-depth,41,SORT_SHEET_WS_CONTRAST.txt,92,31,2026-11-03 20:14:16,290,Move the vial from position 6 of the right rack to the bin.
+163,contrast+depth,vial-sort-ws-contrast-depth,42,SORT_SHEET_WS_CONTRAST.txt,93,32,2026-11-03 20:17:35,900,Move the vial from position 6 of the left rack to slot 1 of the right rack.
+164,contrast+depth,vial-sort-ws-contrast-depth,43,SORT_SHEET_WS_CONTRAST.txt,94,32,2026-11-03 20:17:35,678,Move the vial from position 6 of the left rack to slot 3 of the right rack.
+165,contrast+depth,vial-sort-ws-contrast-depth,44,SORT_SHEET_WS_CONTRAST.txt,95,32,2026-11-03 20:17:35,655,Move the vial from position 6 of the left rack to slot 3 of the left rack.
+166,contrast+depth,vial-sort-ws-contrast-depth,45,SORT_SHEET_WS_CONTRAST.txt,96,33,2026-11-03 20:22:23,829,Move the vial from position 1 of the right rack to slot 1 of the left rack.
+167,contrast+depth,vial-sort-ws-contrast-depth,46,SORT_SHEET_WS_CONTRAST.txt,97,33,2026-11-03 20:22:23,691,Move the vial from position 1 of the right rack to slot 6 of the left rack.
+168,contrast+depth,vial-sort-ws-contrast-depth,47,SORT_SHEET_WS_CONTRAST.txt,98,33,2026-11-03 20:22:23,497,Move the vial from position 1 of the right rack to slot 6 of the right rack.
+169,contrast+depth,vial-sort-ws-contrast-depth,48,SORT_SHEET_WS_CONTRAST.txt,99,34,2026-11-03 20:25:15,395,Move the vial from position 3 of the left rack to the bin.
+170,contrast+depth,vial-sort-ws-contrast-depth,49,SORT_SHEET_WS_CONTRAST.txt,100,34,2026-11-03 20:25:15,689,Move the vial from position 3 of the left rack to slot 1 of the left rack.
+171,contrast+depth,vial-sort-ws-contrast-depth,50,SORT_SHEET_WS_CONTRAST.txt,101,34,2026-11-03 20:25:15,640,Move the vial from position 3 of the left rack to slot 1 of the right rack.
+172,contrast+depth,vial-sort-ws-contrast-depth,51,SORT_SHEET_WS_CONTRAST.txt,102,35,2026-11-03 20:28:04,715,Move the vial from position 6 of the right rack to slot 3 of the left rack.
+173,contrast+depth,vial-sort-ws-contrast-depth,52,SORT_SHEET_WS_CONTRAST.txt,103,35,2026-11-03 20:28:04,449,Move the vial from position 6 of the right rack to slot 6 of the left rack.
+174,contrast+depth,vial-sort-ws-contrast-depth,53,SORT_SHEET_WS_CONTRAST.txt,104,35,2026-11-03 20:28:04,779,Move the vial from position 6 of the right rack to slot 3 of the right rack.
+175,contrast+depth,vial-sort-ws-contrast-depth,54,SORT_SHEET_WS_CONTRAST.txt,105,36,2026-11-03 20:30:49,582,Move the vial from position 1 of the left rack to slot 6 of the right rack.
+176,contrast+depth,vial-sort-ws-contrast-depth,55,SORT_SHEET_WS_CONTRAST.txt,106,36,2026-11-03 20:30:49,645,Move the vial from position 1 of the left rack to slot 3 of the left rack.
+177,contrast+depth,vial-sort-ws-contrast-depth,56,SORT_SHEET_WS_CONTRAST.txt,107,36,2026-11-03 20:30:49,674,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+178,contrast+depth,vial-sort-ws-contrast-depth,57,SORT_SHEET_WS_CONTRAST.txt,108,37,2026-11-03 20:33:20,774,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+179,contrast+depth,vial-sort-ws-contrast-depth,58,SORT_SHEET_WS_CONTRAST.txt,109,37,2026-11-03 20:33:20,503,Move the vial from position 4 of the right rack to slot 1 of the right rack.
+180,contrast+depth,vial-sort-ws-contrast-depth,59,SORT_SHEET_WS_CONTRAST.txt,110,37,2026-11-03 20:33:20,264,Move the vial from position 4 of the right rack to the bin.
+181,contrast+depth,vial-sort-ws-contrast-depth,60,SORT_SHEET_WS_CONTRAST.txt,111,38,2026-11-03 20:36:25,563,Move the vial from position 6 of the left rack to slot 1 of the left rack.
+182,contrast+depth,vial-sort-ws-contrast-depth,61,SORT_SHEET_WS_CONTRAST.txt,112,38,2026-11-03 20:36:25,657,Move the vial from position 6 of the left rack to slot 6 of the right rack.
+183,contrast+depth,vial-sort-ws-contrast-depth,62,SORT_SHEET_WS_CONTRAST.txt,113,38,2026-11-03 20:36:25,963,Move the vial from position 6 of the left rack to slot 1 of the right rack.
+184,contrast+depth,vial-sort-ws-contrast-depth,63,SORT_SHEET_WS_CONTRAST.txt,114,39,2026-11-03 20:39:13,574,Move the vial from position 3 of the right rack to slot 6 of the right rack.
+185,contrast+depth,vial-sort-ws-contrast-depth,64,SORT_SHEET_WS_CONTRAST.txt,115,39,2026-11-03 20:39:13,585,Move the vial from position 3 of the right rack to slot 3 of the left rack.
+186,contrast+depth,vial-sort-ws-contrast-depth,65,SORT_SHEET_WS_CONTRAST.txt,116,39,2026-11-03 20:39:13,479,Move the vial from position 3 of the right rack to slot 6 of the left rack.
+187,contrast+depth,vial-sort-ws-contrast-depth,66,SORT_SHEET_WS_CONTRAST.txt,117,40,2026-11-03 20:41:33,569,Move the vial from position 4 of the left rack to slot 1 of the right rack.
+188,contrast+depth,vial-sort-ws-contrast-depth,67,SORT_SHEET_WS_CONTRAST.txt,118,40,2026-11-03 20:41:33,357,Move the vial from position 4 of the left rack to the bin.
+189,contrast+depth,vial-sort-ws-contrast-depth,68,SORT_SHEET_WS_CONTRAST.txt,119,40,2026-11-03 20:41:33,500,Move the vial from position 4 of the left rack to slot 1 of the left rack.
+190,contrast+depth,vial-sort-ws-contrast-depth,69,SORT_SHEET_WS_CONTRAST.txt,120,41,2026-11-03 20:44:37,725,Move the vial from position 1 of the right rack to slot 3 of the left rack.
+191,contrast+depth,vial-sort-ws-contrast-depth,70,SORT_SHEET_WS_CONTRAST.txt,121,41,2026-11-03 20:44:37,459,Move the vial from position 1 of the right rack to slot 3 of the right rack.
+192,contrast+depth,vial-sort-ws-contrast-depth,71,SORT_SHEET_WS_CONTRAST.txt,122,41,2026-11-03 20:44:37,582,Move the vial from position 1 of the right rack to slot 6 of the left rack.
+193,contrast+depth,vial-sort-ws-contrast-depth,72,SORT_SHEET_WS_CONTRAST.txt,123,42,2026-11-03 20:47:29,821,Move the vial from position 6 of the right rack to slot 3 of the left rack.
+194,contrast+depth,vial-sort-ws-contrast-depth,73,SORT_SHEET_WS_CONTRAST.txt,124,42,2026-11-03 20:47:29,286,Move the vial from position 6 of the right rack to the bin.
+195,contrast+depth,vial-sort-ws-contrast-depth,74,SORT_SHEET_WS_CONTRAST.txt,125,42,2026-11-03 20:47:29,706,Move the vial from position 6 of the right rack to slot 3 of the right rack.
+196,contrast+depth,vial-sort-ws-contrast-depth,75,SORT_SHEET_WS_CONTRAST.txt,126,43,2026-11-03 23:23:59,819,Move the vial from position 3 of the right rack to slot 1 of the left rack.
+197,contrast+depth,vial-sort-ws-contrast-depth,76,SORT_SHEET_WS_CONTRAST.txt,127,43,2026-11-03 23:23:59,654,Move the vial from position 3 of the right rack to slot 6 of the right rack.
+198,contrast+depth,vial-sort-ws-contrast-depth,77,SORT_SHEET_WS_CONTRAST.txt,128,43,2026-11-03 23:23:59,496,Move the vial from position 3 of the right rack to slot 6 of the left rack.
+199,contrast+depth,vial-sort-ws-contrast-depth,78,SORT_SHEET_WS_CONTRAST.txt,129,44,2026-11-03 23:27:16,831,Move the vial from position 3 of the left rack to slot 1 of the right rack.
+200,contrast+depth,vial-sort-ws-contrast-depth,79,SORT_SHEET_WS_CONTRAST.txt,130,44,2026-11-03 23:27:16,772,Move the vial from position 3 of the left rack to slot 1 of the left rack.
+201,contrast+depth,vial-sort-ws-contrast-depth,80,SORT_SHEET_WS_CONTRAST.txt,131,44,2026-11-03 23:27:16,371,Move the vial from position 3 of the left rack to the bin.
+202,contrast+depth,vial-sort-ws-contrast-depth,81,SORT_SHEET_WS_CONTRAST.txt,132,45,2026-11-03 23:29:52,499,Move the vial from position 1 of the left rack to slot 3 of the right rack.
+203,contrast+depth,vial-sort-ws-contrast-depth,82,SORT_SHEET_WS_CONTRAST.txt,133,45,2026-11-03 23:29:52,412,Move the vial from position 1 of the left rack to slot 6 of the right rack.
+204,contrast+depth,vial-sort-ws-contrast-depth,83,SORT_SHEET_WS_CONTRAST.txt,134,45,2026-11-03 23:29:52,511,Move the vial from position 1 of the left rack to slot 3 of the left rack.
+205,contrast+depth,vial-sort-ws-contrast-depth,84,SORT_SHEET_WS_CONTRAST.txt,135,46,2026-11-03 23:32:24,519,Move the vial from position 4 of the left rack to slot 1 of the right rack.
+206,contrast+depth,vial-sort-ws-contrast-depth,85,SORT_SHEET_WS_CONTRAST.txt,136,46,2026-11-03 23:32:24,487,Move the vial from position 4 of the left rack to slot 6 of the left rack.
+207,contrast+depth,vial-sort-ws-contrast-depth,86,SORT_SHEET_WS_CONTRAST.txt,137,46,2026-11-03 23:32:24,442,Move the vial from position 4 of the left rack to slot 6 of the right rack.
+208,contrast+depth,vial-sort-ws-contrast-depth,87,SORT_SHEET_WS_CONTRAST.txt,138,47,2026-11-03 23:34:59,444,Move the vial from position 6 of the left rack to slot 3 of the right rack.
+209,contrast+depth,vial-sort-ws-contrast-depth,88,SORT_SHEET_WS_CONTRAST.txt,139,47,2026-11-03 23:34:59,728,Move the vial from position 6 of the left rack to slot 3 of the left rack.
+210,contrast+depth,vial-sort-ws-contrast-depth,89,SORT_SHEET_WS_CONTRAST.txt,140,47,2026-11-03 23:34:59,334,Move the vial from position 6 of the left rack to the bin.
+211,contrast+depth,vial-sort-ws-contrast-depth,90,SORT_SHEET_WS_CONTRAST.txt,141,48,2026-11-03 23:38:27,535,Move the vial from position 4 of the right rack to slot 3 of the right rack.
+212,contrast+depth,vial-sort-ws-contrast-depth,91,SORT_SHEET_WS_CONTRAST.txt,142,48,2026-11-03 23:38:27,481,Move the vial from position 4 of the right rack to slot 1 of the right rack.
+213,contrast+depth,vial-sort-ws-contrast-depth,92,SORT_SHEET_WS_CONTRAST.txt,143,48,2026-11-03 23:38:27,712,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+214,contrast+depth,vial-sort-ws-contrast-depth,93,SORT_SHEET_WS_CONTRAST.txt,144,49,2026-11-03 23:46:19,624,Move the vial from position 1 of the right rack to slot 6 of the left rack.
+215,contrast+depth,vial-sort-ws-contrast-depth,94,SORT_SHEET_WS_CONTRAST.txt,145,49,2026-11-03 23:46:19,458,Move the vial from position 1 of the right rack to the bin.
+216,contrast+depth,vial-sort-ws-contrast-depth,95,SORT_SHEET_WS_CONTRAST.txt,146,49,2026-11-03 23:46:19,785,Move the vial from position 1 of the right rack to slot 6 of the right rack.
+217,contrast+depth,vial-sort-ws-contrast-depth,96,SORT_SHEET_WS_CONTRAST.txt,147,50,2026-11-03 23:49:12,494,Move the vial from position 4 of the right rack to slot 3 of the left rack.
+218,contrast+depth,vial-sort-ws-contrast-depth,97,SORT_SHEET_WS_CONTRAST.txt,148,50,2026-11-03 23:49:12,728,Move the vial from position 4 of the right rack to slot 1 of the left rack.
+219,contrast+depth,vial-sort-ws-contrast-depth,98,SORT_SHEET_WS_CONTRAST.txt,149,50,2026-11-03 23:49:12,503,Move the vial from position 4 of the right rack to slot 1 of the right rack.

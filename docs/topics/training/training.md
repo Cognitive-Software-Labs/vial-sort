@@ -89,7 +89,7 @@ Each model's schedule and length are in `hyper` of its entry in `src/data/experi
 
 The π0.5 config sets warm-up to 1,000 steps and decay to 30,000; both are scaled to fit the run, and the value says so ("533 (set to 1,000, scaled to fit the run)"). The FLUX runs use a constant learning rate, so every checkpoint is a finished model. The per-model values are in each model's section of the [models record](../models/models.md).
 
-The 4 Nov Lab note records that `train.sh`'s own note puts the overfit ceiling for π0.5 near 3 passes (about 21,000 steps on the 220 demonstrations); the retrains were set to 16,000 steps, 2.3 passes. `train.sh` is not in this repository.
+The 4 Nov Lab note records that `train.sh`'s own note puts the overfit ceiling for π0.5 near 3 passes (about 21,000 steps on the 220 demonstrations); the retrains were set to 16,000 steps, 2.3 passes. `train.sh` is in this repository since 2026-12-06, as `lab/training/pi05/train.sh`.
 
 ## Data preparation that training depends on
 
@@ -148,7 +148,7 @@ From `docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md`:
 | Mango Chutney (`004000_q37g`) | 37.4 (right) | 31.5 (wrong) | 0% (0 of 4, Mango Sorbet's hard cases) |
 | Mango Sorbet (`004000_q37`) | 37.4 (right) | 43.2 (right) | 90% (9 of 10, varied tasks) |
 
-The patch was made with `tools/pin_quantiles.py` on the checkpoint, weights untouched and hardlinked. The decision recorded: pin all six joints in the dataset before retraining (the tool's default; "do NOT pass `--joints 5`"); the earlier suggestion to pin only the gripper was withdrawn as the worst of the three options. Both cluster retrains then used the original percentiles, pinned in the dataset before training, for all six joints (7 Nov Lab note). Plain Bagel, trained from the base, has no inherited scale, so for it the mismatch cannot happen (4 Nov Lab note). `tools/pin_quantiles.py` is not in this repository.
+The patch was made with `tools/pin_quantiles.py` on the checkpoint, weights untouched and hardlinked. The decision recorded: pin all six joints in the dataset before retraining (the tool's default; "do NOT pass `--joints 5`"); the earlier suggestion to pin only the gripper was withdrawn as the worst of the three options. Both cluster retrains then used the original percentiles, pinned in the dataset before training, for all six joints (7 Nov Lab note). Plain Bagel, trained from the base, has no inherited scale, so for it the mismatch cannot happen (4 Nov Lab note). `tools/pin_quantiles.py` is in this repository since 2026-12-06, as `lab/training/pin_quantiles.py`.
 
 After the retrain, the 8 Nov Lab note checked the recorded gripper commands of Mango Pudding: every grasp that picked the vial up was commanded shut (−3.0 to +0.6°), the jaws stopped at 5.8 to 10.2° on the vial and held for 3.6 to 43 s, so "the 4 Nov scale problem is gone".
 
@@ -172,9 +172,9 @@ How it ran:
 - **Video decoding:** the cluster has no FFmpeg libraries for torchcodec, so frames are decoded with PyAV; "the frames are the same".
 - **Offline checks:** after training, three probes ran on checkpoints 8,000 and 10,000 to 16,000 of both runs, on the cluster, in about 80 minutes each. They were flat across checkpoints, so none beat the final one. Results under [the offline probes](#the-offline-probes).
 
-Checked on 2026-12-06 in the saved configs and the job scripts `tools/pi05/slurm_train_a.sbatch` and `slurm_train_b.sbatch`: both runs have the same augmentation settings as Spicy Chicken and Mango Rice; their frames were decoded with PyAV (`video_backend`), where the workstation's runs used torchcodec; each job asks for 12 hours.
+Checked on 2026-12-06 in the saved configs and the job scripts `tools/pi05/slurm_train_a.sbatch` and `slurm_train_b.sbatch` (since 2026-12-06 in `lab/training/cluster/`): both runs have the same augmentation settings as Spicy Chicken and Mango Rice; their frames were decoded with PyAV (`video_backend`), where the workstation's runs used torchcodec; each job asks for 12 hours.
 
-The note cites `ee/CLUSTER_CLAUSTHAL.md` for the cluster; that file is not in this repository.
+The note cites `ee/CLUSTER_CLAUSTHAL.md` for the cluster; that file holds access details and is not in this repository. The job scripts read the cluster's host names from a local file, `lab/training/cluster/cluster.env`, which is never committed.
 
 ## The short fine-tunes and patched checkpoints
 
@@ -324,4 +324,4 @@ Each row was checked on 2026-12-04 against the logs, configs and gate output in 
 - Crispy Falafel's three problems of 14 October rest on `models.yaml`. Sari Abdan does not remember them, and no log of them was found on the workstation (2026-12-06).
 - What Pretzel One and Pretzel Two did on the robot rests on the project notes and the session data; Sari Abdan does not remember it.
 - The 21 Oct probe and the 19 Oct freeze probe are described in the project notes, which are not in this repository; only their summaries in `src/lib/probe.ts`, `models.yaml` and the Training page are here.
-- `tools/pin_quantiles.py`, `train.sh`, `prepare_base.py` and `ee/CLUSTER_CLAUSTHAL.md` are cited but not in this repository yet; the Lab notes list where they are on the workstation. The probe scripts are in `lab/evaluation/probes/`.
+- `ee/CLUSTER_CLAUSTHAL.md` is cited but not in this repository. `tools/pin_quantiles.py`, `train.sh` and `prepare_base.py` are, since 2026-12-06, in `lab/training/` ([the lab guide](../../../lab/lab.md)), and the probe scripts in `lab/evaluation/probes/`.
