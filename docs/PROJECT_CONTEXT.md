@@ -2,7 +2,7 @@
 
 This is the repository of the vial-sort project: a low-cost SO-101 arm moves small vials between two racks and a bin, following a command that names the slot to take the vial from and where to put it. Models are trained on recorded demonstrations and tested on the arm.
 
-The repository holds the project's knowledge and its public face: these records, the generated data of every run, the operator's notes, the model descriptions, and the website that presents them at `https://cognitive-software-labs.github.io/vial-sort/`. The training, evaluation and robot code is not here yet. It lives in a separate checkout that the scripts expect at `~/lerobot`; [moving it here](topics/code-migration/code-migration.md) is open work.
+The repository holds the project's knowledge and its public face: these records, the generated data of every run, the operator's notes, the model descriptions, and the website that presents them at `https://cognitive-software-labs.github.io/vial-sort/`. Since 2026-12-06 the training, evaluation and robot code is here too, in `lab/` ([lab guide](../lab/lab.md)). The site's scripts still read the data and some code from the `~/lerobot` checkout; [repointing them](topics/code-migration/code-migration.md#step-5-repoint-and-retire) is open work.
 
 ## The project's records
 
@@ -30,6 +30,8 @@ Follow the [task routes](../AGENTS.md#read-before-the-relevant-action) before th
 - `scripts/`: the data and media pipeline and the checks. The [capability map](CAPABILITY_MAP.md) lists each one.
 - `notes/`: the operator's notes from arm tests (`.txt`, the source) and the yaml made from them.
 - `models.yaml`, `curation.yaml`: model descriptions, and which recordings the pages show.
+- `lab/`: the project's code: recording, training, running on the arm, scoring. The [lab guide](../lab/lab.md) has its setup and layout.
+- `.github/`: the deploy workflow, and the pictures of `README.md` (`readme/`), kept out of the site.
 - `.docs-kit/`: the documentation kit, a Git submodule pinned to `v6.0.0`. Read it, never edit it here.
 - `docs/`: these records. `docs/experiments/` holds the dated Lab notes; `docs/site/site.toml` configures the documentation site.
 - `public/docs/`: redirects from the Lab notes' former addresses. Nothing else belongs there: the documentation is copied into `dist/docs/` at build time.

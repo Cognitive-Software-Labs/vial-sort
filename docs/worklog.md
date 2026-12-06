@@ -2,6 +2,19 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-06: A README for the whole repository, with pictures
+
+Sari Abdan asked for "a readme file for the whole repo with an index and photos so that we make it looking good". `README.md` now opens with a rollout of Isaac 0.5 Expert and has a contents list and sections: the task, the rig with its photo and the five camera views, a demonstration seen by all five cameras, a diagram of how a model is made, what the tests show, the repository's folders, running the website and the lab code, the records, and the first campaign with its rig's photo.
+
+- The two animations are in `.github/readme/`, so the site does not ship them. `rollout.gif` is the site's hero video, `public/media/hero.mp4`, from 0 to 12 s, cropped to the table without the person beside it, at twice real speed, 10 frames a second, 600 pixels wide. `demonstration.gif` is `public/media/demo_ws100.mp4` from 2 to 18 s, at twice real speed, 12 frames a second, 800 pixels wide. Both were made with ffmpeg; they are 3.5 and 3.4 MB.
+- The photos are the site's own: `public/img/setup_current.webp`, the five `public/img/cams/` views, and the first campaign's `public/img/setup_annotated.webp`, which no page shows today.
+- The facts are those of the records and the home page; the README gives no score, since scores change with each arm test, and points to the Results page instead. The demonstration's burned-in label still says "Near eye level", as on the site's clips cut before the camera was renamed.
+- The [project context](PROJECT_CONTEXT.md) no longer says the code is elsewhere; its map lists `lab/` and `.github/`.
+
+Checks: every local link and picture of the README exists, every contents entry matches a heading, and the external links answered 200. A local render in GitHub's style, with the Mermaid diagram drawn, was looked at whole. Not checked: GitHub's own rendering, which follows the push.
+
+The commit that contains this entry is its identity.
+
 ## 2026-12-06: Landing 4: the rest of the code is in lab/
 
 Landing 4, the last of the [code migration](topics/code-migration/code-migration.md#step-4-move-in-slices)'s step 4, moved 197 files, 3.2 MB, each keeping its source's modification time:
