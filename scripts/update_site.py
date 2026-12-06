@@ -195,10 +195,11 @@ def check_site(yamls):
         for r in rows:
             if r["model"] == model and r.get("scored_by") == "notes":
                 got.update({k: v for k, v in r["stages"].items()})
-        want = Counter(NOTE_STAGE[m["outcome"]] for m in moves)
+        want = Counter(NOTE_STAGE[m["outcome"]] for m in moves)  # each noted try: the final one, and a recorded first try
+        want.update(NOTE_STAGE[m["first_try"]["outcome"]] for m in moves if m.get("first_try") and len(m["takes"]) > 1)
         if +got != +want:
             sys.exit(f"STOPPED: {model} on the site {dict(+got)} does not equal its notes {dict(+want)}. Nothing was published.")
-        print(f"  {model}: {len(moves)} noted moves = the site's numbers")
+        print(f"  {model}: {sum(want.values())} noted tries in {len(moves)} moves = the site's numbers")
 
 
 def changes():
@@ -261,7 +262,7 @@ def main():
     try:
         import pandas, pyarrow  # noqa: F401  (build_data.py needs them: run this with the lerobot venv's python)
     except ImportError:
-        sys.exit("run it with the lab venv:  lab/.venv/bin/python scripts/update_site.py  (lab/README.md sets it up)")
+        sys.exit("run it with the lab venv:  lab/.venv/bin/python scripts/update_site.py  (lab/lab.md sets it up)")
 
     step("1. new recordings -> reports")
     days = stale_days()

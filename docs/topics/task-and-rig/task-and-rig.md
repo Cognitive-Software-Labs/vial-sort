@@ -60,7 +60,7 @@ What was demonstrated is in the [demonstrations record](../demonstrations/demons
 
 | Date | What happened | Source |
 |---|---|---|
-| 2026-11-04 | The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day; rollouts 8 and 9 of that session ("arm was moving very fast that it shutdown") are not valid data because of it. The note's fix: move both arm cables to motherboard ports or use a powered hub. Whether this was done is not stated. | [Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md) |
+| 2026-11-04 | The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day; rollouts 8 and 9 of that session ("arm was moving very fast that it shutdown") are not valid data because of it. The note's fix: move both arm cables to motherboard ports or use a powered hub. Whether this was done is not stated. Resolved since: Sari Abdan fixed it and no longer remembers how (2026-12-05). | [Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md) |
 | 2026-11-09, 00:05:28 | The follower stopped answering (`Failed to sync read 'Present_Position' on ids=[1, 2, 3, 4, 5, 6]`): the motor bus dropped out, once. | [Arm test, 8–9 Nov](../../experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md) |
 
 The camera that was bumped on 2026-11-04 is listed under [the five cameras](#the-five-cameras); what it means for the recorded data is in the [demonstrations record](../demonstrations/demonstrations.md#camera-differences-between-batches).
@@ -88,7 +88,7 @@ Sources: `src/lib/glossary.ts`, `src/pages/datasets.astro` ("In both sets"), `sr
 
 | Fact | Value | Source |
 |---|---|---|
-| Material | Translucent plastic; the RealSense depth stream loses them | `src/pages/previous/data.astro`, `src/data/models.json` |
+| Material | Translucent plastic. The RealSense depth stream sees them, but not clearly: in a depth frame of the current rig taken on 2026-12-05, each vial is a rough upright column with ragged edges and gaps where no depth was measured (Sari Abdan). The August page and `src/data/models.json` say the depth stream loses them | `src/pages/previous/data.astro`, `src/data/models.json`, Sari Abdan |
 | Colours in the October recording | Three: red, cyan and green | `src/pages/datasets.astro`, "How it was recorded" |
 | Colours the site's drawings use | `red`, `green`, `cyan`, `neutral` (`src/components/RackGlyph.astro`); `curation.yaml` marks one clip's vial `green` | `src/components/RackGlyph.astro`, `curation.yaml` |
 | Colours in August | Red, cyan and green, three vials of each | `src/pages/previous/data.astro` |
@@ -119,7 +119,7 @@ Image size: the camera stills on the site are 640 × 480 (`src/pages/datasets.as
 | Between the 14 October recording and the 28 October recording | The across-the-table camera (`left_top`) sits slightly differently in the first 70 demonstrations of the 220 than in the later 150; the operator said it "moved before the 2nd batch". | `src/pages/datasets.astro`, [Arm test, 9 Nov](../../experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md) |
 | 2026-11-04, between 18:31 and 18:33 | `left_top` was bumped during the B 4000 tests: about 12 px down and 6 px left at 640×480, about 6 px at the model's 224×224 input. Every arm test since ran with it away from where 150 of the 220 training demonstrations were recorded. The other three scene cameras stayed within 1 px. | [Arm test, 9 Nov](../../experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md) |
 
-The 9 Nov note names a tool to put the camera back (`tools/cam_align.py`, in the `~/lerobot` checkout). Whether the camera was put back after 2026-11-09 is not stated in this repository.
+The 9 Nov note names a tool to put the camera back (`tools/cam_align.py`, in the `~/lerobot` checkout). Sari Abdan tried, but the camera is not exactly back where it was, and its port on the USB hub has probably changed too; in their words of 2026-12-05: "it wasnt 100 percent back in its place, i tried but couldnt, its usb hub port changed i guess".
 
 ### Which models see which cameras
 
@@ -142,7 +142,7 @@ A command names the source slot and rack, then the destination slot and rack, or
 
 The glossary uses the same sentence as its example. The demonstrations use many wordings of each move, drawn from pools of verbs, object names, slot forms, rack forms, bin forms and sentence forms; the pools, their sizes and how a wording was chosen are in the [demonstrations record](../demonstrations/demonstrations.md#how-the-commands-are-worded).
 
-At the robot, the Lab notes write a rollout as `/t <source> <destination>` (for example `/t R3 L1`, `/t L3 bin`) and the operator's observation as `/note <what happened>`, which the scorer, `lab/evaluation/assess_rollouts.py`, reads back ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md)). The rollout program itself is not in this repository.
+At the robot, Sari Abdan usually types `/go <source> <destination>` to start a rollout (for example `/go R6 L1`), `/note <what happened>` for an observation and `/stop` at the end; the Lab notes also write a rollout as `/t <source> <destination>`, which they do not use. The session log of 4 Dec shows `/reset` between takes as well. The `/note` lines are what the scorer, `lab/evaluation/assess_rollouts.py`, reads back ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md)). The rollout program itself is not in this repository.
 
 ## Earlier rigs
 
@@ -150,7 +150,7 @@ At the robot, the Lab notes write a rollout as `/t <source> <destination>` (for 
 |---|---|---|---|
 | Computer | Jetson Thor rig | not stated | The workstation |
 | Arm | SO-101 (report abstract) | not stated | SO-101 leader and follower |
-| Cameras | Three: side, top and wrist (`cam_side`, `cam_top`, `cam_wrist`), plus a RealSense depth stream (`cam_depth`) in `vial-sort-v5-pilot` and `vial-sort-v5`, recorded with every episode and not used by the policy | `left` (re-aimed high) and `wrist` | Five: `top_down`, `left_top`, `left_bottom`, `right`, `wrist`, plus `rs_depth` in one recording |
+| Cameras | Three: side, top and wrist (`cam_side`, `cam_top`, `cam_wrist`), confirmed by Sari Abdan, plus a RealSense depth stream (`cam_depth`) in `vial-sort-v5-pilot` and `vial-sort-v5`, recorded with every episode and not used by the policy | `left` (re-aimed high), which is today's `left_top`, and `wrist` | Five: `top_down`, `left_top`, `left_bottom`, `right`, `wrist`, plus `rs_depth` in one recording |
 | Racks | Two six-slot racks at a diagonal to the arm, the bin on the left | not stated | Two six-slot racks, the bin between them |
 | Naming | From the side camera: the left rack is the one by the bin; slots run 1 to 6 from left to right as the side camera sees them | not stated | From the follower arm: the left rack is to its left (top in the overhead camera); slot 1 nearest the arm |
 | Vials | Red, cyan and green, three of each; at most three to a rack, none side by side; the other vials never the colour being moved | not stated | Red, cyan and green |
@@ -159,12 +159,11 @@ At the robot, the Lab notes write a rollout as `/t <source> <destination>` (for 
 
 Sources: `src/pages/previous/index.astro`, `src/pages/previous/data.astro`, `src/pages/previous/results.astro`, `src/pages/previous/report.astro`, `src/pages/datasets.astro`, `src/data/datasets.json`, `src/data/registry.json` (Sweet Corn), `src/components/ModelTable.astro` ("October runs (workstation rig, five cameras)").
 
-The early-October layout is known only from three rollout recordings of 2026-10-07 (`rollout_flux_010000_ema_…`, cameras `left`, `wrist`) and from Sweet Corn's entry in `src/data/registry.json`, which trained on `vial-flux25` (one task, "take the vial from position 3 of the rack to the bin") and left out 11 demonstrations as `earlier_scene`.
+On 2026-12-05 Sari Abdan reviewed this table. The August rig on the Jetson Thor was a different setup: in their words, "thor used diff environment irl and the racks and arms and cameras were in diff position, adn w the thor there was 3 cameras". The early-October `left` camera is today's `left_top`. The early-October layout is otherwise known only from three rollout recordings of 2026-10-07 (`rollout_flux_010000_ema_…`, cameras `left`, `wrist`) and from Sweet Corn's entry in `src/data/registry.json`, which trained on `vial-flux25` (one task, "take the vial from position 3 of the rack to the bin") and left out 11 demonstrations as `earlier_scene`.
 
 ## Not verified
 
-- No fact here was checked on the rig. Everything is read from the website, its generated data and the Lab notes; the robot, the recordings and the rollout program are not in this repository.
+- Sari Abdan reviewed this record on 2026-12-05, statement by statement, and corrected it. Facts that review did not touch are as read from the website, its generated data and the Lab notes.
 - The numbers from `src/data/` were re-derived on 2026-12-04: the scripts ran on the workstation and wrote the same data the site uses ([website record](../website/website.md#checked-on-the-workstation)).
-- Whether the August rig used the same physical SO-101 arm, racks or vials as the current one is not stated.
-- Whether the `left_top` camera was put back after the bump of 2026-11-04, and whether the USB hub was rewired after the same day, is not stated.
-- The early-October camera layout (`left`, `wrist`) is described only by camera keys and one note ("re-aimed high"); its placement is not stated.
+- Whether the August rig used the same physical arm and vials as the current one is not stated; its setup was different, with the racks, arms and cameras in other positions (Sari Abdan, 2026-12-05).
+- Where the early-October `wrist` camera and the racks stood is not stated; the `left` camera was today's `left_top` (Sari Abdan, 2026-12-05).

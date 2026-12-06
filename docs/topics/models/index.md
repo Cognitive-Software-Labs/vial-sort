@@ -18,7 +18,7 @@ toc = [["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-r
 
 <div class="fig-cols">
 <figure id="fig-family">
-<svg class="inline-fig" viewBox="0 0 520 884" role="img" aria-label="The family tree of the twelve trained models, with the scored rollouts of each. From the pi 0.5 base weights: Spicy Chicken, on the 100 demonstrations as recorded, 12k steps, 27 rollouts; its probes Pretzel One, 361 steps, 3 rollouts, and Pretzel Two, 500 steps, 17 rollouts; Mango Rice, on a cleaned copy of the 100, 12k steps, 10 rollouts; from Mango Rice, Mango Lassi on the 220, 4k steps, 37 rollouts, with Mango Sorbet, ranges set back, 11, and Mango Chutney, gripper set back, 7; and Mango Pudding on the 220, 16k steps, 31 rollouts; Plain Bagel from the base on the 220, 16k steps, 82 rollouts. From Isaac 0.5 for SO-100 and SO-101: Isaac 0.5 Expert on the 220 minus 8, 21k steps, 42 rollouts. From FLUX 3 Action for SO-101: Crispy Falafel on the 100 with two cameras, 30k steps, 20 rollouts, and Sweet Corn on one task, 10k steps, none scored.">
+<svg class="inline-fig" viewBox="0 0 520 884" role="img" aria-label="The family tree of the twelve trained models, with the scored rollouts of each. From the pi 0.5 base weights: Spicy Chicken, on the 100 demonstrations as recorded, 12k steps, 27 rollouts; its probes Pretzel One, 361 steps, 3 rollouts, and Pretzel Two, 500 steps, 17 rollouts; Mango Rice, on a cleaned copy of the 100, 12k steps, 10 rollouts; from Mango Rice, Mango Lassi on the 220, 4k steps, 37 rollouts, with Mango Sorbet, ranges set back, 11, and Mango Chutney, gripper set back, 7; and Mango Pudding on the 220, 16k steps, 33 rollouts; Plain Bagel from the base on the 220, 16k steps, 84 rollouts. From Isaac 0.5 for SO-100 and SO-101: Isaac 0.5 Expert on the 220 minus 8, 21k steps, 42 rollouts. From FLUX 3 Action for SO-101: Crispy Falafel on the 100 with two cameras, 30k steps, 20 rollouts, and Sweet Corn on one task, 10k steps, none scored.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <text x="510" y="26" font-size="22" fill="#a9b4c2" text-anchor="end">rollouts</text>
 <text x="10" y="78" font-size="22" fill="#a9b4c2" font-weight="600">π0.5 base weights</text>
@@ -59,13 +59,13 @@ toc = [["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-r
 <path d="M70 378V453H84" fill="none" stroke="#2f3b4a" stroke-width="2"/>
 <text x="62" y="518" font-size="22" fill="#39d2c0" font-weight="600">Mango Pudding</text>
 <text x="62" y="544" font-size="22" fill="#7d8896">220 · 16k</text>
-<rect x="395" y="502" width="43.4" height="22" rx="2" fill="#39d2c0"/>
-<text x="388" y="520" font-size="22" fill="#39d2c0" text-anchor="end" font-weight="600">31</text>
+<rect x="395" y="502" width="46.2" height="22" rx="2" fill="#39d2c0"/>
+<text x="388" y="520" font-size="22" fill="#39d2c0" text-anchor="end" font-weight="600">33</text>
 <path d="M44 320V511H58" fill="none" stroke="#2f3b4a" stroke-width="2"/>
 <text x="36" y="576" font-size="22" fill="#39d2c0" font-weight="600">Plain Bagel</text>
 <text x="36" y="602" font-size="22" fill="#7d8896">220 · 16k</text>
-<rect x="395" y="560" width="114.8" height="22" rx="2" fill="#39d2c0"/>
-<text x="388" y="578" font-size="22" fill="#39d2c0" text-anchor="end" font-weight="600">82</text>
+<rect x="395" y="560" width="117.6" height="22" rx="2" fill="#39d2c0"/>
+<text x="388" y="578" font-size="22" fill="#39d2c0" text-anchor="end" font-weight="600">84</text>
 <path d="M18 88V569H32" fill="none" stroke="#2f3b4a" stroke-width="2"/>
 <text x="10" y="646" font-size="22" fill="#a9b4c2" font-weight="600">Isaac 0.5 SO-100/101</text>
 <text x="36" y="680" font-size="22" fill="#79c0ff" font-weight="600">Isaac 0.5 Expert</text>
@@ -92,7 +92,7 @@ toc = [["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-r
 <li><b>π0.5</b> (teal): two runs from the base on the 100 demonstrations, Spicy Chicken and Mango Rice, and their fine-tunes; Plain Bagel from the base on the 220.</li>
 <li><b>Isaac 0.5</b> (blue), by Perceptron: only its action expert trained, from a checkpoint already fine-tuned on SO-100 and SO-101 arms.</li>
 <li><b>FLUX 3 Action</b> (violet), by Black Forest Labs: LoRA fine-tunes that see two cameras.</li>
-<li>The Lab notes call Plain Bagel "A" and Mango Pudding "B"; that their "base12k" is Mango Rice is inferred.</li>
+<li>The Lab notes call Plain Bagel "A", Mango Pudding "B" and Mango Rice "base12k".</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Where a model is named</span><ul>
 <li><code>models.yaml</code> is the only place a model gets a name. <code>scripts/build_data.py</code> joins it to its sessions, training log and saved config.</li>
@@ -151,12 +151,12 @@ The table gives the settings in which the runs differ, as each model's section o
 
 <div class="fig-cols">
 <figure id="fig-october">
-<svg class="inline-fig" viewBox="0 0 520 582" role="img" aria-label="The October pi 0.5 runs in order. Spicy Chicken, 15 to 16 October, froze at home because it had learned the operator leaning in as its cue to move. With the start frames swapped, Pretzel One, 19 October, left home but let go too early, because the trim cut at the first loosening of the gripper. Trimmed at the real let-go, Pretzel Two, 19 October, left home, and its destinations landed at slot 3 whatever the digit. A new run from the base, Mango Rice, 21 October, leaves home at every checkpoint, and its reach follows the source slot, never the destination.">
+<svg class="inline-fig" viewBox="0 0 520 582" role="img" aria-label="The October pi 0.5 runs in order. Spicy Chicken, 15 to 16 October, froze at home because it had learned the operator in the wrist camera's view as its cue to move. With the start frames swapped, Pretzel One, 19 October, left home but let go too early, because the trim cut at the first loosening of the gripper. Trimmed at the real let-go, Pretzel Two, 19 October, left home, and its destinations landed at slot 3 whatever the digit. A new run from the base, Mango Rice, 21 October, leaves home at every checkpoint, and its reach follows the source slot, never the destination.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <rect x="10" y="8" width="500" height="104" rx="10" fill="#121a24" stroke="#ffa657" stroke-width="2.5"/>
 <text x="26" y="40" font-size="22" fill="#ffa657" font-weight="600">Spicy Chicken · 15–16 Oct</text>
-<text x="26" y="70" font-size="22" fill="#e6edf3">froze at home: it had learned the</text>
-<text x="26" y="98" font-size="22" fill="#e6edf3">operator leaning in as its cue to move</text>
+<text x="26" y="70" font-size="22" fill="#e6edf3">froze at home: the operator in the</text>
+<text x="26" y="98" font-size="22" fill="#e6edf3">wrist camera had become its cue to move</text>
 <path d="M60 116V152" stroke="#a9b4c2" stroke-width="2.5"/><path d="M52 146L60 158L68 146Z" fill="#a9b4c2"/>
 <text x="80" y="144" font-size="22" fill="#a9b4c2">start frames swapped</text>
 <rect x="10" y="162" width="500" height="104" rx="10" fill="#121a24" stroke="#ffa657" stroke-width="2.5"/>
@@ -187,7 +187,7 @@ The table gives the settings in which the runs differ, as each model's section o
 </ul></div>
 </div>
 
-[Figure 2](#fig-october) is the October story. Spicy Chicken's freeze was found on 19 October with offline tests: half of all frames at the home pose are the idle start of a demonstration and half the idle end, from the same pose, so the policy told them apart by the operator leaning over the robot. In sync mode on 21 October, Mango Rice took the right vial every time the command was worded exactly as in training ([Spicy Chicken](models-record.html#spicy-chicken), [Mango Rice](models-record.html#mango-rice)). The demonstrations that fixed the destination are in [Demonstrations](demonstrations.html).
+[Figure 2](#fig-october) is the October story. Spicy Chicken's freeze was found on 19 October with offline tests: half of all frames at the home pose are the idle start of a demonstration and half the idle end, from the same pose, so the policy told them apart by the operator in the wrist camera's view at the start. In sync mode on 21 October, Mango Rice took the right vial every time the command was worded exactly as in training ([Spicy Chicken](models-record.html#spicy-chicken), [Mango Rice](models-record.html#mango-rice)). The demonstrations that fixed the destination are in [Demonstrations](demonstrations.html).
 
 </section>
 
@@ -223,10 +223,10 @@ The table gives the settings in which the runs differ, as each model's section o
 </figure>
 <div class="bs-part bs-teal"><span class="bs-label">Five models, in order</span><ul>
 <li><b>Mango Lassi</b>, 4 Nov: failed at the grasp in 14 of the 35 moves the operator noted; every closing command came out about 36% too open.</li>
-<li><b>Mango Sorbet</b>, both ranges set back with no training: failed at the grasp once in 10, but put the vial in the asked slot once; it went to the middle of the rack.</li>
+<li><b>Mango Sorbet</b>, both ranges set back with no training: failed at the grasp once in 10, but put the vial in the asked slot once. On the left rack it went to slot 4 or 5 whatever slot was asked; asked for R6, it reached R6 all three times.</li>
 <li><b>Mango Chutney</b>, the gripper alone set back: failed at the grasp in all four moves. Both joints must be set back; all six are pinned before retraining.</li>
-<li><b>Mango Pudding</b>, from Mango Rice, 16,000 steps: 11 of 31 in the asked slot; the far slots pulled toward the middle.</li>
-<li><b>Plain Bagel</b>, from the base, 16,000 steps: 51 of 82 in the asked slot, 21 of the 31 moves Mango Pudding also ran.</li>
+<li><b>Mango Pudding</b>, from Mango Rice, 16,000 steps: 11 of 33 in the asked slot; the far slots pulled toward the middle.</li>
+<li><b>Plain Bagel</b>, from the base, 16,000 steps: 51 of 84 in the asked slot, 21 of the 31 moves Mango Pudding also ran.</li>
 </ul></div>
 </div>
 
@@ -271,8 +271,8 @@ The table gives the settings in which the runs differ, as each model's section o
 <figcaption><b>Figure 4.</b> Isaac 0.5 Expert on the robot, by destination, and on the 8 demonstrations set aside for the offline check. Asked for slot 4 or 5, the vial went to slot 3 fifteen times and slot 4 five times. Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-teal"><span class="bs-label">The model</span><ul>
-<li>Started from Perceptron's Isaac 0.5, already fine-tuned on SO-100 and SO-101 arms. Only the action expert trains: all 36 billion parameters need far more memory than the project's GPUs have.</li>
-<li>Trained on the 220 demonstrations minus the 8 set aside for the offline check, 24–25 Nov, in 13 hours on the workstation's RTX PRO 6000 (96 GB).</li>
+<li>Started from Perceptron's Isaac 0.5, already fine-tuned on SO-100 and SO-101 arms. Only the action expert trains, 579 million of the 36 billion parameters: training them all needs far more memory than the project's GPUs have.</li>
+<li>Trained on the 220 demonstrations minus 8, kept out so that the offline check tests it on demonstrations it has never seen; 24–25 Nov, in 13 hours on the workstation's RTX PRO 6000 (96 GB).</li>
 <li>It sees two cameras, overhead and wrist: the checkpoint has exactly two camera slots.</li>
 <li>It plans 60 actions in about half a second and runs 30, about 21 actions a second on the arm. The right vial was picked up in 41 of 42.</li>
 </ul></div>
@@ -387,10 +387,9 @@ The August policies are written into the data from the report and the project no
 <li><b>No validation split</b>: not possible on the first 100 demonstrations, which each had their own wording; the later runs kept the setting.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
-<li>Whether the published checkpoints of the other models are the same files as on the workstation. Six were checked and are: Mango Rice, Mango Lassi, Mango Sorbet, Mango Chutney, Plain Bagel and Mango Pudding.</li>
-<li>Numbers in <code>models.yaml</code>, the Lab notes or <code>src/data/</code> other than the disagreements, against the training logs.</li>
-<li>Whether every Hugging Face repository listed in <code>scripts/upload_hf.py</code> exists.</li>
-<li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
+<li>Whether Isaac 0.5 Expert's published part is the same as on the workstation. The nine other published checkpoints were checked and are.</li>
+<li>Losses, speeds and memory in <code>models.yaml</code>, the Lab notes or <code>src/data/</code>, against the training logs. Each run's start, data and steps were checked on 6 December and agree.</li>
+<li>Sari Abdan reviewed the record on 6 December. What they could not confirm was checked against the training logs.</li>
 </ul></div>
 </div>
 

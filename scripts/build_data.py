@@ -608,7 +608,7 @@ def october(gate_rows, runs_json):
     experiments (hyperparameters, checkpoint rows, move tables). Scored rollouts are every rollout over 3 s
     with a readable command (the cuts lab/evaluation/assess_rollouts.py makes), moves the model never trained on
     included: n is the total, and each row also says how many were on untrained moves. A session with
-    operator's notes counts each noted move once, scored from the note (rollouts()); its restarts are left
+    operator's notes counts each noted try once, scored from the note (rollouts()); its restarts are left
     out, counted as such."""
     sessions = json.loads((OUT / "rollouts.json").read_text())["sessions"]
     by_run = {m["run"]: m for m in MODELS}
@@ -631,8 +631,9 @@ def october(gate_rows, runs_json):
             if nt:  # every noted move, trained or not, in the operator's order, for the move table
                 noted[key].append({"n": nt["n"], "move": t["move"], "trained": t["trained_move"],
                                    "demos": demos_of(m["run"], t["move"]), "outcome": nt["outcome"], "stage": t["stage"],
-                                   "ended": nt["ended"], "retried": nt["retried"], "attempts": nt["attempts"],
-                                   "note": nt["note"], "take": t["id"], "_order": (nt["file"], nt["i"])})
+                                   "ended": nt["ended"], "retried": nt["retried"], "try": nt["try"],
+                                   "restarts": nt["restarts"], "note": nt["note"], "take": t["id"],
+                                   "_order": (nt["file"], nt["i"], nt["try"] or 0)})
             if t["short"] and not nt:
                 left_out[m["id"]]["short"] += 1
             elif m.get("scored") is False:
@@ -942,14 +943,16 @@ def demos_in(run):
     return ws212_demos() if run in WS212_RUNS else WS220_DEMOS
 
 # Arm tests the operator noted move by move (notes/*.yaml, written by scripts/notes_to_yaml.py) are scored from
-# the notes, not the arm: one rollout per noted move, its result on the move's last take, the takes before it
-# restarts. What each outcome is on the site's scale:
+# the notes, not the arm: one rollout per noted try. The note's result goes on the move's last take, and a first
+# try the note says failed (first_try) on the take before it, when the move has one; any other earlier take is a
+# restart, left out: the operator stopped it, having set the scene up wrong (Sari Abdan, 2026-12-06). What each
+# outcome is on the site's scale:
 NOTE_STAGE = {"placed": "released", "drop_missed": "carried", "off_slot": "carried", "never_let_go": "carried",
               "no_grasp": "no_grasp", "wrong_vial": "no_grasp"}
 
 
 def load_notes():
-    """({take id: (move entry, 'final' | 'restart')}, {session name: notes file}) from notes/*.yaml."""
+    """({take id: (move entry, 'final' | 'first' | 'restart')}, {session name: notes file}) from notes/*.yaml."""
     by_take, sessions = {}, {}
     for f in sorted((SITE / "notes").glob("*.yaml")):
         d = yaml.safe_load(f.read_text())
@@ -958,10 +961,14 @@ def load_notes():
         for i, mv in enumerate(d["moves"]):
             if mv["outcome"] not in NOTE_STAGE:
                 sys.exit(f"notes/{f.name} #{mv['n']}: outcome {mv['outcome']!r} is not one of {', '.join(NOTE_STAGE)}")
+            if mv.get("first_try") and mv["first_try"]["outcome"] not in NOTE_STAGE:
+                sys.exit(f"notes/{f.name} #{mv['n']}: first_try {mv['first_try']['outcome']!r} is not one of {', '.join(NOTE_STAGE)}")
+            last = len(mv["takes"]) - 1
             for k, tid in enumerate(mv["takes"]):
                 if tid in by_take:
                     sys.exit(f"notes/{f.name}: {tid} is under two notes")
-                by_take[tid] = ({**mv, "file": f.name, "i": i}, "final" if k == len(mv["takes"]) - 1 else "restart")
+                role = "final" if k == last else "first" if k == last - 1 and mv.get("first_try") else "restart"
+                by_take[tid] = ({**mv, "file": f.name, "i": i}, role)
     return by_take, sessions
 
 
@@ -1018,10 +1025,14 @@ def rollouts(clips, checked, notes):
                     sys.exit(f"notes/{nt['file']} #{nt['n']} is {nt['move']}, but {tid} asked {move_code(mv) if mv else '?'}")
                 restart = role == "restart"
                 if not restart:
-                    stage = NOTE_STAGE[nt["outcome"]]
-                    chk = {"vial": "in_slot" if nt["outcome"] == "placed" else "not_in_slot", "why": nt["note"]}
-                    noted = {k: nt[k] for k in ("n", "file", "i", "outcome", "ended", "retried", "note")} | \
-                            {"attempts": len(nt["takes"])}
+                    res = nt["first_try"] if role == "first" else nt  # the first try's result, or the note's final one
+                    stage = NOTE_STAGE[res["outcome"]]
+                    chk = {"vial": "in_slot" if res["outcome"] == "placed" else "not_in_slot", "why": nt["note"]}
+                    two = bool(nt.get("first_try")) and len(nt["takes"]) > 1  # both tries counted
+                    noted = {k: nt[k] for k in ("n", "file", "i", "retried", "note")} | \
+                            {"outcome": res["outcome"], "ended": res["ended"],
+                             "try": 1 if role == "first" else 2 if two else None,
+                             "restarts": 0 if role == "first" else len(nt["takes"]) - (2 if two else 1)}
             if stage == "no_grasp" and (chk or {}).get("picked_up"):
                 stage = "carried"  # the scorer missed the grasp, but a person saw the right vial picked up
             if stage == "released" and (chk or {}).get("vial") == "not_in_slot":

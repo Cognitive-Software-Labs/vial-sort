@@ -2,6 +2,128 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-06: Lab notes and Website reviewed by Sari Abdan
+
+Sari Abdan reviewed the [Lab notes](experiments/experiments.md) and the [Website record](topics/website/website.md) in chat on 2026-12-06, and both leave the [review list](open/human-review.md#what-to-review). Only the code migration is left there, for after the code has moved.
+- **Lab notes.** Each of the four notes was compared line by line with its page from before the move of 2026-11-28. The text is the same, apart from three links that now point at the files, and a typo the pages already had, corrected on 2026-12-04. Sari Abdan accepted that: "lab notes checked".
+- **Website.** The pipeline and the publishing the record describes are the planned route, but Sari Abdan has not published with `scripts/update_site.py`: "this is the plan but i didnt use the .py till now and i used the py once but it didnt work idk why". Its five publishing runs, on 24 and 27 Nov, were started from Claude Code sessions. Everything under `docs/` stays public: "docs can also be public".
+- **A defect found on the way.** When the first line of a notes file names a model that `models.yaml` lacks, the script stops with "put the model's name on the first line", although the name is there. That would have stopped a run on 27 Nov, before Isaac 0.5 Expert was added. It stops every run today, on the uncommitted sheet of the five-camera test. It is a [known defect](topics/website/website.md#the-site-script-stops-on-notes-for-a-model-the-site-lacks) with a line in [open work](open/OPEN.md).
+- **Two fixes.** Run without the lab venv, `scripts/update_site.py` now points at `lab/lab.md`, not at a `lab/README.md` that does not exist. The Task and rig page still said no person had reviewed it; it now says Sari Abdan did, on 5 Dec. The review list, open work and the documentation index now say one record is left.
+
+probed the logs for Sari Abdan's run of `scripts/update_site.py` → not recorded: the shell history keeps only older commands, the earlier chats hold only the request for its commands on 27 Nov, and the five commits it made carry a Claude co-author line, 15 min.
+
+Checks: `docsite.py build`, `lint --strict` with 0 warnings, and `build --check-reader`.
+
+The commit that contains this entry is its identity.
+
+## 2026-12-06: Results reviewed by Sari Abdan
+
+Sari Abdan reviewed the [Results record](topics/results/results.md) in chat on 2026-12-06 and asked for the files to be checked. It leaves the [review list](open/human-review.md#what-to-review).
+- **Isaac at slots 4 and 5**, checked against `notes/I_21000.yaml`, which Sari Abdan is sure of: of 20 moves asked for slot 4 or 5, none ended in the asked slot, 15 ended at slot 3, and none at slot 5.
+- **Plain Bagel's right rack**, against `notes/A_16000.yaml`: asked for R4, it went to R3 in 4 of 5 moves; asked for R2, to R1 in 3 of 3.
+- **The same 31 moves**, against both notes files: the same moves in the same order, 21 against 11 in the asked slot, and grasp failures 1 against 7, four of the seven from slot 6.
+- **Mango Rice reading the destination off the picture** rests on the offline probe of 21 Oct. On the robot it had too few rollouts to show it: from R3, asked for L1 it went to L3, asked for L3 it went to L3, and asked for L6 it held the vial over L6. The record now says so.
+- **Mango Sorbet, 4 Nov, "the middle of the rack whatever the digit"**: the Lab note based it on four rollouts on the left rack. The arm logs show that, asked for R6, it reached R6 all three times, and asked for R1 it went to R5. Corrected:
+  - the Models record, its page and `models.yaml`'s story now say "on the left rack";
+  - so do the Training table and the Results page;
+  - the Lab note stays as written.
+
+checked the Results record's robot claims against the notes files and the arm logs → four hold; the 4 Nov "whatever the digit" holds on the left rack only, 20 min.
+
+## 2026-12-06: Evaluation reviewed by Sari Abdan; a failed first try now counts
+
+Sari Abdan reviewed the [Evaluation record](topics/evaluation/evaluation.md) in chat on 2026-12-06, and it leaves the [review list](open/human-review.md#what-to-review).
+- **Confirmed.** The arm goes home before each rollout, and they put the vials back by hand. They type the short command, `/go R1 L6`. They check where the vial ended in each rollout; a few eye checks may be an AI agent's.
+- **Restarts.** They do not write the notes guide's `(restart: <why>)`. The restarts the notes do not mention are takes they started again because they had set the scene up wrong: "i stopped em cuz i would set the scenario in a wrong way!". These stay out of the counts, as before.
+- **Retries, decided.** "both tries should count, once as success and once as failure". So a first try the note says failed, recorded as its own take, now counts as a failure:
+  - `scripts/notes_to_yaml.py` writes it as `first_try`;
+  - `scripts/build_data.py` scores it on the take before the move's last;
+  - `scripts/update_site.py` checks the site against both tries.
+
+  A recovery within one rollout, such as "didnt grasp it at first but then grasp and success", has no take of its own and still counts once.
+- **The 12-move gate.** They do not remember whether the vials stayed in place within each block. Both sessions' notes open with the gate's 12 commands in order.
+
+What the new rule changed, after `notes/*.yaml` were regenerated (identical except the new `first_try` lines and header) and the data rebuilt:
+- Four takes moved from restarts to scored rollouts: Plain Bagel's #26b and #30, and Mango Pudding's #12 and #24.
+- Plain Bagel: 82 → 84 rollouts, still 51 in the asked slot.
+- Mango Pudding: 31 → 33, still 11.
+- Isaac 0.5 Expert: no change; its three earlier takes were false starts under 3 s.
+- Restarts: 20 → 16. Scored rollouts in all: 287 → 291.
+- Plain Bagel's R6 now has 10 rollouts, the first rack slot of any run to reach the pass rule's minimum. Every run is still disqualified.
+
+The Results and Home numbers follow from the data. The Testing page's description, Results' move cards ("first try", "second try", restarts left out), the Evaluation and Models records, their pages and `models.yaml`'s two stories now say so. Readings pinned to commit `8065309` and the Lab notes stay as written.
+
+From the files, before the questions:
+- The time per take: 60 s in every session with a session record (FLUX 90 s), 90 s in the October commands kept in the shell history.
+- π0.5's October replan interval is the script's default.
+- The three notes yaml files were exactly what `scripts/notes_to_yaml.py` writes, with no hand fixes.
+- The 24 Nov rule's wording was found in that day's chat.
+- The supervisor agreement behind the score is in the chat of the same evening.
+
+regenerated the notes yaml and rebuilt the data with first tries counted → only the four first-try takes changed; Plain Bagel 84, Mango Pudding 33, Isaac unchanged; the site equals the notes, 40 min.
+
+## 2026-12-06: Training reviewed by Sari Abdan
+
+Sari Abdan reviewed the [Training record](topics/training/training.md) in chat on 2026-12-06, and it leaves the [review list](open/human-review.md#what-to-review). They did not know most of what was asked; the files settled most of it.
+- **The two cluster retrains ran at the same time.** By their logs, B's second job (7 Nov, 00:30 to 11:18) and A's first (01:34 to 12:21) overlapped for almost ten hours. The cluster notes record that the account may use only the two A100s, and each job asks for one.
+- **Plain Bagel was the run Sari Abdan asked for.** On 3 Nov, in a chat with an AI agent, they wrote: "btw for teh training didnt we say that we will do it on pi05 on the real base w trimmed episodes, or?". The Models record now quotes it.
+- **Spicy Chicken's reboot is in the workstation's boot record**, at 18:31 on 16 Oct. Training resumed at 18:33 and finished at 12,000 steps at 22:25. Between the first stretch and the second, its 7,000-step checkpoint was run on the robot. Why it stopped at 7,000 and why the workstation rebooted, Sari Abdan does not know.
+- **Sweet Corn's shared GPU.** Sari Abdan thinks another person was teleoperating a Unitree G1 robot on the workstation at the time.
+- **Not remembered, and no log found:** Crispy Falafel's three problems of 14 Oct, Pretzel One's early let-go on the robot, and whether the probes planned for Mango Lassi were run. The record says so.
+
+From the files alone, before the questions:
+- The dates of Mango Rice, Mango Lassi and Sweet Corn now come from their logs.
+- The Pretzels' logs survive, so their settings now rest on them, and they used the same augmentation as the other runs.
+- The cluster runs' same augmentation, PyAV video decoding, 12-hour jobs and fused AdamW are confirmed in their configs and job scripts.
+- The reason for one sentence per move is given, as settled in the Demonstrations review.
+- The memory line now says that 37 GiB is the peak, not the extra copy.
+- Pretzel One's 3 robot rollouts are counted: 1 carried the vial, 2 never grasped it.
+
+checked the Training record against the logs, job scripts, cluster notes, boot record and earlier chats → the retrains overlapped, the 3 Nov request and the 16 Oct reboot are on record, 30 min.
+
+## 2026-12-06: Models reviewed by Sari Abdan
+
+Sari Abdan reviewed the [Models record](topics/models/models.md) in chat on 2026-12-06, and it leaves the [review list](open/human-review.md#what-to-review).
+- They confirmed the August policies.
+- They did not know the time budget that stopped Spicy Chicken at 7,000 steps.
+- For the other models they did not know or were not sure, and asked for the logs to be checked.
+
+So every run with a surviving training log or config was checked against it on the workstation: its starting weights, data, frame count, steps, batch size and start time. The three π0.5 runs on the 220 were also checked for their five cameras, and Mango Sorbet and Mango Chutney for their gripper and wrist ranges. All agree with the record, which now cites each check. The check found two errors:
+- Pretzel One's log, `pi05_train_noop.log`, survives, with a loss of 0.022 at step 100 and 0.015 at steps 200 and 300. The record had said no loss curve survives. Its settings, and Pretzel Two's, now rest on their logs rather than the project notes.
+- Sweet Corn's dataset words its one task "Move the vial from position 3 of the rack to the bin.", not "take the vial …". This is corrected in the record and in `models.yaml`, and through it on the Models page.
+
+The 8 demonstrations left out of Isaac 0.5 Expert's training are kept out so the offline check scores it on demonstrations it never saw, on the same frames as Perceptron's checkpoint before training (`HOLDOUT` in `tools/isaac/offline_check.py`). The record and its page now say so. Isaac's log counts 579 million trained parameters of 36 billion, the action expert. Flux five's starting weights stay unknown: no log of it survives.
+
+checked each model's training log and saved config against the Models record → all agree; Pretzel One has a short loss curve; Sweet Corn's command was misquoted, 25 min.
+
+## 2026-12-05: Task and rig, and Demonstrations, reviewed by Sari Abdan
+
+Sari Abdan reviewed the [Task and rig record](topics/task-and-rig/task-and-rig.md) on 2026-12-05, statement by statement in chat, and it leaves the [review list](open/human-review.md#what-to-review). Their corrections:
+- The August rig on the Jetson Thor was a different setup, with three cameras.
+- `left_top` is not exactly back since it was bumped on 4 Nov, and its USB port probably changed.
+- The early-October `left` camera is today's `left_top`.
+- The RealSense depth stream sees the vials, but not clearly.
+- The USB problem of 4 Nov is resolved.
+- At the robot, they type `/go`, `/note` and `/stop`, not `/t`.
+
+The same day they reviewed the [Demonstrations record](topics/demonstrations/demonstrations.md). Its counts of the 100 were checked against the recording sheet episode by episode, and it leaves the review list too. Corrections:
+- The operator does not lean over the robot. They stand at the leader arm, in the wrist camera's view at the start. This is corrected on the site (the Data page, the glossary, the Training page), in `models.yaml`, in the Hugging Face card text of `scripts/upload_hf.py` and in five records.
+- The 100 were recorded on 14 Oct, by their files' dates.
+- `relabel_positions.py` wrote their varied commands, by the sheet's own instructions.
+- L1 → L6 and L4 → L3 are missing from the 220, not on purpose.
+- The published 220 use one sentence per move, and the record says why.
+- The "ep-141 label correction" was run 48's first episode, carried R4 → R3 by mistake and relabelled to match. That is episode 211 of the 220.
+
+With Sari Abdan's go-ahead, the card of `sari-abdan/vial-sort-pi05-ws100-canon-12000` (Mango Rice) on Hugging Face was regenerated by `scripts/upload_hf.py` and uploaded alone, in Hugging Face commit `e2ba949`. It now says where the operator stands, and gives the site's current numbers: 10 scored takes, the right vial gripped in 6, in the asked slot in 2. The old card said 9 takes, gripped in 8.
+
+probed the first frames of demonstrations 10, 40 and 70 → no leaning over the robot, the operator stands at the leader arm and shows between the gripper jaws in the wrist view at the start, 5 min.
+
+probed the RealSense depth on the vials → visible but unclear, each vial a rough column with ragged edges and gaps in a 640 × 480 depth frame of 2026-12-05 scaled to 0.35–1.1 m, 5 min.
+
+Checks: `docsite.py build`, `lint --strict` with 0 warnings, and `build --check-reader`.
+
+The commit that contains this entry is its identity.
+
 ## 2026-12-05: The code starts moving into lab/: decisions, environment, evaluation
 
 Sari Abdan decided step 3 of the [code migration](topics/code-migration/code-migration.md#step-3-decisions-for-the-person):

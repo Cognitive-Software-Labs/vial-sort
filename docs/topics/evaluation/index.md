@@ -251,17 +251,17 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 <section class="card" id="what-is-scored-and-what-is-left-out">
 <span id="resets-restarts-and-retries"></span>
 
-## 287 rollouts in 22 runs were scored; restarts are the largest group left out
+## 291 rollouts in 22 runs are scored; restarts are the largest group left out
 
-<p class="bs-lead">Every rollout over 3 s with a readable command is scored, moves no demonstration contains included; a noted move counts once, so its earlier takes are restarts.</p>
+<p class="bs-lead">Every rollout over 3 s with a readable command is scored, moves no demonstration contains included; a noted try counts once. A first try the note says failed counts too; a take restarted after a wrong setup is left out.</p>
 
 <div class="fig-cols">
 <figure id="fig-left-out">
-<svg class="inline-fig" viewBox="0 0 520 386" role="img" aria-label="Rollouts left out of the counts: 20 restarts of a move noted once, 11 that ended within 3 seconds, 11 from the earlier table layout of 7 October and 2 whose command the scorer cannot read. Isaac's first session, 4 takes, is not counted at all.">
+<svg class="inline-fig" viewBox="0 0 520 386" role="img" aria-label="Rollouts left out of the counts: 16 restarts of a move noted once, 11 that ended within 3 seconds, 11 from the earlier table layout of 7 October and 2 whose command the scorer cannot read. Isaac's first session, 4 takes, is not counted at all.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <text x="10" y="32" font-size="22" fill="#a9b4c2">restarts of a move noted once</text>
-<rect x="10" y="42" width="400" height="30" rx="3" fill="#ffa657"/>
-<text x="418" y="65" font-size="22" fill="#ffa657" font-weight="600">20</text>
+<rect x="10" y="42" width="320" height="30" rx="3" fill="#ffa657"/>
+<text x="338" y="65" font-size="22" fill="#ffa657" font-weight="600">16</text>
 <text x="10" y="106" font-size="22" fill="#a9b4c2">ended within 3 seconds</text>
 <rect x="10" y="116" width="220" height="30" rx="3" fill="#ffa657"/>
 <text x="238" y="139" font-size="22" fill="#ffa657" font-weight="600">11</text>
@@ -276,17 +276,17 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 <text x="98" y="361" font-size="22" fill="#7d8896" font-weight="600">4</text>
 </g>
 </svg>
-<figcaption><b>Figure 5.</b> What is left out of the counts, at commit <code>8065309</code> (<code>left_out</code> in <code>src/data/results.json</code>, <code>SESSION_RUN</code> in <code>scripts/build_data.py</code>). Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 5.</b> What is left out of the counts, as rebuilt on 6 December (<code>left_out</code> in <code>src/data/results.json</code>, <code>SESSION_RUN</code> in <code>scripts/build_data.py</code>). Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-orange"><span class="bs-label">Restarts and retries</span><ul>
-<li>A <b>restart</b> is a new take of the same move. The noted result goes on the move's last take; the takes before it are left out and counted as restarts. A restart that was not the model's fault is written <code>&lt;result&gt; (restart: &lt;why&gt;)</code>.</li>
-<li>A <b>retry</b> the note mentions, <code>&lt;first try&gt;, then &lt;final result&gt;</code>, counts as its final result.</li>
-<li>Of the 287 scored rollouts, 92 were on moves no demonstration contains, held-out slots included.</li>
+<li>A <b>restart</b> is a new take of the same move that the notes do not mention: Sari Abdan started it again because the scene was set up wrong. It is left out and counted as such. The notes guide's <code>&lt;result&gt; (restart: &lt;why&gt;)</code> is used by no note.</li>
+<li>A <b>retry</b> the note mentions, <code>&lt;first try&gt;, then &lt;final result&gt;</code>, counts both tries when the first has a take of its own, the first as a failure (Sari Abdan, 6 December). A recovery within one rollout counts once.</li>
+<li>Of the 291 scored rollouts, 95 are on moves no demonstration contains, held-out slots included.</li>
 <li>Isaac's first session, 25 Nov, came before the noted sheet; it gets a run of its own that no model claims.</li>
 </ul></div>
 </div>
 
-[Figure 5](#fig-left-out) shows that restarts are the largest share of what is left out. Restarts in the data: 3 for Isaac 0.5 Expert, 11 for Plain Bagel, 6 for Mango Pudding ([what is scored and what is left out](evaluation-record.html#what-is-scored-and-what-is-left-out), [resets, restarts and retries](evaluation-record.html#resets-restarts-and-retries)).
+[Figure 5](#fig-left-out) shows that restarts are the largest share of what is left out. Restarts in the data: 3 for Isaac 0.5 Expert, 9 for Plain Bagel, 4 for Mango Pudding ([what is scored and what is left out](evaluation-record.html#what-is-scored-and-what-is-left-out), [resets, restarts and retries](evaluation-record.html#resets-restarts-and-retries)).
 
 </section>
 
@@ -323,7 +323,7 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 </figure>
 <div class="bs-part bs-teal"><span class="bs-label">One rollout</span><ol>
 <li><b>Home pose</b>: so a crash in the last session cannot shift "home".</li>
-<li><b>The command</b>: from 21 October a short code ("R3 L1") expands to the exact training wording; before that it was typed by hand.</li>
+<li><b>The command</b>: from 21 October a short code ("R3 L1") expands to the exact training wording; before that it was typed by hand. Sari Abdan types it as <code>/go R1 L6</code>.</li>
 <li><b>The run</b>: a person starts it; it ends when a person stops it or a camera drops off the bus.</li>
 <li><b>Replanning</b>: every few dozen actions. In sync mode the arm waits for each replan; with RTC it does not.</li>
 <li><b>Stored</b>: one LeRobot dataset per session, uploaded to Hugging Face.</li>
@@ -406,7 +406,7 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 <p class="bs-lead">These are test runs made during development, not a planned evaluation; read each run's numbers with its rollout count and how it was scored.</p>
 
 <div class="bs-board">
-<div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>Small</b><span>The biggest run has 82 rollouts and many have one to five. No run has 10 rollouts at any rack slot, so every run is disqualified.</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>Small</b><span>The biggest run has 84 rollouts and many have one to five. Only one rack slot of one run has 10 rollouts, so every run is disqualified.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>Not controlled</b><span>The runs differ in training data, length and mode.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>Not planned</b><span>49 sessions, uneven in the moves tried, with no fixed number of rollouts per move.</span></div>
 <div class="bs-row"><span class="bs-state bs-wait">Limit</span><b>Not comparable with August</b><span>The August pages show a person-scored evaluation of a different, earlier system, 79 rollouts.</span></div>
@@ -434,9 +434,9 @@ The list is the Testing page's "What the numbers cannot say" and the home page's
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>The scorer's code, now in <code>lab/evaluation/</code>, was not re-read line by line; the rollout program is still in the <code>~/lerobot</code> checkout; the eye checks were not read.</li>
-<li><code>scripts/notes_to_yaml.py</code> and <code>scripts/build_data.py</code> were read, not run; whether the yaml files carry hand fixes is not known.</li>
-<li>π0.5's rate in RTC mode, the October replan interval and whether the 60 s limit applied beyond 8–9 Nov are not stated.</li>
-<li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
+<li>Checked on 6 December: rerun, <code>scripts/notes_to_yaml.py</code> wrote the same three yaml files as in <code>notes/</code>, so none carries a hand fix.</li>
+<li>π0.5's rate in RTC mode was never logged; its October replan interval is the script's default, assumed 15. Every session with a session record ran 60 s per take (FLUX 90 s), the October commands 90 s.</li>
+<li>Sari Abdan reviewed the record on 6 December. Since then a failed first try with a recording of its own counts as a failure.</li>
 </ul></div>
 </div>
 

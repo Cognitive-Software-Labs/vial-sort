@@ -837,13 +837,13 @@
    "ema": false,
    "label": "Mango Pudding · 16k · sync",
    "short": "16k · sync",
-   "rollouts": 31,
+   "rollouts": 33,
    "grasped_right": 24,
    "lifted": 24,
    "released": 11,
    "seen_in_slot": 11,
    "stages": {
-    "no_grasp": 7,
+    "no_grasp": 9,
     "carried": 13,
     "released": 11
    },
@@ -857,7 +857,7 @@
    ],
    "by_source": {
     "L1": {
-     "rollouts": 4,
+     "rollouts": 5,
      "grasped_right": 3,
      "released": 1
     },
@@ -902,14 +902,14 @@
      "released": 1
     },
     "R6": {
-     "rollouts": 4,
+     "rollouts": 5,
      "grasped_right": 2,
      "released": 2
     }
    },
    "by_destination": {
     "L1": {
-     "rollouts": 5,
+     "rollouts": 6,
      "grasped_right": 3,
      "released": 2
     },
@@ -924,7 +924,7 @@
      "released": 0
     },
     "L6": {
-     "rollouts": 4,
+     "rollouts": 5,
      "grasped_right": 2,
      "released": 1
     },
@@ -955,18 +955,18 @@
     }
    },
    "untrained": {
-    "rollouts": 7,
+    "rollouts": 8,
     "grasped_right": 4,
     "lifted": 4,
     "released": 3,
     "seen_in_slot": 3,
     "stages": {
-     "no_grasp": 3,
+     "no_grasp": 4,
      "carried": 1,
      "released": 3
     },
     "moves": {
-     "L1->L6": 1,
+     "L1->L6": 2,
      "L2->R6": 1,
      "L3->R4": 1,
      "L5->bin": 1,
@@ -976,11 +976,11 @@
     }
    },
    "scored_by": "notes",
-   "restarts": 6,
+   "restarts": 4,
    "confusion": {
     "L1": {
      "L1": 2,
-     "none": 2,
+     "none": 3,
      "beside": 1
     },
     "L3": {
@@ -993,7 +993,7 @@
     },
     "L6": {
      "L5": 1,
-     "none": 2,
+     "none": 3,
      "L6": 1
     },
     "bin": {
@@ -1372,13 +1372,13 @@
    "ema": false,
    "label": "Plain Bagel · 16k · sync",
    "short": "16k · sync",
-   "rollouts": 82,
+   "rollouts": 84,
    "grasped_right": 77,
    "lifted": 77,
    "released": 51,
    "seen_in_slot": 51,
    "stages": {
-    "no_grasp": 5,
+    "no_grasp": 7,
     "carried": 26,
     "released": 51
    },
@@ -1400,7 +1400,7 @@
      "released": 4
     },
     "L2": {
-     "rollouts": 8,
+     "rollouts": 9,
      "grasped_right": 8,
      "released": 3
     },
@@ -1430,7 +1430,7 @@
      "released": 4
     },
     "R2": {
-     "rollouts": 7,
+     "rollouts": 8,
      "grasped_right": 6,
      "released": 6
     },
@@ -1512,24 +1512,24 @@
      "released": 0
     },
     "R6": {
-     "rollouts": 9,
+     "rollouts": 10,
      "grasped_right": 9,
      "released": 7
     },
     "bin": {
-     "rollouts": 12,
+     "rollouts": 13,
      "grasped_right": 12,
      "released": 12
     }
    },
    "untrained": {
-    "rollouts": 41,
+    "rollouts": 43,
     "grasped_right": 37,
     "lifted": 37,
     "released": 20,
     "seen_in_slot": 20,
     "stages": {
-     "no_grasp": 4,
+     "no_grasp": 6,
      "carried": 17,
      "released": 20
     },
@@ -1540,7 +1540,7 @@
      "L2->R3": 1,
      "L2->R4": 1,
      "L2->R5": 1,
-     "L2->R6": 2,
+     "L2->R6": 3,
      "L2->bin": 1,
      "L3->R4": 2,
      "L4->R2": 1,
@@ -1559,7 +1559,7 @@
      "R2->L4": 1,
      "R2->L5": 1,
      "R2->L6": 1,
-     "R2->bin": 1,
+     "R2->bin": 2,
      "R3->L5": 2,
      "R4->L2": 1,
      "R4->L4": 1,
@@ -1574,7 +1574,7 @@
     }
    },
    "scored_by": "notes",
-   "restarts": 11,
+   "restarts": 9,
    "confusion": {
     "L1": {
      "L2": 1,
@@ -1605,7 +1605,8 @@
      "L5": 1
     },
     "bin": {
-     "bin": 12
+     "bin": 12,
+     "none": 1
     },
     "R1": {
      "R1": 5,
@@ -1631,7 +1632,8 @@
     },
     "R6": {
      "R6": 7,
-     "beside": 2
+     "beside": 2,
+     "none": 1
     }
    },
    "train_set": "vial-sort-slots-220"
@@ -2121,7 +2123,7 @@
    "name": "Plain Bagel",
    "label": "Plain Bagel · 16k · sync",
    "short": "16k · sync",
-   "rollouts": 82,
+   "rollouts": 84,
    "grasped_right": 77,
    "released": 51,
    "scored_by": "notes"
@@ -2154,8 +2156,8 @@
    "source_from": 5000
   }
  },
- "total": 287,
- "untrained": 92,
+ "total": 291,
+ "untrained": 95,
  "demo_sets": {
   "vial-sort-slots-220": {
    "episodes": 220,
@@ -2228,6 +2230,6 @@
   "short": 11,
   "unreadable": 2,
   "earlier_scene": 11,
-  "restart": 20
+  "restart": 16
  }
 }

@@ -81,8 +81,9 @@ models:
         text: >-
           82 moves over two days, scored from the operator's notes: the 31 on 9 November that Mango Pudding also ran (21 in
           the asked slot, against Mango Pudding's 11), and 51 on 24 November that used every slot as a source and as a
-          destination. The vial ended in the asked slot in 51 of the 82. Every slot to the bin worked, 12 of 12. To slots 1,
-          3 and 6, the destinations it trained on: 33 of 48. To the slots no demonstration used as a destination: 5 of 11 on
+          destination. Two moves needed a second try after a failed first, and both tries count: 84 rollouts. The vial
+          ended in the asked slot in 51 of the 84. To the bin: 12 of 13, only R2's first try failing. To slots 1, 3 and 6,
+          the destinations it trained on: 33 of 49. To the slots no demonstration used as a destination: 5 of 11 on
           the left rack and 1 of 11 on the right, where, asked for R4, it put the vial in R3 four times out of five, asked for
           R2 it went to R1 all three times, and asked for R5 it ended at R3 or R4. It picked up the right vial in 77 of the 82;
           three times it took another one.
@@ -112,9 +113,9 @@ models:
           with Mango Lassi. Loss fell from 0.085 to 0.009.
       - title: On the robot, 8 and 9 November
         text: >-
-          31 moves: 11 vials ended in the asked slot. The destination now follows the command: with the vial always at R3,
+          31 moves, 33 rollouts with the two failed first tries: 11 vials ended in the asked slot. The destination now follows the command: with the vial always at R3,
           asking for slot 1, 3 and 6 sent it to slot 1, about 3 and 5. But the far slots were pulled toward the middle,
-          and seven moves failed at the grasp, most of them from slot 6.
+          and seven moves failed at the grasp (nine rollouts with the first tries), most of them from slot 6.
 
   - id: mango-lassi
     name: Mango Lassi
@@ -153,8 +154,8 @@ models:
       - title: The fix, tested on the arm
         text: >-
           4 November, 10 rollouts noted (11 recorded): it failed at the grasp once, against 14 of 35 for Mango Lassi.
-          It carried the vial to the destination rack nine times but put it in the asked slot only once: it went to
-          the middle of the rack, slot 4 or 5, whatever slot was asked for.
+          It carried the vial to the destination rack nine times but put it in the asked slot only once. On the left
+          rack it went to slot 4 or 5 whether asked for slot 1 or 6; asked for R6, it reached R6 all three times.
 
   - id: mango-chutney
     name: Mango Chutney
@@ -204,8 +205,8 @@ models:
         text: >-
           Found on 19 October with offline tests on the GPU: about half of all frames at the home pose are the idle
           start of a demonstration and half the idle end, from the identical pose, so the policy told them apart from
-          the pictures alone. In every demonstration the operator leaned over the robot at the start, and the
-          policy learned that as its cue to move. Swapping just the wrist or the left_bottom image of a frozen
+          the pictures alone. At the start of every demonstration the operator, standing at the leader arm, was in the
+          wrist camera's view, and the policy learned that as its cue to move. Swapping just the wrist or the left_bottom image of a frozen
           rollout frame for a demonstration start made it reach.
 
   - id: mango-rice
@@ -260,8 +261,8 @@ models:
     notes:
       - title: What it was for
         text: >-
-          A test of the finding that Spicy Chicken froze at home because it had learned the operator leaning in as its
-          cue to move. The first frames of each start were swapped for views with nobody near the arm.
+          A test of the finding that Spicy Chicken froze at home because it had learned the operator in the wrist
+          camera's view as its cue to move. The first frames of each start were swapped for views with nobody near the arm.
       - title: What went wrong
         text: >-
           It left home at once and grasped the right vial, but let go too early. The trim cut every demonstration at the
@@ -374,7 +375,7 @@ models:
     scored: false
     what: FLUX 3 Action on a single task, the first 25 demonstrations
     base: black-forest-labs/flux-3-action-so101, with this dataset's own joint ranges
-    data: vial-flux25, one task ("take the vial from position 3 of the rack to the bin")
+    data: vial-flux25, one task ("Move the vial from position 3 of the rack to the bin.")
     frames: 9414
     cams: []
     cams_note: left (re-aimed high) and wrist, from the earlier camera layout

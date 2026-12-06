@@ -44,13 +44,13 @@ The hardware and dates of each run are not in the data. As the sources record th
 | Isaac 0.5 Expert | `isaac-i21k` | workstation RTX PRO 6000 (96 GB) (`models.yaml`) | 24–25 Nov |
 | Plain Bagel | `pi05-a16k` | one A100 80 GB, university cluster (`models.yaml`, Lab note) | 7 Nov |
 | Mango Pudding | `pi05-b16k` | one A100 80 GB, university cluster | 6–7 Nov |
-| Mango Lassi | `pi05-b4k` | not stated in this repository | before 4 Nov; exact date not stated |
+| Mango Lassi | `pi05-b4k` | the workstation's RTX PRO 6000, inferred: its log is on the workstation, and no cluster job log of it exists | 4 Nov, 00:04 to 04:13 (its log) |
 | Spicy Chicken | `pi05-allcams` | one RTX PRO 6000 Blackwell (Hugging Face card in `scripts/upload_hf.py`) | 15–16 Oct |
-| Mango Rice | `pi05-canon` | one RTX PRO 6000 Blackwell (card) | not stated; first robot test 21 Oct |
+| Mango Rice | `pi05-canon` | one RTX PRO 6000 Blackwell (card) | 19 Oct 19:05 to 20 Oct 06:41 (its log); first robot test 21 Oct |
 | Crispy Falafel | `flux-ws100` | one RTX PRO 6000 Blackwell (card) | 14–15 and 18–19 Oct |
-| Sweet Corn | `flux-flux25` | a GPU shared with other users' jobs (`models.yaml`) | not stated; robot test 7 Oct |
+| Sweet Corn | `flux-flux25` | a GPU shared with other users' jobs (`models.yaml`) | first launch 5 Oct, died at step 141; 6 Oct, 14:29 to 20:54 (its logs); robot test 7 Oct |
 
-Runs without a loss curve: Mango Sorbet and Mango Chutney (no training, patched copies of Mango Lassi), Pretzel One and Pretzel Two (logs and checkpoints deleted; `src/data/training.json` keeps only their robot rollouts under `probes`). Pretzel Two's notes give loss 0.023 to 0.014 over 500 steps in 30 minutes (`models.yaml`).
+Runs without a loss curve: Mango Sorbet and Mango Chutney (no training, patched copies of Mango Lassi), Pretzel One and Pretzel Two (checkpoints deleted). Their logs, `pi05_train_noop.log` and `pi05_train_trim2.log`, survive on the workstation but are not listed in `models.yaml`, so `src/data/training.json` keeps only their robot rollouts, under `probes`. By those logs, read on 2026-12-06, Pretzel One's loss was 0.022 at step 100 and 0.015 at steps 200 and 300, and it stopped at step 361. Pretzel Two's went from 0.023 to 0.014 over 500 steps in 30 minutes, as its notes say (`models.yaml`).
 
 The losses and the runs resumed from a saved checkpoint that this record argues from are under [readings](#readings-at-commit-8065309).
 
@@ -60,9 +60,9 @@ Each model's training logs are `logs` of its entry in `models.yaml`: a list of `
 
 ### Interruptions and resumes
 
-- **Spicy Chicken:** three stretches on 15–16 October, stopped at 7,000 steps to stay inside a time budget and at 8,000 for a reboot (`models.yaml`).
+- **Spicy Chicken:** three stretches on 15–16 October, stopped at 7,000 steps to stay inside a time budget and at 8,000 for a reboot (`models.yaml`). By its logs and the workstation's boot record, checked on 2026-12-06: the first stretch ran from 15 October 20:09 to 16 October 03:06, to step 7,004. The 7,000-step checkpoint was run on the robot from 12:22, and training resumed at 17:28. The workstation rebooted at 18:31, after the 8,000-step checkpoint. The third stretch ran from 18:33 to 22:25 and finished at 12,000 steps. Sari Abdan does not know the time budget or why the workstation rebooted.
 - **Crispy Falafel:** run 1 from 14 to 15 October (0 to 10,000 steps, 5 h 42 min); run 2 from 18 to 19 October (10,000 to 30,000, 11 h 13 min, a checkpoint every 2,000). Three problems on 14 October before it ran: re-published base repositories that asked for a new licence click (cached revisions pinned), an attention library built for CUDA 13 that fell back to a kernel trying to allocate 882 GiB (CUDA 13 runtime put on the library path), and runs killed when the interactive session ended (a user-level systemd service) (`models.yaml`).
-- **Sweet Corn:** its first launch died at step 141 for a reason never found (`models.yaml`).
+- **Sweet Corn:** its first launch died at step 141 for a reason never found (`models.yaml`). The GPU it trained on was shared with other users' jobs (`models.yaml`); Sari Abdan thinks another person was teleoperating a Unitree G1 robot on the workstation then. In their words of 2026-12-06: "i guess then there was another guy doing teleop on the ws for the g1 unitree robot".
 - **Plain Bagel and Mango Pudding:** two chained 12-hour cluster jobs each, steps 0 to 8,000 and 8,000 to 16,000; see [the cluster retrains](#the-retrains-on-the-university-cluster).
 
 ## Loss curves
@@ -98,8 +98,8 @@ The trims and frame replacements are data changes; their definitions belong to t
 | Change | First used in | What it is | Why |
 |---|---|---|---|
 | Idle start and end cut | Pretzel One (first trim, 42,089 frames); corrected for Pretzel Two and Mango Rice (46,361 of 58,650 frames) | The first trim cut each demonstration at the first slight loosening of the gripper over the hole; the corrected trim cuts at the widest opening after the grasp, the real let-go | The idle home pose was both the cue to go and the cue to stay; the first trim taught Pretzel One to loosen over the rack and stop |
-| Operator-free start | Pretzel One, Pretzel Two, Mango Rice and all later π0.5 runs; Isaac on the wrist camera only | Images of the first frames, where the operator leaned over the robot, replaced by views of the arm at home with nobody near it; about 8% of the home-pose samples for Mango Rice; the wrist and left_bottom views, taken from other demonstrations and rollout recordings (Hugging Face card) | Spicy Chicken had learned the operator leaning in as its cue to move |
-| One sentence per move | Mango Rice and later | The 100 wordings of `vial-sort-slots-100` replaced by 32 canonical sentences, one per move | not stated in this repository beyond the change itself |
+| Operator-free start | Pretzel One, Pretzel Two, Mango Rice and all later π0.5 runs; Isaac on the wrist camera only | Images of the first frames, where the operator is in the wrist camera's view, replaced by views of the arm at home with nobody near it; about 8% of the home-pose samples for Mango Rice; the wrist and left_bottom views, taken from other demonstrations and rollout recordings (Hugging Face card) | Spicy Chicken had learned the operator in the wrist camera's view as its cue to move |
+| One sentence per move | Mango Rice and later | The 100 wordings of `vial-sort-slots-100` replaced by 32 canonical sentences, one per move | The 100 named a slot four ways, so each number had only a few demonstrations per wording, and on 19 October π0.5 had not learned to read the numbers; one sentence, the one typed at the robot, gives every number clean repeats (`tools/relabel_prompts.py`, quoted in the [demonstrations record](../demonstrations/demonstrations.md)) |
 | Two cameras only | Crispy Falafel, Sweet Corn | FLUX takes one scene view and the wrist view | the FLUX input; the camera choice is in the [models record](../models/models.md#which-camera-flux-looked-through) |
 
 ## Image augmentation
@@ -108,7 +108,7 @@ The trims and frame replacements are data changes; their definitions belong to t
 |---|---|
 | All π0.5 runs with a config, and Isaac 0.5 Expert | colour jitter (brightness ±20%, contrast ±20%, saturation ±50%, hue ±0.05), sharpness, and a small shift and rotation (≤5% and ±5°); up to 3 applied to each image |
 | Crispy Falafel, Sweet Corn | no augmentation is recorded; FLUX instead has prompt dropout 0.1 (share of samples shown without their prompt) |
-| Pretzel One, Pretzel Two | not recorded |
+| Pretzel One, Pretzel Two | the same as the other π0.5 runs, by the configs printed in their training logs (read on 2026-12-06) |
 
 The 7 Nov Lab note says the retrains used "the same" colour and shift augmentations "as before".
 
@@ -165,12 +165,14 @@ Common to both: every weight of π0.5 trained on the same 220 demonstrations (11
 
 How it ran:
 
-- **GPUs:** the account may use only the A100 nodes, two 80 GB cards; both were used at once, one per run. A π0.5 full fine-tune peaks at about 38 GiB at batch 16.
+- **GPUs:** the account may use only the A100 nodes, two 80 GB cards; both were used at once, one per run. A π0.5 full fine-tune peaks at about 38 GiB at batch 16. Checked on 2026-12-06: the cluster notes (`ee/CLUSTER_CLAUSTHAL.md`) record that the account's limits block the other GPU types; each job asks for one A100 (`--gpus a100:1`); and by their logs, B's second job (7 November, 00:30 to 11:18) and A's first (01:34 to 12:21) ran at the same time for almost ten hours.
 - **12-hour jobs:** each job saves a checkpoint, works out whether the next one would still fit in its time limit, and if not stops and hands over to a job it queued beforehand, which resumes from the last checkpoint. Each run took two jobs. A chained test with 40 steps was run first.
 - **Speed:** 4.8 s per step on one A100, limited by the GPU rather than by data loading, so the two runs did not slow each other down.
-- **Memory:** the default AdamW update briefly needs an extra copy of the weights (about 37 GiB at any batch size); the fused AdamW implementation does the same arithmetic without it, which is why it was switched on.
+- **Memory:** the default AdamW update briefly needs an extra copy of the weights, so a π0.5 full fine-tune peaks at about 37 GiB at any batch size. The fused AdamW implementation does the same arithmetic in one kernel and cuts the update to 30 GiB (measured on 5 November, `tools/pi05/train_noop.py`), which is why it was switched on: `FUSED_ADAMW=1` in both job scripts.
 - **Video decoding:** the cluster has no FFmpeg libraries for torchcodec, so frames are decoded with PyAV; "the frames are the same".
 - **Offline checks:** after training, three probes ran on checkpoints 8,000 and 10,000 to 16,000 of both runs, on the cluster, in about 80 minutes each. They were flat across checkpoints, so none beat the final one. Results under [the offline probes](#the-offline-probes).
+
+Checked on 2026-12-06 in the saved configs and the job scripts `tools/pi05/slurm_train_a.sbatch` and `slurm_train_b.sbatch`: both runs have the same augmentation settings as Spicy Chicken and Mango Rice; their frames were decoded with PyAV (`video_backend`), where the workstation's runs used torchcodec; each job asks for 12 hours.
 
 The note cites `ee/CLUSTER_CLAUSTHAL.md` for the cluster; that file is not in this repository.
 
@@ -178,14 +180,14 @@ The note cites `ee/CLUSTER_CLAUSTHAL.md` for the cluster; that file is not in th
 
 | Model | Starts from | What changed | Steps, rate | What it tested | What it found |
 |---|---|---|---|---|---|
-| Pretzel One | Spicy Chicken at 12,000 | first trim, operator-free starts | 361 of 1,000 planned, 1e-5, batch 16; checkpoint 250 tested | whether removing the operator from the start frames stops the freeze at home | left home at once and grasped the right vial, but let go too early: the first trim taught it to loosen over the rack |
+| Pretzel One | Spicy Chicken at 12,000 | first trim, operator-free starts | 361 of 1,000 planned, 1e-5, batch 16; checkpoint 250 tested | whether removing the operator from the start frames stops the freeze at home | left home at once and grasped the right vial, but let go too early: the first trim taught it to loosen over the rack. On the robot, 3 rollouts at 250 steps: 1 carried the vial, 2 never grasped it (`src/data/training.json`) |
 | Pretzel Two | Spicy Chicken at 12,000 (not Pretzel One) | corrected trim, operator-free starts | 500, 1e-5 cosine, batch 16; 30 minutes on 19 Oct | the same, with the trim fixed | offline it left home on all four frozen frames; on the table slot numbers were barely read and destinations landed at slot 3 whatever the digit |
 | Mango Lassi | Mango Rice at 12,000 | the 220 demonstrations, unpinned quantiles | 4,000, 1e-5, batch 16 | continuing the first model on the new data | lost the grasp through the normalisation mismatch; destination unbound after 0.57 of a pass |
-| Mango Sorbet | Mango Lassi, same weights | gripper and wrist_flex quantiles set back | no training | the normalisation diagnosis | grasp fixed (1 failure in 10); destination at the middle of the rack |
+| Mango Sorbet | Mango Lassi, same weights | gripper and wrist_flex quantiles set back | no training | the normalisation diagnosis | grasp fixed (1 failure in 10); destination at slot 4 or 5 of the left rack, asked for L1 or L6, while R6 was reached all three times it was asked |
 | Mango Chutney | Mango Lassi, same weights | only the gripper quantile set back | no training | whether the wrist_flex patch caused Sorbet's lift failures | 0 of 4 grasped: both joints must be pinned |
 | Mango Pudding | Mango Rice at 12,000 | the 220, pinned quantiles | 16,000, 1e-5 | the longer retrain the 4 Nov plan called for | destination follows the command but is pulled toward the middle |
 
-Sources: `models.yaml`; `src/data/experiments.json`; the Training page's "Short fine-tunes" tab; the 4 Nov and 8 Nov Lab notes. Pretzel One and Pretzel Two's checkpoints were deleted on 22 October, so their settings come from the project notes.
+Sources: `models.yaml`; `src/data/experiments.json`; the Training page's "Short fine-tunes" tab; the 4 Nov and 8 Nov Lab notes. Pretzel One and Pretzel Two's checkpoints were deleted on 22 October; their settings are read from their training logs (checked on 2026-12-06).
 
 ## The offline probes
 
@@ -193,7 +195,7 @@ An offline test runs a saved checkpoint on recorded frames and commands without 
 
 | Probe | When, on what | What it tests | What it found | Source |
 |---|---|---|---|---|
-| Freeze probe | 19 Oct, Spicy Chicken, on the GPU | why the 12,000 checkpoint stayed at home | half of all home-pose frames are idle starts and half idle ends from the identical pose; the policy told them apart by the operator leaning in at the start. Swapping only the wrist or the left_bottom image of a frozen rollout frame for a demonstration start made it reach | `models.yaml` |
+| Freeze probe | 19 Oct, Spicy Chicken, on the GPU | why the 12,000 checkpoint stayed at home | half of all home-pose frames are idle starts and half idle ends from the identical pose; the policy told them apart by the operator in the wrist camera's view at the start. Swapping only the wrist or the left_bottom image of a frozen rollout frame for a demonstration start made it reach | `models.yaml` |
 | Pretzel Two offline check | 19 Oct, Pretzel Two | leaving home, the let-go, the rack | left home on all four frozen test frames (72 to 90° against 3° for Spicy Chicken); error at the moment of letting go 1.5°; right rack on 100% of training starts | `models.yaml` |
 | Offline gate | every 1,000 steps of Mango Rice, 1k to 12k | leaves home; reach follows the source; binds the two numbers to their roles; reads the destination; error against the demonstrations | see [the offline gate of Mango Rice](#the-offline-gate-of-mango-rice): it leaves home at every checkpoint, follows the source from 5k on (and at 2k), never binds roles, never reads the destination | `src/data/gate.json`, `src/pages/training.astro` |
 | Destination probe on training frames | 21 Oct, Mango Rice at 2k and 12k, 24 pairs of demonstrations with the same source and different destinations | does the destination come from the command or from the picture | the cameras, not the command; same at 2k and 12k, so not overtraining | `src/lib/probe.ts`, `src/pages/training.astro` |
@@ -313,10 +315,13 @@ Each row was checked on 2026-12-04 against the logs, configs and gate output in 
 
 ## Not verified
 
+- Sari Abdan reviewed this record on 2026-12-06. They did not know most of what was asked. What the logs, the cluster notes, the workstation's boot record and an earlier chat could settle is cited where it applies.
 - The values in "Where sources disagree" were checked against the training logs, gate output and `train_config.json` files on the workstation on 2026-12-04. No other loss value, duration, memory figure or probe result here was; the cluster probe outputs were not kept.
 - The readings at commit 8065309 were counted from `src/data/` and `models.yaml` by a one-off script outside the repository, not by building the site.
-- The training date of Mango Rice, Mango Lassi and Sweet Corn, and the hardware of Mango Lassi, Pretzel One and Pretzel Two, are not stated in this repository.
+- The hardware of Mango Lassi, Pretzel One and Pretzel Two is inferred: their logs are on the workstation, whose one GPU is the RTX PRO 6000, and no cluster job log of them exists. Their dates, and those of Mango Rice and Sweet Corn, were read from their logs on 2026-12-06.
 - The hardware of Spicy Chicken, Mango Rice and Crispy Falafel comes from the Hugging Face card text in `scripts/upload_hf.py`, not from a log.
-- Whether the probes proposed in the 4 Nov Lab note for Mango Lassi were run is not stated.
+- Whether the probes proposed in the 4 Nov Lab note for Mango Lassi were run is not stated; on 2026-12-06 no file of theirs from 4 or 5 November was found in the workstation's `outputs/`, and Sari Abdan does not know.
+- Crispy Falafel's three problems of 14 October rest on `models.yaml`. Sari Abdan does not remember them, and no log of them was found on the workstation (2026-12-06).
+- What Pretzel One and Pretzel Two did on the robot rests on the project notes and the session data; Sari Abdan does not remember it.
 - The 21 Oct probe and the 19 Oct freeze probe are described in the project notes, which are not in this repository; only their summaries in `src/lib/probe.ts`, `models.yaml` and the Training page are here.
 - `tools/pin_quantiles.py`, `train.sh`, `prepare_base.py` and `ee/CLUSTER_CLAUSTHAL.md` are cited but not in this repository yet; the Lab notes list where they are on the workstation. The probe scripts are in `lab/evaluation/probes/`.

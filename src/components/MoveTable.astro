@@ -1,7 +1,8 @@
 ---
 // Every move one run (model + checkpoint + mode) was asked on the robot, for Results' "Every move": one line per run,
 // its moves side by side as small cards in the order they were run, scrolling to the right. A run scored from the
-// operator's notes has a card per noted move, with the note as written and a marker where a new day starts; a run
+// operator's notes has a card per noted try (a recorded first try gets its own), with the note as written and a
+// marker where a new day starts; a run
 // scored from the arm has a card per move with how far its rollouts got.
 import experiments from '../data/experiments.json';
 import { moveLabel } from '../lib/site';
@@ -40,7 +41,7 @@ const noted = r.noted_moves;
         <li class:list={['mv', !mv.trained && 'untrained']} style={`--c: var(--st-${stageIdx(mv.stage) + 1})`}>
           <p class="top"><span class="no num">{mv.n}</span><b class="move">{moveLabel(mv.move)}</b></p>
           <p class="out">{OUTCOME[mv.outcome] ?? mv.outcome}</p>
-          <p class="meta">{[endedText(mv.ended, mv.move), demosText(mv.demos, mv.trained), mv.attempts > 1 && `${mv.attempts} rollouts, the last one counted`].filter(Boolean).join(' · ')}</p>
+          <p class="meta">{[endedText(mv.ended, mv.move), demosText(mv.demos, mv.trained), mv.try === 1 && 'first try', mv.try === 2 && 'second try', mv.restarts > 0 && `${mv.restarts} restart${mv.restarts === 1 ? '' : 's'} left out`].filter(Boolean).join(' · ')}</p>
           <p class="said">{`“${mv.note}”`}</p>
         </li>
       </>

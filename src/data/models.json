@@ -119,11 +119,11 @@
    "memory": "37.8 GB",
    "step_s": 4.81,
    "robot": {
-    "takes": 82,
+    "takes": 84,
     "released": 51,
     "right_vial": 77,
     "stages": {
-     "no_grasp": 5,
+     "no_grasp": 7,
      "carried": 26,
      "released": 51
     }
@@ -144,11 +144,11 @@
    "memory": "37.8 GB",
    "step_s": 4.81,
    "robot": {
-    "takes": 31,
+    "takes": 33,
     "released": 11,
     "right_vial": 24,
     "stages": {
-     "no_grasp": 7,
+     "no_grasp": 9,
      "carried": 13,
      "released": 11
     }
@@ -263,7 +263,7 @@
    "era": "after",
    "name": "Sweet Corn",
    "trained": "FLUX 3 Action on a single task, the first 25 demonstrations",
-   "data": "vial-flux25, one task (\"take the vial from position 3 of the rack to the bin\")",
+   "data": "vial-flux25, one task (\"Move the vial from position 3 of the rack to the bin.\")",
    "steps": "10k",
    "time": "6.4 h",
    "memory": "32.4 GB",

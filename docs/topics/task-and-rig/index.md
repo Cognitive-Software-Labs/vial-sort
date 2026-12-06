@@ -90,7 +90,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 </ul></div>
 </div>
 
-[Figure 1](#fig-racks) is the drawing the website uses for every move. A move is the whole task: one vial, from one named slot to one named place, and nobody steers the arm while it runs. The held-out slots test whether a model can reach slots no demonstration used ([the task](task-and-rig-record.html#the-task), [racks, slots and the bin](task-and-rig-record.html#racks-slots-and-the-bin)). Everything on this page is read from the website's files and the Lab notes; none of it was checked on the rig or reviewed by a person yet ([not verified](#not-verified)).
+[Figure 1](#fig-racks) is the drawing the website uses for every move. A move is the whole task: one vial, from one named slot to one named place, and nobody steers the arm while it runs. The held-out slots test whether a model can reach slots no demonstration used ([the task](task-and-rig-record.html#the-task), [racks, slots and the bin](task-and-rig-record.html#racks-slots-and-the-bin)). Everything on this page was read from the website's files and the Lab notes, and Sari Abdan reviewed it on 5 December ([not verified](#not-verified)).
 
 </section>
 
@@ -129,7 +129,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <!-- fold: detail Two wiring incidents in the Lab notes -->
 <span id="wiring-incidents-recorded-in-the-lab-notes"></span>
 
-- **4 November 2026.** The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day, and rollouts 8 and 9 of that session are not valid data because of it. The note's fix was to move both arm cables to motherboard ports or use a powered hub; whether this was done is not stated ([Arm test, 4 Nov](b4000-arm-test-4nov.html)).
+- **4 November 2026.** The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day, and rollouts 8 and 9 of that session are not valid data because of it. The note's fix was to move both arm cables to motherboard ports or use a powered hub. The problem is resolved since; Sari Abdan fixed it and no longer remembers how ([Arm test, 4 Nov](b4000-arm-test-4nov.html)).
 - **9 November 2026, 00:05:28.** The follower stopped answering once (`Failed to sync read 'Present_Position'`): the motor bus dropped out ([Arm test, 8–9 Nov](b16000-arm-test-8nov.html)).
 
 <!-- /fold -->
@@ -225,7 +225,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <div class="bs-part bs-teal"><span class="bs-label">Read the figure</span><h3>Three groups of models</h3><ul>
 <li><b>π0.5, all five colour cameras</b>: Plain Bagel, Mango Pudding, Mango Lassi, Mango Sorbet, Mango Chutney, Spicy Chicken, Mango Rice, Pretzel One and Pretzel Two.</li>
 <li><b>Overhead and wrist only</b>: Isaac 0.5 Expert (Isaac 0.5) and Crispy Falafel (FLUX 3 Action).</li>
-<li><b>An earlier layout</b>: Sweet Corn (FLUX 3 Action) saw <code>left</code>, re-aimed high, and <code>wrist</code>.</li>
+<li><b>An earlier layout</b>: Sweet Corn (FLUX 3 Action) saw <code>left</code>, re-aimed high, which is today's <code>left_top</code>, and <code>wrist</code>.</li>
 <li>Rollout recordings store the same cameras the model saw.</li>
 </ul></div>
 </div>
@@ -233,7 +233,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <div class="bs-part bs-orange" id="camera-position-changes"><span class="bs-label">Camera position changes</span><h3>Since 4 November the across-the-table camera has been off the place where most training demonstrations were recorded</h3><ul>
 <li><b>Between the 14 and the 28 October recordings.</b> <code>left_top</code> sits slightly differently in the first 70 of the 220 demonstrations than in the later 150; the operator said it "moved before the 2nd batch".</li>
 <li><b>4 November, 18:31–18:33.</b> It was bumped about 12 px down and 6 px left at 640×480, about 6 px at the model's 224×224 input. Every arm test since ran with it away from where 150 of the 220 training demonstrations were recorded. The other three scene cameras stayed within 1 px.</li>
-<li>Whether it was put back after 9 November is not stated.</li>
+<li>It is not exactly back: Sari Abdan tried to put it back, and its port on the USB hub has probably changed too.</li>
 </ul></div>
 
 [Figure 5](#fig-camera-matrix) shows which models a camera change can reach: `left_top` feeds every π0.5 model and none of the models that see only the overhead and wrist views ([which models see which cameras](task-and-rig-record.html#which-models-see-which-cameras), [camera position changes](task-and-rig-record.html#camera-position-changes)). What the change means for the recorded data is in [Demonstrations](demonstrations.html#camera-differences-between-batches); the bump itself is in the [Arm test, 9 Nov](a16000-arm-test-9nov.html).
@@ -258,13 +258,13 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 </figure>
 
 <div class="bs-grid g2">
-<div class="bs-part bs-violet"><span class="bs-label">At the robot</span><h3>The operator starts a rollout with <code>/t</code></h3><ul>
-<li>The Lab notes write a rollout as <code>/t &lt;source&gt; &lt;destination&gt;</code>, for example <code>/t R3 L1</code> or <code>/t L3 bin</code>.</li>
+<div class="bs-part bs-violet"><span class="bs-label">At the robot</span><h3>The operator starts a rollout with <code>/go</code></h3><ul>
+<li>A rollout starts with <code>/go &lt;source&gt; &lt;destination&gt;</code>, for example <code>/go R6 L1</code>, and the session ends with <code>/stop</code>. The Lab notes also write <code>/t</code>, which the operator does not use.</li>
 <li>The operator's observation is <code>/note &lt;what happened&gt;</code>, which the scorer, <code>lab/evaluation/assess_rollouts.py</code>, reads back.</li>
 <li>The rollout program itself is not in this repository.</li>
 </ul></div>
 <div class="bs-part bs-muted" id="the-vials"><span class="bs-label">The vials</span><h3>Translucent plastic, three colours</h3><ul>
-<li>The vials are translucent plastic; the RealSense depth stream loses them.</li>
+<li>The vials are translucent plastic. The RealSense depth stream sees them, but not clearly: each is a rough column with ragged edges and gaps.</li>
 <li>The October recording used red, cyan and green vials.</li>
 </ul></div>
 </div>
@@ -277,14 +277,14 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 
 ## The rig changed twice, and in August the racks were named from a different viewpoint
 
-<p class="bs-lead">The August work ran on a Jetson Thor rig with three cameras, an early-October layout used two, and the current rig has used five since mid-October.</p>
+<p class="bs-lead">The August work ran on a Jetson Thor rig with three cameras, in a different setup with the racks, arms and cameras in other positions; an early-October layout used two, and the current rig has used five since mid-October.</p>
 
 <div class="scroll" role="region" aria-label="The three rigs compared" tabindex="0" data-reader-horizontal>
 <table>
 <thead><tr><th></th><th>August 2026</th><th>Early October 2026</th><th>From mid-October 2026</th></tr></thead>
 <tbody>
 <tr><th>Computer</th><td>Jetson Thor rig</td><td>not stated</td><td>the workstation</td></tr>
-<tr><th>Cameras</th><td>side, top and wrist, plus a depth stream the policy did not use</td><td><code>left</code>, re-aimed high, and <code>wrist</code></td><td>five colour cameras, plus <code>rs_depth</code> in one recording</td></tr>
+<tr><th>Cameras</th><td>side, top and wrist, plus a depth stream the policy did not use</td><td><code>left</code> (today's <code>left_top</code>), re-aimed high, and <code>wrist</code></td><td>five colour cameras, plus <code>rs_depth</code> in one recording</td></tr>
 <tr><th>Racks and bin</th><td>two six-slot racks at a diagonal to the arm, the bin on the left</td><td>not stated</td><td>two six-slot racks, the bin between them</td></tr>
 <tr><th>Naming</th><td>from the side camera: the left rack is the one by the bin; slots 1 to 6 from left to right</td><td>not stated</td><td>from the follower arm: the left rack is to its left; slot 1 nearest the arm</td></tr>
 <tr><th>Vials</th><td>red, cyan and green, three of each</td><td>not stated</td><td>red, cyan and green</td></tr>
@@ -298,8 +298,8 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <li>The August evaluation recordings ran at about 3.5 frames a second; 79 human-scored rollouts over 15 commands, 22–24 August 2026.</li>
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not stated</span><h3>What carried over is unknown</h3><ul>
-<li>Whether the August rig used the same physical arm, racks or vials as the current one.</li>
-<li>Where the early-October cameras stood: that layout is known only from three rollout recordings of 7 October and from Sweet Corn's entry.</li>
+<li>Whether the August rig used the same physical arm and vials as the current one; its setup and positions were different.</li>
+<li>Where the early-October <code>wrist</code> camera and racks stood; its <code>left</code> camera was today's <code>left_top</code>.</li>
 </ul></div>
 </div>
 
@@ -310,18 +310,18 @@ The table puts the three rigs in order, oldest first. The change that matters mo
 <section class="card" id="not-verified">
 <span id="where-these-facts-come-from"></span>
 
-## None of this was checked on the rig, and no person has reviewed it yet
+## Sari Abdan reviewed this on 5 December; what the review did not touch is as the files say
 
 <p class="bs-lead">The facts here come from the website's pages, its generated data and the Lab notes; the robot, the recordings and the rollout program are not in this repository.</p>
 
 <div class="bs-board">
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>Review by a person</b><span>The record was written by AI agents from the repository's files and checked only by the documentation build and lint. It waits for a <a href="docs.open.human-review.md.html">review by someone who knows the rig</a>.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>Review by a person</b><span>Sari Abdan reviewed the record on 5 December, statement by statement, and corrected it.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>Generated numbers</b><span>On 4 December the scripts ran on the workstation and wrote the same data the site uses.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>The arm</b><span>Its sixth joint is <code>wrist_roll</code>.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>The cameras</b><span>Every camera records at 640 × 480 and 30 frames a second.</span></div>
-<div class="bs-row"><span class="bs-state bs-wait">Open</span><b>After 4 November</b><span>Whether <code>left_top</code> was put back and whether the USB hub was rewired are not stated.</span></div>
+<div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>After 4 November</b><span><code>left_top</code> is not exactly back where it was, and its USB hub port has probably changed (Sari Abdan).</span></div>
 </div>
 
-Every point above is listed with its sources in the record's [not verified](task-and-rig-record.html#not-verified) section, and [where these facts come from](task-and-rig-record.html#where-these-facts-come-from) names the files they were read from. Until the review, read this page as a careful summary of the repository's files, not as confirmed knowledge of the rig. The [whole record](task-and-rig-record.html) is the authoritative text.
+Every point above is listed with its sources in the record's [not verified](task-and-rig-record.html#not-verified) section, and [where these facts come from](task-and-rig-record.html#where-these-facts-come-from) names the files they were read from. Facts the review did not touch are as read from those files. The [whole record](task-and-rig-record.html) is the authoritative text.
 
 </section>

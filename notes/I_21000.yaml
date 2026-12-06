@@ -1,6 +1,7 @@
 # Written by scripts/notes_to_yaml.py from notes/I_21000.txt: the operator's notes, one entry per noted move.
-# scripts/build_data.py scores these sessions from this file: one rollout per move, the result on its last take,
-# earlier takes counted as restarts. Fix a misreading here by hand; re-running the script needs --force.
+# scripts/build_data.py scores these sessions from this file: the result on the move's last take, first_try on the
+# take before when the move has one, any other earlier take a restart, left out. Fix a misreading here by hand;
+# re-running the script needs --force.
 #
 # outcome:
 #   placed        the vial ended in the asked slot
@@ -11,6 +12,7 @@
 #   wrong_vial    picked up another vial
 # ended: where the vial ended (a slot, bin, source = it never left, A/B = stuck between two slots, null = unknown)
 # retried: the note says it took more than one try
+# first_try: what the try before the last did, read from the note; counted when that try has a take of its own
 model: isaac-expert
 source: notes/I_21000.txt
 sessions: ["021000_20261125_215208", "021000_20261126_235922", "021000_20261127_002528", "021000_20261127_003026"]

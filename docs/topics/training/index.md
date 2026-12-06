@@ -471,8 +471,8 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <thead><tr><th>Change</th><th>First used in</th><th>What it is</th><th>Why</th></tr></thead>
 <tbody>
 <tr><th>Idle start and end cut</th><td>Pretzel One; corrected for Pretzel Two and Mango Rice</td><td>The corrected trim cuts at the widest opening after the grasp, the real let-go, not at the first loosening</td><td>The idle home pose was both the cue to go and the cue to stay</td></tr>
-<tr><th>Operator-free start</th><td>Pretzel One and every later π0.5 run; Isaac on the wrist camera only</td><td>The first frames, where the operator leaned over the robot, replaced by views of the arm at home with nobody near it</td><td>Spicy Chicken had learned the operator leaning in as its cue to move</td></tr>
-<tr><th>One sentence per move</th><td>Mango Rice and later</td><td>The 100 wordings replaced by 32 canonical sentences</td><td>Not stated beyond the change itself</td></tr>
+<tr><th>Operator-free start</th><td>Pretzel One and every later π0.5 run; Isaac on the wrist camera only</td><td>The first frames, where the operator is in the wrist camera's view, replaced by views of the arm at home with nobody near it</td><td>Spicy Chicken had learned the operator in the wrist camera's view as its cue to move</td></tr>
+<tr><th>One sentence per move</th><td>Mango Rice and later</td><td>The 100 wordings replaced by 32 canonical sentences</td><td>The 100 named each slot four ways: too few repeats per wording to learn the numbers</td></tr>
 <tr><th>Two cameras only</th><td>Crispy Falafel, Sweet Corn</td><td>One scene view and the wrist view</td><td>The FLUX input</td></tr>
 </tbody>
 </table>
@@ -510,9 +510,9 @@ The table lists what training used; the trims and wordings as data belong to [De
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>Losses, durations, memory figures and probe results other than the disagreements, against the logs. The cluster probe outputs were not kept.</li>
-<li>The training dates of Mango Rice, Mango Lassi and Sweet Corn, and the hardware of Mango Lassi and the two probes, are not stated.</li>
+<li>Where Mango Lassi and the two probes trained is inferred from where their logs are: the workstation.</li>
 <li><code>tools/pin_quantiles.py</code> and <code>train.sh</code> are cited but not in this repository yet; the probe scripts are, in <code>lab/evaluation/probes/</code>.</li>
-<li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
+<li>Sari Abdan reviewed the record on 6 December. Most of what they did not know was settled from the logs, the cluster notes and the workstation's boot record.</li>
 </ul></div>
 </div>
 

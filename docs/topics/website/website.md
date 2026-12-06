@@ -24,6 +24,8 @@ Every number on the site is computed when the data is built, from the project's 
 
 `scripts/update_site.py` runs these steps in order with checks between them and, unless told otherwise, pushes to `main`. `src/data/*.json` and `public/media/` are tracked, because the deploy builds from what is in Git and regenerates nothing.
 
+That is the planned route, but Sari Abdan has not published with it. In their words of 2026-12-06: "this is the plan but i didnt use the .py till now and i used the py once but it didnt work idk why". Its five publishing runs, three on 2026-11-24 and two on 2026-11-27, were started from Claude Code sessions, and the one data update since, on 2026-12-04, was committed by hand from one. No log or chat records Sari Abdan's run, so why it failed is not known. On 2026-11-27 they asked for its commands, to publish Isaac 0.5 Expert's notes, and until that model was added to `models.yaml` that afternoon the script stopped with the wrong reason ([known defects](#the-site-script-stops-on-notes-for-a-model-the-site-lacks)).
+
 A change to a number is therefore made in the notes, the yaml or a script, never in `src/data/`. The Windows development machine has no `~/lerobot` checkout, so the data cannot be rebuilt there; layout and text work can be.
 
 The score of a run is defined once, in `src/lib/score.ts` (`scoreRun`): the mean over the 12 rack slots of the share of rollouts that ended in the asked slot. The Testing page (`src/pages/method.astro`) explains it for readers.
@@ -48,7 +50,7 @@ The site is read in a browser pane of about 1024×768. A page is judged by what 
 | Address | What is there |
 |---|---|
 | `https://cognitive-software-labs.github.io/vial-sort/` | The website |
-| `…/vial-sort/docs/` | This documentation; every file under `docs/` is public, by the owner's decision of 2026-11-28 ("its public is fine") |
+| `…/vial-sort/docs/` | This documentation; every file under `docs/` is public, by the owner's decision of 2026-11-28 ("its public is fine"), which Sari Abdan confirmed on 2026-12-06 ("docs can also be public") |
 | `…/vial-sort/docs/lab-notes.html` | The Lab notes |
 | `…/vial-sort/docs/<old name>/` | Redirects from the four Lab-note addresses used until 2026-11-28, kept in `public/docs/` |
 
@@ -121,7 +123,7 @@ Whichever is chosen, the change is made in `curation.yaml` (the `hero` entry) an
 
 Things that are wrong in the website, the scripts or the documentation site and are not fixed yet. Each has its own line in [open work](../../open/OPEN.md). A fixed defect is removed here and from open work, and the worklog records the fix. Terms that are named in more than one way are not listed here; they are in the [development conventions](../../development/conventions.md#terms).
 
-All were found on 2026-11-28, while the documentation was written. "Fixable here" means the data in this repository settles what is right.
+The first was found on 2026-11-28, while the documentation was written, and the second on 2026-12-06, in the review. "Fixable here" means the data in this repository settles what is right.
 
 ### The model accounts and the generated data disagree
 
@@ -130,6 +132,13 @@ The Models page shows the accounts in `models.yaml`. Seventeen of them stated co
 The tracing found two more defects. The operator's 4 Nov notes were partly on the wrong rollouts in `curation.yaml`; they now follow the moves and end frames. And the scorer had missed the grasp in two rollouts, which the data showed as never picked up; `curation.yaml` can now correct that (`picked_up`), and both are corrected.
 
 Every case is in a table under "Where sources disagree" in the records for [models](../models/models.md#where-sources-disagree), [training](../training/training.md#where-sources-disagree), [evaluation](../evaluation/evaluation.md#where-sources-disagree) and [results](../results/results.md#where-sources-disagree).
+
+### The site script stops on notes for a model the site lacks
+
+`scripts/update_site.py` reads every `notes/*.txt` and takes each file's model from its first line. When no model in `models.yaml` has that name and the file has no yaml yet, it stops at step 3 with "put the model's name on the first line", although the name is there. It does not say that the site lacks the model.
+
+- On 2026-11-27 this stopped it on `notes/I_21000.txt`, until Isaac 0.5 Expert was added to `models.yaml` that afternoon.
+- On 2026-12-06 it stops it on `notes/I5_26000.txt`, the sheet of the [five-camera arm test](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md), which is not committed. Its first line names "isaac 0.5 expert, five cameras", which `models.yaml` does not have. Its lines have no results yet either, and `scripts/notes_to_yaml.py` stops on a line without one. So no run on the workstation gets past step 3 until the test is noted and its model is on the site.
 
 ## Checked on the workstation
 
@@ -145,3 +154,5 @@ Until 2026-12-04 this section listed what could not be checked on the Windows de
 - **Wide tables in the documentation reader.** On 2026-11-28 a page with wide tables scrolled sideways by about 100 px at a pane 1,000 px wide, on `a16000-arm-test-9nov.html` and `results.html`. On 2026-12-04 no page of the documentation build (`.build/docs/html/`, 28 pages) scrolled sideways in headless Chromium at any of the widths 390, 1,000, 1,024, 1,100, 1,200, 1,280, 1,366, 1,440, 1,600 and 1,920 px, and no element other than a table's own scroll box or a code block overflowed. At 390 px the eight tables of `a16000-arm-test-9nov.html` scroll inside their own box (`div.scroll`), as the kit designs. The browser and window of the 2026-11-28 observation were not recorded, so it was not reproduced under the same conditions.
 
 These checks used one browser engine, Chromium, on Linux. The Lab notes' numbers are not covered here; [what these records lack](../../experiments/experiments.md#what-these-records-lack) owns them.
+
+Sari Abdan reviewed this record on 2026-12-06. The pipeline and the publishing it describes are the planned route, though they have not published with `scripts/update_site.py` themselves ([where the numbers come from](#where-the-numbers-come-from)). Everything under `docs/` stays public.

@@ -188,7 +188,7 @@ const runs = training.runs.map((run, i) => ({ run, m: reg(run.id)!, color: color
           <ul class="points">
             <li><b>What they are</b><span>{`${nameOf('pi05-noop')} and ${nameOf('pi05-trim2')} are quick fine-tunes of ${nameOf('pi05-allcams')} at 12k.`}</span></li>
             <li><b>What changed in their data</b><span>Both train on demonstrations with the idle start and end cut, and replace the first frames with views of the arm with nobody near it; the second uses a corrected cut.</span></li>
-            <li><b>What they test</b><span>The finding of the 19 October probes: the 12k checkpoint often waited at its start pose because it had learned the operator leaning in as its cue to move.</span></li>
+            <li><b>What they test</b><span>The finding of the 19 October probes: the 12k checkpoint often waited at its start pose because it had learned the operator in the wrist camera's view as its cue to move.</span></li>
           </ul>
           <p>{['pi05-noop', 'pi05-trim2'].map((r, i) => resultsOf(r) && <>{i ? ' · ' : ''}<a href={resultsOf(r)!}>{`${nameOf(r)} on the robot →`}</a></>)}</p>
         </section>

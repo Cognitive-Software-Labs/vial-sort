@@ -14,8 +14,14 @@ placing / missed drop / dropped -> drop_missed at the asked slot, off_slot anywh
 going for slot N -> off_slot at N; "same as" (and nothing else) -> the previous note's result. A line none of
 these read stops the script, so nothing is guessed.
 
+A note that says it took more than one try ("at first", "retried", "ran it twice", "second try", or a failure
+before "then") also gets first_try: the part before the first "then", read by the same rules; for "ran it twice",
+the same result as the final one. A first try that does not read stops the script too.
+
 Reads models.yaml (the model's run) and src/data/rollouts.json (its recorded takes, in order). Each note gets
-the takes of its move: restarts fold into the move, and build_data.py puts the note's result on the last take.
+the takes of its move. build_data.py puts the note's result on the last take and its first_try on the take before,
+when there is one; any other earlier take is a restart, left out: the operator stopped it, having set the scene up
+wrong (Sari Abdan, 2026-12-06).
 Writes notes/<same name>.yaml next to the notes; edit it by hand to fix a reading (it is not overwritten
 without --force), then re-run scripts/build_data.py.
 """
@@ -44,6 +50,7 @@ GRABBED = re.compile(r"\b(?:grabbed|grabed|picked|took|grasped)\s+(?:up\s+)?([LR
 BETWEEN = re.compile(r"\bbetween (?:slot )?(\d)\D{1,12}?(\d)", re.I)
 SAME = re.compile(r"\bsame as\b", re.I)
 RETRY = re.compile(r"\bat first\b|\bretr(?:y|ied)\b|\bran it twice\b|\bsecond try\b", re.I)
+TWICE = re.compile(r"\bran it twice\b", re.I)
 
 # outcome -> what it means, for the yaml's header and the printout
 OUTCOMES = {
@@ -122,8 +129,16 @@ def parse(path):
             sys.exit(f"{path}:{k}: can't tell what happened in #{label} {src} -> {dst}: {text!r}\n"
                      f"  Reword the line, or write the yaml entry for it by hand.")
         outcome, ended, retried = got
+        first = None
+        if retried:  # the try before the last: the part before the first "then", or for "ran it twice" the same result
+            parts = re.split(r"\bthen\b", text, maxsplit=1, flags=re.I)
+            got1 = read(src, dst, parts[0], None) if len(parts) == 2 else (got if TWICE.search(text) else None)
+            if got1 is None:
+                sys.exit(f"{path}:{k}: #{label} {src} -> {dst} took more than one try, but what the first did doesn't read: "
+                         f"{text!r}\n  Write it as '<first try>, then <final result>', or write the yaml entry by hand.")
+            first = {"outcome": got1[0], "ended": got1[1]}
         notes.append({"n": label, "move": f"{src}->{dst}", "outcome": outcome, "ended": ended,
-                      "retried": retried, "note": text})
+                      "retried": retried, "first_try": first, "note": text})
     if not notes:
         sys.exit(f"{path}: no '<n>: <source> <destination>: ...' lines")
     return notes
@@ -195,13 +210,15 @@ def q(s):
 
 def dump(path, model, sessions, notes):
     out = [f"# Written by scripts/notes_to_yaml.py from {path.relative_to(SITE)}: the operator's notes, one entry per noted move.",
-           "# scripts/build_data.py scores these sessions from this file: one rollout per move, the result on its last take,",
-           "# earlier takes counted as restarts. Fix a misreading here by hand; re-running the script needs --force.",
+           "# scripts/build_data.py scores these sessions from this file: the result on the move's last take, first_try on the",
+           "# take before when the move has one, any other earlier take a restart, left out. Fix a misreading here by hand;",
+           "# re-running the script needs --force.",
            "#",
            "# outcome:",
            *[f"#   {k:<13} {v}" for k, v in OUTCOMES.items()],
            "# ended: where the vial ended (a slot, bin, source = it never left, A/B = stuck between two slots, null = unknown)",
            "# retried: the note says it took more than one try",
+           "# first_try: what the try before the last did, read from the note; counted when that try has a take of its own",
            f"model: {model}",
            f"source: {path.relative_to(SITE)}",
            f"sessions: [{', '.join(q(s) for s in sessions)}]",
@@ -211,8 +228,10 @@ def dump(path, model, sessions, notes):
                 f"    move: {n['move']}",
                 f"    outcome: {n['outcome']}",
                 f"    ended: {n['ended'] or 'null'}",
-                f"    retried: {'true' if n['retried'] else 'false'}",
-                f"    note: {q(n['note'])}",
+                f"    retried: {'true' if n['retried'] else 'false'}"]
+        if n["first_try"]:
+            out.append(f"    first_try: {{outcome: {n['first_try']['outcome']}, ended: {n['first_try']['ended'] or 'null'}}}")
+        out += [f"    note: {q(n['note'])}",
                 f"    takes: [{', '.join(q(t) for t in n['takes'])}]"]
     return "\n".join(out) + "\n"
 

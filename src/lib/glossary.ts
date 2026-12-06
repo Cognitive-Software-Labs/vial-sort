@@ -37,7 +37,7 @@ export const GLOSSARY: Record<string, Entry> = {
   gate: { term: 'Offline gate', def: 'A test of a saved checkpoint without the robot. It is shown recorded frames and commands and asked what motion it would predict.' },
   loss: { term: 'Loss', def: 'The training error: how far the model’s predicted actions are from the recorded ones. It falls as the model fits the data and says nothing about how it behaves on the robot.' },
   n: { term: 'n', def: 'The number of rollouts behind a number. Small n means one more good or bad rollout moves the result a long way.' },
-  operator: { term: 'Operator-free start', def: 'Training frames from the start of a demonstration, where the person leaned over the robot, replaced by views of the arm with nobody near it.' },
+  operator: { term: 'Operator-free start', def: 'Training frames from the start of a demonstration, where the operator is in view of the wrist camera, replaced by views of the arm with nobody near it.' },
 };
 
 /** The order the glossary is printed in: what a reader meets first. */

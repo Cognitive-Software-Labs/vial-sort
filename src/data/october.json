@@ -217,7 +217,7 @@
    "name": "Plain Bagel",
    "label": "Plain Bagel · 16k · sync",
    "short": "16k · sync",
-   "rollouts": 82,
+   "rollouts": 84,
    "grasped_right": 77,
    "released": 51,
    "scored_by": "notes"

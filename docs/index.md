@@ -17,7 +17,7 @@ each action.
 - [Moving the project's code here](topics/code-migration/code-migration.md): the plan for bringing the training, evaluation and robot code into this repository. A working document; deleted when the move has landed.
 - [Capability map](CAPABILITY_MAP.md): what each script does and its state.
 - [Open work](open/OPEN.md): routes to unfinished owners.
-- [Review by a person](open/human-review.md): no person has read these records yet; who reviews them and what to check.
+- [Review by a person](open/human-review.md): the record Sari Abdan has not reviewed yet, and what to check.
 - [Development conventions](development/conventions.md): the terms that have more than one name, and the names that need a decision.
 - [Worklog](worklog.md): append-only chronology.
 - [Home source](topics/home/index.md): the landing page of the documentation site.

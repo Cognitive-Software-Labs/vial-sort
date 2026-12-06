@@ -18,6 +18,8 @@ A and B are the names the notes use. The website calls A "Plain Bagel" and B "Ma
 
 Until 2026-11-28 these four notes were pages of the public website, written as Markdown with YAML frontmatter under `src/pages/docs/` and shown at `/vial-sort/docs/<name>/`. They moved here unchanged in their body. The frontmatter became the opening of each file: the title, the date and description, the models, and the list "In short". Links between the notes now point at the files. The old addresses redirect to the new pages; `public/docs/<name>/index.html` holds each redirect.
 
+On 2026-12-06 each note was compared line by line with its page before the move, and Sari Abdan accepted the result ("lab notes checked"). The text is the same, apart from three links that now point at the files, and a typo the pages already had, "it rollouts a" for "it takes a", corrected on 2026-12-04.
+
 ## What these records lack
 
 A record of an experiment keeps its protocol, producing code, inputs and run output in its own folder, so that a claim can be checked again. These four hold the write-up. Since 2026-12-04 each also has a section "Inputs and run output" and a list, `inputs-and-run-output.sha256`, giving where each file the note rests on is on the workstation, in `~/lerobot`, and its SHA-256.

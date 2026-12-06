@@ -49,19 +49,19 @@ A rollout is one autonomous attempt at one command. The robot is the follower ar
 | Step | What happens (`src/pages/method.astro`) |
 |---|---|
 | Home pose | The arm is moved to the pose every demonstration started from, so a crash in the previous session cannot shift "home". |
-| The command | The command is the sentence the model trained on. From 21 October a short code ("R3 L1") expands to the exact training wording; before that it was typed by hand. |
+| The command | The command is the sentence the model trained on. From 21 October a short code ("R3 L1") expands to the exact training wording; before that it was typed by hand. Sari Abdan confirmed this on 2026-12-06; they type the code as `/go R1 L6`. |
 | The run | A person starts the rollout. The model reads the camera images and the joint angles, aims for a control rate of 30 per second, and sends joint targets to the arm. A person stops it, or it ends when a camera drops off the bus. |
 | Replanning | The model replans every few dozen actions. In sync mode the arm waits for each replan; with RTC it does not. |
 | Stored | Each session is stored as a LeRobot dataset with the cameras the model saw, one episode per rollout, and uploaded to Hugging Face. |
 
-Who gives the command: the operator at the robot. The Lab notes show the short code typed as `/t R3 L1` and an optional `/note <what happened>` so the scorer can read the session back (`docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md`, "Test protocol").
+Who gives the command: the operator at the robot. Sari Abdan types `/go R3 L1` to start, `/note <what happened>` for an observation and `/stop` at the end ([task and rig record](../task-and-rig/task-and-rig.md#what-a-command-looks-like)). The Lab notes show the short code typed as `/t R3 L1` and an optional `/note <what happened>` so the scorer can read the session back (`docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md`, "Test protocol").
 
 ### Execution modes and replanning
 
 | Model family | Mode | Actions per replan | Rate on the arm | Source |
 |---|---|---|---|---|
 | π0.5 | sync | 15 (sessions of 8–9 Nov) | about 24 to 26 actions a second, limited by the wait at each replan | `src/pages/method.astro`; Lab notes of 2026-11-08 and 2026-11-09 ("Sync mode, 15 actions per replan") |
-| π0.5 | RTC | not stated in this repository | not stated in this repository | `src/pages/method.astro` |
+| π0.5 | RTC | the script's default, 15 in today's `tools/pi05/rollout.sh`: the October commands in the workstation's shell history give no action-step flag | never logged; the script says RTC holds the 30-a-second loop, where sync measured about 24 | `src/pages/method.astro`; the shell history; `tools/pi05/rollout.sh` |
 | FLUX 3 Action (Crispy Falafel) | always sync: FLUX has no RTC | 32, with a freeze of about 1.3 s | 15.5 a second against the 30 target; one of the two FLUX sessions whose rate was logged | `src/pages/method.astro`; "On the robot" note of Crispy Falafel in `src/data/experiments.json` |
 | FLUX 3 Action (Sweet Corn, 7 Oct, not scored) | sync | 32, freezing 1.3 s | 15.3 a second; the 7-billion-parameter model takes 95% of each loop | `src/data/experiments.json`, Sweet Corn |
 | Isaac 0.5 | sync | plans 60 actions in about half a second and runs 30 of them | about 21 actions a second | `src/data/experiments.json`, Isaac 0.5 Expert "On the robot" and its "Action chunk" setting |
@@ -77,15 +77,17 @@ Of the 22 runs in `src/data/results.json`, 16 are sync and 6 are RTC. In `src/da
 | 9 Nov, Plain Bagel (A at 16000) | Sync, 15 actions per replan. 37 rollout starts for 31 moves | `docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md` |
 | 25–27 Nov, Isaac 0.5 Expert | Eight blocks of five or six moves, each block from one source slot to the other rack | `notes/I_21000.txt`; `src/data/experiments.json` |
 
+Checked on 2026-12-06 in the session records (`session.json`, written by `tools/rollout_logged.py`): every session that has one ran in sync mode. The 19 π0.5 sessions ran with 15 actions per replan and 60 s per take, the 6 Isaac sessions with 30 and 60 s, and the one FLUX session with 90 s per take. The October π0.5 commands kept in the workstation's shell history (Pretzel One, Pretzel Two and Mango Rice) ask for 90 s per take.
+
 From 4 Nov 18:33 every arm test ran with the left_top camera shifted about 12 px down and 6 px left from where 150 of the 220 training demonstrations were recorded; whether that matters is not proven (`docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md`).
 
 ### Resets, restarts and retries
 
-- The arm starts every rollout from the home pose (`src/pages/method.astro`).
-- A restart is a new take of the same move. The operator's notes count one rollout per noted move: its result goes on the move's last take, and the takes before it are restarts, left out of the counts and counted as such (`scripts/build_data.py`, comments above `NOTE_STAGE` and in `october`). The notes guide writes a restart that was not the model's fault as `<result> (restart: <why>)` (`notes/*.txt`, "HOW TO WRITE A LINE").
-- A retry the note mentions is written `<first try>, then <final result>`; only the part after the last "then" is scored, and the yaml marks the move `retried: true` (`scripts/notes_to_yaml.py`). So a move that needed a second try counts as its final result.
-- Restarts in the data: 3 for Isaac 0.5 Expert, 11 for Plain Bagel, 6 for Mango Pudding, 20 in all (`restarts` per row and `left_out.restart` in `src/data/results.json`).
-- In the 9 Nov session three moves were restarted after 8–13 s without a note, and the first try of L3 → R3 ran 39 s and never let go; the note says "success", so the scored result is the second try (`docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md`).
+- The arm starts every rollout from the home pose (`src/pages/method.astro`), and Sari Abdan puts the vials back by hand before each rollout (confirmed on 2026-12-06).
+- A restart is a new take of the same move that the notes do not mention. Sari Abdan started those again because they had set the scene up wrong; in their words of 2026-12-06, "i stopped em cuz i would set the scenario in a wrong way!". So a restart is left out of the counts and counted as such (`scripts/build_data.py`, comments above `NOTE_STAGE` and in `october`). The notes guide writes a restart that was not the model's fault as `<result> (restart: <why>)` (`notes/*.txt`, "HOW TO WRITE A LINE"); no note uses it, and Sari Abdan does not usually write it.
+- A retry the note mentions is written `<first try>, then <final result>`, and the yaml marks the move `retried: true`. Since 2026-12-06 both tries count, the failed first one as a failure, as Sari Abdan decided that day: "both tries should count, once as success and once as failure". `scripts/notes_to_yaml.py` reads the part before the first "then" as `first_try` (for "ran it twice", the same result as the final one), and `scripts/build_data.py` puts it on the move's take before the last. A recovery within one rollout, such as "didnt grasp it at first but then grasp and success", has no take of its own: it stays one rollout, scored by its final result. Four first tries count: Plain Bagel's #26b and #30 and Mango Pudding's #12 and #24. Until 2026-12-06 a retried move counted only its final result.
+- Restarts in the data: 3 for Isaac 0.5 Expert, 9 for Plain Bagel, 4 for Mango Pudding, 16 in all (`restarts` per row and `left_out.restart` in `src/data/results.json`, rebuilt on 2026-12-06; 11, 6 and 20 before the first tries counted).
+- In the 9 Nov session three moves were restarted after 8–13 s without a note, and the first try of L3 → R3 ran 39 s and never let go; the note says "success", so the scored result is the second try (`docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md`). The notes do not mention these first tries, so they stay restarts.
 - Rollouts that end in under 3 s are left out of arm scoring as ended before the policy moved (`SHORT_TAKE_S = 3` in `scripts/build_data.py`).
 - Rollouts 8 and 9 of 4 Nov were lost to a USB hub dropping the wrist camera, the right camera and both arms; the Lab note calls them not valid data (`docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md`). A robot bus error stopped the first session of 8 Nov once (`docs/experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md`).
 
@@ -111,7 +113,7 @@ In `scripts/build_data.py` (`ws_stage`) a take whose source and destination both
 
 ### Eye checks
 
-Because the scorer reads the arm and not the vial, a person also watched 56 of the rollouts scored from the arm: the vial was in the slot in 11, not in it in 42, and could not be told in 3 (`eye` in `src/data/results.json`; 53 and 39 until the corrections of 2026-12-04 below). A rollout the arm scored as in the asked slot that a person saw outside it becomes "Picked up, not in the asked slot" (`scripts/build_data.py`, `rollouts`). Since 2026-12-04 the other direction is possible too: where the scorer read no grasp but a person saw the right vial picked up, `picked_up: true` in `curation.yaml` makes the rollout "Picked up, not in the asked slot". Rollouts scored from the operator's notes are not counted as eye checks: there the note is the score. The checks are recorded in `curation.yaml` (`checked`), per the comment in `scripts/build_data.py`.
+Because the scorer reads the arm and not the vial, a person also watched 56 of the rollouts scored from the arm: the vial was in the slot in 11, not in it in 42, and could not be told in 3 (`eye` in `src/data/results.json`; 53 and 39 until the corrections of 2026-12-04 below). Sari Abdan checks where the vial ended in each rollout, at the robot; by their account of 2026-12-06, most of the eye checks are theirs, and a few may be an AI agent's, made from the video frames. A rollout the arm scored as in the asked slot that a person saw outside it becomes "Picked up, not in the asked slot" (`scripts/build_data.py`, `rollouts`). Since 2026-12-04 the other direction is possible too: where the scorer read no grasp but a person saw the right vial picked up, `picked_up: true` in `curation.yaml` makes the rollout "Picked up, not in the asked slot". Rollouts scored from the operator's notes are not counted as eye checks: there the note is the score. The checks are recorded in `curation.yaml` (`checked`), per the comment in `scripts/build_data.py`.
 
 ### From the operator's notes
 
@@ -169,7 +171,7 @@ A note that no rule reads stops the script ("so nothing is guessed"); the operat
 
 The script then gives every recorded take of the model's sessions (from `src/data/rollouts.json`, in session and take order) to a note of the same move. A take stays on the current note while the move is the same, moves on to the next note with another move when that one matches, and may go back one or two notes when a pair of moves was run twice. Notes in a row with the same move share their takes one each, the extras on the last. A note with no take, or a take that matches no nearby note, stops the script.
 
-It writes `notes/<name>.yaml` beside the notes, one entry per noted move with `n`, `move`, `outcome`, `ended`, `retried`, `note` and `takes`. The yaml is not overwritten without `--force`, so hand fixes in it survive; `scripts/build_data.py` scores the sessions from the yaml.
+It writes `notes/<name>.yaml` beside the notes, one entry per noted move with `n`, `move`, `outcome`, `ended`, `retried`, `first_try` (for a retried move), `note` and `takes`. The yaml is not overwritten without `--force`, so hand fixes in it survive; `scripts/build_data.py` scores the sessions from the yaml.
 
 #### The outcome kinds and how they map to the stages
 
@@ -184,7 +186,7 @@ It writes `notes/<name>.yaml` beside the notes, one entry per noted move with `n
 
 The kind labels are in `clip_kind` in `scripts/build_data.py`; for rollouts scored from the arm the same function gives "Success: in the asked slot", "Never let go", "Missed drop: beside the asked slot" (when a person saw the vial outside the slot the arm let go at), "Wrong slot: let go at <slot>" and "Failed pickup: never picked it up". The column names are in `src/pages/results.astro`.
 
-A vial dropped in front of or behind the asked slot is a failure, like one put in another slot. The comment in `scripts/build_data.py` calls this "the operator's rule, 24 Nov". A note marked `wrong_vial` counts as "Never picked it up" even when the other vial was then put in the asked slot, as in Plain Bagel's #40 "picked R6 and put in L2" (`notes/A_16000.yaml`).
+A vial dropped in front of or behind the asked slot is a failure, like one put in another slot. The comment in `scripts/build_data.py` calls this "the operator's rule, 24 Nov". Sari Abdan set it that day in a chat with an AI agent. Asked at 18:45 whether the 5 vials Plain Bagel dropped in front of or behind the right slot should show as their own step, they answered "… i dont care about these drop in front of it in general, those are missed drops, failures!!!!!!". Commit `4d3e337` followed at 18:53. A note marked `wrong_vial` counts as "Never picked it up" even when the other vial was then put in the asked slot, as in Plain Bagel's #40 "picked R6 and put in L2" (`notes/A_16000.yaml`).
 
 ### The three outcome stages
 
@@ -211,7 +213,7 @@ A slot never tried is a faint vial; a dashed vial is a slot the run's training s
 
 ### What is scored and what is left out
 
-Scored rollouts are every rollout over 3 s with a readable command, moves the model never trained on included; a session with operator's notes counts each noted move once (`scripts/build_data.py`, `october`). At commit 8065309:
+Scored rollouts are every rollout over 3 s with a readable command, moves the model never trained on included; a session with operator's notes counts each noted try once: the move's last take, and the take before it when the note says a first try failed (`scripts/build_data.py`, `october`). At commit 8065309:
 
 | Count | Value | Source |
 |---|---|---|
@@ -222,6 +224,8 @@ Scored rollouts are every rollout over 3 s with a readable command, moves the mo
 | Left out: from an earlier layout of the table (7 Oct FLUX sessions) | 11 | `left_out.earlier_scene` |
 | Left out: restarts of a move the operator noted once | 20 | `left_out.restart` |
 | Not counted at all: Isaac's first test session on 25 Nov (4 takes), before the noted sheet | 4 | `SESSION_RUN` in `scripts/build_data.py`; session `021000_20261125_204715` in `src/data/rollouts.json` |
+
+Rebuilt on 2026-12-06, with the failed first tries counted: 291 scored rollouts, 95 of them on moves no demonstration contains, and 16 restarts left out.
 
 Isaac's first session has no notes; scoring it from the arm beside the noted sheet would mix the two in one row, so `scripts/build_data.py` gives it a run of its own that no model claims, and it appears in no Results row.
 
@@ -236,7 +240,7 @@ For runs scored from the operator's notes, `scripts/build_data.py` (`confusion_o
 
 ## The score of a run
 
-Defined once in `src/lib/score.ts` (`scoreRun`), "as agreed with the supervisor on 24 Nov 2026" (comment at the top of the file), and explained under "The score of a run" on the Testing page. This is a definition, not a measurement.
+Defined once in `src/lib/score.ts` (`scoreRun`), "as agreed with the supervisor on 24 Nov 2026" (comment at the top of the file), and explained under "The score of a run" on the Testing page. The agreement is in Sari Abdan's chat with an AI agent that evening, where they relayed the supervisor's messages; `scoreRun` follows the version they agreed. This is a definition, not a measurement.
 
 ### Definition
 
@@ -314,6 +318,8 @@ A pass test for the π0.5 retrains on the 220 demonstrations, written in the Lab
 | B: the same, other rack | vial at L3 | `/t L3 R1`, `/t L3 R3`, `/t L3 R6`, `/t L3 bin` |
 | C: same rack | as needed | `/t R6 R1`, `/t R1 R6`, `/t L1 L6`, `/t L6 L1` |
 
+The notes of both November sessions open with these 12 commands in this order, with L3 → R6 run twice (`notes/B_16000.yaml`, `notes/A_16000.yaml`). Whether the other vials stayed in place within each block is not recorded, and Sari Abdan does not remember (2026-12-06).
+
 **Pass, "from the plan"**: destination right in at least 9 of 12, source right in at least 11 of 12. In the applications below, the Lab notes' "right slot" counts missed drops at the right slot as reaching it, which the score does not. Sari Abdan decided on 2026-12-04 that the gate follows the rule of 24 Nov, in their words "restate them cuz fall means failed!": a missed drop is a failure, so the right slot is the count placed right. Restated, no model passed the gate.
 
 | Session | Placed right: the right slot since 2026-12-04 (pass ≥ 9) | Right slot, counting missed drops, as the Lab notes did | Right vial picked (pass ≥ 11) | Verdict as written | Verdict restated on 2026-12-04 | Source |
@@ -334,7 +340,7 @@ Separate from the arm tests, the offline gate tests a saved checkpoint without t
 
 From the Testing page (`src/pages/method.astro`, "What the numbers cannot say") and the home page (`src/pages/index.astro`, "What is not solved"):
 
-- **They are small.** The biggest run has 82 rollouts and many have one to five, so one more good or bad rollout moves a run a long way. No run has 10 rollouts at any rack slot, so every run is disqualified (computed for [Results](../results/results.md)).
+- **They are small.** The biggest run has 84 rollouts and many have one to five, so one more good or bad rollout moves a run a long way. Only one rack slot of one run has 10 rollouts, Plain Bagel's R6 since its failed first try counts, so every run is disqualified (computed for [Results](../results/results.md), recounted on 2026-12-06).
 - **Not a controlled comparison.** The runs differ in training data, length and mode.
 - **Not a planned evaluation.** These were test runs made during development: 49 sessions (the distinct sessions of the rows in `src/data/experiments.json`), uneven in the moves tried, with no fixed number of rollouts per move.
 - **Not comparable with August.** A person-scored evaluation of a different, earlier system (79 human-scored rollouts, `scripts/build_data.py` header) is on the site's August pages; the two should not be compared.
@@ -350,9 +356,10 @@ From the Testing page (`src/pages/method.astro`, "What the numbers cannot say") 
 
 ## Not verified
 
+- Sari Abdan reviewed this record on 2026-12-06 and confirmed how a session is run. They decided that a failed first try counts as a failure, and said why restarts happen: both are under [resets, restarts and retries](#resets-restarts-and-retries). Whether the vials stayed in place within each block of the 12-move gate, they do not remember.
 - The scorer is in this repository since 2026-12-05, `lab/evaluation/assess_rollouts.py`; moved, it scored the recordings of 9 Nov exactly as before, every report and frame strip the same. Its behaviour here is still as the site, the glossary and the comments in `scripts/build_data.py` describe it, not re-read line by line. The rollout program (`tools/rollout_logged.py`) is still in the `~/lerobot` checkout, and `curation.yaml`'s eye checks were not read.
-- `scripts/notes_to_yaml.py` and `scripts/build_data.py` were read, not run. That the yaml files in `notes/` are what the script wrote, with or without hand fixes, is not known.
-- π0.5's actions per replan and rate in RTC mode are not stated in this repository; nor the replan interval of the October π0.5 sync sessions.
-- The 60 s maximum per rollout is stated only for the 8–9 Nov session; whether it applied to other sessions is not stated in this repository.
-- Which rollouts were eye-checked, and by whom, is not stated in this repository beyond the counts.
-- The "operator's rule, 24 Nov" is cited in a code comment and in commit `4d3e337` of 24 Nov, "Count a vial dropped beside the asked slot as a failure". Its wording at the time is not kept, here or on the workstation.
+- On 2026-12-06 `scripts/notes_to_yaml.py` was run again on the three notes files, in a clean copy of the repository: all three yaml files came out identical to those in `notes/`, so none carries a hand fix. `scripts/build_data.py` runs at every site update.
+- π0.5's rate in RTC mode was never logged. Its actions per replan, and those of the October π0.5 sync sessions, are the script's default, since the October commands in the shell history give no action-step flag. That the default was 15 then, as today, is assumed.
+- The time per take is known for the sessions with a session record (60 s, the FLUX session 90 s) and for the October commands in the shell history (90 s); for other sessions it is not known.
+- Which rollouts were eye-checked is listed in `curation.yaml` (`checked`), but not by whom. Sari Abdan says most are theirs, and a few may be an AI agent's (2026-12-06).
+- The "operator's rule, 24 Nov" is cited in a code comment and in commit `4d3e337` of 24 Nov, "Count a vial dropped beside the asked slot as a failure". Its wording at the time was found on 2026-12-06 in Sari Abdan's chat with an AI agent and is quoted under [from the operator's notes](#from-the-operators-notes).

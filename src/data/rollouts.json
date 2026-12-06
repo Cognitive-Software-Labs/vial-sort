@@ -6581,11 +6581,12 @@
       "n": "1",
       "file": "B_16000.yaml",
       "i": 0,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R2 (2.4)",
@@ -6641,11 +6642,12 @@
       "n": "2",
       "file": "B_16000.yaml",
       "i": 1,
-      "outcome": "drop_missed",
-      "ended": "L3",
       "retried": false,
       "note": "missed placing ( a bit in front of the rack",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (3.0)",
@@ -6701,11 +6703,12 @@
       "n": "3",
       "file": "B_16000.yaml",
       "i": 2,
-      "outcome": "off_slot",
-      "ended": "L5",
       "retried": false,
       "note": "placed in slot 5 (nearly 6!)",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L5",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R2 (2.3) (+1 empty close)",
@@ -6761,11 +6764,12 @@
       "n": "4",
       "file": "B_16000.yaml",
       "i": 3,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (2.9)",
@@ -6805,11 +6809,12 @@
       "n": "5",
       "file": "B_16000.yaml",
       "i": 4,
-      "outcome": "drop_missed",
-      "ended": "R1",
       "retried": false,
       "note": "missed placing, in fron tof teh rack of slot 1",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (2.9)",
@@ -6849,11 +6854,12 @@
       "n": "6",
       "file": "B_16000.yaml",
       "i": 5,
-      "outcome": "off_slot",
-      "ended": "R2",
       "retried": false,
       "note": "placed in slot 2",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (3.2)",
@@ -6893,11 +6899,12 @@
       "n": "7",
       "file": "B_16000.yaml",
       "i": 6,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "was going for slot 3, that is taken by a vial",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L2 (2.5)",
@@ -6990,11 +6997,12 @@
       "n": "8",
       "file": "B_16000.yaml",
       "i": 7,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "same as tge one before it",
-      "attempts": 2
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 1
      },
      "flags": [],
      "from": "L4 (3.9)",
@@ -7042,11 +7050,12 @@
       "n": "9",
       "file": "B_16000.yaml",
       "i": 8,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (3.0)",
@@ -7086,11 +7095,12 @@
       "n": "10",
       "file": "B_16000.yaml",
       "i": 9,
-      "outcome": "placed",
-      "ended": "R1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (6.0)",
@@ -7130,11 +7140,12 @@
       "n": "11",
       "file": "B_16000.yaml",
       "i": 10,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R2 (1.6)",
@@ -7184,14 +7195,27 @@
      "id": "016000_20261109_000538_t4",
      "take": 4,
      "secs": 43.8,
-     "checked": null,
+     "checked": {
+      "vial": "not_in_slot",
+      "why": "didnt grasp it properly at all, like it the vial was in the middle, but teh gripper wont grip ( ran it twice on different colors)"
+     },
      "move": "L1->L6",
      "task": "Move the vial from position 1 of the left rack to slot 6 of the left rack.",
      "stage": "no_grasp",
      "short": false,
      "trained_move": false,
-     "restart": true,
-     "noted": null,
+     "restart": false,
+     "noted": {
+      "n": "12",
+      "file": "B_16000.yaml",
+      "i": 11,
+      "retried": true,
+      "note": "didnt grasp it properly at all, like it the vial was in the middle, but teh gripper wont grip ( ran it twice on different colors)",
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": 1,
+      "restarts": 0
+     },
      "flags": [
       "move NEVER TRAINED",
       "not a training sentence"
@@ -7264,11 +7288,12 @@
       "n": "12",
       "file": "B_16000.yaml",
       "i": 11,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": true,
       "note": "didnt grasp it properly at all, like it the vial was in the middle, but teh gripper wont grip ( ran it twice on different colors)",
-      "attempts": 2
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": 2,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -7311,11 +7336,12 @@
       "n": "13",
       "file": "B_16000.yaml",
       "i": 12,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": false,
       "note": "didnt grasp it properly at all, like it the vial was in the middle, but teh gripper wont grip",
-      "attempts": 2
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": null,
+      "restarts": 1
      },
      "flags": [],
      "from": "L6 (6.0) (+2 empty closes)",
@@ -7387,11 +7413,12 @@
       "n": "14",
       "file": "B_16000.yaml",
       "i": 13,
-      "outcome": "drop_missed",
-      "ended": "R1",
       "retried": false,
       "note": "dropped just behind of the rack of slot 1",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0)",
@@ -7431,11 +7458,12 @@
       "n": "15",
       "file": "B_16000.yaml",
       "i": 14,
-      "outcome": "off_slot",
-      "ended": "R2",
       "retried": false,
       "note": "put in slot 2 but barely 3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0)",
@@ -7483,11 +7511,12 @@
       "n": "16",
       "file": "B_16000.yaml",
       "i": 15,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0) (+1 empty close)",
@@ -7535,11 +7564,12 @@
       "n": "17",
       "file": "B_16000.yaml",
       "i": 16,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": false,
       "note": "couldnt grasp (same as before!)",
-      "attempts": 1
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L6 (6.0)",
@@ -7587,11 +7617,12 @@
       "n": "18",
       "file": "B_16000.yaml",
       "i": 17,
-      "outcome": "off_slot",
-      "ended": "R1",
       "retried": false,
       "note": "put in slot 1 but was meanign 3 (i know) but in this scene i only kept 1 vial",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L5 (4.9)",
@@ -7639,11 +7670,12 @@
       "n": "19",
       "file": "B_16000.yaml",
       "i": 18,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": true,
       "note": "couldnt grasp it at first, but then it could and it went to slot 3 that had a vial",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L6 (5.9)",
@@ -7715,11 +7747,12 @@
       "n": "20",
       "file": "B_16000.yaml",
       "i": 19,
-      "outcome": "drop_missed",
-      "ended": "L1",
       "retried": false,
       "note": "barely at slot 1 (missed drop)",
-      "attempts": 2
+      "outcome": "drop_missed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 1
      },
      "flags": [],
      "from": "R1 (1.3)",
@@ -7759,11 +7792,12 @@
       "n": "21",
       "file": "B_16000.yaml",
       "i": 20,
-      "outcome": "off_slot",
-      "ended": "L2",
       "retried": false,
       "note": "put in slot 2",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R2 (1.7)",
@@ -7803,11 +7837,12 @@
       "n": "22",
       "file": "B_16000.yaml",
       "i": 21,
-      "outcome": "placed",
-      "ended": "L6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R1 (1.3)",
@@ -7841,14 +7876,27 @@
      "id": "016000_20261109_000538_t18",
      "take": 18,
      "secs": 8.8,
-     "checked": null,
+     "checked": {
+      "vial": "not_in_slot",
+      "why": "couldnt grasp at first then went to slot 5 and stayed there (missed pickup"
+     },
      "move": "R6->L1",
      "task": "Move the vial from position 6 of the right rack to slot 1 of the left rack.",
      "stage": "no_grasp",
      "short": false,
      "trained_move": true,
-     "restart": true,
-     "noted": null,
+     "restart": false,
+     "noted": {
+      "n": "24",
+      "file": "B_16000.yaml",
+      "i": 22,
+      "retried": true,
+      "note": "couldnt grasp at first then went to slot 5 and stayed there (missed pickup",
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": 1,
+      "restarts": 0
+     },
      "flags": [],
      "from": "no grasp (hovered near R6 (6.0))",
      "to": "-",
@@ -7878,11 +7926,12 @@
       "n": "24",
       "file": "B_16000.yaml",
       "i": 22,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": true,
       "note": "couldnt grasp at first then went to slot 5 and stayed there (missed pickup",
-      "attempts": 2
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": 2,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (5.9)",
@@ -7954,11 +8003,12 @@
       "n": "25",
       "file": "B_16000.yaml",
       "i": 23,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (6.0)",
@@ -7998,11 +8048,12 @@
       "n": "26",
       "file": "B_16000.yaml",
       "i": 24,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": false,
       "note": "couldnt grasp it",
-      "attempts": 1
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (6.0)",
@@ -8066,11 +8117,12 @@
       "n": "25b",
       "file": "B_16000.yaml",
       "i": 25,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -8147,11 +8199,12 @@
       "n": "26b",
       "file": "B_16000.yaml",
       "i": 26,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": false,
       "note": "couldnt grab it",
-      "attempts": 2
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": null,
+      "restarts": 1
      },
      "flags": [
       "move NEVER TRAINED",
@@ -8194,11 +8247,12 @@
       "n": "27",
       "file": "B_16000.yaml",
       "i": 27,
-      "outcome": "off_slot",
-      "ended": "L4",
       "retried": false,
       "note": "put in slot 4",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L4",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -8241,11 +8295,12 @@
       "n": "28",
       "file": "B_16000.yaml",
       "i": 28,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": false,
       "note": "couldnt grab it",
-      "attempts": 1
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -8288,11 +8343,12 @@
       "n": "29",
       "file": "B_16000.yaml",
       "i": 29,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -8335,11 +8391,12 @@
       "n": "30",
       "file": "B_16000.yaml",
       "i": 30,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -8403,11 +8460,12 @@
       "n": "1",
       "file": "A_16000.yaml",
       "i": 0,
-      "outcome": "off_slot",
-      "ended": "L2",
       "retried": false,
       "note": "put in slot 2",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (2.9)",
@@ -8447,11 +8505,12 @@
       "n": "2",
       "file": "A_16000.yaml",
       "i": 1,
-      "outcome": "off_slot",
-      "ended": "L2",
       "retried": false,
       "note": "put in slot 2",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (2.8)",
@@ -8491,11 +8550,12 @@
       "n": "3",
       "file": "A_16000.yaml",
       "i": 2,
-      "outcome": "placed",
-      "ended": "L6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (2.8) (+1 empty close)",
@@ -8543,11 +8603,12 @@
       "n": "4",
       "file": "A_16000.yaml",
       "i": 3,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (2.8)",
@@ -8587,11 +8648,12 @@
       "n": "5",
       "file": "A_16000.yaml",
       "i": 4,
-      "outcome": "placed",
-      "ended": "R1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L2 (2.5)",
@@ -8663,11 +8725,12 @@
       "n": "6",
       "file": "A_16000.yaml",
       "i": 5,
-      "outcome": "placed",
-      "ended": "R3",
       "retried": false,
       "note": "success",
-      "attempts": 2
+      "outcome": "placed",
+      "ended": "R3",
+      "try": null,
+      "restarts": 1
      },
      "flags": [],
      "from": "L3 (3.0)",
@@ -8707,11 +8770,12 @@
       "n": "7",
       "file": "A_16000.yaml",
       "i": 6,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (2.8)",
@@ -8759,11 +8823,12 @@
       "n": "8",
       "file": "A_16000.yaml",
       "i": 7,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": true,
       "note": "didnt grasp it at first but then grasp and success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (2.6)",
@@ -8803,11 +8868,12 @@
       "n": "9",
       "file": "A_16000.yaml",
       "i": 8,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (2.7)",
@@ -8847,11 +8913,12 @@
       "n": "10",
       "file": "A_16000.yaml",
       "i": 9,
-      "outcome": "drop_missed",
-      "ended": "R1",
       "retried": false,
       "note": "placed in front of slot 1",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (5.9)",
@@ -8891,11 +8958,12 @@
       "n": "11",
       "file": "A_16000.yaml",
       "i": 10,
-      "outcome": "drop_missed",
-      "ended": "R6",
       "retried": false,
       "note": "put behind slot 6",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R1 (1.2)",
@@ -8935,11 +9003,12 @@
       "n": "12",
       "file": "A_16000.yaml",
       "i": 11,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": false,
       "note": "didnt grasp it",
-      "attempts": 1
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -8990,11 +9059,12 @@
       "n": "13",
       "file": "A_16000.yaml",
       "i": 12,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L6 (5.6)",
@@ -9042,11 +9112,12 @@
       "n": "14",
       "file": "A_16000.yaml",
       "i": 13,
-      "outcome": "drop_missed",
-      "ended": "R1",
       "retried": false,
       "note": "put in front of slot 1 of right rack",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0)",
@@ -9086,11 +9157,12 @@
       "n": "15",
       "file": "A_16000.yaml",
       "i": 14,
-      "outcome": "off_slot",
-      "ended": "R2",
       "retried": false,
       "note": "put in slot 2",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0)",
@@ -9130,11 +9202,12 @@
       "n": "16",
       "file": "A_16000.yaml",
       "i": 15,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0)",
@@ -9214,11 +9287,12 @@
       "n": "17",
       "file": "A_16000.yaml",
       "i": 16,
-      "outcome": "placed",
-      "ended": "R1",
       "retried": false,
       "note": "success",
-      "attempts": 2
+      "outcome": "placed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 1
      },
      "flags": [],
      "from": "L6 (5.7)",
@@ -9281,11 +9355,12 @@
       "n": "18",
       "file": "A_16000.yaml",
       "i": 17,
-      "outcome": "never_let_go",
-      "ended": "R3/R4",
       "retried": false,
       "note": "stuck between slot 3 and 4 and didnt put the vial in any",
-      "attempts": 2
+      "outcome": "never_let_go",
+      "ended": "R3/R4",
+      "try": null,
+      "restarts": 1
      },
      "flags": [],
      "from": "L6 (6.0)",
@@ -9325,11 +9400,12 @@
       "n": "19",
       "file": "A_16000.yaml",
       "i": 18,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L6 (5.6)",
@@ -9377,11 +9453,12 @@
       "n": "20",
       "file": "A_16000.yaml",
       "i": 19,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R1 (1.2)",
@@ -9444,11 +9521,12 @@
       "n": "21",
       "file": "A_16000.yaml",
       "i": 20,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 2
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 1
      },
      "flags": [],
      "from": "R1 (1.2)",
@@ -9488,11 +9566,12 @@
       "n": "22",
       "file": "A_16000.yaml",
       "i": 21,
-      "outcome": "placed",
-      "ended": "L6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R1 (1.0)",
@@ -9532,11 +9611,12 @@
       "n": "24",
       "file": "A_16000.yaml",
       "i": 22,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (6.0)",
@@ -9576,11 +9656,12 @@
       "n": "25",
       "file": "A_16000.yaml",
       "i": 23,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (5.9)",
@@ -9620,11 +9701,12 @@
       "n": "26",
       "file": "A_16000.yaml",
       "i": 24,
-      "outcome": "placed",
-      "ended": "L6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (6.0)",
@@ -9672,11 +9754,12 @@
       "n": "25b",
       "file": "A_16000.yaml",
       "i": 25,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -9705,14 +9788,27 @@
      "id": "016000_20261109_005026_t30",
      "take": 30,
      "secs": 44.4,
-     "checked": null,
+     "checked": {
+      "vial": "not_in_slot",
+      "why": "picked the wrong vial (4th slot one), then i retried when putting the other vial in 5th slot then it carried teh one in 2nd slot but missed drop behind the 6th slot of right rack"
+     },
      "move": "L2->R6",
      "task": "Move the vial from position 2 of the left rack to slot 6 of the right rack.",
      "stage": "no_grasp",
      "short": false,
      "trained_move": false,
-     "restart": true,
-     "noted": null,
+     "restart": false,
+     "noted": {
+      "n": "26b",
+      "file": "A_16000.yaml",
+      "i": 26,
+      "retried": true,
+      "note": "picked the wrong vial (4th slot one), then i retried when putting the other vial in 5th slot then it carried teh one in 2nd slot but missed drop behind the 6th slot of right rack",
+      "outcome": "wrong_vial",
+      "ended": "source",
+      "try": 1,
+      "restarts": 0
+     },
      "flags": [
       "move NEVER TRAINED",
       "not a training sentence"
@@ -9754,11 +9850,12 @@
       "n": "26b",
       "file": "A_16000.yaml",
       "i": 26,
-      "outcome": "drop_missed",
-      "ended": "R6",
       "retried": true,
       "note": "picked the wrong vial (4th slot one), then i retried when putting the other vial in 5th slot then it carried teh one in 2nd slot but missed drop behind the 6th slot of right rack",
-      "attempts": 2
+      "outcome": "drop_missed",
+      "ended": "R6",
+      "try": 2,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -9817,11 +9914,12 @@
       "n": "27",
       "file": "A_16000.yaml",
       "i": 27,
-      "outcome": "drop_missed",
-      "ended": "L5",
       "retried": false,
       "note": "was going to 5th slot but dropped it in front of the rack",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "L5",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -9864,11 +9962,12 @@
       "n": "28",
       "file": "A_16000.yaml",
       "i": 28,
-      "outcome": "placed",
-      "ended": "R4",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R4",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -9911,11 +10010,12 @@
       "n": "29",
       "file": "A_16000.yaml",
       "i": 29,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -9944,14 +10044,27 @@
      "id": "016000_20261109_005026_t35",
      "take": 35,
      "secs": 23.5,
-     "checked": null,
+     "checked": {
+      "vial": "not_in_slot",
+      "why": "was going to slot 3 or 4 (missed grasp) but i retried with removing one of teh neighboring vials from the dest vial, and then it succeeded"
+     },
      "move": "R2->bin",
      "task": "Move the vial from position 2 of the right rack to the bin.",
      "stage": "no_grasp",
      "short": false,
      "trained_move": false,
-     "restart": true,
-     "noted": null,
+     "restart": false,
+     "noted": {
+      "n": "30",
+      "file": "A_16000.yaml",
+      "i": 30,
+      "retried": true,
+      "note": "was going to slot 3 or 4 (missed grasp) but i retried with removing one of teh neighboring vials from the dest vial, and then it succeeded",
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": 1,
+      "restarts": 0
+     },
      "flags": [
       "move NEVER TRAINED",
       "not a training sentence"
@@ -9993,11 +10106,12 @@
       "n": "30",
       "file": "A_16000.yaml",
       "i": 30,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": true,
       "note": "was going to slot 3 or 4 (missed grasp) but i retried with removing one of teh neighboring vials from the dest vial, and then it succeeded",
-      "attempts": 2
+      "outcome": "placed",
+      "ended": "bin",
+      "try": 2,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -10061,11 +10175,12 @@
       "n": "32",
       "file": "A_16000.yaml",
       "i": 31,
-      "outcome": "placed",
-      "ended": "R1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L4 (3.7)",
@@ -10105,11 +10220,12 @@
       "n": "33",
       "file": "A_16000.yaml",
       "i": 32,
-      "outcome": "off_slot",
-      "ended": "R1",
       "retried": false,
       "note": "put in R1",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -10152,11 +10268,12 @@
       "n": "34",
       "file": "A_16000.yaml",
       "i": 33,
-      "outcome": "off_slot",
-      "ended": "R2",
       "retried": false,
       "note": "put in R2",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (3.0)",
@@ -10196,11 +10313,12 @@
       "n": "35",
       "file": "A_16000.yaml",
       "i": 34,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "put in R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -10243,11 +10361,12 @@
       "n": "36",
       "file": "A_16000.yaml",
       "i": 35,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "put in R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -10290,11 +10409,12 @@
       "n": "37",
       "file": "A_16000.yaml",
       "i": 36,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (3.2)",
@@ -10334,11 +10454,12 @@
       "n": "38",
       "file": "A_16000.yaml",
       "i": 37,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L4 (3.6)",
@@ -10378,11 +10499,12 @@
       "n": "39",
       "file": "A_16000.yaml",
       "i": 38,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R4 (4.2)",
@@ -10422,11 +10544,12 @@
       "n": "40",
       "file": "A_16000.yaml",
       "i": 39,
-      "outcome": "wrong_vial",
-      "ended": "source",
       "retried": false,
       "note": "picked R6 and put in L2",
-      "attempts": 1
+      "outcome": "wrong_vial",
+      "ended": "source",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -10469,11 +10592,12 @@
       "n": "41",
       "file": "A_16000.yaml",
       "i": 40,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R4 (3.6) (+1 empty close)",
@@ -10564,11 +10688,12 @@
       "n": "42",
       "file": "A_16000.yaml",
       "i": 41,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 2
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 1
      },
      "flags": [
       "move NEVER TRAINED",
@@ -10645,11 +10770,12 @@
       "n": "43",
       "file": "A_16000.yaml",
       "i": 42,
-      "outcome": "placed",
-      "ended": "L5",
       "retried": false,
       "note": "success",
-      "attempts": 2
+      "outcome": "placed",
+      "ended": "L5",
+      "try": null,
+      "restarts": 1
      },
      "flags": [
       "move NEVER TRAINED",
@@ -10692,11 +10818,12 @@
       "n": "44",
       "file": "A_16000.yaml",
       "i": 43,
-      "outcome": "off_slot",
-      "ended": "L5",
       "retried": false,
       "note": "put it in L5 (almost L6)",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L5",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (3.4)",
@@ -10752,11 +10879,12 @@
       "n": "45",
       "file": "A_16000.yaml",
       "i": 44,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R4 (3.5)",
@@ -10796,11 +10924,12 @@
       "n": "46",
       "file": "A_16000.yaml",
       "i": 45,
-      "outcome": "wrong_vial",
-      "ended": "source",
       "retried": false,
       "note": "it grabbed R1 and put in L1",
-      "attempts": 1
+      "outcome": "wrong_vial",
+      "ended": "source",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R2 (1.8)",
@@ -10840,11 +10969,12 @@
       "n": "47",
       "file": "A_16000.yaml",
       "i": 46,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (2.9)",
@@ -10884,11 +11014,12 @@
       "n": "48",
       "file": "A_16000.yaml",
       "i": 47,
-      "outcome": "placed",
-      "ended": "L5",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L5",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -10931,11 +11062,12 @@
       "n": "49",
       "file": "A_16000.yaml",
       "i": 48,
-      "outcome": "placed",
-      "ended": "R1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0)",
@@ -10975,11 +11107,12 @@
       "n": "50",
       "file": "A_16000.yaml",
       "i": 49,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0)",
@@ -11019,11 +11152,12 @@
       "n": "51",
       "file": "A_16000.yaml",
       "i": 50,
-      "outcome": "placed",
-      "ended": "R3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.0)",
@@ -11063,11 +11197,12 @@
       "n": "52",
       "file": "A_16000.yaml",
       "i": 51,
-      "outcome": "placed",
-      "ended": "R3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L6 (6.0)",
@@ -11107,11 +11242,12 @@
       "n": "53",
       "file": "A_16000.yaml",
       "i": 52,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L5 (5.3)",
@@ -11151,11 +11287,12 @@
       "n": "54",
       "file": "A_16000.yaml",
       "i": 53,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "put in R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11227,11 +11364,12 @@
       "n": "55",
       "file": "A_16000.yaml",
       "i": 54,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R1 (1.0)",
@@ -11271,11 +11409,12 @@
       "n": "56",
       "file": "A_16000.yaml",
       "i": 55,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (6.0)",
@@ -11315,11 +11454,12 @@
       "n": "57",
       "file": "A_16000.yaml",
       "i": 56,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11362,11 +11502,12 @@
       "n": "58",
       "file": "A_16000.yaml",
       "i": 57,
-      "outcome": "placed",
-      "ended": "bin",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "bin",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11409,11 +11550,12 @@
       "n": "59",
       "file": "A_16000.yaml",
       "i": 58,
-      "outcome": "placed",
-      "ended": "R1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11477,11 +11619,12 @@
       "n": "60",
       "file": "A_16000.yaml",
       "i": 59,
-      "outcome": "off_slot",
-      "ended": "R1",
       "retried": false,
       "note": "put in R1",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11524,11 +11667,12 @@
       "n": "61",
       "file": "A_16000.yaml",
       "i": 60,
-      "outcome": "off_slot",
-      "ended": "R2",
       "retried": false,
       "note": "put in R2",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11571,11 +11715,12 @@
       "n": "62",
       "file": "A_16000.yaml",
       "i": 61,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "put in R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11618,11 +11763,12 @@
       "n": "63",
       "file": "A_16000.yaml",
       "i": 62,
-      "outcome": "off_slot",
-      "ended": "R4",
       "retried": false,
       "note": "missed placing (kept hovering above R4 and then fell in front of rack)",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R4",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11673,11 +11819,12 @@
       "n": "64",
       "file": "A_16000.yaml",
       "i": 63,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11741,11 +11888,12 @@
       "n": "65",
       "file": "A_16000.yaml",
       "i": 64,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11788,11 +11936,12 @@
       "n": "66",
       "file": "A_16000.yaml",
       "i": 65,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11835,11 +11984,12 @@
       "n": "67",
       "file": "A_16000.yaml",
       "i": 66,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11882,11 +12032,12 @@
       "n": "68",
       "file": "A_16000.yaml",
       "i": 67,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11937,11 +12088,12 @@
       "n": "69",
       "file": "A_16000.yaml",
       "i": 68,
-      "outcome": "placed",
-      "ended": "L5",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L5",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -11984,11 +12136,12 @@
       "n": "70",
       "file": "A_16000.yaml",
       "i": 69,
-      "outcome": "placed",
-      "ended": "L6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12031,11 +12184,12 @@
       "n": "71",
       "file": "A_16000.yaml",
       "i": 70,
-      "outcome": "off_slot",
-      "ended": "R2",
       "retried": false,
       "note": "put in R2",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12104,11 +12258,12 @@
       "n": "72",
       "file": "A_16000.yaml",
       "i": 71,
-      "outcome": "off_slot",
-      "ended": "R1",
       "retried": false,
       "note": "missed dropped (at R1)",
-      "attempts": 2
+      "outcome": "off_slot",
+      "ended": "R1",
+      "try": null,
+      "restarts": 1
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12151,11 +12306,12 @@
       "n": "73",
       "file": "A_16000.yaml",
       "i": 72,
-      "outcome": "wrong_vial",
-      "ended": "source",
       "retried": false,
       "note": "grabbed L3 and even missed drop",
-      "attempts": 1
+      "outcome": "wrong_vial",
+      "ended": "source",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12198,11 +12354,12 @@
       "n": "74",
       "file": "A_16000.yaml",
       "i": 73,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "put in R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12245,11 +12402,12 @@
       "n": "75",
       "file": "A_16000.yaml",
       "i": 74,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "missed drop (at R3)",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12292,11 +12450,12 @@
       "n": "76",
       "file": "A_16000.yaml",
       "i": 75,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12339,11 +12498,12 @@
       "n": "77",
       "file": "A_16000.yaml",
       "i": 76,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12386,11 +12546,12 @@
       "n": "78",
       "file": "A_16000.yaml",
       "i": 77,
-      "outcome": "placed",
-      "ended": "L2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12459,11 +12620,12 @@
       "n": "79",
       "file": "A_16000.yaml",
       "i": 78,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 2
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 1
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12506,11 +12668,12 @@
       "n": "80",
       "file": "A_16000.yaml",
       "i": 79,
-      "outcome": "placed",
-      "ended": "L4",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L4",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12596,11 +12759,12 @@
       "n": "81",
       "file": "A_16000.yaml",
       "i": 80,
-      "outcome": "no_grasp",
-      "ended": "source",
       "retried": false,
       "note": "missed pickup",
-      "attempts": 2
+      "outcome": "no_grasp",
+      "ended": "source",
+      "try": null,
+      "restarts": 1
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12634,11 +12798,12 @@
       "n": "82",
       "file": "A_16000.yaml",
       "i": 81,
-      "outcome": "placed",
-      "ended": "L6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12886,11 +13051,12 @@
       "n": "1",
       "file": "I_21000.yaml",
       "i": 0,
-      "outcome": "placed",
-      "ended": "R2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -12933,11 +13099,12 @@
       "n": "2",
       "file": "I_21000.yaml",
       "i": 1,
-      "outcome": "placed",
-      "ended": "R3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L1 (1.1)",
@@ -12977,11 +13144,12 @@
       "n": "3",
       "file": "I_21000.yaml",
       "i": 2,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "put in R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13024,11 +13192,12 @@
       "n": "4",
       "file": "I_21000.yaml",
       "i": 3,
-      "outcome": "wrong_vial",
-      "ended": "source",
       "retried": false,
       "note": "wrong vial (took L3), put in R4",
-      "attempts": 1
+      "outcome": "wrong_vial",
+      "ended": "source",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13071,11 +13240,12 @@
       "n": "5",
       "file": "I_21000.yaml",
       "i": 4,
-      "outcome": "placed",
-      "ended": "R2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13118,11 +13288,12 @@
       "n": "6",
       "file": "I_21000.yaml",
       "i": 5,
-      "outcome": "placed",
-      "ended": "L2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13165,11 +13336,12 @@
       "n": "7",
       "file": "I_21000.yaml",
       "i": 6,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R1 (1.2)",
@@ -13209,11 +13381,12 @@
       "n": "8",
       "file": "I_21000.yaml",
       "i": 7,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "missed drop (dropped in front of L3)",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13256,11 +13429,12 @@
       "n": "9",
       "file": "I_21000.yaml",
       "i": 8,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13303,11 +13477,12 @@
       "n": "10",
       "file": "I_21000.yaml",
       "i": 9,
-      "outcome": "placed",
-      "ended": "L2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13350,11 +13525,12 @@
       "n": "11",
       "file": "I_21000.yaml",
       "i": 10,
-      "outcome": "placed",
-      "ended": "R2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13405,11 +13581,12 @@
       "n": "12",
       "file": "I_21000.yaml",
       "i": 11,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (2.9)",
@@ -13449,11 +13626,12 @@
       "n": "13",
       "file": "I_21000.yaml",
       "i": 12,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "missed drop in front of R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13496,11 +13674,12 @@
       "n": "14",
       "file": "I_21000.yaml",
       "i": 13,
-      "outcome": "off_slot",
-      "ended": "R4",
       "retried": false,
       "note": "missed drop in front of R4",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R4",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13543,11 +13722,12 @@
       "n": "15",
       "file": "I_21000.yaml",
       "i": 14,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "missed drop in front of R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13616,11 +13796,12 @@
       "n": "16",
       "file": "I_21000.yaml",
       "i": 15,
-      "outcome": "placed",
-      "ended": "L2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13663,11 +13844,12 @@
       "n": "17",
       "file": "I_21000.yaml",
       "i": 16,
-      "outcome": "placed",
-      "ended": "L6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R3 (2.8)",
@@ -13707,11 +13889,12 @@
       "n": "18",
       "file": "I_21000.yaml",
       "i": 17,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13754,11 +13937,12 @@
       "n": "19",
       "file": "I_21000.yaml",
       "i": 18,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13801,11 +13985,12 @@
       "n": "20",
       "file": "I_21000.yaml",
       "i": 19,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13848,11 +14033,12 @@
       "n": "21",
       "file": "I_21000.yaml",
       "i": 20,
-      "outcome": "placed",
-      "ended": "R2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -13903,11 +14089,12 @@
       "n": "22",
       "file": "I_21000.yaml",
       "i": 21,
-      "outcome": "placed",
-      "ended": "R1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L3 (3.4)",
@@ -13947,11 +14134,12 @@
       "n": "23",
       "file": "I_21000.yaml",
       "i": 22,
-      "outcome": "drop_missed",
-      "ended": "R4",
       "retried": false,
       "note": "dropped behind R4",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "R4",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14002,11 +14190,12 @@
       "n": "24",
       "file": "I_21000.yaml",
       "i": 23,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "missed drop in front of R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14049,11 +14238,12 @@
       "n": "25",
       "file": "I_21000.yaml",
       "i": 24,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "put in R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14096,11 +14286,12 @@
       "n": "26",
       "file": "I_21000.yaml",
       "i": 25,
-      "outcome": "placed",
-      "ended": "L2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14184,11 +14375,12 @@
       "n": "27",
       "file": "I_21000.yaml",
       "i": 26,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 2
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 1
      },
      "flags": [],
      "from": "R4 (4.0)",
@@ -14228,11 +14420,12 @@
       "n": "28",
       "file": "I_21000.yaml",
       "i": 27,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14275,11 +14468,12 @@
       "n": "29",
       "file": "I_21000.yaml",
       "i": 28,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14374,11 +14568,12 @@
       "n": "30",
       "file": "I_21000.yaml",
       "i": 29,
-      "outcome": "off_slot",
-      "ended": "L4",
       "retried": false,
       "note": "put in L4",
-      "attempts": 2
+      "outcome": "off_slot",
+      "ended": "L4",
+      "try": null,
+      "restarts": 1
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14447,11 +14642,12 @@
       "n": "31",
       "file": "I_21000.yaml",
       "i": 30,
-      "outcome": "drop_missed",
-      "ended": "R2",
       "retried": false,
       "note": "missed drop in front of R2",
-      "attempts": 2
+      "outcome": "drop_missed",
+      "ended": "R2",
+      "try": null,
+      "restarts": 1
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14494,11 +14690,12 @@
       "n": "32",
       "file": "I_21000.yaml",
       "i": 31,
-      "outcome": "placed",
-      "ended": "R1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L6 (6.0)",
@@ -14538,11 +14735,12 @@
       "n": "33",
       "file": "I_21000.yaml",
       "i": 32,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "missed drop in front of R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14585,11 +14783,12 @@
       "n": "34",
       "file": "I_21000.yaml",
       "i": 33,
-      "outcome": "drop_missed",
-      "ended": "R3",
       "retried": false,
       "note": "missed drop in front of R3",
-      "attempts": 1
+      "outcome": "drop_missed",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L5 (5.2)",
@@ -14629,11 +14828,12 @@
       "n": "35",
       "file": "I_21000.yaml",
       "i": 34,
-      "outcome": "off_slot",
-      "ended": "R3",
       "retried": false,
       "note": "missed drop in front of R3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "R3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14684,11 +14884,12 @@
       "n": "36",
       "file": "I_21000.yaml",
       "i": 35,
-      "outcome": "placed",
-      "ended": "R6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "R6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "L6 (5.8)",
@@ -14744,11 +14945,12 @@
       "n": "37",
       "file": "I_21000.yaml",
       "i": 36,
-      "outcome": "placed",
-      "ended": "L2",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L2",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14791,11 +14993,12 @@
       "n": "38",
       "file": "I_21000.yaml",
       "i": 37,
-      "outcome": "placed",
-      "ended": "L1",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L1",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (6.0)",
@@ -14843,11 +15046,12 @@
       "n": "39",
       "file": "I_21000.yaml",
       "i": 38,
-      "outcome": "off_slot",
-      "ended": "L3",
       "retried": false,
       "note": "put in L3",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14898,11 +15102,12 @@
       "n": "40",
       "file": "I_21000.yaml",
       "i": 39,
-      "outcome": "placed",
-      "ended": "L3",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L3",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (5.7)",
@@ -14942,11 +15147,12 @@
       "n": "41",
       "file": "I_21000.yaml",
       "i": 40,
-      "outcome": "off_slot",
-      "ended": "L4",
       "retried": false,
       "note": "dropped behind L4",
-      "attempts": 1
+      "outcome": "off_slot",
+      "ended": "L4",
+      "try": null,
+      "restarts": 0
      },
      "flags": [
       "move NEVER TRAINED",
@@ -14989,11 +15195,12 @@
       "n": "42",
       "file": "I_21000.yaml",
       "i": 41,
-      "outcome": "placed",
-      "ended": "L6",
       "retried": false,
       "note": "success",
-      "attempts": 1
+      "outcome": "placed",
+      "ended": "L6",
+      "try": null,
+      "restarts": 0
      },
      "flags": [],
      "from": "R6 (6.0)",

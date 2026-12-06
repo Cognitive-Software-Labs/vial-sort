@@ -1,6 +1,7 @@
 # Written by scripts/notes_to_yaml.py from notes/B_16000.txt: the operator's notes, one entry per noted move.
-# scripts/build_data.py scores these sessions from this file: one rollout per move, the result on its last take,
-# earlier takes counted as restarts. Fix a misreading here by hand; re-running the script needs --force.
+# scripts/build_data.py scores these sessions from this file: the result on the move's last take, first_try on the
+# take before when the move has one, any other earlier take a restart, left out. Fix a misreading here by hand;
+# re-running the script needs --force.
 #
 # outcome:
 #   placed        the vial ended in the asked slot
@@ -11,6 +12,7 @@
 #   wrong_vial    picked up another vial
 # ended: where the vial ended (a slot, bin, source = it never left, A/B = stuck between two slots, null = unknown)
 # retried: the note says it took more than one try
+# first_try: what the try before the last did, read from the note; counted when that try has a take of its own
 model: mango-pudding
 source: notes/B_16000.txt
 sessions: ["016000_20261108_235412", "016000_20261109_000538"]
@@ -97,6 +99,7 @@ moves:
     outcome: no_grasp
     ended: source
     retried: true
+    first_try: {outcome: no_grasp, ended: source}
     note: "didnt grasp it properly at all, like it the vial was in the middle, but teh gripper wont grip ( ran it twice on different colors)"
     takes: ["016000_20261109_000538_t4", "016000_20261109_000538_t6"]
   - n: "13"
@@ -146,6 +149,7 @@ moves:
     outcome: off_slot
     ended: R3
     retried: true
+    first_try: {outcome: no_grasp, ended: source}
     note: "couldnt grasp it at first, but then it could and it went to slot 3 that had a vial"
     takes: ["016000_20261109_000538_t13"]
   - n: "20"
@@ -174,6 +178,7 @@ moves:
     outcome: no_grasp
     ended: source
     retried: true
+    first_try: {outcome: no_grasp, ended: source}
     note: "couldnt grasp at first then went to slot 5 and stayed there (missed pickup"
     takes: ["016000_20261109_000538_t18", "016000_20261109_000538_t19"]
   - n: "25"

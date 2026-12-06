@@ -1,6 +1,6 @@
 # Review of the documentation by a person
 
-No person has read these records. They were written on 2026-11-28 by AI agents (Claude) from the files in this repository, and checked only by the documentation build and lint, which test links and structure, not facts. The project owner decided the same day that Sari Abdan reviews them.
+The records were written on 2026-11-28 by AI agents (Claude) from the files in this repository, and checked only by the documentation build and lint, which test links and structure, not facts. The project owner decided the same day that Sari Abdan reviews them. Sari Abdan reviewed eight of the nine on 2026-12-05 and 2026-12-06; the [worklog](../worklog.md) records each review. The one left waits until the code has moved.
 
 Until a record is reviewed, treat it as a careful summary of the repository's files, not as confirmed project knowledge.
 
@@ -8,14 +8,6 @@ Until a record is reviewed, treat it as a careful summary of the repository's fi
 
 | Record | What a reviewer who knows the project should check |
 |---|---|
-| [Task and rig](../topics/task-and-rig/task-and-rig.md) | The arm, the racks and slots, the camera names and positions, the earlier rigs |
-| [Demonstrations](../topics/demonstrations/demonstrations.md) | The two sets, the batches, the coverage of moves (now read from `src/data/october.json` and `src/data/ws220.json`), the mapping of local dataset names to published ones, which is inferred |
-| [Models](../topics/models/models.md) | Every model's origin, data, cameras and settings; that "base12k" is Mango Rice, which is inferred |
-| [Training](../topics/training/training.md) | The runs, the cluster retrains, the quantile pinning, what each probe tests and found |
-| [Evaluation](../topics/evaluation/evaluation.md) | How a session is really run, the scoring rules, the 12-move gate, the operator's rule of 24 November |
-| [Results](../topics/results/results.md) | That the readings at commit 8065309 and `src/data/results.json` match what was observed at the robot |
-| [Lab notes](../experiments/experiments.md) | That the four notes survived their move unchanged in meaning |
-| [Website](../topics/website/website.md) | The pipeline steps and the publishing description |
 | [Moving the code here](../topics/code-migration/code-migration.md) | Whether the breakdown fits the code as it is on the workstation |
 
 ## What the review should settle

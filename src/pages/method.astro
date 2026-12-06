@@ -104,9 +104,10 @@ const exZeros = RACK_SLOTS.filter((s) => {
             <li>
               <b>Scored from the operator's notes instead</b>
               <span>
-                {`${noted} are scored from the operator's notes at the robot instead of the scorer: one rollout per noted move, the ` +
-                  `outcome as written, restarts counted inside their move, and a vial dropped in front of or behind the slot counts as ` +
-                  `not in it. Results lists every note as written, under Every move.`}
+                {`${noted} are scored from the operator's notes at the robot instead of the scorer: one rollout per noted try, the ` +
+                  `outcome as written. A try the note says failed counts as a failure; a rollout restarted because the scene was set ` +
+                  `up wrong is left out. A vial dropped in front of or behind the slot counts as not in it. Results lists every note as ` +
+                  `written, under Every move.`}
               </span>
             </li>
           )}

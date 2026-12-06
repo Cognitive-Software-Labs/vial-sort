@@ -35,7 +35,7 @@ Ordered as `models.yaml` lists them (newest first), then the earlier FLUX run th
 | Mango Sorbet | "004000_q37" | `pi05-b4k-q37` | π0.5 | Mango Lassi (same weights) | `vial-sort-slots-220` | all five | 4,000 (no further training) | in `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, `variants/004000_q37` |
 | Mango Chutney | "004000_q37g" | `pi05-b4k-q37g` | π0.5 | Mango Lassi (same weights) | `vial-sort-slots-220` | all five | 4,000 (no further training) | in `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, `variants/004000_q37g` |
 | Spicy Chicken | none in this repository | `pi05-allcams` | π0.5 | `lerobot/pi05_base` | `vial-sort-slots-100`, as recorded | all five | 12,000 | `sari-abdan/vial-sort-pi05-ws100-allcams-12000` |
-| Mango Rice | "base12k" (inferred, see its section) | `pi05-canon` | π0.5 | `lerobot/pi05_base` | `vial-sort-slots-100`, cleaned copy | all five | 12,000 | `sari-abdan/vial-sort-pi05-ws100-canon-12000` |
+| Mango Rice | "base12k" | `pi05-canon` | π0.5 | `lerobot/pi05_base` | `vial-sort-slots-100`, cleaned copy | all five | 12,000 | `sari-abdan/vial-sort-pi05-ws100-canon-12000` |
 | Pretzel One | none in this repository | `pi05-noop` | π0.5 (short fine-tune) | Spicy Chicken at 12,000 steps | `vial-sort-slots-100`, first trim | all five | 361 | checkpoint deleted on 22 October |
 | Pretzel Two | none in this repository | `pi05-trim2` | π0.5 (short fine-tune) | Spicy Chicken at 12,000 steps | `vial-sort-slots-100`, corrected trim | all five | 500 | checkpoint deleted on 22 October |
 | Crispy Falafel | none in this repository | `flux-ws100` | FLUX 3 Action (LoRA) | `black-forest-labs/flux-3-action-so101`, with this dataset's joint ranges | `vial-sort-slots-100`, two cameras | top_down, wrist | 30,000 | `sari-abdan/vial-sort-flux3-ws100-30000` (adapter only) |
@@ -94,10 +94,10 @@ The Hugging Face cards written by `scripts/upload_hf.py` add: inputs are five 64
 - **Notes name:** none in this repository. Run id `isaac-i21k`.
 - **Family:** Isaac 0.5, by Perceptron.
 - **Started from:** `PerceptronAI/Isaac-0.5-SO100_101`, Perceptron's Isaac 0.5, already fine-tuned by them on SO-100 and SO-101 arms.
-- **Trained on:** `vial-sort-slots-220` minus 8 set aside for the offline check (108,253 frames), idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move.
+- **Trained on:** `vial-sort-slots-220` minus 8 set aside for the offline check (108,253 frames), idle start and end cut, operator removed from the wrist camera's start frames, one sentence per move. The 8 are episodes 7, 34, 61, 88, 115, 142, 169 and 196, spread over the 220. They are kept out of training so that the offline check scores the model on demonstrations it has never seen, on the same frames as Perceptron's checkpoint before this training (`HOLDOUT` in `tools/isaac/offline_check.py`).
 - **Cameras:** top_down and wrist. The checkpoint has exactly two camera slots, so it sees two of the five cameras.
 - **Checkpoints:** saved every 5,250 steps (5,250 to 21,000); the last, 21,000, was kept and run on the robot.
-- **Training log and config:** `isaac/isaac_expert_ws212_b12_21000.log`; `isaac_expert_ws212_b12_21000/checkpoints/021000/pretrained_model/train_config.json` (paths under the workstation's `outputs/`).
+- **Training log and config:** `isaac/isaac_expert_ws212_b12_21000.log`; `isaac_expert_ws212_b12_21000/checkpoints/021000/pretrained_model/train_config.json` (paths under the workstation's `outputs/`). The log, checked on 2026-12-06: started on 24 November at 21:36 from Perceptron's checkpoint; 212 demonstrations, 108,253 frames; batch 12; 579 million of the 36 billion parameters trained. The training script, `tools/isaac/train_expert_ws.sh`, says those are the action expert: "only the 0.58B action expert trains, backbone frozen". The config's `train_expert_only` flag reads false all the same.
 - **Published:** `sari-abdan/vial-sort-isaac05-ws212-expert-21000`, uploaded on 2026-11-25 with the trained action expert only, and the same for the checkpoints at 5,250, 10,500 and 15,750 steps. Its card, read on 2026-12-04, still says it has not been run on the robot.
 
 Settings: `hyper` of its entry (`isaac-expert`) in `src/data/experiments.json`, read from the `train_config.json` saved with the checkpoint; the Models page shows them. The story below says why only the action expert trains.
@@ -117,17 +117,17 @@ Story (`models.yaml`):
 - **Trained on:** `vial-sort-slots-220` (113,010 frames), idle start and end cut, operator removed from the start frames, one sentence per move. The `models.yaml` line: the 220 demonstrations, "where the destination cannot be read off the cameras".
 - **Cameras:** all five.
 - **Checkpoints:** saved every 1,000 steps; 16,000 kept and run on the robot. The Lab note gives the checkpoint path `outputs/pi05_full_vial-sort-ws220_canon_base16k/checkpoints/016000`.
-- **Training logs and config:** `cluster_logs/slurm-pi05-a-37335.out` (from step 0), `cluster_logs/slurm-pi05-a-37336.out` (from 8,000); `pi05_full_vial-sort-ws220_canon_base16k/checkpoints/016000/pretrained_model/train_config.json`.
+- **Training logs and config:** `cluster_logs/slurm-pi05-a-37335.out` (from step 0), `cluster_logs/slurm-pi05-a-37336.out` (from 8,000); `pi05_full_vial-sort-ws220_canon_base16k/checkpoints/016000/pretrained_model/train_config.json`. The first log, checked on 2026-12-06: started from `lerobot/pi05_base` on 7 November at 01:34, on the data folder `vial-sort-ws220_canon_trim` (113,010 frames), batch 16; the saved config lists all five cameras and 16,000 steps.
 - **Published:** `sari-abdan/vial-sort-pi05-ws220-a-16000`, with the dataset `sari-abdan/vial-sort-slots-220`.
 
 Settings that differ from those the π0.5 runs share (`hyper` in `src/data/experiments.json`): peak learning rate 2.5e-05; warm-up 533 steps, decay 16,000 steps (both scaled from 1,000 and 30,000); 16,000 steps (2.27 passes); checkpoints every 1,000. Quantiles pinned for all six joints (Lab note of 7 Nov).
 
 Story:
 
-- **Why it was trained:** the 4 Nov Lab note proposed training "A" from `lerobot/pi05_base` on the same 220 demonstrations: with no inherited scale it learns the gripper range of this data from scratch, so the normalisation mismatch that broke Mango Lassi cannot happen, and it gets more passes. The note says this is also the run the operator asked for on 3 Nov ("on the real base").
+- **Why it was trained:** the 4 Nov Lab note proposed training "A" from `lerobot/pi05_base` on the same 220 demonstrations: with no inherited scale it learns the gripper range of this data from scratch, so the normalisation mismatch that broke Mango Lassi cannot happen, and it gets more passes. The note says this is also the run the operator asked for on 3 Nov ("on the real base"): Sari Abdan's words that day, in a chat with an AI agent, were "btw for teh training didnt we say that we will do it on pi05 on the real base w trimmed episodes, or?" (found on 2026-12-06).
 - **How it was trained:** 7 November, on one A100 80 GB of a university GPU cluster, in two 12-hour jobs; the first stopped itself after the 8,000-step checkpoint and the second resumed from it. Batch 16, learning rate 2.5e-5, 4.8 s per step, 37.8 GiB. Loss fell from 0.099 to 0.009 (`models.yaml`). The Lab note gives the start and finish as Sat 7 Nov 01:34 and 23:10.
 - **Tested without the robot:** every checkpoint from 8,000 steps on went through the offline probes; they scored the same within a few points, so the last was kept. Its predicted destination for slots 1, 3 and 6 is further apart than Mango Pudding's on the same frames. The probe details are in the [training record](../training/training.md).
-- **On the robot:** 82 moves over 9 and 24 November, scored from the operator's notes: in the asked slot in 51 of 82; the right vial picked up in 77. On 9 November, on the 31 moves Mango Pudding also ran, 21 in the asked slot against 11 (`models.yaml`; the 9 Nov Lab note).
+- **On the robot:** 82 moves over 9 and 24 November, scored from the operator's notes; with the two failed first tries counted since 2026-12-06, 84 rollouts: in the asked slot in 51 of 84; the right vial picked up in 77. On 9 November, on the 31 moves Mango Pudding also ran, 21 in the asked slot against 11 (`models.yaml`; the 9 Nov Lab note).
 
 ## Mango Pudding
 
@@ -137,7 +137,7 @@ Story:
 - **Trained on:** `vial-sort-slots-220` (113,010 frames), as Plain Bagel.
 - **Cameras:** all five.
 - **Checkpoints:** saved every 1,000 steps; 16,000 run on the robot. Checkpoint path `outputs/pi05_full_vial-sort-ws220_canon_ft012000_v2/checkpoints/016000` (8 Nov Lab note).
-- **Training logs and config:** `cluster_logs/slurm-pi05-b-37157.out` (from 0), `cluster_logs/slurm-pi05-b-37256.out` (from 8,000); `pi05_full_vial-sort-ws220_canon_ft012000_v2/checkpoints/016000/pretrained_model/train_config.json`.
+- **Training logs and config:** `cluster_logs/slurm-pi05-b-37157.out` (from 0), `cluster_logs/slurm-pi05-b-37256.out` (from 8,000); `pi05_full_vial-sort-ws220_canon_ft012000_v2/checkpoints/016000/pretrained_model/train_config.json`. The first log, checked on 2026-12-06: started from Mango Rice's 12,000-step checkpoint (`pi05_full_vial-sort-ws100_canon_base12k/checkpoints/012000`) on 6 November at 13:41, on the same data folder as Plain Bagel (113,010 frames), batch 16; the saved config lists all five cameras and 16,000 steps.
 - **Published:** `sari-abdan/vial-sort-pi05-ws220-b-16000`. Its card says to use the Plain Bagel checkpoint instead.
 
 Settings that differ from those the π0.5 runs share (`hyper` in `src/data/experiments.json`): peak learning rate 1e-05; warm-up 533, decay 16,000; 16,000 steps (2.27 passes); checkpoints every 1,000. The joint ranges used to scale the data were set back to Mango Rice's own before training.
@@ -146,7 +146,7 @@ Story:
 
 - **Why it was trained:** the revised plan of the 4 Nov Lab note: retrain "B" from Mango Rice's 12,000-step checkpoint on the 220 demonstrations with the pinned quantiles, to 16,000 steps rather than 12,000, because the destination was "visibly unbound" after 0.57 of a pass.
 - **How it was trained:** 6 to 7 November on one A100 80 GB of the university cluster, in two 12-hour jobs (Fri 6 Nov 13:41 to Sat 7 Nov 11:18). Loss fell from 0.085 to 0.009.
-- **On the robot, 8 and 9 November:** 31 moves, 11 in the asked slot. The destination now follows the command: with the vial at R3, slots 1, 3 and 6 sent it to slot 1, about 3 and 5. The far slots were pulled toward the middle, and seven moves failed at the grasp, most of them from slot 6. The 8 Nov Lab note's analysis of the recorded gripper commands says the grasp failures are the model's, not the gripper scale.
+- **On the robot, 8 and 9 November:** 31 moves; with the two failed first tries counted since 2026-12-06, 33 rollouts, 11 in the asked slot. The destination now follows the command: with the vial at R3, slots 1, 3 and 6 sent it to slot 1, about 3 and 5. The far slots were pulled toward the middle, and seven moves failed at the grasp, most of them from slot 6. The 8 Nov Lab note's analysis of the recorded gripper commands says the grasp failures are the model's, not the gripper scale.
 - **Offline:** on the probes its checkpoints 8,000 to 16,000 were flat within 1 to 3°, so no earlier checkpoint was better.
 
 ## Mango Lassi
@@ -157,7 +157,7 @@ Story:
 - **Trained on:** `vial-sort-slots-220` (113,010 frames), trimmed, no depth.
 - **Cameras:** all five.
 - **Checkpoints:** saved every 500 steps; 4,000 run on the robot. Checkpoint path `outputs/pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000`.
-- **Training log and config:** `pi05_full_vial-sort-ws220_canon_ft012000.log`; `pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000/pretrained_model/train_config.json`.
+- **Training log and config:** `pi05_full_vial-sort-ws220_canon_ft012000.log`; `pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000/pretrained_model/train_config.json`. The config, checked on 2026-12-06: started from Mango Rice's 12,000-step checkpoint, on `vial-sort-ws220_canon_trim`, all five cameras, 4,000 steps, batch 16; the log runs from 4 November 00:04 to 04:13.
 - **Published:** `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, uploaded on 2026-12-03: the same files as the workstation's checkpoint, by SHA-256 ([4 Nov Lab note](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md#inputs-and-run-output)).
 
 Settings that differ from those the π0.5 runs share (`hyper` in `src/data/experiments.json`): peak learning rate 1e-05; warm-up 133, decay 4,000 (scaled from 1,000 and 30,000); 4,000 steps (0.57 of a pass); checkpoints every 500. Its quantiles were not pinned: the gripper q99 was 50.8° and wrist_flex q99 31.5°.
@@ -172,19 +172,19 @@ Story:
 
 - **Notes name:** "004000_q37". Run id `pi05-b4k-q37`.
 - **Family:** π0.5.
-- **Started from:** Mango Lassi, the same weights. No training: the quantiles in the checkpoint were patched with `tools/pin_quantiles.py` (gripper q99 50.8 → 37.4°, wrist_flex q99 31.5 → 43.2), weights untouched and hardlinked (4 Nov Lab note).
+- **Started from:** Mango Lassi, the same weights. No training: the quantiles in the checkpoint were patched with `tools/pin_quantiles.py` (gripper q99 50.8 → 37.4°, wrist_flex q99 31.5 → 43.2), weights untouched and hardlinked (4 Nov Lab note). Both values are Mango Rice's own: the normalisation files give wrist_flex q99 43.20 and gripper q99 37.38 for Mango Rice, 31.52 and 50.81 for Mango Lassi, and 43.20 and 37.38 for this variant (read on 2026-12-06).
 - **Trained on:** as Mango Lassi (`vial-sort-slots-220`).
 - **Cameras:** all five.
 - **Checkpoint:** `pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000_q37`; config `…/004000_q37/pretrained_model/train_config.json`. Settings as Mango Lassi.
 - **Published:** in `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, its two changed normalisation files under `variants/004000_q37`, since 2026-12-03; the same files as on the workstation.
 
-Story: on 4 November, 10 rollouts noted (11 recorded): it failed at the grasp once, against 14 of 35 for Mango Lassi, and carried the vial to the destination rack nine times, but put it in the asked slot only once: it went to the middle of the rack, slot 4 or 5, whatever slot was asked for. The Lab note calls it "the model to use for any further arm work" at that point and the "before" to compare the retrain against.
+Story: on 4 November, 10 rollouts noted (11 recorded): it failed at the grasp once, against 14 of 35 for Mango Lassi, and carried the vial to the destination rack nine times, but put it in the asked slot only once: the Lab note says it went to the middle of the rack, slot 4 or 5, whatever slot was asked for. The arm logs show that on the left rack only, where it went to slot 4 or 5 asked for L1 or L6: asked for R6, it reached R6 all three times, and asked for R1 it went to R5 (`src/data/rollouts.json`, checked on 2026-12-06). The Lab note calls it "the model to use for any further arm work" at that point and the "before" to compare the retrain against.
 
 ## Mango Chutney
 
 - **Notes name:** "004000_q37g". Run id `pi05-b4k-q37g`.
 - **Family:** π0.5.
-- **Started from:** Mango Lassi, the same weights, with only the gripper range set back (gripper q99 37.4°, wrist_flex left at 31.5).
+- **Started from:** Mango Lassi, the same weights, with only the gripper range set back (gripper q99 37.4°, wrist_flex left at 31.5). Its normalisation files give gripper q99 37.38 and wrist_flex q99 31.52 (read on 2026-12-06).
 - **Trained on, cameras, settings:** as Mango Lassi.
 - **Checkpoint:** `pi05_full_vial-sort-ws220_canon_ft012000/checkpoints/004000_q37g`.
 - **Published:** in `sari-abdan/vial-sort-pi05-ws220-b-v1-4000`, its two changed normalisation files under `variants/004000_q37g`, since 2026-12-03; the same files as on the workstation.
@@ -199,7 +199,7 @@ Story: built to test whether the lift failures of Mango Sorbet came from the wri
 - **Trained on:** `vial-sort-slots-100` as recorded: all 58,650 frames, including the idle start of each demonstration, 100 different wordings.
 - **Cameras:** all five.
 - **Checkpoints:** saved every 1,000 steps; 7,000, 9,000 and 12,000 run on the robot.
-- **Training logs and config:** `pi05_train_allcams.log` (from 0), `pi05_resume.log` (from 7,000), `pi05_resume2.log` (from 8,000); `pi05_full_vial-sort-ws100_allcams/checkpoints/012000/pretrained_model/train_config.json`.
+- **Training logs and config:** `pi05_train_allcams.log` (from 0), `pi05_resume.log` (from 7,000), `pi05_resume2.log` (from 8,000); `pi05_full_vial-sort-ws100_allcams/checkpoints/012000/pretrained_model/train_config.json`. The first log, checked on 2026-12-06: started from `lerobot/pi05_base` on 15 October at 20:09, on `vial-sort-ws100` as recorded (58,650 frames).
 - **Published:** `sari-abdan/vial-sort-pi05-ws100-allcams-12000`. Its card says to use the trimmed run's checkpoint instead, unless reproducing the comparison.
 
 Settings that differ from those the π0.5 runs share (`hyper` in `src/data/experiments.json`): peak learning rate 2.5e-05; warm-up 400, decay 12,000; 12,000 steps (3.27 passes); checkpoints every 1,000. The Hugging Face card gives the hardware as one RTX PRO 6000 Blackwell, about 11.8 hours.
@@ -207,20 +207,20 @@ Settings that differ from those the π0.5 runs share (`hyper` in `src/data/exper
 Story:
 
 - **What it was:** the first full fine-tune (Hugging Face card).
-- **How it was trained:** 15 to 16 October, in three stretches: stopped at 7,000 steps to stay inside a time budget and at 8,000 for a reboot, resumed from the saved checkpoint each time. Loss fell from 0.125 to 0.009.
+- **How it was trained:** 15 to 16 October, in three stretches: stopped at 7,000 steps to stay inside a time budget and at 8,000 for a reboot, resumed from the saved checkpoint each time. The workstation's boot record has the reboot at 18:31 on 16 October; the times of each stretch are in the [training record](../training/training.md#interruptions-and-resumes). Loss fell from 0.125 to 0.009.
 - **On the robot:** at 7,000 steps on 16 October, 9 readable rollouts: the vial went to the right place in the 2 that asked a trained move with a vial in the named slot (R1→bin, R3→L6). Five named source slot 5, which no demonstration uses, and two named L3, which was empty; none of those seven picked up the asked vial. Two more had two commands pasted into one line and are not scored. At 12,000 steps it left home in only 2 of 11 rollouts on 19 October; at 9,000 in 0 of 3.
-- **Why it froze:** found on 19 October with offline tests: about half of all frames at the home pose are the idle start of a demonstration and half the idle end, from the identical pose, so the policy told them apart from the pictures alone. The operator leaned over the robot at the start of every demonstration, and the policy learned that as its cue to move. Swapping just the wrist or the left_bottom image of a frozen rollout frame for a demonstration start made it reach.
+- **Why it froze:** found on 19 October with offline tests: about half of all frames at the home pose are the idle start of a demonstration and half the idle end, from the identical pose, so the policy told them apart from the pictures alone. At the start of every demonstration the operator, standing at the leader arm, was in the wrist camera's view, and the policy learned that as its cue to move. Swapping just the wrist or the left_bottom image of a frozen rollout frame for a demonstration start made it reach.
 - **What followed:** Pretzel One and Pretzel Two (fine-tunes of its 12,000-step checkpoint) and Mango Rice (a new run from the base on a cleaned copy).
 
 ## Mango Rice
 
-- **Notes name:** the Lab notes call the starting point of "B" "base12k" and "the 12k checkpoint of the earlier 100-demonstration run"; `models.yaml` gives that starting point as "Mango Rice at 12k steps". That "base12k" is Mango Rice is read from this match, not stated in one sentence anywhere. Run id `pi05-canon`.
+- **Notes name:** "base12k" in the Lab notes. Confirmed on 2026-12-05: Mango Rice's run folder in `models.yaml` is `pi05_full_vial-sort-ws100_canon_base12k`, and on 2026-12-04 its 12,000-step checkpoint there was the same files as its Hugging Face model, `sari-abdan/vial-sort-pi05-ws100-canon-12000`. Run id `pi05-canon`.
 - **Family:** π0.5.
 - **Started from:** `lerobot/pi05_base`.
 - **Trained on:** a cleaned copy of `vial-sort-slots-100` (46,361 frames, a derived copy that is not published): idle start and end cut, operator removed from the start frames, one canonical sentence per move.
 - **Cameras:** all five.
 - **Checkpoints:** saved every 1,000 steps, each through the offline gate; 10,000 and 12,000 run on the robot.
-- **Training log and config:** `pi05_train_base12k.log`; `pi05_full_vial-sort-ws100_canon_base12k/checkpoints/012000/pretrained_model/train_config.json`.
+- **Training log and config:** `pi05_train_base12k.log`; `pi05_full_vial-sort-ws100_canon_base12k/checkpoints/012000/pretrained_model/train_config.json`. The log, checked on 2026-12-06: started from `lerobot/pi05_base` on 19 October at 19:05, on `vial-sort-ws100_trim_canon` (46,361 frames); it ran to 20 October 06:41.
 - **Published:** `sari-abdan/vial-sort-pi05-ws100-canon-12000`.
 
 Settings that differ from those the π0.5 runs share (`hyper` in `src/data/experiments.json`): peak learning rate 2.5e-05; warm-up 400, decay 12,000; 12,000 steps (4.14 passes); checkpoints every 1,000. Hardware per the Hugging Face card: one RTX PRO 6000 Blackwell, about 11.6 hours.
@@ -237,12 +237,12 @@ Story:
 - **Notes name:** none in this repository. Run id `pi05-noop`. Marked `probe: true` in `models.yaml`: a short fine-tune made to test one finding.
 - **Family:** π0.5.
 - **Started from:** Spicy Chicken at 12,000 steps (the finished model, not the base).
-- **Trained on:** `vial-sort-slots-100`, first trim (42,089 frames), operator-free start frames.
+- **Trained on:** `vial-sort-slots-100`, first trim (42,089 frames), operator-free start frames. The data folder, `vial-sort-ws100_trim`, was rewritten with the corrected trim before Pretzel Two.
 - **Cameras:** all five.
-- **Settings (from the project notes; checkpoint and config deleted):** learning rate 1e-5 (0.4 times the 2.5e-5 peak of the full runs); batch 16; 361 of 1,000 planned steps, stopped early; a checkpoint every 250 steps, the one at 250 tested. No loss curve survives.
+- **Settings (from its training log, `pi05_train_noop.log`; the checkpoint and its config were deleted):** learning rate 1e-5 (0.4 times the 2.5e-5 peak of the full runs); batch 16; started on 19 October at 16:09 and stopped at step 361 of 1,000 planned; a checkpoint every 250 steps, the one at 250 (saved at 16:25) tested. Loss 0.022 at step 100 and 0.015 at steps 200 and 300. The log was checked on 2026-12-06; until then these settings rested on the project notes.
 - **Published:** no; the checkpoint was deleted on 22 October.
 
-Story: a test of the finding that Spicy Chicken froze at home because it had learned the operator leaning in as its cue to move; the first frames of each start were swapped for views with nobody near the arm. It left home at once and grasped the right vial, but let go too early: the trim cut every demonstration at the first slight loosening of the gripper over the hole, before the vial was pushed in, so it learned to loosen over the rack and stop. The trim was corrected for Pretzel Two.
+Story: a test of the finding that Spicy Chicken froze at home because it had learned the operator in the wrist camera's view as its cue to move; the first frames of each start were swapped for views with nobody near the arm. It left home at once and grasped the right vial, but let go too early: the trim cut every demonstration at the first slight loosening of the gripper over the hole, before the vial was pushed in, so it learned to loosen over the rack and stop. The trim was corrected for Pretzel Two.
 
 ## Pretzel Two
 
@@ -251,7 +251,7 @@ Story: a test of the finding that Spicy Chicken froze at home because it had lea
 - **Started from:** Spicy Chicken at 12,000 steps, not Pretzel One.
 - **Trained on:** `vial-sort-slots-100`, trimmed at the real let-go (46,361 frames: the widest opening of the gripper after the grasp), operator-free start frames.
 - **Cameras:** all five.
-- **Settings (from the project notes):** learning rate 1e-5, cosine; batch 16; 500 steps, checkpoints at 250 and 500; 30 minutes, 17:34 to 18:04 on 19 October; loss 0.023 to 0.014.
+- **Settings (from its training log, `pi05_train_trim2.log`, checked on 2026-12-06):** learning rate 1e-5, cosine decay with warm-up; batch 16; 500 steps, checkpoints at 250 and 500; 30 minutes, 17:34 to 18:04 on 19 October; loss 0.023 to 0.014.
 - **Published:** no; the checkpoint was deleted on 22 October.
 
 Story:
@@ -267,7 +267,7 @@ Story:
 - **Trained on:** `vial-sort-slots-100` (58,650 frames), as a copy with only the top_down camera (as `scene`) and the wrist camera.
 - **Cameras:** top_down and wrist, side by side on one 256 × 512 canvas.
 - **Checkpoints:** saved every 2,000 steps in run 2; 10,000, 20,000, 26,000 and 30,000 run on the robot, 26,000 and 30,000 with both raw and EMA weights.
-- **Training logs and config:** `flux3_train_ws100.log` (from 0), `flux3_resume.log` (from 10,000); `flux3_lora_vial-sort-ws100_top_down/checkpoints/030000/pretrained_model/train_config.json`.
+- **Training logs and config:** `flux3_train_ws100.log` (from 0), `flux3_resume.log` (from 10,000); `flux3_lora_vial-sort-ws100_top_down/checkpoints/030000/pretrained_model/train_config.json`. The first log, checked on 2026-12-06: started from the prepared base (`flux3_bases/vial-sort-ws100_top_down_100ep_58650f`) on 14 October at 22:49, on the two-camera copy `vial-sort-ws100_2cam_top_down`, batch 4.
 - **Published:** `sari-abdan/vial-sort-flux3-ws100-30000`: the adapter and its normalisation files, with `ema/` holding the EMA weights, plus `LICENSE.md`, `NOTICE` and `prepare_base.py`. The prepared base (a copy of Black Forest Labs' weights under the FLUX Kommunity License) is not uploaded, on purpose (`scripts/upload_hf.py`).
 
 Settings: `hyper` of its entry (`crispy-falafel`) in `src/data/experiments.json`, read from the `train_config.json` saved with the checkpoint; the Models page shows them. Its learning rate is constant, with no warm-up and no decay, so every checkpoint is a finished model. No augmentation row is recorded for FLUX.
@@ -291,10 +291,10 @@ The comparison is `camera_choice` of Crispy Falafel's entry in `models.yaml`: an
 - **Notes name:** none in this repository. Run id `flux-flux25`.
 - **Family:** FLUX 3 Action, LoRA.
 - **Started from:** `black-forest-labs/flux-3-action-so101`, with this dataset's own joint ranges; the first FLUX run that used the arm's own joint statistics.
-- **Trained on:** `vial-flux25` (9,414 frames), one task: "take the vial from position 3 of the rack to the bin", the first 25 demonstrations.
+- **Trained on:** `vial-flux25` (9,414 frames), one task, "Move the vial from position 3 of the rack to the bin.", the first 25 demonstrations.
 - **Cameras:** left (re-aimed high) and wrist, from the earlier camera layout.
 - **Checkpoints:** saved every 1,000 steps; none scored.
-- **Training log and config:** `flux3_lora_vial-flux25_left.log`; `flux3_lora_vial-flux25_left/checkpoints/010000/pretrained_model/train_config.json`.
+- **Training log and config:** `flux3_lora_vial-flux25_left.log`; `flux3_lora_vial-flux25_left/checkpoints/010000/pretrained_model/train_config.json`. The log, checked on 2026-12-06: started from the prepared base `flux3_bases/vial-flux25_left_25ep_9414f` on 6 October at 14:29, on the two-camera copy `vial-flux25_2cam_left`; it ran to 20:54.
 - **Published:** `sari-abdan/vial-sort-flux3-flux25-left-10000`, uploaded on 2026-12-03 as a weights-only backup.
 
 Settings: as Crispy Falafel, except 10,000 steps (2,500 updates, 4.25 passes) and checkpoints every 1,000.
@@ -340,11 +340,11 @@ Each row was checked on 2026-12-04 against the logs, gate output, rollout report
 
 ## Not verified
 
-- The published checkpoints of Mango Rice, Mango Lassi, Mango Sorbet, Mango Chutney, Plain Bagel and Mango Pudding are the same files as on the workstation, by SHA-256 on 2026-12-04 (the Lab notes' sections "Inputs and run output"). The others were not compared.
-- The numbers in "Where sources disagree" were checked against the training logs, configs and session logs on the workstation on 2026-12-04; the other numbers in `models.yaml`, the Lab notes and `src/data/` were not.
-- Whether `scripts/upload_hf.py` was run with the current `models()` list, and so whether every listed repository exists, was not checked.
+- Sari Abdan reviewed this record on 2026-12-06. They confirmed the August policies. For the other models they did not know or were not sure, and asked for the logs to be checked: the bullet after next.
+- The published checkpoints are the same files as on the workstation, by SHA-256: Mango Rice, Mango Lassi, Mango Sorbet, Mango Chutney, Plain Bagel and Mango Pudding on 2026-12-04 (the Lab notes' sections "Inputs and run output"), and Spicy Chicken, Crispy Falafel and Sweet Corn on 2026-12-05. Isaac 0.5 Expert's repository holds only the trained part of the checkpoint and was not compared.
+- The numbers in "Where sources disagree" were checked against the training logs, configs and session logs on the workstation on 2026-12-04. On 2026-12-06 every run with a surviving log or config was checked against it for its starting weights, data, frame count, steps, batch size and start time, and the three π0.5 runs on the 220 for their five cameras: all agree with this record. That check found two errors, now corrected: Pretzel One's log holds a short loss curve, and Sweet Corn's command was misquoted. The other numbers in `models.yaml`, the Lab notes and `src/data/`, such as losses, speeds and memory, were not checked.
 - The readings at commit 8065309 were counted from `src/data/` by a one-off script outside the repository, not by building the site.
-- That "base12k" in the Lab notes is Mango Rice is inferred from matching descriptions.
-- The hardware of Mango Lassi's training is not stated in this repository.
+- Where Mango Lassi trained is inferred: its log was written on the workstation, whose one GPU is an NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB), and no cluster job log of it exists.
+- Flux five's starting weights are not stated: no training log or config of it survives. A base prepared on 5 October for a dataset of 5 demonstrations, `flux3_bases/vial-flux5_scene_5ep_3097f`, is still on the workstation, next to the dataset `vial-flux5` (5 demonstrations, 3,097 frames, one task, cameras `scene` and `wrist`); they are probably Flux five's, but nothing says so.
 - The settings, data and results of the August policies rest on the August report and project notes, which are not in this repository.
-- The step counts of Spicy Chicken's three stretches, the time budget that stopped it, and the GPU of Sweet Corn are not stated in this repository.
+- Spicy Chicken's three stretches ran 0 to 7,000, 7,000 to 8,000 and 8,000 to 12,000 steps, by the first steps of its three logs in `models.yaml`; the time budget that stopped it is not stated, and Sari Abdan does not know it (2026-12-06). Sweet Corn trained on a GPU shared with other users' jobs, by its log on the workstation's GPU, the one above.

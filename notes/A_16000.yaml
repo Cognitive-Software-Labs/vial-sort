@@ -1,6 +1,7 @@
 # Written by scripts/notes_to_yaml.py from notes/A_16000.txt: the operator's notes, one entry per noted move.
-# scripts/build_data.py scores these sessions from this file: one rollout per move, the result on its last take,
-# earlier takes counted as restarts. Fix a misreading here by hand; re-running the script needs --force.
+# scripts/build_data.py scores these sessions from this file: the result on the move's last take, first_try on the
+# take before when the move has one, any other earlier take a restart, left out. Fix a misreading here by hand;
+# re-running the script needs --force.
 #
 # outcome:
 #   placed        the vial ended in the asked slot
@@ -11,6 +12,7 @@
 #   wrong_vial    picked up another vial
 # ended: where the vial ended (a slot, bin, source = it never left, A/B = stuck between two slots, null = unknown)
 # retried: the note says it took more than one try
+# first_try: what the try before the last did, read from the note; counted when that try has a take of its own
 model: plain-bagel
 source: notes/A_16000.txt
 sessions: ["016000_20261109_005026", "016000_20261124_161825", "016000_20261124_171208", "016000_20261124_174531", "016000_20261124_175359"]
@@ -69,6 +71,7 @@ moves:
     outcome: placed
     ended: R6
     retried: true
+    first_try: {outcome: no_grasp, ended: source}
     note: "didnt grasp it at first but then grasp and success"
     takes: ["016000_20261109_005026_t8"]
   - n: "9"
@@ -202,6 +205,7 @@ moves:
     outcome: drop_missed
     ended: R6
     retried: true
+    first_try: {outcome: wrong_vial, ended: source}
     note: "picked the wrong vial (4th slot one), then i retried when putting the other vial in 5th slot then it carried teh one in 2nd slot but missed drop behind the 6th slot of right rack"
     takes: ["016000_20261109_005026_t30", "016000_20261109_005026_t31"]
   - n: "27"
@@ -230,6 +234,7 @@ moves:
     outcome: placed
     ended: bin
     retried: true
+    first_try: {outcome: no_grasp, ended: source}
     note: "was going to slot 3 or 4 (missed grasp) but i retried with removing one of teh neighboring vials from the dest vial, and then it succeeded"
     takes: ["016000_20261109_005026_t35", "016000_20261109_005026_t36"]
   - n: "32"

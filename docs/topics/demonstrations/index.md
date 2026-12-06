@@ -108,7 +108,7 @@ toc = [["The two sets", "#the-two-training-sets"], ["Why the 220", "#why-the-220
 <li><b>Always from the other rack</b>: 75 from one rack to the other, 25 to the bin, none inside a rack.</li>
 <li><b>Colour never identifies the vial</b>: in 95 of the 100 scenes a second vial of the target's colour stands on the source rack.</li>
 <li><b>The bin moves</b> every ten demonstrations; <b>the light fades</b> through the afternoon.</li>
-<li><b>The operator is in view</b> at the start, leaning over the robot.</li>
+<li><b>The operator is in view</b>: at the leader arm, in the wrist camera's view at the start and across the table throughout.</li>
 <li>The wrist camera dropped off the bus three times; those three were recorded again.</li>
 </ul></div>
 </div>
@@ -278,7 +278,7 @@ toc = [["The two sets", "#the-two-training-sets"], ["Why the 220", "#why-the-220
 <li><b>Held out</b>: slots 2 and 5 never a source, slots 2, 4 and 5 never a destination, so slot 4 is only ever a source. They test whether a model can reach slots no demonstration used.</li>
 <li><b>The 100</b>: 32 moves, none inside a rack; each source slot has 11 to 13 demonstrations.</li>
 <li><b>The 220</b>: 48 moves, 51 demonstrations inside one rack and 41 to the bin.</li>
-<li><b>Two gaps</b>: no demonstration goes from L1 to L6 or from L4 to L3; the Data page names both. The 12-move gate used L1 → L6 anyway.</li>
+<li><b>Two gaps</b>: no demonstration goes from L1 to L6 or from L4 to L3, not on purpose; the recording sheet of the 150 has neither. The 12-move gate used L1 → L6 anyway.</li>
 </ul></div>
 </div>
 
@@ -330,7 +330,7 @@ toc = [["The two sets", "#the-two-training-sets"], ["Why the 220", "#why-the-220
 <li><b>Afterwards</b>: a run was recorded with its destination only; one script then read the recording sheet and rewrote every command. No video was touched.</li>
 <li><b>Not at random</b>: the k-th demonstration of a move gets the k-th combination.</li>
 <li>The example move <code>R3->L6</code> has three recorded wordings; slot 6 has "the last slot" in place of "spot 6".</li>
-<li><b>The training copies</b> replace them with one sentence per move. How the published 220 word their commands is not stated.</li>
+<li><b>The training copies</b> replace them with one sentence per move, and so does the published 220: 48 distinct commands for 48 moves.</li>
 </ul></div>
 </div>
 
@@ -476,10 +476,7 @@ The table gives the published sets as read at commit `8065309` ([where the data 
 </ul></div>
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>No number was re-derived from the recordings by hand. On 4 December the data scripts ran on the workstation and wrote the same data the site uses.</li>
-<li>How the published 220 word their commands is not stated.</li>
-<li>Whether the 150 new demonstrations are exactly 17 and 33 layouts of three destinations each is not stated.</li>
-<li>Whether L4 → L3 was left out of the 220 on purpose is not stated.</li>
-<li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
+<li>Sari Abdan reviewed the record on 5 December, statement by statement.</li>
 </ul></div>
 </div>
 

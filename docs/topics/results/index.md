@@ -150,7 +150,7 @@ toc = [["No run passed", "#readings-at-commit-8065309"], ["100 against 220", "#t
 <figcaption><b>Figure 4.</b> Where the vial ended when the arm was asked for a far or held-out slot. Dashed white rings: the slots asked for, all held out as destinations; orange: where the vial ended. From <code>confusion</code> in <code>src/data/results.json</code>, readings at commit <code>8065309</code>; drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-violet"><span class="bs-label">The Lab notes, as written</span><h3>Three arm tests, three findings</h3><ul>
-<li><b>4 Nov</b>, Mango Lassi, Mango Sorbet, Mango Chutney: the grasp failures came from a normalisation mismatch, the gripper's range widened from 37.4° to 50.8° when the datasets merged. Pinning the quantiles fixed it; then the arm went to the middle of the rack whatever the digit (<a href="b4000-arm-test-4nov.html">Arm test, 4 Nov</a>).</li>
+<li><b>4 Nov</b>, Mango Lassi, Mango Sorbet, Mango Chutney: the grasp failures came from a normalisation mismatch, the gripper's range widened from 37.4° to 50.8° when the datasets merged. Pinning the quantiles fixed it; then, the note says, the arm went to the middle of the rack whatever the digit (<a href="b4000-arm-test-4nov.html">Arm test, 4 Nov</a>). The arm logs show that on the left rack only: asked for R6, it reached R6 all three times.</li>
 <li><b>8 Nov</b>, Mango Pudding: the destination followed the command, but the far slots were squeezed toward the middle (<a href="b16000-arm-test-8nov.html">Arm test, 8–9 Nov</a>).</li>
 <li><b>9 Nov</b>, Plain Bagel: slot 6 in 9 of 9, and slots 4 and 5 once each; what was left was mostly the drop (<a href="a16000-arm-test-9nov.html">Arm test, 9 Nov</a>).</li>
 </ul></div>
@@ -230,7 +230,7 @@ The table lists the disagreements in the record's words ([where sources disagree
 <div class="bs-part bs-muted"><span class="bs-label">Not verified</span><ul>
 <li>No count was checked against the recordings or the rollout reports; they are not in this repository.</li>
 <li>The readings at commit <code>8065309</code> were counted by hand and by a one-off script outside the repository, not by building the website.</li>
-<li>The record was written by AI agents and waits for a <a href="docs.open.human-review.md.html">review by a person</a>.</li>
+<li>Sari Abdan reviewed the record on 6 December; what they could not confirm was checked against the notes and the arm logs.</li>
 </ul></div>
 </div>
 

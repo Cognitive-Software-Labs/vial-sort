@@ -66,13 +66,13 @@
    "has_loss": true,
    "hyper_source": "the train_config.json saved with the checkpoint",
    "left_out": {
-    "restart": 11
+    "restart": 9
    },
    "last_day": "20261124",
    "rows": [
     "plain-bagel-16000-sync"
    ],
-   "rollouts": 82,
+   "rollouts": 84,
    "checkpoints": [
     16000
    ]
@@ -106,13 +106,13 @@
    "has_loss": true,
    "hyper_source": "the train_config.json saved with the checkpoint",
    "left_out": {
-    "restart": 6
+    "restart": 4
    },
    "last_day": "20261109",
    "rows": [
     "mango-pudding-16000-sync"
    ],
-   "rollouts": 31,
+   "rollouts": 33,
    "checkpoints": [
     16000
    ]
@@ -454,7 +454,7 @@
    "run": "flux-flux25",
    "what": "FLUX 3 Action on a single task, the first 25 demonstrations",
    "base": "black-forest-labs/flux-3-action-so101, with this dataset's own joint ranges",
-   "data": "vial-flux25, one task (\"take the vial from position 3 of the rack to the bin\")",
+   "data": "vial-flux25, one task (\"Move the vial from position 3 of the rack to the bin.\")",
    "frames": 9414,
    "cams": [],
    "cams_note": "left (re-aimed high) and wrist, from the earlier camera layout",

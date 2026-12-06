@@ -276,7 +276,7 @@ def models():
             "(32 sentences). A derived copy of `vial-sort-slots-100` that is not published",
             {"title": "trimmed, canonical prompts, 12k steps", "hours": "11.6", "what": "10k and 12k steps",
              "recipe": "The idle start and end of each demonstration were cut, because the arm standing still at home was both the cue to go "
-                       "and the cue to stay. In the first frames of each demonstration, where the operator leans over the robot, the wrist and "
+                       "and the cue to stay. In the first frames of each demonstration, where the operator is in the wrist camera's view, the wrist and "
                        "left_bottom views were swapped for views of the arm at home with nobody there (taken from other demonstrations and "
                        "from rollout recordings).",
              "limits": "## Limits\n\nAn offline test of this run's checkpoints found that, from 5k steps on, its reach follows the source slot "

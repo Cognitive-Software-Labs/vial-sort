@@ -1896,11 +1896,11 @@
      "mode": "sync",
      "ema": false,
      "stages": {
-      "no_grasp": 5,
+      "no_grasp": 7,
       "carried": 26,
       "released": 51
      },
-     "takes": 82
+     "takes": 84
     }
    ]
   },
@@ -2723,11 +2723,11 @@
      "mode": "sync",
      "ema": false,
      "stages": {
-      "no_grasp": 7,
+      "no_grasp": 9,
       "carried": 13,
       "released": 11
      },
-     "takes": 31
+     "takes": 33
     }
    ]
   },
@@ -6165,7 +6165,7 @@
    "model": "flux",
    "name": "Sweet Corn",
    "recipe": "FLUX 3 Action on a single task, the first 25 demonstrations",
-   "dataset": "vial-flux25, one task (\"take the vial from position 3 of the rack to the bin\")",
+   "dataset": "vial-flux25, one task (\"Move the vial from position 3 of the rack to the bin.\")",
    "steps": 10000,
    "hours": 6.4,
    "step_s": 2.27,
