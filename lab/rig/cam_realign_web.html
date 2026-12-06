@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera realign</title>
+<style>
+:root{--bg:#111418;--fg:#e8eaed;--mut:#8b929c;--card:#1b2027;--ok:#3ddc84;--bad:#ff6b6b;--acc:#5aa9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+header{padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #2a313b}
+h1{font-size:16px;margin:0 8px 0 0}select,button,input{background:var(--card);color:var(--fg);border:1px solid #333c48;border-radius:6px;padding:5px 8px;font:inherit}
+button{cursor:pointer}button.on{background:var(--acc);color:#001a33;border-color:var(--acc)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:10px;padding:12px}
+canvas{width:100%;height:auto;background:#000;border-radius:6px;display:block}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+#banner{padding:10px 12px;border-radius:8px;font-weight:600;margin-bottom:10px;background:#2a2f38}
+#banner.ok{background:#12351f;color:var(--ok)}#banner.bad{background:#3a1d1d;color:var(--bad)}
+ul{padding-left:18px;margin:6px 0}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:2px 0}td:last-child{text-align:right}
+.mut{color:var(--mut);font-size:12px}
+#strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
+.th{background:#14181d;border-radius:6px;padding:4px;cursor:pointer;border:2px solid transparent;font-size:11px}
+.th.sel{border-color:var(--acc)}.th img{width:100%;display:block;border-radius:4px}
+.th .ok{color:var(--ok)}.th .bad{color:var(--bad)}
+</style></head><body>
+<header>
+  <h1>Camera realign · <span id="cam"></span></h1>
+  <label>dataset <select id="ds"></select></label>
+  <label>episode (frame 0) <select id="ep"></select></label>
+  <span id="status" class="mut"></span>
+</header>
+<main>
+<div>
+  <div class="card">
+    <div class="row" id="modes"></div>
+    <div class="row">
+      <label id="slw">blend <input type="range" id="sl" min="0" max="100" value="50"></label>
+      <label><input type="checkbox" id="grid" checked> thirds grid</label>
+      <label><input type="checkbox" id="cross" checked> centre cross</label>
+    </div>
+    <canvas id="cv" width="640" height="480"></canvas>
+    <div class="mut" id="legend"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="row"><b>Every episode's first frame vs. the selected one</b>
+      <button id="scan">scan drift</button><span class="mut" id="scanmsg"></span></div>
+    <div class="mut">Shows when the camera moved: a jump in shift/roll between neighbouring episodes = the day it got bumped. Click one to use it as the reference.</div>
+    <div id="strip"></div>
+  </div>
+</div>
+<div>
+  <div class="card">
+    <div id="banner">waiting for live frame…</div>
+    <ul id="adv"></ul>
+    <table id="num"></table>
+    <p class="mut">Do it with the arm in its home pose, same lighting, and nothing new on the table. Only the static background (rack, table edge, screws) is matched, so a moved vial or the arm won't fool it.</p>
+  </div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), cv=$('cv'), ctx=cv.getContext('2d',{willReadFrequently:true});
+const ref=new Image(); let refOK=false, live=null;
+// a hidden MJPEG <img> freezes on its first frame in most browsers, so pull snapshots instead
+(async function grab(){
+  try{const r=await fetch('/snap.jpg?'+Date.now());if(r.ok){const b=await createImageBitmap(await r.blob());if(live)live.close();live=b;}}
+  catch(e){await new Promise(r=>setTimeout(r,300));}
+  setTimeout(grab,0);
+})();
+const MODES={blend:'Blend',redgreen:'Red/Green',diff:'Difference',wipe:'Wipe',flicker:'Flicker',side:'Side by side',live:'Live only',ref:'Reference only'};
+let mode='redgreen';
+$('modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}">${v}</button>`).join('');
+const LEG={redgreen:'RED = recording, CYAN = live. Where they overlap exactly it goes grey/white — colour fringes = drift.',
+ blend:'Slider fades live ↔ reference. Line up rack holes / table edges.',diff:'Black = identical. Bright edges = misaligned.',
+ wipe:'Slider drags a split: left = reference, right = live. Edges should continue across the line.',
+ flicker:'Alternates reference/live ~3×/s. Anything that jumps has moved.',side:'Reference | Live',live:'',ref:''};
+function setMode(m){mode=m;document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
+ $('legend').textContent=LEG[m];$('slw').style.display=(m=='blend'||m=='wipe')?'':'none';
+ cv.width=m=='side'?1280:640;}
+$('modes').onclick=e=>e.target.dataset.m&&setMode(e.target.dataset.m);
+
+function draw(){
+  requestAnimationFrame(draw);
+  if(!live)return;
+  const W=640,H=480,s=$('sl').value/100;
+  const tmp=draw.t||(draw.t=document.createElement('canvas')); tmp.width=W;tmp.height=H; const t=tmp.getContext('2d',{willReadFrequently:true});
+  ctx.globalCompositeOperation='source-over';
+  if(mode=='side'){ctx.drawImage(refOK?ref:live,0,0,W,H);ctx.drawImage(live,W,0,W,H);}
+  else if(mode=='live'||!refOK)ctx.drawImage(live,0,0,W,H);
+  else if(mode=='ref')ctx.drawImage(ref,0,0,W,H);
+  else if(mode=='blend'){ctx.drawImage(ref,0,0,W,H);ctx.globalAlpha=s;ctx.drawImage(live,0,0,W,H);ctx.globalAlpha=1;}
+  else if(mode=='diff'){ctx.drawImage(ref,0,0,W,H);ctx.globalCompositeOperation='difference';ctx.drawImage(live,0,0,W,H);ctx.globalCompositeOperation='source-over';}
+  else if(mode=='wipe'){ctx.drawImage(live,0,0,W,H);ctx.drawImage(ref,0,0,W*s,H,0,0,W*s,H);ctx.fillStyle='#fff';ctx.fillRect(W*s-1,0,2,H);}
+  else if(mode=='flicker'){ctx.drawImage(Math.floor(Date.now()/160)%2?live:ref,0,0,W,H);}
+  else if(mode=='redgreen'){
+    t.drawImage(ref,0,0,W,H);const a=t.getImageData(0,0,W,H);t.drawImage(live,0,0,W,H);const b=t.getImageData(0,0,W,H);
+    const o=a.data,l=b.data;for(let i=0;i<o.length;i+=4){const g1=(o[i]+o[i+1]+o[i+2])/3,g2=(l[i]+l[i+1]+l[i+2])/3;o[i]=g1;o[i+1]=g2;o[i+2]=g2;o[i+3]=255;}
+    ctx.putImageData(a,0,0);}
+  const w=cv.width;ctx.strokeStyle='rgba(255,255,0,.55)';ctx.lineWidth=1;ctx.beginPath();
+  const offs=mode=='side'?[0,W]:[0];
+  for(const x0 of offs){
+    if($('grid').checked){for(let i=1;i<3;i++){ctx.moveTo(x0+W*i/3,0);ctx.lineTo(x0+W*i/3,H);ctx.moveTo(x0,H*i/3);ctx.lineTo(x0+W,H*i/3);}}
+    if($('cross').checked){ctx.moveTo(x0+W/2-15,H/2);ctx.lineTo(x0+W/2+15,H/2);ctx.moveTo(x0+W/2,H/2-15);ctx.lineTo(x0+W/2,H/2+15);}
+  }ctx.stroke();
+}
+
+async function j(u){const r=await fetch(u);return r.json();}
+async function loadEps(){const eps=await j('/api/episodes?ds='+$('ds').value);
+  $('ep').innerHTML=eps.map(e=>`<option>${e}</option>`).join('');setRef();}
+function setRef(){refOK=false;ref.onload=()=>refOK=true;ref.src=`/ref.jpg?ds=${$('ds').value}&ep=${$('ep').value}`;
+  document.querySelectorAll('.th').forEach(t=>t.classList.toggle('sel',t.dataset.ep==$('ep').value));}
+$('ds').onchange=loadEps;$('ep').onchange=setRef;
+
+const f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d);
+async function poll(){
+  try{
+    const st=await j('/api/status');$('cam').textContent=st.cam+' ('+st.device.split('/').pop()+')';
+    $('status').textContent=st.error?('⚠ '+st.error):`live ${st.frames} frames`;
+    if(!st.error&&refOK){
+      const a=await j(`/api/align?ds=${$('ds').value}&ep=${$('ep').value}`);
+      if(a.error){$('banner').className='bad';$('banner').textContent=a.error;}
+      else{$('banner').className=a.aligned?'ok':'bad';$('banner').textContent=a.aligned?'✅ ALIGNED':'Not aligned yet';
+        $('adv').innerHTML=a.advice.map(x=>`<li>${x}</li>`).join('');const e=a.est;
+        $('num').innerHTML=e?`<tr><td>shift x</td><td>${f(e.dx)} px</td></tr><tr><td>shift y</td><td>${f(e.dy)} px</td></tr>
+         <tr><td>roll</td><td>${f(e.rot,2)}°</td></tr><tr><td>scale</td><td>${(e.scale*100).toFixed(1)}%</td></tr>
+         <tr><td>pixel diff (before → after)</td><td>${e.diff_raw.toFixed(1)} → ${e.diff_aligned.toFixed(1)}</td></tr>
+         <tr><td>matched features</td><td>${e.inliers}/${e.matches}</td></tr>`:'';}
+    }
+  }catch(err){$('status').textContent='server unreachable';}
+  setTimeout(poll,600);
+}
+
+$('scan').onclick=async()=>{
+  $('scanmsg').textContent='decoding all episodes…';
+  const ds=$('ds').value,ref0=$('ep').value;
+  const rows=await j(`/api/drift?ds=${ds}&ref=${ref0}`);
+  if(rows.error){$('scanmsg').textContent=rows.error;return;}
+  $('scanmsg').textContent='vs episode '+ref0;
+  $('strip').innerHTML=rows.map(r=>{const e=r.est;const mag=e?Math.hypot(e.dx,e.dy):null;
+    const cls=!e?'bad':(mag<3&&Math.abs(e.rot)<.5?'ok':'bad');
+    return `<div class="th ${r.ep==ref0?'sel':''}" data-ep="${r.ep}"><img loading="lazy" src="/ref.jpg?ds=${ds}&ep=${r.ep}">
+    ep ${r.ep} <span class="${cls}">${e?`${f(e.dx,0)},${f(e.dy,0)}px ${f(e.rot,1)}°`:'no match'}</span></div>`}).join('');
+};
+$('strip').onclick=e=>{const t=e.target.closest('.th');if(t){$('ep').value=t.dataset.ep;setRef();}};
+
+(async()=>{setMode('redgreen');const d=await j('/api/datasets');$('ds').innerHTML=d.map(x=>`<option>${x}</option>`).join('');
+  const i=d.indexOf('vial-sort-ws100');if(i>=0)$('ds').selectedIndex=i;await loadEps();poll();draw();})();
+</script></body></html>

@@ -1,0 +1,149 @@
+{
+  "_comment": [
+    "Logical camera name -> physical identity. /dev/videoN numbering is NOT stable;",
+    "nothing here uses it. Names become the dataset keys observation.images.<name>.",
+    "",
+    "5-camera setup, all 640x480 @ 30 fps:",
+    "  left  = ELP, old side cam, on its own usb controller   (FLUX 'scene' by default)",
+    "  right = Intel RealSense D435i, COLOUR node as a plain UVC camera (/dev/video4)",
+    "  top   = ELP, behind the UGREEN hub with the wrist cam",
+    "  wrist = Waveshare/Xitech on the gripper",
+    "  front = Waveshare/Xitech, 2nd unit of the same model, added 2026-10-12",
+    "FLUX trains/runs on ONE side cam + wrist (renamed to scene/wrist); left/right/top",
+    "are all recorded so camera ablations can be trained later from the same data.",
+    "",
+    "2026-10-12: 'right' switched from librealsense to plain V4L2. The D435i puts its",
+    "colour sensor on usb interface 1.3 as an ordinary UVC YUYV node, which today is",
+    "/dev/video4; depth + IR sit on interface 1.0 (video0/video2) and stay unused. It",
+    "is pinned by usb PATH, not by the video4 number, which renumbers on replug -- the",
+    "path resolves to video4 now and keeps working if the numbering shifts. Colour only",
+    "either way, so the dataset key observation.images.right is unchanged. librealsense",
+    "config kept in cams.json.realsense-librealsense.bak",
+    "",
+    "The ELPs are YUYV, not MJPG: their only 640x480 MJPG mode is 120.1 fps and",
+    "lerobot's OpenCVCamera raises if it can't set fps=30. YUYV 640x480 is a true 30.",
+    "",
+    "'match': serial (follows the unit to any port) > path (usb port; the ELPs and the",
+    "RealSense colour node have no usable per-node serial) > rs_serial (librealsense).",
+    "Older configs: cams.json.3cams.bak, cams.json.2cams.bak",
+    "Verify: python ee/ws_cams.py resolve     Re-pin after moving a cable: ... assign",
+    "",
+    "2026-10-12: the two Waveshare units (0abd:8050) BOTH report ID_SERIAL_SHORT",
+    "20250606105 -- the vendor hardcoded it, it is not unique. A serial match on",
+    "'wrist' therefore went ambiguous the moment the second one was plugged in, so",
+    "both are now pinned by usb PORT. Moving either cable needs: ws_cams.py assign",
+    "",
+    "2026-10-12 rewire: 'front' moved off the UGREEN hub (79:00.4) to its own",
+    "root-hub port on controller 0f:00.0. Three cameras on that one 480 Mbps hub",
+    "starved 'top' (uncompressed YUYV, ~147 Mbps) to 0 fps; two is the limit.",
+    "Now: left=own bus, right=USB3, top+wrist=the hub, front=own bus.",
+    "",
+    "2026-10-12 rewire #2: a hub was added on controller 0f:00.0 port 2; 'front'",
+    "sits on its port 1 and 'left' on its port 3. 'top' and 'wrist' were not",
+    "touched and keep their UGREEN-hub ports on 79:00.4 (2.2 and 2.1).",
+    "NOTE: the two ELPs (32e4:9230) report NO serial, so left/top are told apart",
+    "ONLY by port. If both are ever moved at once, confirm which is which from the",
+    "pictures: python ee/ws_cams.py snap   -> ee/cam_ref/",
+    "",
+    "2026-10-13 rename (names = rerun labels AND dataset keys observation.images.<name>):",
+    "    left -> left_top      right -> left_bottom     top -> right",
+    "    front -> top_down     wrist unchanged",
+    "No camera was physically moved; only the names changed. Note 'right' was",
+    "REUSED: the old 'right' (RealSense) is now 'left_bottom', and the old 'top'",
+    "(ELP on the UGREEN hub) took the name 'right'.",
+    "",
+    "2026-10-13 depth: 'rs' is the SAME physical D435i as 'left_bottom'. The unit",
+    "exposes its stereo module on usb interface 1.0 and its RGB sensor on 1.3, so",
+    "librealsense can hold depth while OpenCV holds the colour node -- measured",
+    "28.6 fps depth with teleop streaming /dev/video4 at the same time. use_rgb is",
+    "false so librealsense never touches the colour sensor and the two cannot fight.",
+    "Records as observation.images.rs_depth, (H,W,1) uint16, stored 12-bit LOSSLESS",
+    "hevc (gray12le, x265 lossless=1), log-quantised 0.01-10 m: round-trip error is",
+    "<=1 mm at 0.3-2.0 m. No policy in lerobot can consume it yet (there is no DEPTH",
+    "FeatureType; depth only enters as VISUAL) -- it is recorded as insurance for a",
+    "future RGB-D model. Drop it from a run with: SKIP_CAMS=rs",
+    "",
+    "2026-10-14: 'rs' (depth) is SKIPPED BY DEFAULT by ee/record_sort_ws.sh. Measured",
+    "60.5 MB per 12 s episode -- 2.4x all five RGB streams combined, ~71% of the",
+    "dataset -- and no lerobot policy can consume it (there is no DEPTH FeatureType).",
+    "Verified working before it was switched off: hevc/gray12le lossless, decoding to",
+    "0.30-10.00 m. Turn it back on for a run with:  SKIP_CAMS= bash ee/record_sort_ws.sh N",
+    "",
+    "2026-11-26: after the 22:45 reboot (kernel 7.0.0-42 -> -44) the AMD usb controller",
+    "[1022:15b7] that holds left_bottom/right/wrist came up as PCI 11:00.4 instead of",
+    "79:00.4. No cable moved -- same ports (1, 2.1, 2.2). Only the pci prefix of the",
+    "three paths was changed. Do NOT fix this with 'assign': it pins the Waveshares by",
+    "their shared fake serial 20250606105, which makes wrist/top_down ambiguous."
+  ],
+  "cameras": {
+    "top_down": {
+      "match": {
+        "path": "pci-0000:0f:00.0-usb-0:2.1:1.0"
+      },
+      "model": "0abd:8050",
+      "label": "Waveshare/Xitech, high-angle top-down view - hub port 1 on 0f:00.0",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "MJPG"
+    },
+    "left_top": {
+      "match": {
+        "path": "pci-0000:0f:00.0-usb-0:2.3:1.0"
+      },
+      "model": "32e4:9230",
+      "label": "ELP, left side upper - hub port 3 on 0f:00.0",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "YUYV"
+    },
+    "left_bottom": {
+      "match": {
+        "path": "pci-0000:11:00.4-usb-0:1:1.3"
+      },
+      "model": "8086:0b3a",
+      "label": "Intel RealSense D435i colour node, left side lower - plain V4L2, USB3",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "YUYV"
+    },
+    "right": {
+      "match": {
+        "path": "pci-0000:11:00.4-usb-0:2.2:1.0"
+      },
+      "model": "32e4:9230",
+      "label": "ELP, right side - UGREEN hub port 2.2 on 11:00.4",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "YUYV"
+    },
+    "wrist": {
+      "match": {
+        "path": "pci-0000:11:00.4-usb-0:2.1:1.0"
+      },
+      "model": "0abd:8050",
+      "label": "Waveshare/Xitech gripper camera - UGREEN hub port 2.1 on 11:00.4",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "MJPG"
+    },
+    "rs": {
+      "type": "intelrealsense",
+      "match": {
+        "rs_serial": "052622071016"
+      },
+      "model": "8086:0b3a",
+      "label": "RealSense D435i DEPTH only - SKIPPED BY DEFAULT since 2026-10-14 (RGB-D plan dropped); same unit as left_bottom, which takes its colour via V4L2",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "use_rgb": false,
+      "use_depth": true,
+      "warmup_s": 3
+    }
+  }
+}

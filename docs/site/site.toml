@@ -16,7 +16,7 @@ chapter_reader = true
 # directly under it needs a row in docs/CAPABILITY_MAP.md, and lint checks its
 # generated Imported by column. capability_map names the map when it lives
 # elsewhere; a tool that imports from a folder under experiment_roots warns.
-tooling_roots = ["scripts/", "lab/evaluation/", "lab/recording/"]
+tooling_roots = ["scripts/", "lab/evaluation/", "lab/recording/", "lab/rig/", "lab/rollout/", "lab/publishing/"]
 # capability_map = "docs/CAPABILITY_MAP.md"
 # experiment_roots = ["experiments/"]
 # Lint compiles every formula on the built pages with the kit's KaTeX, which

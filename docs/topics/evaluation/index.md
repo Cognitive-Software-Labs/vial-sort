@@ -421,9 +421,9 @@ The list is the Testing page's "What the numbers cannot say" and the home page's
 <section class="card" id="where-sources-disagree">
 <span id="not-verified"></span><span id="where-these-facts-come-from"></span>
 
-## The disagreements are settled; the scorer is in this repository now, the rollout program not yet
+## The disagreements are settled; the scorer and the rollout program are in this repository now
 
-<p class="bs-lead">The scorer moved into this repository on 5 December, <code>lab/evaluation/assess_rollouts.py</code>, and scores exactly as before. The rollout program is still on the workstation, so this page describes both as the website and the code comments do, and lists where sources disagree.</p>
+<p class="bs-lead">The scorer moved into this repository on 5 December, <code>lab/evaluation/assess_rollouts.py</code>, and scores exactly as before; the rollout program followed on 6 December, in <code>lab/rollout/</code>. This page describes both as the website and the code comments do, and lists where sources disagree.</p>
 
 <div class="bs-grid g2">
 <div class="bs-part bs-orange"><span class="bs-label">Where sources disagree</span><ul>

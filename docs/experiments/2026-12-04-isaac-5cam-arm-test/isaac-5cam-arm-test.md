@@ -12,7 +12,7 @@ Agreed with Sari Abdan on 2026-12-04: "yes 5 cam 26000, go ahead".
 - **Kind.** An exploratory investigation: a comparison move by move, with no pass mark fixed before the run.
 - **Decision it informs.** Whether further Isaac work starts from the five-camera fine-tune or the two-camera one, and whether the five-camera rollout path works on the arm.
 - **Baseline.** Isaac 0.5 Expert at 21,000 steps on 25 to 27 Nov, the same 42 moves.
-- **Workload.** The 42 moves of the two-camera test, in the same order and the same eight blocks, from `notes/I5_26000.txt`; sync mode, 30 of each 60 actions run before the next chunk, at most 60 s a rollout. Scored from the operator's notes, as the two-camera test was. Run with `RUN_DIR=outputs/isaac_expert_ws212_5cam_b12_26000 bash tools/isaac/rollout.sh 26000` in `~/lerobot`.
+- **Workload.** The 42 moves of the two-camera test, in the same order and the same eight blocks, from `notes/I5_26000.txt`; sync mode, 30 of each 60 actions run before the next chunk, at most 60 s a rollout. Scored from the operator's notes, as the two-camera test was. Run with `RUN_DIR=outputs/isaac_expert_ws212_5cam_b12_26000 bash lab/rollout/isaac.sh 26000` from the repository root; until 2026-12-06 the same code ran as `tools/isaac/rollout.sh` in `~/lerobot`.
 - **Budget.** One session at the arm, about one and a half to two hours, with nothing else on the GPU.
 - **Stopping.** After the 42 moves. Earlier if the arm moves unsafely, or if the first block of five gives no grasp at all; then back to the offline check.
 - **Not counted.** The hero video is filmed after the test from two or three rollouts of the two-camera model, run without a recording ([website record](../../topics/website/website.md#hero-video)). They are not part of this test.
@@ -27,7 +27,7 @@ Until 2026-12-04 the Isaac rollout sent the model two cameras, `wrist` into Isaa
 - `isaac_server.py` checks the slots against the checkpoint and feeds them all;
 - `offline_check.py` feeds them all too.
 
-For the two-camera checkpoints the list is `top`, `side`, as before. All five cameras resolve on the rig at 640 × 480 and 30 frames a second, as in the recordings the model trained on.
+Since 2026-12-06 the first four are in `lab/rollout/isaac/`, the same files apart from paths; `offline_check.py` is still in `~/lerobot`. For the two-camera checkpoints the list is `top`, `side`, as before. All five cameras resolve on the rig at 640 × 480 and 30 frames a second, as in the recordings the model trained on.
 
 ## The offline check, before the arm
 
@@ -50,5 +50,14 @@ Files in [`offline-check/`](offline-check/):
 - `run_offline.sh`, which ran the three offline checks;
 - `remote_check.py`, which ran the stand-in check;
 - `code.sha256`, the SHA-256 of the rollout files of `~/lerobot` that ran.
+
+## Tries on 6 December, before the test
+
+On 2026-12-06, from 02:08 to 02:22, Sari Abdan started the five-camera model at 26,000 steps on the arm four times without a recording, to check the rollout code moved into `lab/` ([code migration, landing 2](../../topics/code-migration/code-migration.md#step-4-move-in-slices)). None of these rollouts is part of the test. Their session logs are under `outputs/isaac_rollouts/_sessions/norec_026000_20261206_*` in `~/lerobot`.
+
+- **USB dropouts.** At 02:10:42 the follower stopped answering mid-rollout (`Failed to sync read 'Present_Position'`), and at 02:10:54 both arms and two cameras reconnected on the USB. The next try could not open the follower's port. The third stopped when the wrist camera failed to read, and at 02:14:48 two cameras reconnected. These are the symptoms of the USB problem of 4 Nov ([task and rig](../../topics/task-and-rig/task-and-rig.md#wiring-incidents-recorded-in-the-lab-notes)). The times of the reconnections are those of the device files; the kernel log was not readable.
+- **A shared GPU.** On a free GPU a chunk took 612 to 628 ms, as in the offline check. The fourth try ran 9 chunks of 3.2 s each, so the arm moved at 7.2 actions a second instead of 30: five jobs of another user started on the GPU at 02:20:35, 10 s after the server was ready, and held it at 100%. A Plain Bagel rollout run after it was slowed too, to 13.8 actions a second.
+
+So the test needs the GPU to itself, as the budget says, and the USB checked first. The `loaded in …, 0.0 GiB on the GPU` line of the server's log says 0.0 GiB for the two-camera sessions as well, which ran at 457 to 490 ms a chunk, so it does not show where the model ran.
 
 Total after attempt 1: 1 attempt, 1 usable result, 57 lines of supporting code (the two scripts) and 94 changed lines in `tools/isaac/`, no tests, none of the person's minutes at the arm.

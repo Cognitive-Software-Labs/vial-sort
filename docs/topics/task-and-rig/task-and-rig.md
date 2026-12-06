@@ -60,8 +60,9 @@ What was demonstrated is in the [demonstrations record](../demonstrations/demons
 
 | Date | What happened | Source |
 |---|---|---|
-| 2026-11-04 | The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day; rollouts 8 and 9 of that session ("arm was moving very fast that it shutdown") are not valid data because of it. The note's fix: move both arm cables to motherboard ports or use a powered hub. Whether this was done is not stated. Resolved since: Sari Abdan fixed it and no longer remembers how (2026-12-05). | [Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md) |
+| 2026-11-04 | The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day; rollouts 8 and 9 of that session ("arm was moving very fast that it shutdown") are not valid data because of it. The note's fix: move both arm cables to motherboard ports or use a powered hub. Whether this was done is not stated. Resolved since: Sari Abdan fixed it and no longer remembers how (2026-12-05). The same symptoms came back on 2026-12-06 (below). | [Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md) |
 | 2026-11-09, 00:05:28 | The follower stopped answering (`Failed to sync read 'Present_Position' on ids=[1, 2, 3, 4, 5, 6]`): the motor bus dropped out, once. | [Arm test, 8–9 Nov](../../experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md) |
+| 2026-12-06, 02:10 and 02:14 | During tries of the five-camera Isaac 0.5 Expert, the follower stopped answering mid-rollout, and both arms and two cameras reconnected on the USB at 02:10:54. Four minutes later the wrist camera failed to read, and two cameras reconnected at 02:14:48. | [Arm test: Isaac 0.5 Expert on five cameras](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#tries-on-6-december-before-the-test) |
 
 The camera that was bumped on 2026-11-04 is listed under [the five cameras](#the-five-cameras); what it means for the recorded data is in the [demonstrations record](../demonstrations/demonstrations.md#camera-differences-between-batches).
 
@@ -119,7 +120,7 @@ Image size: the camera stills on the site are 640 × 480 (`src/pages/datasets.as
 | Between the 14 October recording and the 28 October recording | The across-the-table camera (`left_top`) sits slightly differently in the first 70 demonstrations of the 220 than in the later 150; the operator said it "moved before the 2nd batch". | `src/pages/datasets.astro`, [Arm test, 9 Nov](../../experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md) |
 | 2026-11-04, between 18:31 and 18:33 | `left_top` was bumped during the B 4000 tests: about 12 px down and 6 px left at 640×480, about 6 px at the model's 224×224 input. Every arm test since ran with it away from where 150 of the 220 training demonstrations were recorded. The other three scene cameras stayed within 1 px. | [Arm test, 9 Nov](../../experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md) |
 
-The 9 Nov note names a tool to put the camera back (`tools/cam_align.py`, in the `~/lerobot` checkout). Sari Abdan tried, but the camera is not exactly back where it was, and its port on the USB hub has probably changed too; in their words of 2026-12-05: "it wasnt 100 percent back in its place, i tried but couldnt, its usb hub port changed i guess".
+The 9 Nov note names a tool to put the camera back (`tools/cam_align.py` in the `~/lerobot` checkout, since 2026-12-06 `lab/rig/cam_align.py`). Sari Abdan tried, but the camera is not exactly back where it was, and its port on the USB hub has probably changed too; in their words of 2026-12-05: "it wasnt 100 percent back in its place, i tried but couldnt, its usb hub port changed i guess".
 
 ### Which models see which cameras
 
@@ -142,7 +143,7 @@ A command names the source slot and rack, then the destination slot and rack, or
 
 The glossary uses the same sentence as its example. The demonstrations use many wordings of each move, drawn from pools of verbs, object names, slot forms, rack forms, bin forms and sentence forms; the pools, their sizes and how a wording was chosen are in the [demonstrations record](../demonstrations/demonstrations.md#how-the-commands-are-worded).
 
-At the robot, Sari Abdan usually types `/go <source> <destination>` to start a rollout (for example `/go R6 L1`), `/note <what happened>` for an observation and `/stop` at the end; the Lab notes also write a rollout as `/t <source> <destination>`, which they do not use. The session log of 4 Dec shows `/reset` between takes as well. The `/note` lines are what the scorer, `lab/evaluation/assess_rollouts.py`, reads back ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md)). The rollout program itself is not in this repository.
+At the robot, Sari Abdan usually types `/go <source> <destination>` to start a rollout (for example `/go R6 L1`), `/note <what happened>` for an observation and `/stop` at the end; the Lab notes also write a rollout as `/t <source> <destination>`, which they do not use. The session log of 4 Dec shows `/reset` between takes as well. The `/note` lines are what the scorer, `lab/evaluation/assess_rollouts.py`, reads back ([Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md)). The rollout launchers are in this repository since 2026-12-06, in `lab/rollout/`, and teleoperation is `lab/rig/teleop_ws.sh` ([the lab guide](../../../lab/lab.md)).
 
 ## Earlier rigs
 

@@ -2,6 +2,27 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-06: Landing 2: the rig and the rollout run from lab/
+
+Landing 2 of the [code migration](topics/code-migration/code-migration.md#step-4-move-in-slices) moved 28 files into `lab/`, each the same as its source apart from paths; two also gained the `import os` their new path line needs:
+- `lab/config/`: the camera map and the four calibration files;
+- `lab/rig/`: teleoperation, the device and camera lookup, driving the arm to its start pose, and the camera alignment tools;
+- `lab/rollout/`: the menu, the π0.5, FLUX and Isaac 0.5 launchers, the session log, and the Isaac 0.5 server with its five-camera changes of 4 Dec, which came from the workstation because they postdate the branch;
+- `lab/publishing/upload_session.py`, which the launchers run after `/stop`.
+
+The Meta Quest teleoperation moves with landing 4 instead. It needs the arm's 3D model `SO101/`, 31 MB and not on the branch, and the first campaign's `isaac/` folder.
+
+The lab guide, the capability map (16 rows, three new tooling roots), and the records for task and rig, evaluation and the website now point to `lab/`, and so does the five-camera Lab note's run command. The task and rig record no longer calls the USB problem of 4 Nov simply resolved: its symptoms came back today.
+
+Checks:
+- From `lab/`, the arms and cameras resolve to the same devices as from `~/lerobot`, and the calibration files are the same bytes. Run dry, the π0.5 launcher prints the same command, apart from where the code is. The menu, the checkpoint lists and a dry run of the upload work.
+- At the arm with Sari Abdan, teleoperation worked. The five-camera Isaac 0.5 Expert at 26,000 steps and Plain Bagel each ran a rollout from `lab/` without a recording. Both ran slowly, because another user's jobs held the GPU at 100% from 02:20:35, and the first tries met USB dropouts. The [five-camera Lab note](experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#tries-on-6-december-before-the-test) records both. Its test waits for a free GPU.
+- `docsite.py build`, `lint --strict` with 0 warnings, and `build --check-reader`.
+
+probed why the five-camera rollout was slow → another user's five GPU jobs, started at 02:20:35, held the GPU at 100%, so a chunk took 3.2 s instead of 0.6 s; not the move, 10 min.
+
+The commit that contains this entry is its identity.
+
 ## 2026-12-06: Lab notes and Website reviewed by Sari Abdan
 
 Sari Abdan reviewed the [Lab notes](experiments/experiments.md) and the [Website record](topics/website/website.md) in chat on 2026-12-06, and both leave the [review list](open/human-review.md#what-to-review). Only the code migration is left there, for after the code has moved.

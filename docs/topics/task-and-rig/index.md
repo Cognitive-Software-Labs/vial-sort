@@ -129,7 +129,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <!-- fold: detail Two wiring incidents in the Lab notes -->
 <span id="wiring-incidents-recorded-in-the-lab-notes"></span>
 
-- **4 November 2026.** The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day, and rollouts 8 and 9 of that session are not valid data because of it. The note's fix was to move both arm cables to motherboard ports or use a powered hub. The problem is resolved since; Sari Abdan fixed it and no longer remembers how ([Arm test, 4 Nov](b4000-arm-test-4nov.html)).
+- **4 November 2026.** The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day, and rollouts 8 and 9 of that session are not valid data because of it. The note's fix was to move both arm cables to motherboard ports or use a powered hub. Sari Abdan fixed it and no longer remembers how, but the same symptoms came back on 6 December, during tries of the five-camera model ([Arm test, 4 Nov](b4000-arm-test-4nov.html), [five-camera arm test](isaac-5cam-arm-test.html#tries-on-6-december-before-the-test)).
 - **9 November 2026, 00:05:28.** The follower stopped answering once (`Failed to sync read 'Present_Position'`): the motor bus dropped out ([Arm test, 8–9 Nov](b16000-arm-test-8nov.html)).
 
 <!-- /fold -->
@@ -261,7 +261,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <div class="bs-part bs-violet"><span class="bs-label">At the robot</span><h3>The operator starts a rollout with <code>/go</code></h3><ul>
 <li>A rollout starts with <code>/go &lt;source&gt; &lt;destination&gt;</code>, for example <code>/go R6 L1</code>, and the session ends with <code>/stop</code>. The Lab notes also write <code>/t</code>, which the operator does not use.</li>
 <li>The operator's observation is <code>/note &lt;what happened&gt;</code>, which the scorer, <code>lab/evaluation/assess_rollouts.py</code>, reads back.</li>
-<li>The rollout program itself is not in this repository.</li>
+<li>The rollout launchers are in this repository since 6 December, in <code>lab/rollout/</code>.</li>
 </ul></div>
 <div class="bs-part bs-muted" id="the-vials"><span class="bs-label">The vials</span><h3>Translucent plastic, three colours</h3><ul>
 <li>The vials are translucent plastic. The RealSense depth stream sees them, but not clearly: each is a rough column with ragged edges and gaps.</li>

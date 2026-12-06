@@ -200,9 +200,9 @@ After the decisions of 2026-12-05 the slices follow the layout of `lab/`, in fiv
 |---|---|---|
 | 0 | `lab/` with its guide `lab/lab.md`, its environment (`pyproject.toml`, `uv.lock`) and the data folder setting `LAB_DATA` | done 2026-12-05 |
 | 1 | `evaluation/`, and the files the site reads: the recording sheets, `relabel_positions.py`, `robometer_runs.csv`, `eval_runs_v5.csv` | done 2026-12-05 |
-| 2 | `config/`, `rig/`, `quest/` and `rollout/` | next; needs a check at the arm |
-| 3 | `training/`, the cluster jobs with their settings kept out of Git | to do |
-| 4 | the rest of `recording/`, `publishing/`, `arm_lab/` and `history/` | to do |
+| 2 | `config/`, `rig/` and `rollout/`, with the session upload in `publishing/` | done 2026-12-06 |
+| 3 | `training/`, the cluster jobs with their settings kept out of Git | next |
+| 4 | the rest of `recording/`, `quest/`, the rest of `publishing/`, `arm_lab/` and `history/` | to do |
 
 **Landing 0.** `uv sync` in `lab/` built `lab/.venv`, and `uv pip freeze` shows the same 180 packages at the same versions as the workstation's `~/lerobot/.venv`. Only LeRobot's line differs: the fork at `7f75b99a` instead of the local checkout. torch 2.11 sees the GPU, and the RealSense, NATTEN and Feetech packages import.
 
@@ -210,6 +210,21 @@ After the decisions of 2026-12-05 the slices follow the layout of `lab/`, in fiv
 
 - The moved scorer and the original scored the recordings of 9 Nov, each into its own empty output folder. All 68 files they wrote, the reports and every take's frame strip, are the same byte for byte.
 - `scripts/update_site.py --no-deploy`, run with `lab/.venv` in a clean copy of the repository, passed every step. Of what it writes, `src/data/`, `notes/` and `public/media/` came out as the repository holds them. The one exception is the list of model repositories in `src/data/datasets.json`, which no page reads: Hugging Face holds 21 now, the committed file 9.
+
+**Landing 2.** 28 files moved on 2026-12-06:
+
+- the camera map and the four calibration files into `lab/config/`;
+- teleoperation, the device and camera lookup, driving the arm to its start pose and the camera alignment tools into `lab/rig/`;
+- the rollout menu, the three launchers, the session log and the Isaac 0.5 server into `lab/rollout/`;
+- the session upload into `lab/publishing/`, because the launchers run it after `/stop`.
+
+The launchers take their code from `lab/` and work in the data folder, as they did in `~/lerobot`. Four Isaac files were copied from the workstation, not the branch: their changes of 2026-12-04 for five cameras came after the push. The files they were copied from match the SHA-256 that the [five-camera Lab note](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md) recorded for its offline check. Checks:
+
+- From `lab/`, the arms, the five cameras and the depth stream resolve to the same devices as from `~/lerobot`, and the calibration files are the same bytes.
+- Run dry, the π0.5 launcher prints the same command as the original, apart from where the code is. The menu lists the same runs, the five-camera checkpoint asks for all five cameras, and a dry run of the upload finds its session and its Hugging Face address.
+- At the arm with Sari Abdan, on 2026-12-06: teleoperation worked, and the five-camera Isaac 0.5 Expert at 26,000 steps and Plain Bagel each ran a rollout without a recording. Both ran slower than usual, because another user's jobs held the GPU at 100% from 02:20:35, and the first tries met USB dropouts. Neither comes from the move; the [five-camera Lab note](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#tries-on-6-december-before-the-test) has the details.
+
+The Meta Quest teleoperation moves with landing 4. It needs the arm's 3D model, `SO101/` (31 MB, not on the branch), which the 3D arm viewer needs too, and its simulator needs the first campaign's `isaac/` folder.
 
 The files the site's scripts read from the data folder stay there: the Robometer captures in `ee/robometer_runs/`, the recordings, logs and reports in `outputs/`, the datasets in `data/` and the rig photo.
 
