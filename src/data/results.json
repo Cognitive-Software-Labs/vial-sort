@@ -384,6 +384,227 @@
    "train_set": "vial-sort-slots-100"
   },
   {
+   "key": "isaac-apple-26000-sync",
+   "model": "isaac-apple",
+   "name": "Isaac Apple",
+   "family": "isaac",
+   "step": 26000,
+   "mode": "sync",
+   "ema": false,
+   "label": "Isaac Apple · 26k · sync",
+   "short": "26k · sync",
+   "rollouts": 42,
+   "grasped_right": 40,
+   "lifted": 40,
+   "released": 17,
+   "seen_in_slot": 17,
+   "stages": {
+    "no_grasp": 2,
+    "carried": 23,
+    "released": 17
+   },
+   "days": [
+    "20261207"
+   ],
+   "sessions": [
+    "026000_20261207_144308",
+    "026000_20261207_150423",
+    "026000_20261207_154114"
+   ],
+   "by_source": {
+    "L1": {
+     "rollouts": 5,
+     "grasped_right": 4,
+     "released": 3
+    },
+    "L3": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 2
+    },
+    "L4": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 1
+    },
+    "L6": {
+     "rollouts": 6,
+     "grasped_right": 6,
+     "released": 2
+    },
+    "R1": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 2
+    },
+    "R3": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 2
+    },
+    "R4": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 2
+    },
+    "R6": {
+     "rollouts": 6,
+     "grasped_right": 5,
+     "released": 3
+    }
+   },
+   "by_destination": {
+    "L1": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 2
+    },
+    "L2": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 5
+    },
+    "L3": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 0
+    },
+    "L4": {
+     "rollouts": 5,
+     "grasped_right": 4,
+     "released": 0
+    },
+    "L5": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 0
+    },
+    "L6": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 2
+    },
+    "R1": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 1
+    },
+    "R2": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 4
+    },
+    "R3": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 1
+    },
+    "R4": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 0
+    },
+    "R5": {
+     "rollouts": 5,
+     "grasped_right": 4,
+     "released": 0
+    },
+    "R6": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 2
+    }
+   },
+   "untrained": {
+    "rollouts": 30,
+    "grasped_right": 28,
+    "lifted": 28,
+    "released": 9,
+    "seen_in_slot": 9,
+    "stages": {
+     "no_grasp": 2,
+     "carried": 19,
+     "released": 9
+    },
+    "moves": {
+     "L1->R2": 2,
+     "L1->R4": 1,
+     "L1->R5": 1,
+     "L3->R2": 1,
+     "L3->R4": 2,
+     "L3->R5": 1,
+     "L4->R2": 1,
+     "L4->R4": 1,
+     "L4->R5": 2,
+     "L6->R2": 1,
+     "L6->R4": 1,
+     "L6->R5": 1,
+     "R1->L2": 2,
+     "R1->L4": 1,
+     "R1->L5": 1,
+     "R3->L2": 1,
+     "R3->L4": 2,
+     "R3->L5": 1,
+     "R4->L2": 1,
+     "R4->L4": 1,
+     "R4->L5": 2,
+     "R6->L2": 1,
+     "R6->L4": 1,
+     "R6->L5": 1
+    }
+   },
+   "scored_by": "notes",
+   "restarts": 1,
+   "confusion": {
+    "L1": {
+     "L1": 2
+    },
+    "L2": {
+     "L2": 5
+    },
+    "L3": {
+     "beside": 1,
+     "L2": 1
+    },
+    "L4": {
+     "L2": 3,
+     "L3": 1,
+     "none": 1
+    },
+    "L5": {
+     "L3": 5
+    },
+    "L6": {
+     "L6": 2
+    },
+    "R1": {
+     "beside": 1,
+     "R1": 1
+    },
+    "R2": {
+     "R2": 4,
+     "beside": 1
+    },
+    "R3": {
+     "R3": 1,
+     "beside": 1
+    },
+    "R4": {
+     "R2": 1,
+     "R3": 4
+    },
+    "R5": {
+     "none": 1,
+     "R4": 2,
+     "R3": 2
+    },
+    "R6": {
+     "R6": 2
+    }
+   },
+   "train_set": "vial-sort-slots-220 minus 8 set aside for the offline check"
+  },
+  {
    "key": "isaac-expert-21000-sync",
    "model": "isaac-expert",
    "name": "Isaac 0.5 Expert",
@@ -2102,6 +2323,7 @@
   }
  ],
  "noted_models": [
+  "Isaac Apple",
   "Isaac 0.5 Expert",
   "Plain Bagel",
   "Mango Pudding"
@@ -2109,7 +2331,7 @@
  "defaults": [
   "plain-bagel-16000-sync",
   "crispy-falafel-30000-sync",
-  "isaac-expert-21000-sync"
+  "isaac-apple-26000-sync"
  ],
  "eye": {
   "in_slot": 11,
@@ -2139,13 +2361,13 @@
    "scored_by": "arm"
   },
   "isaac": {
-   "key": "isaac-expert-21000-sync",
-   "name": "Isaac 0.5 Expert",
-   "label": "Isaac 0.5 Expert · 21k · sync",
-   "short": "21k · sync",
+   "key": "isaac-apple-26000-sync",
+   "name": "Isaac Apple",
+   "label": "Isaac Apple · 26k · sync",
+   "short": "26k · sync",
    "rollouts": 42,
-   "grasped_right": 41,
-   "released": 20,
+   "grasped_right": 40,
+   "released": 17,
    "scored_by": "notes"
   },
   "gate": {
@@ -2156,8 +2378,9 @@
    "source_from": 5000
   }
  },
- "total": 291,
- "untrained": 95,
+ "headline": "isaac-expert-21000-sync",
+ "total": 333,
+ "untrained": 125,
  "demo_sets": {
   "vial-sort-slots-220": {
    "episodes": 220,
@@ -2230,6 +2453,6 @@
   "short": 11,
   "unreadable": 2,
   "earlier_scene": 11,
-  "restart": 16
+  "restart": 17
  }
 }

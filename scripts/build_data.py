@@ -483,6 +483,9 @@ def hyper_flux(c, m, steps):
     ]
 
 
+WORD = {2: "two", 3: "three", 4: "four", 5: "five"}
+
+
 def hyper_isaac(c, m, steps):
     """Isaac 0.5 fine-tuned with only its action expert training. The saved config says train_expert_only false: the
     expert-only switch is ~/lerobot/tools/isaac/finetune.py (ISAAC_TRAIN=expert), outside the config."""
@@ -521,7 +524,10 @@ def hyper_isaac(c, m, steps):
              "They were left out of training and scored offline: the predicted next second against what the demonstration did."]]},
         {"group": "What it sees and predicts", "rows": [
             ["Cameras", ", ".join(f"{cam} (its '{slot[cam]}' slot)" if cam in slot else cam for cam in m["cams"]) or "–",
-             "The checkpoint has exactly two camera slots, so it sees two of the five cameras."],
+             "The checkpoint has exactly two camera slots, so it sees two of the five cameras."
+             if len(p.get("camera_order") or []) <= 2 else
+             f"Its starting package was given {WORD.get(len(p['camera_order']))} camera slots, so it sees all "
+             f"{WORD.get(len(m['cams']))} cameras."],
             ["Image size", " × ".join(str(x) for x in p["image_size"]), "Each camera image is resized to this many pixels."],
             ["Action chunk", f"{p['chunk_size']} actions", "Future joint targets one forward pass predicts (2 s at 30 Hz); "
              "on the arm the first 30 run before it plans again."],
@@ -726,6 +732,21 @@ def october(gate_rows, runs_json):
     tiles["gate"] = {"checkpoints": len(gate_rows), "dest_passed": sum(g["dest"] for g in gate_rows),
                      "dest_frames": gate_rows[-1]["dest_of"], "source_passed": sum(g["source"] for g in gate_rows),
                      "source_from": next(g["step"] for g in gate_rows if all(h["source"] for h in gate_rows if h["step"] >= g["step"]))}
+    # the run the home page leads with: curation.yaml `headline` (a model id), that model's row picked as for the family
+    # headlines. The page calls it the best-scoring model so far, so no run of HEADLINE_MIN rollouts or more may score higher.
+    headline = None
+    lead = (yaml.safe_load((SITE / "curation.yaml").read_text()) or {}).get("headline")
+    if lead:
+        rs = [r for r in results if r["model"] == lead]
+        if not rs:
+            sys.exit(f"curation.yaml headline: {lead!r} has no scored rollouts")
+        headline = max([r for r in rs if r["mode"] == "sync" and not r["ema"]] or rs, key=lambda r: r["step"])["key"]
+        own = site_score(byk[headline]["by_destination"]) or 0
+        above = [r for r in results if r["rollouts"] >= HEADLINE_MIN and (site_score(r["by_destination"]) or 0) > own]
+        if above:
+            sys.exit(f"curation.yaml headline: {byk[headline]['label']} scores {own:.0%}, but "
+                     + ", ".join(f"{r['label']} scores {site_score(r['by_destination']):.0%}" for r in above)
+                     + ": move the headline, since the home page calls it the best-scoring model so far")
     stages = [{"key": k, "label": lab, "def": STAGE_DEF[k]} for k, lab in WS_STAGES]
     write("registry", {"models": [{k: v for k, v in m.items() if k not in ("hyper", "notes", "camera_choice")} for m in reg],
                        "cameras": CAMERAS})
@@ -734,7 +755,7 @@ def october(gate_rows, runs_json):
                       "rows": [{k: v for k, v in r.items() if k not in ("moves", "noted_moves")} for r in results],
                       "noted_models": [m["name"] for m in MODELS if any(r["model"] == m["id"] and r["scored_by"] == "notes"
                                                                        for r in results)],
-                      "defaults": list(heads.values()), "eye": dict(eye), "tiles": tiles,
+                      "defaults": list(heads.values()), "eye": dict(eye), "tiles": tiles, "headline": headline,
                       "total": sum(r["rollouts"] for r in results),
                       "untrained": sum((r["untrained"] or {}).get("rollouts", 0) for r in results),
                       "demo_sets": demo_sets(cov),
@@ -869,7 +890,8 @@ def pick_featured(sessions, results):
 # November runs, by the checkpoint folder the session log names (tools/rollout_logged.py, session.json)
 CKPT_RUN = [("ws220_canon_ft012000_v2/", "pi05-b16k"), ("ws220_canon_base16k/", "pi05-a16k"),
             ("checkpoints/004000_q37g/", "pi05-b4k-q37g"), ("checkpoints/004000_q37/", "pi05-b4k-q37"),
-            ("ws220_canon_ft012000/", "pi05-b4k"), ("isaac_expert_ws212_b12_21000/", "isaac-i21k")]
+            ("ws220_canon_ft012000/", "pi05-b4k"), ("isaac_expert_ws212_b12_21000/", "isaac-i21k"),
+            ("isaac_expert_ws212_5cam_b12_26000/", "isaac-5cam-26k")]
 # Isaac's first session (25 Nov, 4 takes) ran before the operator's 42-move sheet and has no notes. Scoring it from the
 # arm beside the noted sheet would mix the two in one row, so it gets a run of its own that no model in models.yaml claims.
 SESSION_RUN = {"021000_20261125_204715": ("isaac-i21k-unnoted", "Isaac's first test session, before the noted sheet")}
@@ -926,7 +948,7 @@ WS220_RUNS = ("pi05-b4k", "pi05-b4k-q37", "pi05-b4k-q37g", "pi05-b16k", "pi05-a1
 WS220_DEMOS = {}  # move -> demonstrations of it in the 220 (src/data/ws220.json)
 # Isaac trained on the 220 minus the 8 demonstrations set aside for its offline check (episodes 7, 34, 61, 88, 115, 142, 169,
 # 196), read from its training copy; the Results page names that set WS212_SET.
-WS212_RUNS = ("isaac-i21k",)
+WS212_RUNS = ("isaac-i21k", "isaac-5cam-26k")  # the five-camera copy holds the same 212
 WS212_SET = "vial-sort-slots-220 minus 8 set aside for the offline check"
 WS212_DEMOS = {}
 
@@ -949,6 +971,17 @@ def demos_in(run):
 # outcome is on the site's scale:
 NOTE_STAGE = {"placed": "released", "drop_missed": "carried", "off_slot": "carried", "never_let_go": "carried",
               "no_grasp": "no_grasp", "wrong_vial": "no_grasp"}
+RESTART_NOTE = re.compile(r"\(restart\b", re.I)  # a note saying the take before its own was a restart
+RACK_SLOTS = [f"{rack}{n}" for rack in "LR" for n in range(1, 7)]
+HEADLINE_MIN = 20  # rollouts a run needs before it counts against the home page's best-scoring headline
+
+
+def site_score(by_destination):
+    """A run's score as src/lib/score.ts scoreRun() gives its total: the plain mean, over the 12 rack slots it was
+    tried at, of the share of the rollouts asked there that ended in the asked slot."""
+    v = [by_destination[s]["released"] / by_destination[s]["rollouts"]
+         for s in RACK_SLOTS if (by_destination.get(s) or {}).get("rollouts")]
+    return sum(v) / len(v) if v else None
 
 
 def load_notes():
@@ -1021,9 +1054,11 @@ def rollouts(clips, checked, notes):
                     sys.exit(f"{tid} was recorded but notes/{note_sessions[name]} has no note for it: re-run "
                              f"scripts/notes_to_yaml.py --force, or add it to the right move by hand")
                 nt, role = note_takes[tid]
-                if not mv or nt["move"] != move_code(mv):
-                    sys.exit(f"notes/{nt['file']} #{nt['n']} is {nt['move']}, but {tid} asked {move_code(mv) if mv else '?'}")
                 restart = role == "restart"
+                # a restart may be another move, typed by mistake, when its note says so ("(restart: typed R3 L6 by
+                # mistake, no vial at R3)", scripts/notes_to_yaml.py); any other take must be the note's own move
+                if not (restart and RESTART_NOTE.search(nt["note"] or "")) and (not mv or nt["move"] != move_code(mv)):
+                    sys.exit(f"notes/{nt['file']} #{nt['n']} is {nt['move']}, but {tid} asked {move_code(mv) if mv else '?'}")
                 if not restart:
                     res = nt["first_try"] if role == "first" else nt  # the first try's result, or the note's final one
                     stage = NOTE_STAGE[res["outcome"]]

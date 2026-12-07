@@ -17,6 +17,11 @@ hero:
   release: 10.5
   caption: "{name}, 21k steps, 4 December 2026. Real time, one camera at 1920 × 1080."
 
+# The model the home page's "In short" band and its clips lead with, since 2026-12-07, as Sari Abdan approved: the
+# best-scoring model so far, not the newest (then Isaac Apple, which scored lower). Without this key the band shows the
+# newest run. scripts/build_data.py stops when a run of 20 rollouts or more scores higher, so the claim stays true.
+headline: isaac-expert
+
 # Rollouts shown beside the models (Home, Results, Experiments). Every feed the session recorded is in the
 # clip: five cameras for π0.5, two for FLUX. {name} becomes the model's name from models.yaml.
 # vial, at (where it ended: a slot, 'held:<slot>' or 'source') and miss are what the video shows.

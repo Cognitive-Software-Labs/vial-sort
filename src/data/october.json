@@ -233,13 +233,13 @@
    "scored_by": "arm"
   },
   "isaac": {
-   "key": "isaac-expert-21000-sync",
-   "name": "Isaac 0.5 Expert",
-   "label": "Isaac 0.5 Expert · 21k · sync",
-   "short": "21k · sync",
+   "key": "isaac-apple-26000-sync",
+   "name": "Isaac Apple",
+   "label": "Isaac Apple · 26k · sync",
+   "short": "26k · sync",
    "rollouts": 42,
-   "grasped_right": 41,
-   "released": 20,
+   "grasped_right": 40,
+   "released": 17,
    "scored_by": "notes"
   },
   "gate": {

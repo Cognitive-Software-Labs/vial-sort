@@ -1,6 +1,46 @@
 {
  "models": [
   {
+   "id": "isaac-apple",
+   "name": "Isaac Apple",
+   "family": "isaac",
+   "model": "isaac",
+   "run": "isaac-5cam-26k",
+   "what": "Isaac 0.5 Expert's recipe on all five cameras instead of two, on the same 212 demonstrations",
+   "base": "PerceptronAI/Isaac-0.5-SO100_101",
+   "data": "vial-sort-slots-220 minus 8 set aside for the offline check, idle start and end cut, operator removed from the wrist and near-table-level cameras' start frames, one sentence per move",
+   "frames": 108253,
+   "cams": [
+    "top_down",
+    "left_top",
+    "left_bottom",
+    "right",
+    "wrist"
+   ],
+   "cams_note": null,
+   "hub": "vial-sort-isaac05-ws212-5cam-expert-26000",
+   "probe": false,
+   "scored": true,
+   "steps": 26000,
+   "hours": 30.1,
+   "step_s": 4.14,
+   "mem_gb": 89.5,
+   "passes": 2.88,
+   "has_loss": true,
+   "hyper_source": "the train_config.json saved with the checkpoint",
+   "left_out": {
+    "restart": 1
+   },
+   "last_day": "20261207",
+   "rows": [
+    "isaac-apple-26000-sync"
+   ],
+   "rollouts": 42,
+   "checkpoints": [
+    26000
+   ]
+  },
+  {
    "id": "isaac-expert",
    "name": "Isaac 0.5 Expert",
    "family": "isaac",

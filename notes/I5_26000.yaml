@@ -1,0 +1,313 @@
+# Written by scripts/notes_to_yaml.py from notes/I5_26000.txt: the operator's notes, one entry per noted move.
+# scripts/build_data.py scores these sessions from this file: the result on the move's last take, first_try on the
+# take before when the move has one, any other earlier take a restart, left out. Fix a misreading here by hand;
+# re-running the script needs --force.
+#
+# outcome:
+#   placed        the vial ended in the asked slot
+#   drop_missed   let go at the asked slot, the vial ended beside it (in front, behind, on the rack)
+#   off_slot      let go at another slot (ended says which)
+#   never_let_go  carried the vial and never let go
+#   no_grasp      never picked the asked vial up
+#   wrong_vial    picked up another vial
+# ended: where the vial ended (a slot, bin, source = it never left, A/B = stuck between two slots, null = unknown)
+# retried: the note says it took more than one try
+# first_try: what the try before the last did, read from the note; counted when that try has a take of its own
+model: isaac-apple
+source: notes/I5_26000.txt
+sessions: ["026000_20261207_144308", "026000_20261207_150423", "026000_20261207_154114"]
+moves:
+  - n: "1"
+    move: L1->R2
+    outcome: placed
+    ended: R2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_144308_t0"]
+  - n: "2"
+    move: L1->R3
+    outcome: placed
+    ended: R3
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_144308_t1"]
+  - n: "3"
+    move: L1->R4
+    outcome: off_slot
+    ended: R2
+    retried: false
+    note: "put in R2"
+    takes: ["026000_20261207_144308_t2"]
+  - n: "4"
+    move: L1->R5
+    outcome: no_grasp
+    ended: source
+    retried: false
+    note: "didn't grasp"
+    takes: ["026000_20261207_144308_t3"]
+  - n: "5"
+    move: L1->R2
+    outcome: placed
+    ended: R2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_144308_t4"]
+  - n: "6"
+    move: R1->L2
+    outcome: placed
+    ended: L2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_150423_t0"]
+  - n: "7"
+    move: R1->L3
+    outcome: drop_missed
+    ended: L3
+    retried: false
+    note: "missed drop in front of L3"
+    takes: ["026000_20261207_150423_t1"]
+  - n: "8"
+    move: R1->L4
+    outcome: off_slot
+    ended: L2
+    retried: false
+    note: "missed drop in front of L2"
+    takes: ["026000_20261207_150423_t2"]
+  - n: "9"
+    move: R1->L5
+    outcome: off_slot
+    ended: L3
+    retried: false
+    note: "put in L3"
+    takes: ["026000_20261207_150423_t3"]
+  - n: "10"
+    move: R1->L2
+    outcome: placed
+    ended: L2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_150423_t4"]
+  - n: "11"
+    move: L3->R2
+    outcome: placed
+    ended: R2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_150423_t5"]
+  - n: "12"
+    move: L3->R6
+    outcome: placed
+    ended: R6
+    retried: false
+    note: "success (restart: typed R3 L6 by mistake, no vial at R3)"
+    takes: ["026000_20261207_150423_t6", "026000_20261207_150423_t7"]
+  - n: "13"
+    move: L3->R4
+    outcome: off_slot
+    ended: R3
+    retried: false
+    note: "put in R3"
+    takes: ["026000_20261207_150423_t8"]
+  - n: "14"
+    move: L3->R5
+    outcome: off_slot
+    ended: R4
+    retried: false
+    note: "put in R4"
+    takes: ["026000_20261207_150423_t9"]
+  - n: "15"
+    move: L3->R4
+    outcome: off_slot
+    ended: R3
+    retried: false
+    note: "put in R3"
+    takes: ["026000_20261207_150423_t10"]
+  - n: "16"
+    move: R3->L2
+    outcome: placed
+    ended: L2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_150423_t11"]
+  - n: "17"
+    move: R3->L6
+    outcome: placed
+    ended: L6
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_150423_t12"]
+  - n: "18"
+    move: R3->L4
+    outcome: off_slot
+    ended: L2
+    retried: false
+    note: "put in L2"
+    takes: ["026000_20261207_150423_t13"]
+  - n: "19"
+    move: R3->L5
+    outcome: off_slot
+    ended: L3
+    retried: false
+    note: "put in L3"
+    takes: ["026000_20261207_150423_t14"]
+  - n: "20"
+    move: R3->L4
+    outcome: off_slot
+    ended: L2
+    retried: false
+    note: "put in L2"
+    takes: ["026000_20261207_150423_t15"]
+  - n: "21"
+    move: L4->R2
+    outcome: placed
+    ended: R2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_150423_t16"]
+  - n: "22"
+    move: L4->R1
+    outcome: drop_missed
+    ended: R1
+    retried: false
+    note: "missed drop in front of R1"
+    takes: ["026000_20261207_150423_t17"]
+  - n: "23"
+    move: L4->R4
+    outcome: off_slot
+    ended: R3
+    retried: false
+    note: "put in R3"
+    takes: ["026000_20261207_150423_t18"]
+  - n: "24"
+    move: L4->R5
+    outcome: off_slot
+    ended: R3
+    retried: false
+    note: "missed drop in front of R3"
+    takes: ["026000_20261207_150423_t19"]
+  - n: "25"
+    move: L4->R5
+    outcome: off_slot
+    ended: R3
+    retried: false
+    note: "put in R3"
+    takes: ["026000_20261207_150423_t20"]
+  - n: "26"
+    move: R4->L2
+    outcome: placed
+    ended: L2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_150423_t21"]
+  - n: "27"
+    move: R4->L1
+    outcome: placed
+    ended: L1
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_150423_t22"]
+  - n: "28"
+    move: R4->L4
+    outcome: off_slot
+    ended: L3
+    retried: false
+    note: "put in L3"
+    takes: ["026000_20261207_150423_t23"]
+  - n: "29"
+    move: R4->L5
+    outcome: off_slot
+    ended: L3
+    retried: false
+    note: "put in L3"
+    takes: ["026000_20261207_150423_t24"]
+  - n: "30"
+    move: R4->L5
+    outcome: off_slot
+    ended: L3
+    retried: false
+    note: "put in L3"
+    takes: ["026000_20261207_150423_t25"]
+  - n: "31"
+    move: L6->R2
+    outcome: drop_missed
+    ended: R2
+    retried: false
+    note: "missed drop in front of R2"
+    takes: ["026000_20261207_154114_t0"]
+  - n: "32"
+    move: L6->R1
+    outcome: placed
+    ended: R1
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_154114_t1"]
+  - n: "33"
+    move: L6->R4
+    outcome: off_slot
+    ended: R3
+    retried: false
+    note: "missed drop in front of R3"
+    takes: ["026000_20261207_154114_t2"]
+  - n: "34"
+    move: L6->R3
+    outcome: drop_missed
+    ended: R3
+    retried: false
+    note: "missed drop in front of R3"
+    takes: ["026000_20261207_154114_t3"]
+  - n: "35"
+    move: L6->R5
+    outcome: off_slot
+    ended: R4
+    retried: false
+    note: "put in R4"
+    takes: ["026000_20261207_154114_t4"]
+  - n: "36"
+    move: L6->R6
+    outcome: placed
+    ended: R6
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_154114_t5"]
+  - n: "37"
+    move: R6->L2
+    outcome: placed
+    ended: L2
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_154114_t6"]
+  - n: "38"
+    move: R6->L1
+    outcome: placed
+    ended: L1
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_154114_t7"]
+  - n: "39"
+    move: R6->L4
+    outcome: no_grasp
+    ended: source
+    retried: false
+    note: "didn't grasp"
+    takes: ["026000_20261207_154114_t8"]
+  - n: "40"
+    move: R6->L3
+    outcome: off_slot
+    ended: L2
+    retried: false
+    note: "put in L2"
+    takes: ["026000_20261207_154114_t9"]
+  - n: "41"
+    move: R6->L5
+    outcome: off_slot
+    ended: L3
+    retried: false
+    note: "put in L3"
+    takes: ["026000_20261207_154114_t10"]
+  - n: "42"
+    move: R6->L6
+    outcome: placed
+    ended: L6
+    retried: false
+    note: "success"
+    takes: ["026000_20261207_154114_t11"]

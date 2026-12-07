@@ -20,6 +20,43 @@
 # Sources for the text: ee/MODELS_SEP_OCT_2026.md (23 Oct 2026) and the training logs.
 
 models:
+  - id: isaac-apple
+    name: Isaac Apple
+    run: isaac-5cam-26k
+    family: isaac
+    what: Isaac 0.5 Expert's recipe on all five cameras instead of two, on the same 212 demonstrations
+    base: PerceptronAI/Isaac-0.5-SO100_101
+    data: vial-sort-slots-220 minus 8 set aside for the offline check, idle start and end cut, operator removed from the wrist and near-table-level cameras' start frames, one sentence per move
+    frames: 108253
+    cams: [top_down, left_top, left_bottom, right, wrist]
+    logs: [[isaac/isaac_expert_ws212_5cam_b12_26000.log, 0]]
+    config: isaac_expert_ws212_5cam_b12_26000/checkpoints/026000/pretrained_model/train_config.json
+    hub: vial-sort-isaac05-ws212-5cam-expert-26000
+    notes:
+      - title: How it was trained
+        text: >-
+          27 to 29 November, on the workstation's RTX PRO 6000 (96 GB), in 30 hours: 26,000 steps at batch 12 (2.88
+          passes over the data), 4.1 s per step, 89.5 GB of GPU memory. The recipe is Isaac 0.5 Expert's, with all
+          five cameras: its starting package was given five camera slots, the wrist and top_down cameras in the same
+          two slots as before and the other three in slots of their own. Only the action expert trained (0.58 billion
+          of 36 billion parameters); its flow loss fell from 0.045 to 0.002. Checkpoints were saved at 13,000 and
+          26,000 steps; the 26,000 one was tested.
+      - title: Tested without the robot
+        text: >-
+          4 December, on the 8 demonstrations set aside for the offline check: its predicted next second is 2.83° off
+          per joint on average, against 2.79° for Isaac 0.5 Expert and 5.2° for holding still, and 2.94° at 13,000
+          steps. The gripper opened or closed the right way 19 times in 21, as for Isaac 0.5 Expert. A chunk takes
+          about 0.6 s to predict, a third longer than with two cameras.
+      - title: On the robot, 7 December
+        text: >-
+          The same 42 moves as Isaac 0.5 Expert, in the same eight blocks, scored from the operator's notes. The vial
+          ended in the asked slot in 17 of the 42, against 20 for Isaac 0.5 Expert. To slots 1, 3 and 6, the
+          destinations it trained on: 8 of 12. To slot 2: 9 of 10. To slots 4 and 5: 0 of 20; there the vial ended at
+          slot 3 twelve times, at slot 2 four times and at slot 4 twice in place of the asked 5, and twice the arm
+          never picked it up. Never in slot 5. It picked up the right vial in 40 of the 42. It plans 60 actions in
+          about 0.6 s and runs 30 of them, about 18.5 actions a second on the arm; the first five moves ran while
+          another user's job shared the GPU, at about 16. One more rollout is left out as a restart: before #12,
+          R3 → L6 was typed by mistake on a scene set up for L3 → R6, with no vial at R3.
   - id: isaac-expert
     name: Isaac 0.5 Expert
     run: isaac-i21k

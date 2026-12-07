@@ -1,6 +1,218 @@
 {
  "models": [
   {
+   "id": "isaac-apple",
+   "name": "Isaac Apple",
+   "family": "isaac",
+   "model": "isaac",
+   "run": "isaac-5cam-26k",
+   "what": "Isaac 0.5 Expert's recipe on all five cameras instead of two, on the same 212 demonstrations",
+   "base": "PerceptronAI/Isaac-0.5-SO100_101",
+   "data": "vial-sort-slots-220 minus 8 set aside for the offline check, idle start and end cut, operator removed from the wrist and near-table-level cameras' start frames, one sentence per move",
+   "frames": 108253,
+   "cams": [
+    "top_down",
+    "left_top",
+    "left_bottom",
+    "right",
+    "wrist"
+   ],
+   "cams_note": null,
+   "hub": "vial-sort-isaac05-ws212-5cam-expert-26000",
+   "probe": false,
+   "scored": true,
+   "steps": 26000,
+   "hours": 30.1,
+   "step_s": 4.14,
+   "mem_gb": 89.5,
+   "passes": 2.88,
+   "has_loss": true,
+   "notes": [
+    {
+     "title": "How it was trained",
+     "text": "27 to 29 November, on the workstation's RTX PRO 6000 (96 GB), in 30 hours: 26,000 steps at batch 12 (2.88 passes over the data), 4.1 s per step, 89.5 GB of GPU memory. The recipe is Isaac 0.5 Expert's, with all five cameras: its starting package was given five camera slots, the wrist and top_down cameras in the same two slots as before and the other three in slots of their own. Only the action expert trained (0.58 billion of 36 billion parameters); its flow loss fell from 0.045 to 0.002. Checkpoints were saved at 13,000 and 26,000 steps; the 26,000 one was tested."
+    },
+    {
+     "title": "Tested without the robot",
+     "text": "4 December, on the 8 demonstrations set aside for the offline check: its predicted next second is 2.83° off per joint on average, against 2.79° for Isaac 0.5 Expert and 5.2° for holding still, and 2.94° at 13,000 steps. The gripper opened or closed the right way 19 times in 21, as for Isaac 0.5 Expert. A chunk takes about 0.6 s to predict, a third longer than with two cameras."
+    },
+    {
+     "title": "On the robot, 7 December",
+     "text": "The same 42 moves as Isaac 0.5 Expert, in the same eight blocks, scored from the operator's notes. The vial ended in the asked slot in 17 of the 42, against 20 for Isaac 0.5 Expert. To slots 1, 3 and 6, the destinations it trained on: 8 of 12. To slot 2: 9 of 10. To slots 4 and 5: 0 of 20; there the vial ended at slot 3 twelve times, at slot 2 four times and at slot 4 twice in place of the asked 5, and twice the arm never picked it up. Never in slot 5. It picked up the right vial in 40 of the 42. It plans 60 actions in about 0.6 s and runs 30 of them, about 18.5 actions a second on the arm; the first five moves ran while another user's job shared the GPU, at about 16. One more rollout is left out as a restart: before #12, R3 → L6 was typed by mistake on a scene set up for L3 → R6, with no vial at R3."
+    }
+   ],
+   "camera_choice": null,
+   "hyper": [
+    {
+     "group": "What trains",
+     "rows": [
+      [
+       "Starting weights",
+       "PerceptronAI/Isaac-0.5-SO100_101",
+       "Perceptron's Isaac 0.5, already fine-tuned by them on SO-100 and SO-101 arms."
+      ],
+      [
+       "Parameters trained",
+       "The action expert only",
+       "About 0.58 billion of the model's 36 billion parameters receive gradients: the part that turns what the model sees into joint targets. The vision encoder and the language model stay as Perceptron released them."
+      ],
+      [
+       "Precision",
+       "bfloat16, the trained part kept in 32-bit floats",
+       "Number format of the computation, and of the weights that train."
+      ]
+     ]
+    },
+    {
+     "group": "Optimiser",
+     "rows": [
+      [
+       "Optimiser",
+       "AdamW",
+       "The update rule."
+      ],
+      [
+       "Peak learning rate",
+       "5e-05",
+       "The step size at its largest, for the action expert."
+      ],
+      [
+       "Betas",
+       "0.9, 0.95",
+       "How strongly AdamW remembers past gradients."
+      ],
+      [
+       "Weight decay",
+       "0",
+       "A pull of the weights toward zero."
+      ],
+      [
+       "Gradient clipping",
+       "1",
+       "Largest allowed size of one update's gradient."
+      ]
+     ]
+    },
+    {
+     "group": "Learning-rate schedule",
+     "rows": [
+      [
+       "Shape",
+       "Linear warm-up, then cosine decay",
+       "The learning rate rises, then falls smoothly."
+      ],
+      [
+       "Warm-up steps",
+       "200",
+       "Steps over which the rate rises to its peak."
+      ],
+      [
+       "Decay steps",
+       "26,000",
+       "Steps over which it falls to the final rate."
+      ],
+      [
+       "Final learning rate",
+       "5e-06",
+       "The rate at the end of the decay: a tenth of the peak."
+      ]
+     ]
+    },
+    {
+     "group": "Batches and length",
+     "rows": [
+      [
+       "Batch size",
+       "12",
+       "Frames per optimiser step."
+      ],
+      [
+       "Steps",
+       "26,000",
+       "Optimiser steps. Checkpoints were saved every 13,000."
+      ],
+      [
+       "Passes over the data",
+       "2.88",
+       "Steps × batch size ÷ frames in the training data."
+      ],
+      [
+       "Validation split",
+       "8 demonstrations set aside for the offline check",
+       "They were left out of training and scored offline: the predicted next second against what the demonstration did."
+      ]
+     ]
+    },
+    {
+     "group": "What it sees and predicts",
+     "rows": [
+      [
+       "Cameras",
+       "top_down, left_top, left_bottom, right, wrist",
+       "Its starting package was given five camera slots, so it sees all five cameras."
+      ],
+      [
+       "Image size",
+       "256 × 256",
+       "Each camera image is resized to this many pixels."
+      ],
+      [
+       "Action chunk",
+       "60 actions",
+       "Future joint targets one forward pass predicts (2 s at 30 Hz); on the arm the first 30 run before it plans again."
+      ],
+      [
+       "Denoising steps",
+       "10",
+       "Steps the action expert takes to turn noise into a chunk when running."
+      ],
+      [
+       "Clock",
+       "seconds since the start",
+       "Each prediction is also told how long the rollout has been running."
+      ],
+      [
+       "Normalisation",
+       "state and action by quantiles, Isaac's ranges widened to fit",
+       "The checkpoint's own 1st and 99th percentiles are kept, widened only where this data reaches further, so the joint values mean what they meant to it before."
+      ]
+     ]
+    },
+    {
+     "group": "Image augmentation",
+     "rows": [
+      [
+       "Augmentation",
+       "colour jitter (brightness ±20%, contrast ±20%, saturation ±50%, hue ±0.05), sharpness, and a small shift and rotation (≤5% and ±5°); up to 3 applied to each image",
+       "Random changes to each training image."
+      ]
+     ]
+    },
+    {
+     "group": "Reproducibility",
+     "rows": [
+      [
+       "Seed",
+       "1,000",
+       "Fixes the random choices."
+      ]
+     ]
+    }
+   ],
+   "hyper_source": "the train_config.json saved with the checkpoint",
+   "left_out": {
+    "restart": 1
+   },
+   "last_day": "20261207",
+   "rows": [
+    "isaac-apple-26000-sync"
+   ],
+   "rollouts": 42,
+   "checkpoints": [
+    26000
+   ]
+  },
+  {
    "id": "isaac-expert",
    "name": "Isaac 0.5 Expert",
    "family": "isaac",
@@ -2869,6 +3081,1323 @@
       "no_grasp": 1,
       "carried": 0,
       "released": 0
+     }
+    }
+   ]
+  },
+  {
+   "key": "isaac-apple-26000-sync",
+   "model": "isaac-apple",
+   "name": "Isaac Apple",
+   "family": "isaac",
+   "step": 26000,
+   "mode": "sync",
+   "ema": false,
+   "label": "Isaac Apple · 26k · sync",
+   "short": "26k · sync",
+   "rollouts": 42,
+   "grasped_right": 40,
+   "lifted": 40,
+   "released": 17,
+   "seen_in_slot": 17,
+   "stages": {
+    "no_grasp": 2,
+    "carried": 23,
+    "released": 17
+   },
+   "days": [
+    "20261207"
+   ],
+   "sessions": [
+    "026000_20261207_144308",
+    "026000_20261207_150423",
+    "026000_20261207_154114"
+   ],
+   "by_source": {
+    "L1": {
+     "rollouts": 5,
+     "grasped_right": 4,
+     "released": 3
+    },
+    "L3": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 2
+    },
+    "L4": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 1
+    },
+    "L6": {
+     "rollouts": 6,
+     "grasped_right": 6,
+     "released": 2
+    },
+    "R1": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 2
+    },
+    "R3": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 2
+    },
+    "R4": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 2
+    },
+    "R6": {
+     "rollouts": 6,
+     "grasped_right": 5,
+     "released": 3
+    }
+   },
+   "by_destination": {
+    "L1": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 2
+    },
+    "L2": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 5
+    },
+    "L3": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 0
+    },
+    "L4": {
+     "rollouts": 5,
+     "grasped_right": 4,
+     "released": 0
+    },
+    "L5": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 0
+    },
+    "L6": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 2
+    },
+    "R1": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 1
+    },
+    "R2": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 4
+    },
+    "R3": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 1
+    },
+    "R4": {
+     "rollouts": 5,
+     "grasped_right": 5,
+     "released": 0
+    },
+    "R5": {
+     "rollouts": 5,
+     "grasped_right": 4,
+     "released": 0
+    },
+    "R6": {
+     "rollouts": 2,
+     "grasped_right": 2,
+     "released": 2
+    }
+   },
+   "untrained": {
+    "rollouts": 30,
+    "grasped_right": 28,
+    "lifted": 28,
+    "released": 9,
+    "seen_in_slot": 9,
+    "stages": {
+     "no_grasp": 2,
+     "carried": 19,
+     "released": 9
+    },
+    "moves": {
+     "L1->R2": 2,
+     "L1->R4": 1,
+     "L1->R5": 1,
+     "L3->R2": 1,
+     "L3->R4": 2,
+     "L3->R5": 1,
+     "L4->R2": 1,
+     "L4->R4": 1,
+     "L4->R5": 2,
+     "L6->R2": 1,
+     "L6->R4": 1,
+     "L6->R5": 1,
+     "R1->L2": 2,
+     "R1->L4": 1,
+     "R1->L5": 1,
+     "R3->L2": 1,
+     "R3->L4": 2,
+     "R3->L5": 1,
+     "R4->L2": 1,
+     "R4->L4": 1,
+     "R4->L5": 2,
+     "R6->L2": 1,
+     "R6->L4": 1,
+     "R6->L5": 1
+    }
+   },
+   "scored_by": "notes",
+   "restarts": 1,
+   "confusion": {
+    "L1": {
+     "L1": 2
+    },
+    "L2": {
+     "L2": 5
+    },
+    "L3": {
+     "beside": 1,
+     "L2": 1
+    },
+    "L4": {
+     "L2": 3,
+     "L3": 1,
+     "none": 1
+    },
+    "L5": {
+     "L3": 5
+    },
+    "L6": {
+     "L6": 2
+    },
+    "R1": {
+     "beside": 1,
+     "R1": 1
+    },
+    "R2": {
+     "R2": 4,
+     "beside": 1
+    },
+    "R3": {
+     "R3": 1,
+     "beside": 1
+    },
+    "R4": {
+     "R2": 1,
+     "R3": 4
+    },
+    "R5": {
+     "none": 1,
+     "R4": 2,
+     "R3": 2
+    },
+    "R6": {
+     "R6": 2
+    }
+   },
+   "train_set": "vial-sort-slots-220 minus 8 set aside for the offline check",
+   "noted_moves": [
+    {
+     "n": "1",
+     "move": "L1->R2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "R2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_144308_t0"
+    },
+    {
+     "n": "2",
+     "move": "L1->R3",
+     "trained": true,
+     "demos": 9,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "R3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_144308_t1"
+    },
+    {
+     "n": "3",
+     "move": "L1->R4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in R2",
+     "take": "026000_20261207_144308_t2"
+    },
+    {
+     "n": "4",
+     "move": "L1->R5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "no_grasp",
+     "stage": "no_grasp",
+     "ended": "source",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "didn't grasp",
+     "take": "026000_20261207_144308_t3"
+    },
+    {
+     "n": "5",
+     "move": "L1->R2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "R2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_144308_t4"
+    },
+    {
+     "n": "6",
+     "move": "R1->L2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_150423_t0"
+    },
+    {
+     "n": "7",
+     "move": "R1->L3",
+     "trained": true,
+     "demos": 5,
+     "outcome": "drop_missed",
+     "stage": "carried",
+     "ended": "L3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "missed drop in front of L3",
+     "take": "026000_20261207_150423_t1"
+    },
+    {
+     "n": "8",
+     "move": "R1->L4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "missed drop in front of L2",
+     "take": "026000_20261207_150423_t2"
+    },
+    {
+     "n": "9",
+     "move": "R1->L5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L3",
+     "take": "026000_20261207_150423_t3"
+    },
+    {
+     "n": "10",
+     "move": "R1->L2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_150423_t4"
+    },
+    {
+     "n": "11",
+     "move": "L3->R2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "R2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_150423_t5"
+    },
+    {
+     "n": "12",
+     "move": "L3->R6",
+     "trained": true,
+     "demos": 4,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "R6",
+     "retried": false,
+     "try": null,
+     "restarts": 1,
+     "note": "success (restart: typed R3 L6 by mistake, no vial at R3)",
+     "take": "026000_20261207_150423_t7"
+    },
+    {
+     "n": "13",
+     "move": "L3->R4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in R3",
+     "take": "026000_20261207_150423_t8"
+    },
+    {
+     "n": "14",
+     "move": "L3->R5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R4",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in R4",
+     "take": "026000_20261207_150423_t9"
+    },
+    {
+     "n": "15",
+     "move": "L3->R4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in R3",
+     "take": "026000_20261207_150423_t10"
+    },
+    {
+     "n": "16",
+     "move": "R3->L2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_150423_t11"
+    },
+    {
+     "n": "17",
+     "move": "R3->L6",
+     "trained": true,
+     "demos": 6,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L6",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_150423_t12"
+    },
+    {
+     "n": "18",
+     "move": "R3->L4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L2",
+     "take": "026000_20261207_150423_t13"
+    },
+    {
+     "n": "19",
+     "move": "R3->L5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L3",
+     "take": "026000_20261207_150423_t14"
+    },
+    {
+     "n": "20",
+     "move": "R3->L4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L2",
+     "take": "026000_20261207_150423_t15"
+    },
+    {
+     "n": "21",
+     "move": "L4->R2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "R2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_150423_t16"
+    },
+    {
+     "n": "22",
+     "move": "L4->R1",
+     "trained": true,
+     "demos": 4,
+     "outcome": "drop_missed",
+     "stage": "carried",
+     "ended": "R1",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "missed drop in front of R1",
+     "take": "026000_20261207_150423_t17"
+    },
+    {
+     "n": "23",
+     "move": "L4->R4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in R3",
+     "take": "026000_20261207_150423_t18"
+    },
+    {
+     "n": "24",
+     "move": "L4->R5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "missed drop in front of R3",
+     "take": "026000_20261207_150423_t19"
+    },
+    {
+     "n": "25",
+     "move": "L4->R5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in R3",
+     "take": "026000_20261207_150423_t20"
+    },
+    {
+     "n": "26",
+     "move": "R4->L2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_150423_t21"
+    },
+    {
+     "n": "27",
+     "move": "R4->L1",
+     "trained": true,
+     "demos": 9,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L1",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_150423_t22"
+    },
+    {
+     "n": "28",
+     "move": "R4->L4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L3",
+     "take": "026000_20261207_150423_t23"
+    },
+    {
+     "n": "29",
+     "move": "R4->L5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L3",
+     "take": "026000_20261207_150423_t24"
+    },
+    {
+     "n": "30",
+     "move": "R4->L5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L3",
+     "take": "026000_20261207_150423_t25"
+    },
+    {
+     "n": "31",
+     "move": "L6->R2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "drop_missed",
+     "stage": "carried",
+     "ended": "R2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "missed drop in front of R2",
+     "take": "026000_20261207_154114_t0"
+    },
+    {
+     "n": "32",
+     "move": "L6->R1",
+     "trained": true,
+     "demos": 6,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "R1",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_154114_t1"
+    },
+    {
+     "n": "33",
+     "move": "L6->R4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "missed drop in front of R3",
+     "take": "026000_20261207_154114_t2"
+    },
+    {
+     "n": "34",
+     "move": "L6->R3",
+     "trained": true,
+     "demos": 4,
+     "outcome": "drop_missed",
+     "stage": "carried",
+     "ended": "R3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "missed drop in front of R3",
+     "take": "026000_20261207_154114_t3"
+    },
+    {
+     "n": "35",
+     "move": "L6->R5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "R4",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in R4",
+     "take": "026000_20261207_154114_t4"
+    },
+    {
+     "n": "36",
+     "move": "L6->R6",
+     "trained": true,
+     "demos": 4,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "R6",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_154114_t5"
+    },
+    {
+     "n": "37",
+     "move": "R6->L2",
+     "trained": false,
+     "demos": 0,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_154114_t6"
+    },
+    {
+     "n": "38",
+     "move": "R6->L1",
+     "trained": true,
+     "demos": 5,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L1",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_154114_t7"
+    },
+    {
+     "n": "39",
+     "move": "R6->L4",
+     "trained": false,
+     "demos": 0,
+     "outcome": "no_grasp",
+     "stage": "no_grasp",
+     "ended": "source",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "didn't grasp",
+     "take": "026000_20261207_154114_t8"
+    },
+    {
+     "n": "40",
+     "move": "R6->L3",
+     "trained": true,
+     "demos": 8,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L2",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L2",
+     "take": "026000_20261207_154114_t9"
+    },
+    {
+     "n": "41",
+     "move": "R6->L5",
+     "trained": false,
+     "demos": 0,
+     "outcome": "off_slot",
+     "stage": "carried",
+     "ended": "L3",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "put in L3",
+     "take": "026000_20261207_154114_t10"
+    },
+    {
+     "n": "42",
+     "move": "R6->L6",
+     "trained": true,
+     "demos": 4,
+     "outcome": "placed",
+     "stage": "released",
+     "ended": "L6",
+     "retried": false,
+     "try": null,
+     "restarts": 0,
+     "note": "success",
+     "take": "026000_20261207_154114_t11"
+    }
+   ],
+   "moves": [
+    {
+     "move": "L1->R2",
+     "demos": 0,
+     "rollouts": 2,
+     "grasped_right": 2,
+     "lifted": 2,
+     "released": 2,
+     "seen_in_slot": 2,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 2
+     }
+    },
+    {
+     "move": "L3->R4",
+     "demos": 0,
+     "rollouts": 2,
+     "grasped_right": 2,
+     "lifted": 2,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 2,
+      "released": 0
+     }
+    },
+    {
+     "move": "L4->R5",
+     "demos": 0,
+     "rollouts": 2,
+     "grasped_right": 2,
+     "lifted": 2,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 2,
+      "released": 0
+     }
+    },
+    {
+     "move": "R1->L2",
+     "demos": 0,
+     "rollouts": 2,
+     "grasped_right": 2,
+     "lifted": 2,
+     "released": 2,
+     "seen_in_slot": 2,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 2
+     }
+    },
+    {
+     "move": "R3->L4",
+     "demos": 0,
+     "rollouts": 2,
+     "grasped_right": 2,
+     "lifted": 2,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 2,
+      "released": 0
+     }
+    },
+    {
+     "move": "R4->L5",
+     "demos": 0,
+     "rollouts": 2,
+     "grasped_right": 2,
+     "lifted": 2,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 2,
+      "released": 0
+     }
+    },
+    {
+     "move": "L1->R3",
+     "demos": 9,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "L1->R4",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "L1->R5",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 0,
+     "lifted": 0,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 1,
+      "carried": 0,
+      "released": 0
+     }
+    },
+    {
+     "move": "L3->R2",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "L3->R5",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "L3->R6",
+     "demos": 4,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "L4->R1",
+     "demos": 4,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "L4->R2",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "L4->R4",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "L6->R1",
+     "demos": 6,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "L6->R2",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "L6->R3",
+     "demos": 4,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "L6->R4",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "L6->R5",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "L6->R6",
+     "demos": 4,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "R1->L3",
+     "demos": 5,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "R1->L4",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "R1->L5",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "R3->L2",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "R3->L5",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "R3->L6",
+     "demos": 6,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "R4->L1",
+     "demos": 9,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "R4->L2",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "R4->L4",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "R6->L1",
+     "demos": 5,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "R6->L2",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
+     }
+    },
+    {
+     "move": "R6->L3",
+     "demos": 8,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "R6->L4",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 0,
+     "lifted": 0,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 1,
+      "carried": 0,
+      "released": 0
+     }
+    },
+    {
+     "move": "R6->L5",
+     "demos": 0,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 0,
+     "seen_in_slot": 0,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 1,
+      "released": 0
+     }
+    },
+    {
+     "move": "R6->L6",
+     "demos": 4,
+     "rollouts": 1,
+     "grasped_right": 1,
+     "lifted": 1,
+     "released": 1,
+     "seen_in_slot": 1,
+     "stages": {
+      "no_grasp": 0,
+      "carried": 0,
+      "released": 1
      }
     }
    ]

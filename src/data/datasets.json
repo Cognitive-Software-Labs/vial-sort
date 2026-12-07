@@ -1230,6 +1230,63 @@
    "model": "Isaac 0.5 Expert"
   },
   {
+   "id": "sari-abdan/rollout_isaac_026000_20261207_144308",
+   "name": "rollout_isaac_026000_20261207_144308",
+   "kind": "rollout",
+   "updated": "2026-12-07",
+   "episodes": 5,
+   "frames": 2873,
+   "fps": 30,
+   "cameras": [
+    "top_down",
+    "left_top",
+    "left_bottom",
+    "right",
+    "wrist"
+   ],
+   "format": "v3.0",
+   "private": false,
+   "model": "Isaac Apple"
+  },
+  {
+   "id": "sari-abdan/rollout_isaac_026000_20261207_150423",
+   "name": "rollout_isaac_026000_20261207_150423",
+   "kind": "rollout",
+   "updated": "2026-12-07",
+   "episodes": 26,
+   "frames": 14254,
+   "fps": 30,
+   "cameras": [
+    "top_down",
+    "left_top",
+    "left_bottom",
+    "right",
+    "wrist"
+   ],
+   "format": "v3.0",
+   "private": false,
+   "model": "Isaac Apple"
+  },
+  {
+   "id": "sari-abdan/rollout_isaac_026000_20261207_154114",
+   "name": "rollout_isaac_026000_20261207_154114",
+   "kind": "rollout",
+   "updated": "2026-12-07",
+   "episodes": 12,
+   "frames": 7700,
+   "fps": 30,
+   "cameras": [
+    "top_down",
+    "left_top",
+    "left_bottom",
+    "right",
+    "wrist"
+   ],
+   "format": "v3.0",
+   "private": false,
+   "model": "Isaac Apple"
+  },
+  {
    "id": "sari-abdan/vial-sort-v1-static",
    "name": "vial-sort-v1-static",
    "kind": "training",
@@ -1447,6 +1504,54 @@
   {
    "id": "sari-abdan/vial-sort-pi05-ws220-b-16000",
    "name": "vial-sort-pi05-ws220-b-16000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-isaac05-ws212-expert-5250",
+   "name": "vial-sort-isaac05-ws212-expert-5250"
+  },
+  {
+   "id": "sari-abdan/vial-sort-isaac05-ws212-expert-10500",
+   "name": "vial-sort-isaac05-ws212-expert-10500"
+  },
+  {
+   "id": "sari-abdan/vial-sort-isaac05-ws212-expert-15750",
+   "name": "vial-sort-isaac05-ws212-expert-15750"
+  },
+  {
+   "id": "sari-abdan/vial-sort-isaac05-ws212-expert-21000",
+   "name": "vial-sort-isaac05-ws212-expert-21000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-flux3-ws100-left-top-30000",
+   "name": "vial-sort-flux3-ws100-left-top-30000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-flux3-flux25-left-10000",
+   "name": "vial-sort-flux3-flux25-left-10000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-isaac05-ws212-5cam-expert-13000",
+   "name": "vial-sort-isaac05-ws212-5cam-expert-13000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-isaac05-ws212-5cam-expert-26000",
+   "name": "vial-sort-isaac05-ws212-5cam-expert-26000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-pi05-ws220-b-v1-4000",
+   "name": "vial-sort-pi05-ws220-b-v1-4000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-pi05-ws100-canon-2000",
+   "name": "vial-sort-pi05-ws100-canon-2000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-pi05-ws100-canon-10000",
+   "name": "vial-sort-pi05-ws100-canon-10000"
+  },
+  {
+   "id": "sari-abdan/vial-sort-pi05-v5-30000",
+   "name": "vial-sort-pi05-v5-30000"
   }
  ]
 }

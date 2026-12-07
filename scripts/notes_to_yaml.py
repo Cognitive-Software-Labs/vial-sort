@@ -21,7 +21,8 @@ the same result as the final one. A first try that does not read stops the scrip
 Reads models.yaml (the model's run) and src/data/rollouts.json (its recorded takes, in order). Each note gets
 the takes of its move. build_data.py puts the note's result on the last take and its first_try on the take before,
 when there is one; any other earlier take is a restart, left out: the operator stopped it, having set the scene up
-wrong (Sari Abdan, 2026-12-06).
+wrong (Sari Abdan, 2026-12-06). A take of another move goes to the next note too when that note says
+"(restart: ...)": a move typed by mistake, run on a scene set up for the next one (I5_26000 #12, 2026-12-07).
 Writes notes/<same name>.yaml next to the notes; edit it by hand to fix a reading (it is not overwritten
 without --force), then re-run scripts/build_data.py.
 """
@@ -49,6 +50,7 @@ SLOT = re.compile(r"\bslot\s*(\d)|\b(\d)(?:st|nd|rd|th)\s+slot|\b([LR])([1-6])\b
 GRABBED = re.compile(r"\b(?:grabbed|grabed|picked|took|grasped)\s+(?:up\s+)?([LR][1-6])\b", re.I)
 BETWEEN = re.compile(r"\bbetween (?:slot )?(\d)\D{1,12}?(\d)", re.I)
 SAME = re.compile(r"\bsame as\b", re.I)
+RESTART = re.compile(r"\(restart\b", re.I)  # "(restart: why)": the take before this note's own was a restart
 RETRY = re.compile(r"\bat first\b|\bretr(?:y|ied)\b|\bran it twice\b|\bsecond try\b", re.I)
 TWICE = re.compile(r"\bran it twice\b", re.I)
 
@@ -178,6 +180,12 @@ def align(notes, takes):
             got[p].append(tid)
         else:
             back = next((q for q in (p - 1, p - 2) if q >= 0 and notes[q]["move"] == mv), None)
+            if back is None and nxt is not None and RESTART.search(notes[nxt]["note"]):
+                # another move typed by mistake before the next note's own take, which says so: "12: L3 R6: success
+                # (restart: typed R3 L6 by mistake, no vial at R3)"; build_data.py leaves it out as a restart
+                p = nxt
+                got[p].append(tid)
+                continue
             if back is None:
                 near = ", ".join(f"#{notes[q]['n']} {notes[q]['move']}" for q in range(max(0, p - 1), min(len(notes), p + 2)))
                 sys.exit(f"take {tid} asked {mv}, which matches no note near here ({near}).\n"

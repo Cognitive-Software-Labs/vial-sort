@@ -1,6 +1,81 @@
 {
  "featured": [
   {
+   "take": "026000_20261207_154114_t11",
+   "model": "isaac",
+   "model_id": "isaac-apple",
+   "row": "isaac-apple-26000-sync",
+   "used": [
+    "top_down",
+    "left_top",
+    "left_bottom",
+    "right",
+    "wrist"
+   ],
+   "move": "R6->L6",
+   "stage": "released",
+   "kind": "Success: in the asked slot",
+   "caption": "Isaac Apple at 26k steps, 7 Dec 2026. The operator's note: “success”.",
+   "vial": null,
+   "at": "L6",
+   "miss": null,
+   "src": "media/takes/026000_20261207_154114_t11.mp4",
+   "poster": "media/takes/026000_20261207_154114_t11.jpg",
+   "w": 960,
+   "h": 360,
+   "secs": 14.9
+  },
+  {
+   "take": "026000_20261207_154114_t9",
+   "model": "isaac",
+   "model_id": "isaac-apple",
+   "row": "isaac-apple-26000-sync",
+   "used": [
+    "top_down",
+    "left_top",
+    "left_bottom",
+    "right",
+    "wrist"
+   ],
+   "move": "R6->L3",
+   "stage": "carried",
+   "kind": "Wrong slot: put in L2",
+   "caption": "Isaac Apple at 26k steps, 7 Dec 2026. The operator's note: “put in L2”.",
+   "vial": null,
+   "at": "L2",
+   "miss": null,
+   "src": "media/takes/026000_20261207_154114_t9.mp4",
+   "poster": "media/takes/026000_20261207_154114_t9.jpg",
+   "w": 960,
+   "h": 360,
+   "secs": 19.27
+  },
+  {
+   "take": "026000_20261207_154114_t8",
+   "model": "isaac",
+   "model_id": "isaac-apple",
+   "row": "isaac-apple-26000-sync",
+   "used": [
+    "top_down",
+    "left_top",
+    "left_bottom",
+    "right",
+    "wrist"
+   ],
+   "move": "R6->L4",
+   "stage": "no_grasp",
+   "kind": "Failed pickup: never picked it up",
+   "caption": "Isaac Apple at 26k steps, 7 Dec 2026. The operator's note: “didn't grasp”.",
+   "vial": null,
+   "at": "source",
+   "miss": null,
+   "src": "media/takes/026000_20261207_154114_t8.mp4",
+   "poster": "media/takes/026000_20261207_154114_t8.jpg",
+   "w": 960,
+   "h": 360,
+   "secs": 19.5
+  },
+  {
    "take": "021000_20261127_003026_t11",
    "model": "isaac",
    "model_id": "isaac-expert",

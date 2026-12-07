@@ -23,10 +23,12 @@ const rows = results.rows;
 const demoSets = results.demo_sets as Record<string, { per_source: Record<string, number>; per_destination: Record<string, number> }>;
 const stages = results.stages;
 const t = results.tiles;
-// the newest run overall, in the order the Results page lists runs (latest day first, then the bigger run)
+// the run the page leads with: curation.yaml `headline`, the best-scoring model so far (scripts/build_data.py checks it),
+// else the newest run overall, in the order the Results page lists runs (latest day first, then the bigger run)
 const board = [...rows].sort((a, b) => (b.days.at(-1) ?? '').localeCompare(a.days.at(-1) ?? '') || b.rollouts - a.rollouts);
-const newest = board[0];
-const score = scoreRun(newest.by_destination);
+const lead = rows.find((r) => r.key === results.headline) ?? board[0];
+const leadIs = results.headline ? 'The best-scoring model so far' : 'The newest model';
+const score = scoreRun(lead.by_destination);
 // the newest run of the π0.5 models, which chapters 02 and 03 compare
 const newestPi = board.find((r) => r.family === 'pi05')!;
 const scorePi = scoreRun(newestPi.by_destination);
@@ -42,7 +44,7 @@ const compared = [
   { r: newestPi, how: 'trained from the base model on the 220' },
 ].filter((x) => x.r);
 const clips = ['released', 'carried', 'no_grasp']
-  .map((s) => media.featured.find((f) => f.row === newest.key && f.stage === s)).filter((f) => !!f);
+  .map((s) => media.featured.find((f) => f.row === lead.key && f.stage === s)).filter((f) => !!f);
 const cams = ['top_down', 'left_top', 'left_bottom', 'right', 'wrist'];
 const sessions = datasets.datasets.filter((d) => d.kind === 'rollout').length;
 const maxRun = Math.max(...rows.map((r) => r.rollouts));
@@ -72,10 +74,10 @@ const refs = [
         <div class="tldr-grid">
           <div>
             <p class="tldr-main">
-              {`The newest model, ${newest.name}, picks up the right vial in ${newest.grasped_right} of ${newest.rollouts} moves and `}
-              <strong>{`puts it in the asked slot in ${newest.stages.released}`}</strong>.
+              {`${leadIs}, ${lead.name}, picks up the right vial in ${lead.grasped_right} of ${lead.rollouts} moves and `}
+              <strong>{`puts it in the asked slot in ${lead.stages.released}`}</strong>.
             </p>
-            <p class="note stats-note">{`${newest.label}, ${newest.scored_by === 'notes' ? "scored from the operator's notes at the robot" : 'scored from the arm'}. `}<a href={url('method/#score')}>How the score is built</a></p>
+            <p class="note stats-note">{`${lead.label}, ${lead.scored_by === 'notes' ? "scored from the operator's notes at the robot" : 'scored from the arm'}. `}<a href={url('method/#score')}>How the score is built</a></p>
           </div>
           <ul class="stats">
             <li class="pass"><span class="big">{pctOf(score.trained)}</span><b>What works</b><span>in the asked slot, for the slots the demonstrations used as a destination.</span></li>
@@ -185,7 +187,7 @@ const refs = [
   </Chapter>
 
   <Chapter no="04" label="Clips" id="clips" title="Rollouts on video">
-    <p>{`One rollout of ${newest.name} for each outcome. They loop; click one to pause it.`}</p>
+    <p>{`One rollout of ${lead.name} for each outcome. They loop; click one to pause it.`}</p>
     <div class="clips">
       {clips.map((f) => (
         <Clip src={f!.src} poster={f!.poster} w={f!.w} h={f!.h} caption={f!.caption} move={f!.move}

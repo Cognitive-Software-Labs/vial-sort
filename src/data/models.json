@@ -83,6 +83,31 @@
    "source": "LeRobot docs/source/molmoact2.mdx, allenai.org/blog/molmoact2, ee/DEPTH_PLAN.md"
   },
   {
+   "id": "isaac-5cam-26k",
+   "model": "isaac",
+   "era": "after",
+   "name": "Isaac Apple",
+   "trained": "Isaac 0.5 Expert's recipe on all five cameras instead of two, on the same 212 demonstrations",
+   "data": "vial-sort-slots-220 minus 8 set aside for the offline check, idle start and end cut, operator removed from the wrist and near-table-level cameras' start frames, one sentence per move",
+   "steps": "26k",
+   "time": "30.1 h",
+   "memory": "89.5 GB",
+   "step_s": 4.14,
+   "robot": {
+    "takes": 42,
+    "released": 17,
+    "right_vial": 40,
+    "stages": {
+     "no_grasp": 2,
+     "carried": 23,
+     "released": 17
+    }
+   },
+   "rate_hz": null,
+   "verdict": null,
+   "source": "training log"
+  },
+  {
    "id": "isaac-i21k",
    "model": "isaac",
    "era": "after",
