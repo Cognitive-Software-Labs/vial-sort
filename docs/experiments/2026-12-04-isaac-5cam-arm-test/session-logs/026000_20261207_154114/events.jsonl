@@ -1,0 +1,221 @@
+{"wall": "2026-12-07T15:41:20.548", "t": 0.008, "take": -1, "kind": "session_start", "manifest": "session.json"}
+{"wall": "2026-12-07T15:43:01.945", "t": 101.405, "take": -1, "kind": "input", "line": "/go L6 R2"}
+{"wall": "2026-12-07T15:43:01.955", "t": 101.415, "take": -1, "kind": "task", "code": "L6 -> R2", "text": "Move the vial from position 6 of the left rack to slot 2 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:43:01.955", "t": 101.416, "take": 0, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the left rack to slot 2 of the right rack."}
+{"wall": "2026-12-07T15:43:33.222", "t": 132.682, "take": 0, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:43:33.658", "t": 133.119, "take": 0, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:43:36.694", "t": 136.154, "take": 0, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:43:54.066", "t": 153.527, "take": 0, "kind": "input", "line": "/go L6 R1"}
+{"wall": "2026-12-07T15:43:54.066", "t": 153.527, "take": 0, "kind": "task", "code": "L6 -> R1", "text": "Move the vial from position 6 of the left rack to slot 1 of the right rack.", "typed": null, "trained_episodes": 6}
+{"wall": "2026-12-07T15:43:54.066", "t": 153.527, "take": 1, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the left rack to slot 1 of the right rack."}
+{"wall": "2026-12-07T15:44:18.558", "t": 178.018, "take": 1, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:44:19.262", "t": 178.723, "take": 1, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:44:22.290", "t": 181.751, "take": 1, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.542, "take": 1, "kind": "input", "line": "/go I5 26000: isaac 0.5 expert, five cameras"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "input", "line": "# \u2500\u2500 Block 1, vial at L1 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "note", "text": "# \u2500\u2500 Block 1, vial at L1 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "input", "line": "1: L1 R2: success"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "note", "text": "1: L1 R2: success"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "input", "line": "2: L1 R3: success"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "note", "text": "2: L1 R3: success"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "input", "line": "3: L1 R4: put in R2"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "note", "text": "3: L1 R4: put in R2"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "input", "line": "4: L1 R5: didn't grasp"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "note", "text": "4: L1 R5: didn't grasp"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "input", "line": "5: L1 R2: success"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "note", "text": "5: L1 R2: success"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "input", "line": "# \u2500\u2500 Block 2, vial at R1 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "note", "text": "# \u2500\u2500 Block 2, vial at R1 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "input", "line": "6: R1 L2: success"}
+{"wall": "2026-12-07T15:44:27.082", "t": 186.543, "take": 1, "kind": "note", "text": "6: R1 L2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "7: R1 L3: missed drop in front of L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "7: R1 L3: missed drop in front of L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "8: R1 L4: missed drop in front of L2"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "8: R1 L4: missed drop in front of L2"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "9: R1 L5: put in L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "9: R1 L5: put in L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "10: R1 L2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "10: R1 L2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "# \u2500\u2500 Block 3, vial at L3 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "# \u2500\u2500 Block 3, vial at L3 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "11: L3 R2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "11: L3 R2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "12: L3 R6: success (restart: typed R3 L6 by mistake, no vial at R3)"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "12: L3 R6: success (restart: typed R3 L6 by mistake, no vial at R3)"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "13: L3 R4: put in R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "13: L3 R4: put in R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "14: L3 R5: put in R4"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "14: L3 R5: put in R4"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "15: L3 R4: put in R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "15: L3 R4: put in R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "input", "line": "# \u2500\u2500 Block 4, vial at R3 (5) \u2500\u2500 then check: 3 or fewer of the 16 held-out (2, 4, 5) in the asked slot -> stop"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.543, "take": 1, "kind": "note", "text": "# \u2500\u2500 Block 4, vial at R3 (5) \u2500\u2500 then check: 3 or fewer of the 16 held-out (2, 4, 5) in the asked slot -> stop"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "16: R3 L2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "16: R3 L2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "17: R3 L6: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "17: R3 L6: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "18: R3 L4: put in L2"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "18: R3 L4: put in L2"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "19: R3 L5: put in L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "19: R3 L5: put in L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "20: R3 L4: put in L2"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "20: R3 L4: put in L2"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "# \u2500\u2500 Block 5, vial at L4 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "# \u2500\u2500 Block 5, vial at L4 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "21: L4 R2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "21: L4 R2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "22: L4 R1: missed drop in front of R1"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "22: L4 R1: missed drop in front of R1"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "23: L4 R4: put in R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "23: L4 R4: put in R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "24: L4 R5: missed drop in front of R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "24: L4 R5: missed drop in front of R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "25: L4 R5: put in R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "25: L4 R5: put in R3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "# \u2500\u2500 Block 6, vial at R4 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "# \u2500\u2500 Block 6, vial at R4 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "26: R4 L2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "26: R4 L2: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "27: R4 L1: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "27: R4 L1: success"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "28: R4 L4: put in L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "28: R4 L4: put in L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "29: R4 L5: put in L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "note", "text": "29: R4 L5: put in L3"}
+{"wall": "2026-12-07T15:44:27.083", "t": 186.544, "take": 1, "kind": "input", "line": "30: R4 L5: put in L3"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "30: R4 L5: put in L3"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "# \u2500\u2500 Block 7, vial at L6 (6) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "# \u2500\u2500 Block 7, vial at L6 (6) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "31: L6 R2: missed drop in front of R2"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "31: L6 R2: missed drop in front of R2"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "32: L6 R1: success"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "32: L6 R1: success"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "33: L6 R4:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "33: L6 R4:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "34: L6 R3:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "34: L6 R3:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "35: L6 R5:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "35: L6 R5:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "36: L6 R6:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "36: L6 R6:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "# \u2500\u2500 Block 8, vial at R6 (6) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "# \u2500\u2500 Block 8, vial at R6 (6) \u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "37: R6 L2:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "37: R6 L2:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "38: R6 L1:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "38: R6 L1:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "39: R6 L4:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "39: R6 L4:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "input", "line": "40: R6 L3:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.544, "take": 1, "kind": "note", "text": "40: R6 L3:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "41: R6 L5:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "41: R6 L5:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "42: R6 L6:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "42: R6 L6:"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "# \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "# \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "# HOW TO WRITE A LINE. Every line of this guide starts with #, so the scoring script skips it."}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "# HOW TO WRITE A LINE. Every line of this guide starts with #, so the scoring script skips it."}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   <n>: <source> <destination>: <what happened>"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#   <n>: <source> <destination>: <what happened>"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   A slot is a side and a number: L = left rack, R = right rack, 1-6 with 1 nearest the arm, or bin."}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#   A slot is a side and a number: L = left rack, R = right rack, 1-6 with 1 nearest the arm, or bin."}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   Left and right are seen from the follower arm (the left rack is the TOP rack in the top camera)."}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#   Left and right are seen from the follower arm (the left rack is the TOP rack in the top camera)."}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   Write the side with the number (R3, not \"slot 3\"); the one exception is \"stuck between slot 3 and 4\"."}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#   Write the side with the number (R3, not \"slot 3\"); the one exception is \"stuck between slot 3 and 4\"."}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   What happened                     Write                                     Example"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#   What happened                     Write                                     Example"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   ended in the asked slot           success                                   1: L1 R2: success"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#   ended in the asked slot           success                                   1: L1 R2: success"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   ended in another slot             put in <slot>                             3: L1 R4: put in R3"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#   ended in another slot             put in <slot>                             3: L1 R4: put in R3"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   fell in front of / behind a slot  missed drop in front of <slot>            13: L3 R4: missed drop in front of R3"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#   fell in front of / behind a slot  missed drop in front of <slot>            13: L3 R4: missed drop in front of R3"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#                                     dropped behind <slot>                     7: R1 L6: dropped behind L6"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "note", "text": "#                                     dropped behind <slot>                     7: R1 L6: dropped behind L6"}
+{"wall": "2026-12-07T15:44:27.084", "t": 186.545, "take": 1, "kind": "input", "line": "#   never picked the vial up          didn't grasp                              8: R1 L3: didn't grasp"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "note", "text": "#   never picked the vial up          didn't grasp                              8: R1 L3: didn't grasp"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "input", "line": "#   picked up another vial            wrong vial (took <slot>), put in <slot>   4: L1 R5: wrong vial (took L3), put in R4"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "note", "text": "#   picked up another vial            wrong vial (took <slot>), put in <slot>   4: L1 R5: wrong vial (took L3), put in R4"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "input", "line": "#   held it and never let go          never let go                              9: L3 R6: never let go"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "note", "text": "#   held it and never let go          never let go                              9: L3 R6: never let go"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "input", "line": "#   stuck between two slots           stuck between slot <a> and <b>            9: L3 R5: stuck between slot 3 and 4"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "note", "text": "#   stuck between two slots           stuck between slot <a> and <b>            9: L3 R5: stuck between slot 3 and 4"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "input", "line": "#   needed a second try               <first try>, then <final result>          5: L1 R2: didn't grasp, then success"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "note", "text": "#   needed a second try               <first try>, then <final result>          5: L1 R2: didn't grasp, then success"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "input", "line": "#   restarted, not the model's fault  <result> (restart: <why>)                 6: R1 L2: success (restart: vial knocked over)"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "note", "text": "#   restarted, not the model's fault  <result> (restart: <why>)                 6: R1 L2: success (restart: vial knocked over)"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "input", "line": "#"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "note", "text": "#"}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "input", "line": "#   Only the part after the last \"then\" is scored."}
+{"wall": "2026-12-07T15:44:27.085", "t": 186.545, "take": 1, "kind": "note", "text": "#   Only the part after the last \"then\" is scored."}
+{"wall": "2026-12-07T15:44:56.696", "t": 216.156, "take": 1, "kind": "input", "line": "/go L6 R4"}
+{"wall": "2026-12-07T15:44:56.697", "t": 216.157, "take": 1, "kind": "task", "code": "L6 -> R4", "text": "Move the vial from position 6 of the left rack to slot 4 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:44:56.697", "t": 216.158, "take": 2, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the left rack to slot 4 of the right rack."}
+{"wall": "2026-12-07T15:45:56.704", "t": 276.164, "take": 2, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:45:57.601", "t": 277.062, "take": 2, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:46:00.637", "t": 280.097, "take": 2, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:46:12.725", "t": 292.185, "take": 2, "kind": "input", "line": "/go L6 R3"}
+{"wall": "2026-12-07T15:46:12.725", "t": 292.186, "take": 2, "kind": "task", "code": "L6 -> R3", "text": "Move the vial from position 6 of the left rack to slot 3 of the right rack.", "typed": null, "trained_episodes": 4}
+{"wall": "2026-12-07T15:46:12.725", "t": 292.186, "take": 3, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the left rack to slot 3 of the right rack."}
+{"wall": "2026-12-07T15:46:47.780", "t": 327.24, "take": 3, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:46:48.177", "t": 327.638, "take": 3, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:46:51.213", "t": 330.673, "take": 3, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:50:12.579", "t": 532.039, "take": 3, "kind": "input", "line": "/go L6 R5"}
+{"wall": "2026-12-07T15:50:12.579", "t": 532.04, "take": 3, "kind": "task", "code": "L6 -> R5", "text": "Move the vial from position 6 of the left rack to slot 5 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:50:12.580", "t": 532.04, "take": 4, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the left rack to slot 5 of the right rack."}
+{"wall": "2026-12-07T15:50:43.966", "t": 563.427, "take": 4, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:50:44.390", "t": 563.851, "take": 4, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:50:47.415", "t": 566.875, "take": 4, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:51:02.536", "t": 581.996, "take": 4, "kind": "input", "line": "/go L6 R6"}
+{"wall": "2026-12-07T15:51:02.536", "t": 581.997, "take": 4, "kind": "task", "code": "L6 -> R6", "text": "Move the vial from position 6 of the left rack to slot 6 of the right rack.", "typed": null, "trained_episodes": 4}
+{"wall": "2026-12-07T15:51:02.536", "t": 581.997, "take": 5, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the left rack to slot 6 of the right rack."}
+{"wall": "2026-12-07T15:51:30.528", "t": 609.989, "take": 5, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:51:31.038", "t": 610.498, "take": 5, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:51:34.072", "t": 613.533, "take": 5, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:51:48.411", "t": 627.871, "take": 5, "kind": "input", "line": "/go R6 L2"}
+{"wall": "2026-12-07T15:51:48.411", "t": 627.872, "take": 5, "kind": "task", "code": "R6 -> L2", "text": "Move the vial from position 6 of the right rack to slot 2 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:51:48.411", "t": 627.872, "take": 6, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the right rack to slot 2 of the left rack."}
+{"wall": "2026-12-07T15:52:14.910", "t": 654.371, "take": 6, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:52:15.405", "t": 654.866, "take": 6, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:52:18.444", "t": 657.904, "take": 6, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:52:25.377", "t": 664.837, "take": 6, "kind": "input", "line": "/go R6 L1"}
+{"wall": "2026-12-07T15:52:25.377", "t": 664.837, "take": 6, "kind": "task", "code": "R6 -> L1", "text": "Move the vial from position 6 of the right rack to slot 1 of the left rack.", "typed": null, "trained_episodes": 5}
+{"wall": "2026-12-07T15:52:25.377", "t": 664.838, "take": 7, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the right rack to slot 1 of the left rack."}
+{"wall": "2026-12-07T15:52:57.881", "t": 697.341, "take": 7, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:52:58.824", "t": 698.285, "take": 7, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:53:01.861", "t": 701.322, "take": 7, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:53:13.858", "t": 713.319, "take": 7, "kind": "input", "line": "/go R6 L4"}
+{"wall": "2026-12-07T15:53:13.859", "t": 713.319, "take": 7, "kind": "task", "code": "R6 -> L4", "text": "Move the vial from position 6 of the right rack to slot 4 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:53:13.859", "t": 713.32, "take": 8, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the right rack to slot 4 of the left rack."}
+{"wall": "2026-12-07T15:54:11.643", "t": 771.104, "take": 8, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:54:12.230", "t": 771.691, "take": 8, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:54:15.264", "t": 774.725, "take": 8, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:54:44.829", "t": 804.29, "take": 8, "kind": "input", "line": "/go R6 L3"}
+{"wall": "2026-12-07T15:54:44.829", "t": 804.29, "take": 8, "kind": "task", "code": "R6 -> L3", "text": "Move the vial from position 6 of the right rack to slot 3 of the left rack.", "typed": null, "trained_episodes": 8}
+{"wall": "2026-12-07T15:54:44.830", "t": 804.29, "take": 9, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the right rack to slot 3 of the left rack."}
+{"wall": "2026-12-07T15:55:18.972", "t": 838.433, "take": 9, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:55:20.040", "t": 839.501, "take": 9, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:55:23.076", "t": 842.536, "take": 9, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:55:32.920", "t": 852.381, "take": 9, "kind": "input", "line": "/go R6 L5"}
+{"wall": "2026-12-07T15:55:32.920", "t": 852.381, "take": 9, "kind": "task", "code": "R6 -> L5", "text": "Move the vial from position 6 of the right rack to slot 5 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:55:32.921", "t": 852.381, "take": 10, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the right rack to slot 5 of the left rack."}
+{"wall": "2026-12-07T15:56:00.886", "t": 880.347, "take": 10, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:56:01.845", "t": 881.305, "take": 10, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:56:04.880", "t": 884.341, "take": 10, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:56:11.530", "t": 890.99, "take": 10, "kind": "input", "line": "/go R6 L6"}
+{"wall": "2026-12-07T15:56:11.530", "t": 890.99, "take": 10, "kind": "task", "code": "R6 -> L6", "text": "Move the vial from position 6 of the right rack to slot 6 of the left rack.", "typed": null, "trained_episodes": 4}
+{"wall": "2026-12-07T15:56:11.530", "t": 890.991, "take": 11, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 6 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:56:41.229", "t": 920.689, "take": 11, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:56:41.881", "t": 921.342, "take": 11, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:56:44.917", "t": 924.378, "take": 11, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:56:46.596", "t": 926.057, "take": 11, "kind": "input", "line": "/stop"}
+{"wall": "2026-12-07T15:56:46.596", "t": 926.057, "take": 11, "kind": "event", "name": "STOPPED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:56:50.202", "t": 929.663, "take": 11, "kind": "session_end", "exit": 0}

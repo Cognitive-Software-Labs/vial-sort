@@ -10,43 +10,43 @@ toc = [["No run passed", "#readings-at-commit-8065309"], ["100 against 220", "#t
 # Results
 
 <section class="card" id="readings-at-commit-8065309">
-<span id="scope"></span>
+<span id="scope"></span><span id="readings-of-2026-12-07"></span>
 
-## No run has passed yet: every run has fewer than 10 rollouts at every rack slot
+## No run has passed yet: no run has 10 rollouts at more than one of the 12 rack slots
 
-<p class="bs-lead">At commit <code>8065309</code> the data held 22 runs and 287 scored rollouts, and every run was disqualified because no run had 10 rollouts at any of the 12 rack slots.</p>
+<p class="bs-lead">On 7 December the data held 23 runs and 333 scored rollouts, and every run was disqualified: only Plain Bagel had 10 rollouts at a rack slot, R6, and a pass needs 10 at all 12.</p>
 
 <div class="fig-cols">
 <figure id="fig-no-pass">
-<svg class="inline-fig" viewBox="0 0 520 330" role="img" aria-label="Top: the most rollouts any run had at one rack slot was 9, short of the 10 the pass mark needs at every slot. Bottom: of the 335 takes in the data, 287 were scored, 44 were left out and 4 belong to no run.">
+<svg class="inline-fig" viewBox="0 0 520 330" role="img" aria-label="Top: the most rack slots at which any run had the 10 rollouts the pass mark needs was 1, Plain Bagel's R6, against 12 needed. Bottom: of the 378 takes in the data, 333 were scored, 41 were left out and 4 belong to no run.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif" font-size="24">
-<text x="20" y="28" fill="#a9b4c2">most rollouts at one slot, any run</text>
-<rect x="20" y="46" width="324" height="40" rx="4" fill="#39d2c0"/>
-<text x="332" y="74" fill="#0d1117" font-weight="600" text-anchor="end">9</text>
-<path d="M380 40V96" stroke="#ffa657" stroke-width="3" stroke-dasharray="6 5"/>
-<text x="390" y="74" fill="#ffa657" font-weight="600">10 needed</text>
+<text x="20" y="28" fill="#a9b4c2">rack slots with 10 rollouts, best run</text>
+<rect x="20" y="46" width="40" height="40" rx="4" fill="#39d2c0"/>
+<text x="70" y="74" fill="#39d2c0" font-weight="600">1: Plain Bagel, R6</text>
+<path d="M500 40V96" stroke="#ffa657" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="490" y="74" fill="#ffa657" font-weight="600" text-anchor="end">12 needed</text>
 <path d="M20 104H500" stroke="#2f3b4a" stroke-width="2"/>
-<text x="20" y="130" fill="#7d8896" text-anchor="middle">0</text><text x="200" y="130" fill="#7d8896" text-anchor="middle">5</text><text x="380" y="130" fill="#7d8896" text-anchor="middle">10</text>
-<text x="20" y="186" fill="#a9b4c2">the 335 takes in the data</text>
-<rect x="20" y="202" width="411" height="40" fill="#39d2c0"/>
-<rect x="431" y="202" width="63" height="40" fill="#ffa657"/>
-<rect x="494" y="202" width="6" height="40" fill="#7d8896"/>
-<text x="20" y="274" fill="#39d2c0" font-weight="600">287 scored</text>
-<text x="490" y="274" fill="#ffa657" font-weight="600" text-anchor="end">44 left out</text>
-<path d="M497 244V296" stroke="#7d8896" stroke-width="2"/>
+<text x="20" y="130" fill="#7d8896" text-anchor="middle">0</text><text x="260" y="130" fill="#7d8896" text-anchor="middle">6</text><text x="500" y="130" fill="#7d8896" text-anchor="end">12</text>
+<text x="20" y="186" fill="#a9b4c2">the 378 takes in the data</text>
+<rect x="20" y="202" width="422.9" height="40" fill="#39d2c0"/>
+<rect x="442.9" y="202" width="52.1" height="40" fill="#ffa657"/>
+<rect x="495" y="202" width="5" height="40" fill="#7d8896"/>
+<text x="20" y="274" fill="#39d2c0" font-weight="600">333 scored</text>
+<text x="490" y="274" fill="#ffa657" font-weight="600" text-anchor="end">41 left out</text>
+<path d="M497.5 244V296" stroke="#7d8896" stroke-width="2"/>
 <text x="490" y="314" fill="#a9b4c2" text-anchor="end">4 in no run</text>
 </g>
 </svg>
-<figcaption><b>Figure 1.</b> Why every verdict is "Disqualified": the most rollouts any run had at one slot, against the 10 needed at each slot (top), and what happened to the takes in the data (bottom). Readings at commit <code>8065309</code>, drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 1.</b> Why every verdict is "Disqualified": the most rack slots at which any run had 10 rollouts, against the 12 a pass needs (top), and what happened to the takes in the data (bottom). Readings of 7 December, drawn in the page source from the record.</figcaption>
 </figure>
-<div class="bs-part bs-teal"><span class="bs-label">Read the figure</span><h3>Short of the gate at all 12 slots</h3><ul>
-<li>Every verdict was "Disqualified: under 10 rollouts at 12 of 12 slots". The Results page still shows each run's numbers over the slots it was tried at.</li>
-<li>Only five runs had a rollout asked for a held-out destination. The bin is never part of a score.</li>
-<li>The 44 left out are restarts of noted moves, rollouts that ended within 3 s, commands the scorer cannot read and the earlier table layout of 7 Oct. The 4 takes of Isaac's first session, 25 Nov, came before the noted sheet.</li>
+<div class="bs-part bs-teal"><span class="bs-label">Read the figure</span><h3>At most one slot of 12 has enough rollouts</h3><ul>
+<li>Every verdict is "Disqualified". Plain Bagel reached 10 rollouts at R6 when failed first tries began to count, on 6 December; every other slot of every run has fewer. The Results page still shows each run's numbers over the slots it was tried at.</li>
+<li>Six runs have a rollout asked for a held-out destination, Isaac Apple's included. The bin is never part of a score.</li>
+<li>The 41 left out are 17 restarts of noted moves, 11 rollouts that ended within 3 s, 2 commands the scorer cannot read and 11 from the earlier table layout of 7 Oct. The 4 takes of Isaac's first session, 25 Nov, came before the noted sheet.</li>
 </ul></div>
 </div>
 
-[Figure 1](#fig-no-pass) shows the reason no run passed. It is not a low score: it is too few rollouts per slot to score at all. These are readings of the data at one commit; the live numbers of every run are on the website's [Results page](https://cognitive-software-labs.github.io/vial-sort/results/), and a rebuild of the data can change them ([readings at commit 8065309](results-record.html#readings-at-commit-8065309)). The score, the pass mark and the 12-move gate are defined in [Evaluation](evaluation.html).
+[Figure 1](#fig-no-pass) shows the reason no run passed. It is not a low score: it is too few rollouts per slot to score at all. These are readings of the data on one day; the live numbers of every run are on the website's [Results page](https://cognitive-software-labs.github.io/vial-sort/results/), and a rebuild of the data can change them ([readings of 2026-12-07](results-record.html#readings-of-2026-12-07); the earlier [readings at commit 8065309](results-record.html#readings-at-commit-8065309)). The score, the pass mark and the 12-move gate are defined in [Evaluation](evaluation.html).
 
 </section>
 
@@ -104,7 +104,7 @@ toc = [["No run passed", "#readings-at-commit-8065309"], ["100 against 220", "#t
 
 [Figure 2](#fig-three-runs) shows what the home page compares: one run of the model trained on the first 100 demonstrations and two of the models trained on the 220. The first 100 were recorded one destination per sitting, so the first model took the destination from the camera images; in the newer demonstrations one layout is recorded three times, to three destinations, so only the command can tell them apart ([Demonstrations](demonstrations.html)). The numbers of these three runs are on the website's [Results page](https://cognitive-software-labs.github.io/vial-sort/results/), under the preset "π0.5: 100 → 220 demonstrations".
 
-[Figure 3](#fig-paired) is the cleanest comparison in the repository, because both models ran the same moves ([Arm test, 9 Nov](a16000-arm-test-9nov.html)). Neither passed the 12-move gate once a missed drop counts as a failure ([Evaluation](evaluation.html)). The home page's "In short" band describes the run with the latest test day; at commit `8065309` that was Isaac 0.5 Expert · 21k · sync ([what the home page compares](results-record.html#what-the-home-page-compares-π05-on-the-100-demonstrations-versus-the-220)).
+[Figure 3](#fig-paired) is the cleanest comparison in the repository, because both models ran the same moves ([Arm test, 9 Nov](a16000-arm-test-9nov.html)). Neither passed the 12-move gate once a missed drop counts as a failure ([Evaluation](evaluation.html)). Since 7 December the home page's "In short" band describes the run named as its headline in `curation.yaml`, Isaac 0.5 Expert · 21k · sync, and calls it "the best-scoring model so far", as Sari Abdan approved: at 61% it has the highest score of the 23 runs. The run with the latest test day, Isaac Apple · 26k · sync, scores 48% ([what the home page compares](results-record.html#what-the-home-page-compares-π05-on-the-100-demonstrations-versus-the-220), [readings of 2026-12-07](results-record.html#readings-of-2026-12-07)).
 
 </section>
 
@@ -112,11 +112,11 @@ toc = [["No run passed", "#readings-at-commit-8065309"], ["100 against 220", "#t
 
 ## Asked for a far or held-out slot, the vial often lands nearer the middle of the rack
 
-<p class="bs-lead">Isaac 0.5 Expert put 15 of the 20 vials asked for slot 4 or 5 at slot 3, and Plain Bagel's held-out right-rack slots pull toward the middle.</p>
+<p class="bs-lead">Of the 20 vials asked for slot 4 or 5, Isaac 0.5 Expert put 15 at slot 3 and Isaac Apple 12 at slot 3 and 4 at slot 2, and Plain Bagel's held-out right-rack slots pull toward the middle.</p>
 
 <div class="fig-cols">
 <figure id="fig-pulls">
-<svg class="inline-fig" viewBox="0 0 500 372" role="img" aria-label="Two rows of six slots. Isaac 0.5 Expert: of 20 rollouts asked for slot 4 or 5, 15 ended at slot 3 and none at slot 5. Plain Bagel, right rack: asked R2 it went to R1 three times; asked R4, to R3 four times of five.">
+<svg class="inline-fig" viewBox="0 0 500 644" role="img" aria-label="Three rows of six slots. Isaac 0.5 Expert: of 20 rollouts asked for slot 4 or 5, 15 ended at slot 3 and none at slot 5. Isaac Apple: of the same 20 moves, 12 ended at slot 3, 4 at slot 2 and none at slot 5. Plain Bagel, right rack: asked R2 it went to R1 three times; asked R4, to R3 four times of five.">
 <defs><marker id="fig-pulls-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffa657"/></marker></defs>
 <g font-family="'IBM Plex Sans',system-ui,sans-serif" font-size="24">
 <text x="10" y="28" fill="#e6edf3" font-weight="600">Isaac 0.5 Expert</text>
@@ -132,31 +132,47 @@ toc = [["No run passed", "#readings-at-commit-8065309"], ["100 against 220", "#t
 <text x="330" y="72" fill="#ffa657" font-weight="600">15 of 20 at 3</text>
 <text x="370" y="186" fill="#a9b4c2" text-anchor="middle">0 at 5</text>
 <text x="330" y="214" fill="#a9b4c2" text-anchor="middle">asked: slot 4 or 5</text>
-<text x="10" y="258" fill="#e6edf3" font-weight="600">Plain Bagel, right rack</text>
-<g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="22" font-weight="600" text-anchor="middle">
-<circle cx="50" cy="342" r="24" fill="#2a1d10" stroke="#ffa657" stroke-width="3"/><text x="50" y="349" fill="#ffa657">R1</text>
-<circle cx="130" cy="342" r="24" fill="#121a24" stroke="#e6edf3" stroke-width="2.5" stroke-dasharray="6 5"/><text x="130" y="349" fill="#e6edf3">R2</text>
-<circle cx="210" cy="342" r="24" fill="#2a1d10" stroke="#ffa657" stroke-width="3"/><text x="210" y="349" fill="#ffa657">R3</text>
-<circle cx="290" cy="342" r="24" fill="#121a24" stroke="#e6edf3" stroke-width="2.5" stroke-dasharray="6 5"/><text x="290" y="349" fill="#e6edf3">R4</text>
-<circle cx="370" cy="342" r="24" fill="#121a24" stroke="#7d8896" stroke-width="2.5"/><text x="370" y="349" fill="#a9b4c2">R5</text>
-<circle cx="450" cy="342" r="24" fill="#121a24" stroke="#7d8896" stroke-width="2.5"/><text x="450" y="349" fill="#a9b4c2">R6</text>
+<text x="10" y="258" fill="#e6edf3" font-weight="600">Isaac Apple, the same moves</text>
+<g font-family="'IBM Plex Mono',ui-monospace,monospace" font-weight="600" text-anchor="middle">
+<circle cx="50" cy="360" r="26" fill="#121a24" stroke="#7d8896" stroke-width="2.5"/><text x="50" y="368" fill="#a9b4c2">1</text>
+<circle cx="130" cy="360" r="26" fill="#2a1d10" stroke="#ffa657" stroke-width="3"/><text x="130" y="368" fill="#ffa657">2</text>
+<circle cx="210" cy="360" r="26" fill="#2a1d10" stroke="#ffa657" stroke-width="3"/><text x="210" y="368" fill="#ffa657">3</text>
+<circle cx="290" cy="360" r="26" fill="#121a24" stroke="#e6edf3" stroke-width="2.5" stroke-dasharray="6 5"/><text x="290" y="368" fill="#e6edf3">4</text>
+<circle cx="370" cy="360" r="26" fill="#121a24" stroke="#e6edf3" stroke-width="2.5" stroke-dasharray="6 5"/><text x="370" y="368" fill="#e6edf3">5</text>
+<circle cx="450" cy="360" r="26" fill="#121a24" stroke="#7d8896" stroke-width="2.5"/><text x="450" y="368" fill="#a9b4c2">6</text>
 </g>
-<path d="M124 316Q96 294 64 316" fill="none" stroke="#ffa657" stroke-width="3" marker-end="url(#fig-pulls-head)"/>
-<path d="M284 316Q256 294 224 316" fill="none" stroke="#ffa657" stroke-width="3" marker-end="url(#fig-pulls-head)"/>
-<text x="90" y="298" fill="#ffa657" font-weight="600" text-anchor="middle">3×</text>
-<text x="250" y="298" fill="#ffa657" font-weight="600" text-anchor="middle">4 of 5</text>
+<path d="M330 328Q300 290 228 330" fill="none" stroke="#ffa657" stroke-width="3" marker-end="url(#fig-pulls-head)"/>
+<text x="330" y="302" fill="#ffa657" font-weight="600">12 of 20 at 3</text>
+<path d="M276 384Q210 440 146 386" fill="none" stroke="#ffa657" stroke-width="3" marker-end="url(#fig-pulls-head)"/>
+<text x="210" y="452" fill="#ffa657" font-weight="600" text-anchor="middle">4 at 2</text>
+<text x="370" y="416" fill="#a9b4c2" text-anchor="middle">0 at 5</text>
+<text x="370" y="452" fill="#a9b4c2" text-anchor="middle">asked: slot 4 or 5</text>
+<text x="10" y="530" fill="#e6edf3" font-weight="600">Plain Bagel, right rack</text>
+<g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="22" font-weight="600" text-anchor="middle">
+<circle cx="50" cy="614" r="24" fill="#2a1d10" stroke="#ffa657" stroke-width="3"/><text x="50" y="621" fill="#ffa657">R1</text>
+<circle cx="130" cy="614" r="24" fill="#121a24" stroke="#e6edf3" stroke-width="2.5" stroke-dasharray="6 5"/><text x="130" y="621" fill="#e6edf3">R2</text>
+<circle cx="210" cy="614" r="24" fill="#2a1d10" stroke="#ffa657" stroke-width="3"/><text x="210" y="621" fill="#ffa657">R3</text>
+<circle cx="290" cy="614" r="24" fill="#121a24" stroke="#e6edf3" stroke-width="2.5" stroke-dasharray="6 5"/><text x="290" y="621" fill="#e6edf3">R4</text>
+<circle cx="370" cy="614" r="24" fill="#121a24" stroke="#7d8896" stroke-width="2.5"/><text x="370" y="621" fill="#a9b4c2">R5</text>
+<circle cx="450" cy="614" r="24" fill="#121a24" stroke="#7d8896" stroke-width="2.5"/><text x="450" y="621" fill="#a9b4c2">R6</text>
+</g>
+<path d="M124 588Q96 566 64 588" fill="none" stroke="#ffa657" stroke-width="3" marker-end="url(#fig-pulls-head)"/>
+<path d="M284 588Q256 566 224 588" fill="none" stroke="#ffa657" stroke-width="3" marker-end="url(#fig-pulls-head)"/>
+<text x="90" y="570" fill="#ffa657" font-weight="600" text-anchor="middle">3×</text>
+<text x="250" y="570" fill="#ffa657" font-weight="600" text-anchor="middle">4 of 5</text>
 </g>
 </svg>
-<figcaption><b>Figure 4.</b> Where the vial ended when the arm was asked for a far or held-out slot. Dashed white rings: the slots asked for, all held out as destinations; orange: where the vial ended. From <code>confusion</code> in <code>src/data/results.json</code>, readings at commit <code>8065309</code>; drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 4.</b> Where the vial ended when the arm was asked for a far or held-out slot. Dashed white rings: the slots asked for, all held out as destinations; orange: where the vial ended. From <code>confusion</code> in <code>src/data/results.json</code>, readings at commit <code>8065309</code> and, for Isaac Apple, of 7 December; Isaac Apple also put 2 at slot 4, both asked for slot 5, and twice never picked the vial up. Drawn in the page source from the record.</figcaption>
 </figure>
-<div class="bs-part bs-violet"><span class="bs-label">The Lab notes, as written</span><h3>Three arm tests, three findings</h3><ul>
+<div class="bs-part bs-violet"><span class="bs-label">The Lab notes, as written</span><h3>Four arm tests, four findings</h3><ul>
 <li><b>4 Nov</b>, Mango Lassi, Mango Sorbet, Mango Chutney: the grasp failures came from a normalisation mismatch, the gripper's range widened from 37.4° to 50.8° when the datasets merged. Pinning the quantiles fixed it; then, the note says, the arm went to the middle of the rack whatever the digit (<a href="b4000-arm-test-4nov.html">Arm test, 4 Nov</a>). The arm logs show that on the left rack only: asked for R6, it reached R6 all three times.</li>
 <li><b>8 Nov</b>, Mango Pudding: the destination followed the command, but the far slots were squeezed toward the middle (<a href="b16000-arm-test-8nov.html">Arm test, 8–9 Nov</a>).</li>
 <li><b>9 Nov</b>, Plain Bagel: slot 6 in 9 of 9, and slots 4 and 5 once each; what was left was mostly the drop (<a href="a16000-arm-test-9nov.html">Arm test, 9 Nov</a>).</li>
+<li><b>7 Dec</b>, Isaac Apple, which sees all five cameras: in the asked slot in 17 of the 42 moves on which Isaac 0.5 Expert had 20, and in slot 4 or 5 in none, as Isaac 0.5 Expert (<a href="isaac-5cam-arm-test.html#what-it-shows">five-camera arm test</a>).</li>
 </ul></div>
 </div>
 
-[Figure 4](#fig-pulls) draws two readings of the data: the vial lands short of the far and held-out slots, toward the middle of the rack. The Lab notes describe the same pattern in the operator's words, and show it shrinking from Mango Pudding to Plain Bagel. Each model's written account of its tests is on the website's Results page, in the "What happened" tab ([what each model did on the robot](results-record.html#what-each-model-did-on-the-robot-as-written)).
+[Figure 4](#fig-pulls) draws three readings of the data: the vial lands short of the far and held-out slots, toward the middle of the rack. Seeing all five cameras did not change that for Isaac Apple; asked for slot 4, it went to slot 2 four times. The Lab notes describe the same pattern in the operator's words, and show it shrinking from Mango Pudding to Plain Bagel. Each model's written account of its tests is on the website's Results page, in the "What happened" tab ([what each model did on the robot](results-record.html#what-each-model-did-on-the-robot-as-written)).
 
 </section>
 

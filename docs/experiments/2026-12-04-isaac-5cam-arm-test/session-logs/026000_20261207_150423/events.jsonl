@@ -1,0 +1,175 @@
+{"wall": "2026-12-07T15:04:29.746", "t": 0.008, "take": -1, "kind": "session_start", "manifest": "session.json"}
+{"wall": "2026-12-07T15:05:53.102", "t": 83.364, "take": -1, "kind": "input", "line": "/go R1 L2"}
+{"wall": "2026-12-07T15:05:53.104", "t": 83.366, "take": -1, "kind": "task", "code": "R1 -> L2", "text": "Move the vial from position 1 of the right rack to slot 2 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:05:53.105", "t": 83.367, "take": 0, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 1 of the right rack to slot 2 of the left rack."}
+{"wall": "2026-12-07T15:06:33.878", "t": 124.14, "take": 0, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:06:34.417", "t": 124.679, "take": 0, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:06:37.449", "t": 127.711, "take": 0, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "input", "line": "/go # \u2500\u2500 Block 1, vial at L1 (5) \u2500\u2500"}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "input", "line": "1: L1 R2: success"}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "note", "text": "1: L1 R2: success"}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "input", "line": "2: L1 R3: success"}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "note", "text": "2: L1 R3: success"}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "input", "line": "3: L1 R4: put in R2"}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "note", "text": "3: L1 R4: put in R2"}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "input", "line": "4: L1 R5: didn't grasp"}
+{"wall": "2026-12-07T15:06:41.526", "t": 131.788, "take": 0, "kind": "note", "text": "4: L1 R5: didn't grasp"}
+{"wall": "2026-12-07T15:07:06.455", "t": 156.716, "take": 0, "kind": "input", "line": "/go R1 L3"}
+{"wall": "2026-12-07T15:07:06.455", "t": 156.717, "take": 0, "kind": "task", "code": "R1 -> L3", "text": "Move the vial from position 1 of the right rack to slot 3 of the left rack.", "typed": null, "trained_episodes": 5}
+{"wall": "2026-12-07T15:07:06.455", "t": 156.717, "take": 1, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 1 of the right rack to slot 3 of the left rack."}
+{"wall": "2026-12-07T15:07:40.099", "t": 190.36, "take": 1, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:07:40.408", "t": 190.67, "take": 1, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:07:43.441", "t": 193.703, "take": 1, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:08:05.320", "t": 215.582, "take": 1, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:08:05.320", "t": 215.582, "take": 1, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:08:08.354", "t": 218.616, "take": 1, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:08:22.864", "t": 233.126, "take": 1, "kind": "input", "line": "/go R1 L4"}
+{"wall": "2026-12-07T15:08:22.864", "t": 233.126, "take": 1, "kind": "task", "code": "R1 -> L4", "text": "Move the vial from position 1 of the right rack to slot 4 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:08:22.865", "t": 233.126, "take": 2, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 1 of the right rack to slot 4 of the left rack."}
+{"wall": "2026-12-07T15:08:56.052", "t": 266.313, "take": 2, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:08:56.362", "t": 266.623, "take": 2, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:08:59.390", "t": 269.652, "take": 2, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:09:19.610", "t": 289.872, "take": 2, "kind": "input", "line": "/go R1 L5"}
+{"wall": "2026-12-07T15:09:19.610", "t": 289.872, "take": 2, "kind": "task", "code": "R1 -> L5", "text": "Move the vial from position 1 of the right rack to slot 5 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:09:19.611", "t": 289.873, "take": 3, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 1 of the right rack to slot 5 of the left rack."}
+{"wall": "2026-12-07T15:09:49.814", "t": 320.076, "take": 3, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:09:50.162", "t": 320.424, "take": 3, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:09:53.193", "t": 323.455, "take": 3, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:10:05.635", "t": 335.897, "take": 3, "kind": "input", "line": "/go R1 L2"}
+{"wall": "2026-12-07T15:10:05.635", "t": 335.897, "take": 3, "kind": "task", "code": "R1 -> L2", "text": "Move the vial from position 1 of the right rack to slot 2 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:10:05.636", "t": 335.897, "take": 4, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 1 of the right rack to slot 2 of the left rack."}
+{"wall": "2026-12-07T15:10:37.913", "t": 368.175, "take": 4, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:10:38.861", "t": 369.122, "take": 4, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:10:41.889", "t": 372.151, "take": 4, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:10:56.387", "t": 386.649, "take": 4, "kind": "input", "line": "/go L3 R2"}
+{"wall": "2026-12-07T15:10:56.388", "t": 386.65, "take": 4, "kind": "task", "code": "L3 -> R2", "text": "Move the vial from position 3 of the left rack to slot 2 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:10:56.388", "t": 386.65, "take": 5, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the left rack to slot 2 of the right rack."}
+{"wall": "2026-12-07T15:11:21.556", "t": 411.818, "take": 5, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:11:21.940", "t": 412.201, "take": 5, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:11:24.968", "t": 415.23, "take": 5, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:11:47.946", "t": 438.207, "take": 5, "kind": "input", "line": "/go R3 L6"}
+{"wall": "2026-12-07T15:11:47.946", "t": 438.208, "take": 5, "kind": "task", "code": "R3 -> L6", "text": "Move the vial from position 3 of the right rack to slot 6 of the left rack.", "typed": null, "trained_episodes": 6}
+{"wall": "2026-12-07T15:11:47.946", "t": 438.208, "take": 6, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:12:17.206", "t": 467.468, "take": 6, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:12:18.062", "t": 468.323, "take": 6, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:12:21.097", "t": 471.358, "take": 6, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:23:07.859", "t": 1118.121, "take": 6, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:23:07.859", "t": 1118.121, "take": 6, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:23:10.938", "t": 1121.2, "take": 6, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:23:16.634", "t": 1126.896, "take": 6, "kind": "input", "line": "/go L3 R6"}
+{"wall": "2026-12-07T15:23:16.634", "t": 1126.896, "take": 6, "kind": "task", "code": "L3 -> R6", "text": "Move the vial from position 3 of the left rack to slot 6 of the right rack.", "typed": null, "trained_episodes": 4}
+{"wall": "2026-12-07T15:23:16.634", "t": 1126.896, "take": 7, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the left rack to slot 6 of the right rack."}
+{"wall": "2026-12-07T15:23:42.468", "t": 1152.73, "take": 7, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:23:42.906", "t": 1153.168, "take": 7, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:23:45.935", "t": 1156.196, "take": 7, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:24:25.989", "t": 1196.251, "take": 7, "kind": "input", "line": "/go L3 R4"}
+{"wall": "2026-12-07T15:24:25.990", "t": 1196.251, "take": 7, "kind": "task", "code": "L3 -> R4", "text": "Move the vial from position 3 of the left rack to slot 4 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:24:25.990", "t": 1196.252, "take": 8, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the left rack to slot 4 of the right rack."}
+{"wall": "2026-12-07T15:24:55.850", "t": 1226.111, "take": 8, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:24:56.357", "t": 1226.618, "take": 8, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:24:59.390", "t": 1229.652, "take": 8, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:25:11.458", "t": 1241.719, "take": 8, "kind": "input", "line": "/go L3 R5"}
+{"wall": "2026-12-07T15:25:11.458", "t": 1241.72, "take": 8, "kind": "task", "code": "L3 -> R5", "text": "Move the vial from position 3 of the left rack to slot 5 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:25:11.458", "t": 1241.72, "take": 9, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the left rack to slot 5 of the right rack."}
+{"wall": "2026-12-07T15:25:41.650", "t": 1271.911, "take": 9, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:25:42.161", "t": 1272.423, "take": 9, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:25:45.194", "t": 1275.456, "take": 9, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:25:53.851", "t": 1284.112, "take": 9, "kind": "input", "line": "/go L3 R4"}
+{"wall": "2026-12-07T15:25:53.851", "t": 1284.113, "take": 9, "kind": "task", "code": "L3 -> R4", "text": "Move the vial from position 3 of the left rack to slot 4 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:25:53.851", "t": 1284.113, "take": 10, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the left rack to slot 4 of the right rack."}
+{"wall": "2026-12-07T15:26:18.589", "t": 1308.851, "take": 10, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:26:19.340", "t": 1309.602, "take": 10, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:26:22.375", "t": 1312.637, "take": 10, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:26:37.241", "t": 1327.503, "take": 10, "kind": "input", "line": "/go R3 L2"}
+{"wall": "2026-12-07T15:26:37.242", "t": 1327.503, "take": 10, "kind": "task", "code": "R3 -> L2", "text": "Move the vial from position 3 of the right rack to slot 2 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:26:37.242", "t": 1327.504, "take": 11, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the right rack to slot 2 of the left rack."}
+{"wall": "2026-12-07T15:27:04.972", "t": 1355.234, "take": 11, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:27:05.864", "t": 1356.126, "take": 11, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:27:08.897", "t": 1359.158, "take": 11, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:27:24.770", "t": 1375.032, "take": 11, "kind": "input", "line": "/go R3 L6"}
+{"wall": "2026-12-07T15:27:24.771", "t": 1375.032, "take": 11, "kind": "task", "code": "R3 -> L6", "text": "Move the vial from position 3 of the right rack to slot 6 of the left rack.", "typed": null, "trained_episodes": 6}
+{"wall": "2026-12-07T15:27:24.771", "t": 1375.033, "take": 12, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:27:54.483", "t": 1404.745, "take": 12, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:27:55.111", "t": 1405.373, "take": 12, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:27:58.147", "t": 1408.409, "take": 12, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:28:16.243", "t": 1426.504, "take": 12, "kind": "input", "line": "/go R3 L4"}
+{"wall": "2026-12-07T15:28:16.243", "t": 1426.505, "take": 12, "kind": "task", "code": "R3 -> L4", "text": "Move the vial from position 3 of the right rack to slot 4 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:28:16.243", "t": 1426.505, "take": 13, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the right rack to slot 4 of the left rack."}
+{"wall": "2026-12-07T15:28:41.943", "t": 1452.205, "take": 13, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:28:42.528", "t": 1452.79, "take": 13, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:28:45.556", "t": 1455.818, "take": 13, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:29:00.409", "t": 1470.671, "take": 13, "kind": "input", "line": "/go R3 L5"}
+{"wall": "2026-12-07T15:29:00.410", "t": 1470.671, "take": 13, "kind": "task", "code": "R3 -> L5", "text": "Move the vial from position 3 of the right rack to slot 5 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:29:00.410", "t": 1470.672, "take": 14, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the right rack to slot 5 of the left rack."}
+{"wall": "2026-12-07T15:29:38.413", "t": 1508.674, "take": 14, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:29:39.078", "t": 1509.339, "take": 14, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:29:42.104", "t": 1512.366, "take": 14, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:29:49.541", "t": 1519.803, "take": 14, "kind": "input", "line": "/go R3 L4"}
+{"wall": "2026-12-07T15:29:49.542", "t": 1519.804, "take": 14, "kind": "task", "code": "R3 -> L4", "text": "Move the vial from position 3 of the right rack to slot 4 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:29:49.542", "t": 1519.804, "take": 15, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 3 of the right rack to slot 4 of the left rack."}
+{"wall": "2026-12-07T15:30:18.043", "t": 1548.305, "take": 15, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:30:18.487", "t": 1548.749, "take": 15, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:30:21.516", "t": 1551.777, "take": 15, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:30:35.772", "t": 1566.034, "take": 15, "kind": "input", "line": "/go L4 R2"}
+{"wall": "2026-12-07T15:30:35.773", "t": 1566.035, "take": 15, "kind": "task", "code": "L4 -> R2", "text": "Move the vial from position 4 of the left rack to slot 2 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:30:35.773", "t": 1566.035, "take": 16, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the left rack to slot 2 of the right rack."}
+{"wall": "2026-12-07T15:31:00.423", "t": 1590.685, "take": 16, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:31:01.155", "t": 1591.417, "take": 16, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:31:04.185", "t": 1594.447, "take": 16, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:31:14.234", "t": 1604.495, "take": 16, "kind": "input", "line": "/go L4 R1"}
+{"wall": "2026-12-07T15:31:14.234", "t": 1604.496, "take": 16, "kind": "task", "code": "L4 -> R1", "text": "Move the vial from position 4 of the left rack to slot 1 of the right rack.", "typed": null, "trained_episodes": 4}
+{"wall": "2026-12-07T15:31:14.234", "t": 1604.496, "take": 17, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the left rack to slot 1 of the right rack."}
+{"wall": "2026-12-07T15:31:39.872", "t": 1630.134, "take": 17, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:31:40.377", "t": 1630.639, "take": 17, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:31:43.405", "t": 1633.667, "take": 17, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:32:14.781", "t": 1665.043, "take": 17, "kind": "input", "line": "/go L4 R4"}
+{"wall": "2026-12-07T15:32:14.782", "t": 1665.043, "take": 17, "kind": "task", "code": "L4 -> R4", "text": "Move the vial from position 4 of the left rack to slot 4 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:32:14.782", "t": 1665.044, "take": 18, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the left rack to slot 4 of the right rack."}
+{"wall": "2026-12-07T15:32:43.566", "t": 1693.828, "take": 18, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:32:44.091", "t": 1694.353, "take": 18, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:32:47.124", "t": 1697.386, "take": 18, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:33:00.768", "t": 1711.029, "take": 18, "kind": "input", "line": "/go L4 R5"}
+{"wall": "2026-12-07T15:33:00.768", "t": 1711.03, "take": 18, "kind": "task", "code": "L4 -> R5", "text": "Move the vial from position 4 of the left rack to slot 5 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:33:00.768", "t": 1711.03, "take": 19, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the left rack to slot 5 of the right rack."}
+{"wall": "2026-12-07T15:33:39.612", "t": 1749.874, "take": 19, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:33:40.752", "t": 1751.013, "take": 19, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:33:43.785", "t": 1754.047, "take": 19, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:34:06.669", "t": 1776.93, "take": 19, "kind": "input", "line": "/go L4 R5"}
+{"wall": "2026-12-07T15:34:06.669", "t": 1776.931, "take": 19, "kind": "task", "code": "L4 -> R5", "text": "Move the vial from position 4 of the left rack to slot 5 of the right rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:34:06.669", "t": 1776.931, "take": 20, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the left rack to slot 5 of the right rack."}
+{"wall": "2026-12-07T15:34:40.775", "t": 1811.036, "take": 20, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:34:42.004", "t": 1812.265, "take": 20, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:34:45.037", "t": 1815.299, "take": 20, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:35:07.536", "t": 1837.797, "take": 20, "kind": "input", "line": "/go R4 L2"}
+{"wall": "2026-12-07T15:35:07.536", "t": 1837.798, "take": 20, "kind": "task", "code": "R4 -> L2", "text": "Move the vial from position 4 of the right rack to slot 2 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:35:07.536", "t": 1837.798, "take": 21, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the right rack to slot 2 of the left rack."}
+{"wall": "2026-12-07T15:35:33.363", "t": 1863.625, "take": 21, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:35:34.021", "t": 1864.283, "take": 21, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:35:37.056", "t": 1867.318, "take": 21, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:35:42.667", "t": 1872.929, "take": 21, "kind": "input", "line": "/go R4 L1"}
+{"wall": "2026-12-07T15:35:42.667", "t": 1872.929, "take": 21, "kind": "task", "code": "R4 -> L1", "text": "Move the vial from position 4 of the right rack to slot 1 of the left rack.", "typed": null, "trained_episodes": 9}
+{"wall": "2026-12-07T15:35:42.668", "t": 1872.929, "take": 22, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the right rack to slot 1 of the left rack."}
+{"wall": "2026-12-07T15:36:13.996", "t": 1904.258, "take": 22, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:36:14.733", "t": 1904.995, "take": 22, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:36:17.764", "t": 1908.026, "take": 22, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:36:34.335", "t": 1924.597, "take": 22, "kind": "input", "line": "/go R4 L4"}
+{"wall": "2026-12-07T15:36:34.336", "t": 1924.598, "take": 22, "kind": "task", "code": "R4 -> L4", "text": "Move the vial from position 4 of the right rack to slot 4 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:36:34.336", "t": 1924.598, "take": 23, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the right rack to slot 4 of the left rack."}
+{"wall": "2026-12-07T15:37:00.987", "t": 1951.249, "take": 23, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:37:01.650", "t": 1951.912, "take": 23, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:37:04.685", "t": 1954.946, "take": 23, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:37:14.478", "t": 1964.74, "take": 23, "kind": "input", "line": "/go R4 L5"}
+{"wall": "2026-12-07T15:37:14.488", "t": 1964.75, "take": 23, "kind": "task", "code": "R4 -> L5", "text": "Move the vial from position 4 of the right rack to slot 5 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:37:14.488", "t": 1964.75, "take": 24, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the right rack to slot 5 of the left rack."}
+{"wall": "2026-12-07T15:37:39.905", "t": 1990.167, "take": 24, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:37:40.473", "t": 1990.735, "take": 24, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:37:43.499", "t": 1993.761, "take": 24, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:37:50.852", "t": 2001.114, "take": 24, "kind": "input", "line": "/go R4 L5"}
+{"wall": "2026-12-07T15:37:50.853", "t": 2001.115, "take": 24, "kind": "task", "code": "R4 -> L5", "text": "Move the vial from position 4 of the right rack to slot 5 of the left rack.", "typed": null, "trained_episodes": 0}
+{"wall": "2026-12-07T15:37:50.853", "t": 2001.115, "take": 25, "kind": "event", "name": "SEGMENT_STARTED", "task": "Move the vial from position 4 of the right rack to slot 5 of the left rack."}
+{"wall": "2026-12-07T15:38:18.890", "t": 2029.152, "take": 25, "kind": "input", "line": "/reset"}
+{"wall": "2026-12-07T15:38:19.536", "t": 2029.798, "take": 25, "kind": "event", "name": "RESET_STARTED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:38:22.572", "t": 2032.834, "take": 25, "kind": "event", "name": "RESET_DONE", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:38:23.857", "t": 2034.119, "take": 25, "kind": "input", "line": "/stop"}
+{"wall": "2026-12-07T15:38:23.857", "t": 2034.119, "take": 25, "kind": "event", "name": "STOPPED", "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack."}
+{"wall": "2026-12-07T15:38:27.515", "t": 2037.777, "take": 25, "kind": "session_end", "exit": 0}

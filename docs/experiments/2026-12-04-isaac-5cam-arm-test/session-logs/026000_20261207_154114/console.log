@@ -1,0 +1,428 @@
+15:42:24.421  ────────────────────────────────────────────────────────────
+15:42:24.421  Interactive rollout session — the robot will NOT move until you type /start.
+15:42:24.421  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:42:24.421  Available commands:
+15:42:24.421    /start                  start (or restart) the policy control loop
+15:42:24.421    /subtask <text>         set the instruction the policy follows
+15:42:24.421    /vqa <text>             ask the policy a question about what it sees
+15:42:24.421    /autosteer <goal>|off   let the policy pick its own subtasks toward a high-level goal
+15:42:24.421    /reset                  stop movement, return to initial position, restore the task
+15:42:24.421    /stop                   end the session and shut down
+15:42:24.421    /help                   show this help
+15:42:24.421    /t R3 L1                set the task by slot codes (R3 L1, L6 bin) -- uses the training sentence
+15:42:24.421    /go R3 L1               same as /t, then /start
+15:42:24.421    /note <text>            note what happened on the last take (a plain line works too)
+15:42:24.421    /raw <text>             set the instruction exactly as typed, unchecked
+15:42:24.421  Routine system logs and warnings are muted during the session (errors and the cadence summary of each run still show).
+15:42:24.421  ────────────────────────────────────────────────────────────
+15:43:01.945  > /go L6 R2
+15:43:01.955  TASK  L6 -> R2   "Move the vial from position 6 of the left rack to slot 2 of the right rack."
+15:43:01.955        !! NEVER TRAINED: slot 2 of the right rack is never a training destination
+15:43:01.955  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the left rack to slot 2 of the right rack.' (applies from the next policy inference)
+15:43:01.956  Rollout running — task 'Move the vial from position 6 of the left rack to slot 2 of the right rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:43:01.956  take 0: L6 -> R2   !! NEVER TRAINED: slot 2 of the right rack is never a training destination
+15:43:33.221  > /reset
+15:43:33.222  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:43:33.430  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 571 ticks, 570 judged
+15:43:33.430    effective cadence: 18.48 Hz over 30.8 s measured
+15:43:33.430    ticks over the 33.3 ms work budget: 20/570 (3.5%) — work mean 28.4 ms, worst 653.9 ms
+15:43:33.430    loop-body steps (share of measured work):
+15:43:33.430      observe      mean   1.27 ms · worst   3.88 ms ·   4.3% of work · 571 calls
+15:43:33.430      process_obs  mean   0.01 ms · worst   0.05 ms ·   0.0% of work · 571 calls
+15:43:33.430      infer        mean  27.13 ms · worst 665.94 ms ·  91.9% of work · 571 calls
+15:43:33.430      send         mean   0.17 ms · worst   2.60 ms ·   0.6% of work · 571 calls
+15:43:33.430      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 571 calls
+15:43:33.430      record       mean   0.83 ms · worst   4.31 ms ·   2.8% of work · 571 calls
+15:43:33.430      query        mean   0.01 ms · worst   0.01 ms ·   0.0% of work · 571 calls
+15:43:33.430    pacing headroom: 25.6 ms slept per tick on average (max 28.2 ms) — near zero means the loop is saturated
+15:43:33.658  Resetting — returning the robot to its initial position...
+15:43:36.694  Robot reset — holding at initial position. /start to run.
+15:43:54.066  > /go L6 R1
+15:43:54.066  TASK  L6 -> R1   "Move the vial from position 6 of the left rack to slot 1 of the right rack."
+15:43:54.066        trained: 6 episodes of this move
+15:43:54.066  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the left rack to slot 1 of the right rack.' (applies from the next policy inference)
+15:43:54.067  Rollout running — task 'Move the vial from position 6 of the left rack to slot 1 of the right rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:43:54.067  take 1: L6 -> R1   trained: 6 episodes of this move
+15:44:18.558  > /reset
+15:44:18.558  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:44:19.010  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 451 ticks, 450 judged
+15:44:19.010    effective cadence: 18.52 Hz over 24.3 s measured
+15:44:19.010    ticks over the 33.3 ms work budget: 16/450 (3.6%) — work mean 26.9 ms, worst 652.7 ms
+15:44:19.010    loop-body steps (share of measured work):
+15:44:19.010      observe      mean   1.60 ms · worst 153.82 ms ·   5.6% of work · 451 calls
+15:44:19.010      process_obs  mean   0.01 ms · worst   0.02 ms ·   0.0% of work · 451 calls
+15:44:19.010      infer        mean  25.48 ms · worst 650.22 ms ·  89.8% of work · 451 calls
+15:44:19.010      send         mean   0.30 ms · worst   3.20 ms ·   1.1% of work · 451 calls
+15:44:19.010      telemetry    mean   0.00 ms · worst   0.00 ms ·   0.0% of work · 451 calls
+15:44:19.010      record       mean   0.90 ms · worst  38.75 ms ·   3.2% of work · 451 calls
+15:44:19.010      query        mean   0.01 ms · worst   0.02 ms ·   0.0% of work · 451 calls
+15:44:19.010    pacing headroom: 26.9 ms slept per tick on average (max 29.4 ms) — near zero means the loop is saturated
+15:44:19.262  Resetting — returning the robot to its initial position...
+15:44:22.291  Robot reset — holding at initial position. /start to run.
+15:44:27.082  > /go I5 26000: isaac 0.5 expert, five cameras
+15:44:27.082  Usage: /t R3 L1   (source, then destination: L1..L6, R1..R6 or bin)
+15:44:27.082  > # ── Block 1, vial at L1 (5) ──
+15:44:27.082  Noted for take 1: # ── Block 1, vial at L1 (5) ──
+15:44:27.082  > 1: L1 R2: success
+15:44:27.082  Noted for take 1: 1: L1 R2: success
+15:44:27.082  > 2: L1 R3: success
+15:44:27.082  Noted for take 1: 2: L1 R3: success
+15:44:27.082  > 3: L1 R4: put in R2
+15:44:27.082  Noted for take 1: 3: L1 R4: put in R2
+15:44:27.082  > 4: L1 R5: didn't grasp
+15:44:27.082  Noted for take 1: 4: L1 R5: didn't grasp
+15:44:27.082  > 5: L1 R2: success
+15:44:27.082  Noted for take 1: 5: L1 R2: success
+15:44:27.082  > # ── Block 2, vial at R1 (5) ──
+15:44:27.082  Noted for take 1: # ── Block 2, vial at R1 (5) ──
+15:44:27.082  > 6: R1 L2: success
+15:44:27.082  Noted for take 1: 6: R1 L2: success
+15:44:27.082  > 7: R1 L3: missed drop in front of L3
+15:44:27.083  Noted for take 1: 7: R1 L3: missed drop in front of L3
+15:44:27.083  > 8: R1 L4: missed drop in front of L2
+15:44:27.083  Noted for take 1: 8: R1 L4: missed drop in front of L2
+15:44:27.083  > 9: R1 L5: put in L3
+15:44:27.083  Noted for take 1: 9: R1 L5: put in L3
+15:44:27.083  > 10: R1 L2: success
+15:44:27.083  Noted for take 1: 10: R1 L2: success
+15:44:27.083  > # ── Block 3, vial at L3 (5) ──
+15:44:27.083  Noted for take 1: # ── Block 3, vial at L3 (5) ──
+15:44:27.083  > 11: L3 R2: success
+15:44:27.083  Noted for take 1: 11: L3 R2: success
+15:44:27.083  > 12: L3 R6: success (restart: typed R3 L6 by mistake, no vial at R3)
+15:44:27.083  Noted for take 1: 12: L3 R6: success (restart: typed R3 L6 by mistake, no vial at R3)
+15:44:27.083  > 13: L3 R4: put in R3
+15:44:27.083  Noted for take 1: 13: L3 R4: put in R3
+15:44:27.083  > 14: L3 R5: put in R4
+15:44:27.083  Noted for take 1: 14: L3 R5: put in R4
+15:44:27.083  > 15: L3 R4: put in R3
+15:44:27.083  Noted for take 1: 15: L3 R4: put in R3
+15:44:27.083  > # ── Block 4, vial at R3 (5) ── then check: 3 or fewer of the 16 held-out (2, 4, 5) in the asked slot -> stop
+15:44:27.083  Noted for take 1: # ── Block 4, vial at R3 (5) ── then check: 3 or fewer of the 16 held-out (2, 4, 5) in the asked slot -> stop
+15:44:27.083  > 16: R3 L2: success
+15:44:27.083  Noted for take 1: 16: R3 L2: success
+15:44:27.083  > 17: R3 L6: success
+15:44:27.083  Noted for take 1: 17: R3 L6: success
+15:44:27.083  > 18: R3 L4: put in L2
+15:44:27.083  Noted for take 1: 18: R3 L4: put in L2
+15:44:27.083  > 19: R3 L5: put in L3
+15:44:27.083  Noted for take 1: 19: R3 L5: put in L3
+15:44:27.083  > 20: R3 L4: put in L2
+15:44:27.083  Noted for take 1: 20: R3 L4: put in L2
+15:44:27.083  > # ── Block 5, vial at L4 (5) ──
+15:44:27.083  Noted for take 1: # ── Block 5, vial at L4 (5) ──
+15:44:27.083  > 21: L4 R2: success
+15:44:27.083  Noted for take 1: 21: L4 R2: success
+15:44:27.083  > 22: L4 R1: missed drop in front of R1
+15:44:27.083  Noted for take 1: 22: L4 R1: missed drop in front of R1
+15:44:27.083  > 23: L4 R4: put in R3
+15:44:27.083  Noted for take 1: 23: L4 R4: put in R3
+15:44:27.083  > 24: L4 R5: missed drop in front of R3
+15:44:27.083  Noted for take 1: 24: L4 R5: missed drop in front of R3
+15:44:27.083  > 25: L4 R5: put in R3
+15:44:27.083  Noted for take 1: 25: L4 R5: put in R3
+15:44:27.083  > # ── Block 6, vial at R4 (5) ──
+15:44:27.083  Noted for take 1: # ── Block 6, vial at R4 (5) ──
+15:44:27.083  > 26: R4 L2: success
+15:44:27.083  Noted for take 1: 26: R4 L2: success
+15:44:27.083  > 27: R4 L1: success
+15:44:27.083  Noted for take 1: 27: R4 L1: success
+15:44:27.083  > 28: R4 L4: put in L3
+15:44:27.083  Noted for take 1: 28: R4 L4: put in L3
+15:44:27.083  > 29: R4 L5: put in L3
+15:44:27.083  Noted for take 1: 29: R4 L5: put in L3
+15:44:27.083  > 30: R4 L5: put in L3
+15:44:27.084  Noted for take 1: 30: R4 L5: put in L3
+15:44:27.084  > # ── Block 7, vial at L6 (6) ──
+15:44:27.084  Noted for take 1: # ── Block 7, vial at L6 (6) ──
+15:44:27.084  > 31: L6 R2: missed drop in front of R2
+15:44:27.084  Noted for take 1: 31: L6 R2: missed drop in front of R2
+15:44:27.084  > 32: L6 R1: success
+15:44:27.084  Noted for take 1: 32: L6 R1: success
+15:44:27.084  > 33: L6 R4:
+15:44:27.084  Noted for take 1: 33: L6 R4:
+15:44:27.084  > 34: L6 R3:
+15:44:27.084  Noted for take 1: 34: L6 R3:
+15:44:27.084  > 35: L6 R5:
+15:44:27.084  Noted for take 1: 35: L6 R5:
+15:44:27.084  > 36: L6 R6:
+15:44:27.084  Noted for take 1: 36: L6 R6:
+15:44:27.084  > # ── Block 8, vial at R6 (6) ──
+15:44:27.084  Noted for take 1: # ── Block 8, vial at R6 (6) ──
+15:44:27.084  > 37: R6 L2:
+15:44:27.084  Noted for take 1: 37: R6 L2:
+15:44:27.084  > 38: R6 L1:
+15:44:27.084  Noted for take 1: 38: R6 L1:
+15:44:27.084  > 39: R6 L4:
+15:44:27.084  Noted for take 1: 39: R6 L4:
+15:44:27.084  > 40: R6 L3:
+15:44:27.084  Noted for take 1: 40: R6 L3:
+15:44:27.084  > 41: R6 L5:
+15:44:27.084  Noted for take 1: 41: R6 L5:
+15:44:27.084  > 42: R6 L6:
+15:44:27.084  Noted for take 1: 42: R6 L6:
+15:44:27.084  > # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+15:44:27.084  Noted for take 1: # ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+15:44:27.084  > # HOW TO WRITE A LINE. Every line of this guide starts with #, so the scoring script skips it.
+15:44:27.084  Noted for take 1: # HOW TO WRITE A LINE. Every line of this guide starts with #, so the scoring script skips it.
+15:44:27.084  > #
+15:44:27.084  Noted for take 1: #
+15:44:27.084  > #   <n>: <source> <destination>: <what happened>
+15:44:27.084  Noted for take 1: #   <n>: <source> <destination>: <what happened>
+15:44:27.084  > #
+15:44:27.084  Noted for take 1: #
+15:44:27.084  > #   A slot is a side and a number: L = left rack, R = right rack, 1-6 with 1 nearest the arm, or bin.
+15:44:27.084  Noted for take 1: #   A slot is a side and a number: L = left rack, R = right rack, 1-6 with 1 nearest the arm, or bin.
+15:44:27.084  > #   Left and right are seen from the follower arm (the left rack is the TOP rack in the top camera).
+15:44:27.084  Noted for take 1: #   Left and right are seen from the follower arm (the left rack is the TOP rack in the top camera).
+15:44:27.084  > #   Write the side with the number (R3, not "slot 3"); the one exception is "stuck between slot 3 and 4".
+15:44:27.084  Noted for take 1: #   Write the side with the number (R3, not "slot 3"); the one exception is "stuck between slot 3 and 4".
+15:44:27.084  > #
+15:44:27.084  Noted for take 1: #
+15:44:27.084  > #   What happened                     Write                                     Example
+15:44:27.084  Noted for take 1: #   What happened                     Write                                     Example
+15:44:27.084  > #   ended in the asked slot           success                                   1: L1 R2: success
+15:44:27.084  Noted for take 1: #   ended in the asked slot           success                                   1: L1 R2: success
+15:44:27.084  > #   ended in another slot             put in <slot>                             3: L1 R4: put in R3
+15:44:27.084  Noted for take 1: #   ended in another slot             put in <slot>                             3: L1 R4: put in R3
+15:44:27.084  > #   fell in front of / behind a slot  missed drop in front of <slot>            13: L3 R4: missed drop in front of R3
+15:44:27.084  Noted for take 1: #   fell in front of / behind a slot  missed drop in front of <slot>            13: L3 R4: missed drop in front of R3
+15:44:27.084  > #                                     dropped behind <slot>                     7: R1 L6: dropped behind L6
+15:44:27.084  Noted for take 1: #                                     dropped behind <slot>                     7: R1 L6: dropped behind L6
+15:44:27.084  > #   never picked the vial up          didn't grasp                              8: R1 L3: didn't grasp
+15:44:27.085  Noted for take 1: #   never picked the vial up          didn't grasp                              8: R1 L3: didn't grasp
+15:44:27.085  > #   picked up another vial            wrong vial (took <slot>), put in <slot>   4: L1 R5: wrong vial (took L3), put in R4
+15:44:27.085  Noted for take 1: #   picked up another vial            wrong vial (took <slot>), put in <slot>   4: L1 R5: wrong vial (took L3), put in R4
+15:44:27.085  > #   held it and never let go          never let go                              9: L3 R6: never let go
+15:44:27.085  Noted for take 1: #   held it and never let go          never let go                              9: L3 R6: never let go
+15:44:27.085  > #   stuck between two slots           stuck between slot <a> and <b>            9: L3 R5: stuck between slot 3 and 4
+15:44:27.085  Noted for take 1: #   stuck between two slots           stuck between slot <a> and <b>            9: L3 R5: stuck between slot 3 and 4
+15:44:27.085  > #   needed a second try               <first try>, then <final result>          5: L1 R2: didn't grasp, then success
+15:44:27.085  Noted for take 1: #   needed a second try               <first try>, then <final result>          5: L1 R2: didn't grasp, then success
+15:44:27.085  > #   restarted, not the model's fault  <result> (restart: <why>)                 6: R1 L2: success (restart: vial knocked over)
+15:44:27.085  Noted for take 1: #   restarted, not the model's fault  <result> (restart: <why>)                 6: R1 L2: success (restart: vial knocked over)
+15:44:27.085  > #
+15:44:27.085  Noted for take 1: #
+15:44:27.085  > #   Only the part after the last "then" is scored.
+15:44:27.085  Noted for take 1: #   Only the part after the last "then" is scored.
+15:44:56.696  > /go L6 R4
+15:44:56.696  TASK  L6 -> R4   "Move the vial from position 6 of the left rack to slot 4 of the right rack."
+15:44:56.696        !! NEVER TRAINED: slot 4 of the right rack is never a training destination
+15:44:56.697  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the left rack to slot 4 of the right rack.' (applies from the next policy inference)
+15:44:56.698  Rollout running — task 'Move the vial from position 6 of the left rack to slot 4 of the right rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:44:56.698  take 2: L6 -> R4   !! NEVER TRAINED: slot 4 of the right rack is never a training destination
+15:45:56.704  > /reset
+15:45:56.704  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:45:57.182  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 1111 ticks, 1110 judged
+15:45:57.182    effective cadence: 18.55 Hz over 59.8 s measured
+15:45:57.182    ticks over the 33.3 ms work budget: 38/1110 (3.4%) — work mean 27.1 ms, worst 664.1 ms
+15:45:57.182    loop-body steps (share of measured work):
+15:45:57.182      observe      mean   1.47 ms · worst 221.92 ms ·   5.3% of work · 1111 calls
+15:45:57.182      process_obs  mean   0.01 ms · worst   0.03 ms ·   0.0% of work · 1111 calls
+15:45:57.182      infer        mean  24.94 ms · worst 661.68 ms ·  90.3% of work · 1111 calls
+15:45:57.182      send         mean   0.24 ms · worst   3.10 ms ·   0.9% of work · 1111 calls
+15:45:57.182      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 1111 calls
+15:45:57.182      record       mean   0.87 ms · worst   4.35 ms ·   3.1% of work · 1111 calls
+15:45:57.182      query        mean   0.01 ms · worst   0.02 ms ·   0.0% of work · 1111 calls
+15:45:57.182    pacing headroom: 26.8 ms slept per tick on average (max 29.5 ms) — near zero means the loop is saturated
+15:45:57.601  Resetting — returning the robot to its initial position...
+15:46:00.637  Robot reset — holding at initial position. /start to run.
+15:46:12.725  > /go L6 R3
+15:46:12.725  TASK  L6 -> R3   "Move the vial from position 6 of the left rack to slot 3 of the right rack."
+15:46:12.725        trained: 4 episodes of this move
+15:46:12.725  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the left rack to slot 3 of the right rack.' (applies from the next policy inference)
+15:46:12.726  Rollout running — task 'Move the vial from position 6 of the left rack to slot 3 of the right rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:46:12.726  take 3: L6 -> R3   trained: 4 episodes of this move
+15:46:47.780  > /reset
+15:46:47.780  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:46:47.812  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 646 ticks, 645 judged
+15:46:47.812    effective cadence: 18.40 Hz over 35.1 s measured
+15:46:47.812    ticks over the 33.3 ms work budget: 22/645 (3.4%) — work mean 26.5 ms, worst 662.2 ms
+15:46:47.812    loop-body steps (share of measured work):
+15:46:47.812      observe      mean   1.59 ms · worst 211.38 ms ·   5.8% of work · 646 calls
+15:46:47.812      process_obs  mean   0.01 ms · worst   0.03 ms ·   0.0% of work · 646 calls
+15:46:47.812      infer        mean  24.56 ms · worst 659.93 ms ·  89.5% of work · 646 calls
+15:46:47.812      send         mean   0.28 ms · worst   3.07 ms ·   1.0% of work · 646 calls
+15:46:47.812      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 646 calls
+15:46:47.812      record       mean   0.89 ms · worst   3.26 ms ·   3.2% of work · 646 calls
+15:46:47.812      query        mean   0.01 ms · worst   0.01 ms ·   0.0% of work · 646 calls
+15:46:47.812    pacing headroom: 26.9 ms slept per tick on average (max 29.5 ms) — near zero means the loop is saturated
+15:46:48.177  Resetting — returning the robot to its initial position...
+15:46:51.213  Robot reset — holding at initial position. /start to run.
+15:50:12.579  > /go L6 R5
+15:50:12.579  TASK  L6 -> R5   "Move the vial from position 6 of the left rack to slot 5 of the right rack."
+15:50:12.579        !! NEVER TRAINED: slot 5 of the right rack is never a training destination
+15:50:12.579  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the left rack to slot 5 of the right rack.' (applies from the next policy inference)
+15:50:12.580  Rollout running — task 'Move the vial from position 6 of the left rack to slot 5 of the right rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:50:12.580  take 4: L6 -> R5   !! NEVER TRAINED: slot 5 of the right rack is never a training destination
+15:50:43.966  > /reset
+15:50:43.966  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:50:43.995  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 571 ticks, 570 judged
+15:50:43.995    effective cadence: 18.52 Hz over 30.8 s measured
+15:50:43.995    ticks over the 33.3 ms work budget: 20/570 (3.5%) — work mean 26.9 ms, worst 659.3 ms
+15:50:43.995    loop-body steps (share of measured work):
+15:50:43.995      observe      mean   1.66 ms · worst 227.93 ms ·   5.9% of work · 571 calls
+15:50:43.995      process_obs  mean   0.01 ms · worst   0.03 ms ·   0.0% of work · 571 calls
+15:50:43.995      infer        mean  25.09 ms · worst 656.60 ms ·  89.7% of work · 571 calls
+15:50:43.995      send         mean   0.36 ms · worst   2.95 ms ·   1.3% of work · 571 calls
+15:50:43.995      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 571 calls
+15:50:43.995      record       mean   0.76 ms · worst   4.15 ms ·   2.7% of work · 571 calls
+15:50:43.995      query        mean   0.01 ms · worst   0.01 ms ·   0.0% of work · 571 calls
+15:50:43.995    pacing headroom: 27.0 ms slept per tick on average (max 29.7 ms) — near zero means the loop is saturated
+15:50:44.390  Resetting — returning the robot to its initial position...
+15:50:47.415  Robot reset — holding at initial position. /start to run.
+15:51:02.536  > /go L6 R6
+15:51:02.536  TASK  L6 -> R6   "Move the vial from position 6 of the left rack to slot 6 of the right rack."
+15:51:02.536        trained: 4 episodes of this move
+15:51:02.536  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the left rack to slot 6 of the right rack.' (applies from the next policy inference)
+15:51:02.537  Rollout running — task 'Move the vial from position 6 of the left rack to slot 6 of the right rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:51:02.537  take 5: L6 -> R6   trained: 4 episodes of this move
+15:51:30.528  > /reset
+15:51:30.528  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:51:30.629  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 511 ticks, 510 judged
+15:51:30.629    effective cadence: 18.58 Hz over 27.4 s measured
+15:51:30.629    ticks over the 33.3 ms work budget: 18/510 (3.5%) — work mean 27.0 ms, worst 647.8 ms
+15:51:30.629    loop-body steps (share of measured work):
+15:51:30.629      observe      mean   1.51 ms · worst 117.69 ms ·   5.4% of work · 511 calls
+15:51:30.629      process_obs  mean   0.01 ms · worst   0.03 ms ·   0.0% of work · 511 calls
+15:51:30.629      infer        mean  25.42 ms · worst 645.33 ms ·  90.2% of work · 511 calls
+15:51:30.629      send         mean   0.29 ms · worst   3.48 ms ·   1.0% of work · 511 calls
+15:51:30.629      telemetry    mean   0.00 ms · worst   0.00 ms ·   0.0% of work · 511 calls
+15:51:30.629      record       mean   0.85 ms · worst   3.80 ms ·   3.0% of work · 511 calls
+15:51:30.629      query        mean   0.01 ms · worst   0.01 ms ·   0.0% of work · 511 calls
+15:51:30.629    pacing headroom: 26.8 ms slept per tick on average (max 29.3 ms) — near zero means the loop is saturated
+15:51:31.038  Resetting — returning the robot to its initial position...
+15:51:34.073  Robot reset — holding at initial position. /start to run.
+15:51:48.410  > /go R6 L2
+15:51:48.411  TASK  R6 -> L2   "Move the vial from position 6 of the right rack to slot 2 of the left rack."
+15:51:48.411        !! NEVER TRAINED: slot 2 of the left rack is never a training destination
+15:51:48.411  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the right rack to slot 2 of the left rack.' (applies from the next policy inference)
+15:51:48.412  Rollout running — task 'Move the vial from position 6 of the right rack to slot 2 of the left rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:51:48.412  take 6: R6 -> L2   !! NEVER TRAINED: slot 2 of the left rack is never a training destination
+15:52:14.910  > /reset
+15:52:14.910  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:52:14.979  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 481 ticks, 480 judged
+15:52:14.979    effective cadence: 18.51 Hz over 25.9 s measured
+15:52:14.979    ticks over the 33.3 ms work budget: 17/480 (3.5%) — work mean 27.2 ms, worst 651.1 ms
+15:52:14.979    loop-body steps (share of measured work):
+15:52:14.979      observe      mean   1.75 ms · worst 227.19 ms ·   6.1% of work · 481 calls
+15:52:14.979      process_obs  mean   0.01 ms · worst   0.03 ms ·   0.0% of work · 481 calls
+15:52:14.979      infer        mean  25.52 ms · worst 647.51 ms ·  89.5% of work · 481 calls
+15:52:14.979      send         mean   0.28 ms · worst   2.77 ms ·   1.0% of work · 481 calls
+15:52:14.979      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 481 calls
+15:52:14.979      record       mean   0.84 ms · worst   2.47 ms ·   2.9% of work · 481 calls
+15:52:14.979      query        mean   0.01 ms · worst   0.02 ms ·   0.0% of work · 481 calls
+15:52:14.979    pacing headroom: 26.7 ms slept per tick on average (max 29.3 ms) — near zero means the loop is saturated
+15:52:15.405  Resetting — returning the robot to its initial position...
+15:52:18.444  Robot reset — holding at initial position. /start to run.
+15:52:25.376  > /go R6 L1
+15:52:25.377  TASK  R6 -> L1   "Move the vial from position 6 of the right rack to slot 1 of the left rack."
+15:52:25.377        trained: 5 episodes of this move
+15:52:25.377  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the right rack to slot 1 of the left rack.' (applies from the next policy inference)
+15:52:25.377  Rollout running — task 'Move the vial from position 6 of the right rack to slot 1 of the left rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:52:25.378  take 7: R6 -> L1   trained: 5 episodes of this move
+15:52:57.881  > /reset
+15:52:57.881  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:52:58.333  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 601 ticks, 600 judged
+15:52:58.333    effective cadence: 18.56 Hz over 32.3 s measured
+15:52:58.333    ticks over the 33.3 ms work budget: 21/600 (3.5%) — work mean 26.9 ms, worst 647.5 ms
+15:52:58.333    loop-body steps (share of measured work):
+15:52:58.333      observe      mean   1.65 ms · worst 228.47 ms ·   5.9% of work · 601 calls
+15:52:58.333      process_obs  mean   0.01 ms · worst   0.02 ms ·   0.0% of work · 601 calls
+15:52:58.333      infer        mean  25.04 ms · worst 644.49 ms ·  89.7% of work · 601 calls
+15:52:58.333      send         mean   0.34 ms · worst   2.37 ms ·   1.2% of work · 601 calls
+15:52:58.333      telemetry    mean   0.00 ms · worst   0.00 ms ·   0.0% of work · 601 calls
+15:52:58.333      record       mean   0.78 ms · worst   4.16 ms ·   2.8% of work · 601 calls
+15:52:58.333      query        mean   0.01 ms · worst   0.01 ms ·   0.0% of work · 601 calls
+15:52:58.333    pacing headroom: 26.9 ms slept per tick on average (max 29.8 ms) — near zero means the loop is saturated
+15:52:58.825  Resetting — returning the robot to its initial position...
+15:53:01.862  Robot reset — holding at initial position. /start to run.
+15:53:13.858  > /go R6 L4
+15:53:13.858  TASK  R6 -> L4   "Move the vial from position 6 of the right rack to slot 4 of the left rack."
+15:53:13.858        !! NEVER TRAINED: slot 4 of the left rack is never a training destination
+15:53:13.859  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the right rack to slot 4 of the left rack.' (applies from the next policy inference)
+15:53:13.859  Rollout running — task 'Move the vial from position 6 of the right rack to slot 4 of the left rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:53:13.860  take 8: R6 -> L4   !! NEVER TRAINED: slot 4 of the left rack is never a training destination
+15:54:11.643  > /reset
+15:54:11.643  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:54:11.653  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 1074 ticks, 1073 judged
+15:54:11.653    effective cadence: 18.58 Hz over 57.8 s measured
+15:54:11.653    ticks over the 33.3 ms work budget: 36/1073 (3.4%) — work mean 26.2 ms, worst 654.2 ms
+15:54:11.653    loop-body steps (share of measured work):
+15:54:11.653      observe      mean   1.46 ms · worst 206.19 ms ·   5.4% of work · 1074 calls
+15:54:11.653      process_obs  mean   0.01 ms · worst   0.03 ms ·   0.0% of work · 1074 calls
+15:54:11.653      infer        mean  24.11 ms · worst 652.15 ms ·  90.1% of work · 1074 calls
+15:54:11.653      send         mean   0.29 ms · worst   2.68 ms ·   1.1% of work · 1074 calls
+15:54:11.653      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 1074 calls
+15:54:11.653      record       mean   0.81 ms · worst   4.08 ms ·   3.0% of work · 1074 calls
+15:54:11.653      query        mean   0.01 ms · worst   0.02 ms ·   0.0% of work · 1074 calls
+15:54:11.653    pacing headroom: 27.0 ms slept per tick on average (max 29.8 ms) — near zero means the loop is saturated
+15:54:12.231  Resetting — returning the robot to its initial position...
+15:54:15.264  Robot reset — holding at initial position. /start to run.
+15:54:44.829  > /go R6 L3
+15:54:44.829  TASK  R6 -> L3   "Move the vial from position 6 of the right rack to slot 3 of the left rack."
+15:54:44.829        trained: 8 episodes of this move
+15:54:44.829  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the right rack to slot 3 of the left rack.' (applies from the next policy inference)
+15:54:44.830  Rollout running — task 'Move the vial from position 6 of the right rack to slot 3 of the left rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:54:44.830  take 9: R6 -> L3   trained: 8 episodes of this move
+15:55:18.972  > /reset
+15:55:18.972  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:55:19.449  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 631 ticks, 630 judged
+15:55:19.449    effective cadence: 18.55 Hz over 34.0 s measured
+15:55:19.449    ticks over the 33.3 ms work budget: 22/630 (3.5%) — work mean 27.0 ms, worst 657.7 ms
+15:55:19.449    loop-body steps (share of measured work):
+15:55:19.449      observe      mean   1.61 ms · worst 215.64 ms ·   5.8% of work · 631 calls
+15:55:19.449      process_obs  mean   0.01 ms · worst   0.04 ms ·   0.0% of work · 631 calls
+15:55:19.449      infer        mean  25.13 ms · worst 655.45 ms ·  89.9% of work · 631 calls
+15:55:19.449      send         mean   0.28 ms · worst   2.52 ms ·   1.0% of work · 631 calls
+15:55:19.449      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 631 calls
+15:55:19.449      record       mean   0.83 ms · worst  10.78 ms ·   3.0% of work · 631 calls
+15:55:19.449      query        mean   0.01 ms · worst   0.01 ms ·   0.0% of work · 631 calls
+15:55:19.449    pacing headroom: 26.9 ms slept per tick on average (max 29.3 ms) — near zero means the loop is saturated
+15:55:20.040  Resetting — returning the robot to its initial position...
+15:55:23.076  Robot reset — holding at initial position. /start to run.
+15:55:32.920  > /go R6 L5
+15:55:32.920  TASK  R6 -> L5   "Move the vial from position 6 of the right rack to slot 5 of the left rack."
+15:55:32.920        !! NEVER TRAINED: slot 5 of the left rack is never a training destination
+15:55:32.920  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the right rack to slot 5 of the left rack.' (applies from the next policy inference)
+15:55:32.921  Rollout running — task 'Move the vial from position 6 of the right rack to slot 5 of the left rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:55:32.921  take 10: R6 -> L5   !! NEVER TRAINED: slot 5 of the left rack is never a training destination
+15:56:00.886  > /reset
+15:56:00.886  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:56:01.191  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 511 ticks, 510 judged
+15:56:01.191    effective cadence: 18.47 Hz over 27.6 s measured
+15:56:01.191    ticks over the 33.3 ms work budget: 19/510 (3.7%) — work mean 27.5 ms, worst 662.0 ms
+15:56:01.191    loop-body steps (share of measured work):
+15:56:01.191      observe      mean   1.49 ms · worst 105.47 ms ·   5.2% of work · 511 calls
+15:56:01.191      process_obs  mean   0.01 ms · worst   0.02 ms ·   0.0% of work · 511 calls
+15:56:01.191      infer        mean  26.02 ms · worst 659.66 ms ·  90.6% of work · 511 calls
+15:56:01.191      send         mean   0.21 ms · worst   1.76 ms ·   0.7% of work · 511 calls
+15:56:01.191      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 511 calls
+15:56:01.191      record       mean   0.90 ms · worst  36.82 ms ·   3.1% of work · 511 calls
+15:56:01.191      query        mean   0.01 ms · worst   0.01 ms ·   0.0% of work · 511 calls
+15:56:01.191    pacing headroom: 26.6 ms slept per tick on average (max 29.2 ms) — near zero means the loop is saturated
+15:56:01.845  Resetting — returning the robot to its initial position...
+15:56:04.881  Robot reset — holding at initial position. /start to run.
+15:56:11.529  > /go R6 L6
+15:56:11.530  TASK  R6 -> L6   "Move the vial from position 6 of the right rack to slot 6 of the left rack."
+15:56:11.530        trained: 4 episodes of this move
+15:56:11.530  Task: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' → 'Move the vial from position 6 of the right rack to slot 6 of the left rack.' (applies from the next policy inference)
+15:56:11.531  Rollout running — task 'Move the vial from position 6 of the right rack to slot 6 of the left rack.'. /subtask <text> to change it, /reset to return to initial position, /stop to shut down.
+15:56:11.531  take 11: R6 -> L6   trained: 4 episodes of this move
+15:56:41.229  > /reset
+15:56:41.229  Task restored to 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+15:56:41.300  Cadence summary — whole run · target 30 Hz (33.3 ms budget per tick): 541 ticks, 540 judged
+15:56:41.300    effective cadence: 18.53 Hz over 29.1 s measured
+15:56:41.300    ticks over the 33.3 ms work budget: 19/540 (3.5%) — work mean 27.1 ms, worst 654.7 ms
+15:56:41.300    loop-body steps (share of measured work):
+15:56:41.300      observe      mean   1.43 ms · worst  82.45 ms ·   5.1% of work · 541 calls
+15:56:41.300      process_obs  mean   0.01 ms · worst   0.04 ms ·   0.0% of work · 541 calls
+15:56:41.300      infer        mean  25.63 ms · worst 652.15 ms ·  90.6% of work · 541 calls
+15:56:41.300      send         mean   0.27 ms · worst   2.98 ms ·   1.0% of work · 541 calls
+15:56:41.300      telemetry    mean   0.00 ms · worst   0.01 ms ·   0.0% of work · 541 calls
+15:56:41.300      record       mean   0.84 ms · worst   3.88 ms ·   3.0% of work · 541 calls
+15:56:41.300      query        mean   0.01 ms · worst   0.01 ms ·   0.0% of work · 541 calls
+15:56:41.300    pacing headroom: 26.7 ms slept per tick on average (max 29.3 ms) — near zero means the loop is saturated
+15:56:41.882  Resetting — returning the robot to its initial position...
+15:56:44.917  Robot reset — holding at initial position. /start to run.
+15:56:46.596  > /stop

@@ -18,7 +18,7 @@ toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-buil
 
 <div class="fig-cols">
 <figure id="fig-score">
-<svg class="inline-fig" viewBox="0 0 520 520" role="img" aria-label="The share of rollouts in the asked slot at each of the 12 rack slots, for Isaac 0.5 Expert at 21k in sync mode. Left rack: L1 2 of 2, L2 5 of 5, L3 2 of 2, L4 0 of 5, L5 0 of 5, L6 2 of 2. Right rack: R1 2 of 2, R2 4 of 5, R3 1 of 2, R4 0 of 5, R5 0 of 5, R6 2 of 2. A dashed line marks the 70% pass mark.">
+<svg class="inline-fig" viewBox="0 0 520 520" role="img" aria-label="The share of rollouts in the asked slot at each of the 12 rack slots, for Isaac Apple at 26k in sync mode. Left rack: L1 2 of 2, L2 5 of 5, L3 0 of 2, L4 0 of 5, L5 0 of 5, L6 2 of 2. Right rack: R1 1 of 2, R2 4 of 5, R3 1 of 2, R4 0 of 5, R5 0 of 5, R6 2 of 2. A dashed line marks the 70% pass mark.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <text x="10" y="24" font-size="24" fill="#a9b4c2">left rack</text>
 <path d="M46 91L512 91" stroke="#ffa657" stroke-width="2" stroke-dasharray="6 5"/>
@@ -30,9 +30,9 @@ toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-buil
 <rect x="138" y="46" width="44" height="150" rx="3" fill="#bc8cff"/>
 <text x="160" y="224" font-size="22" fill="#bc8cff" text-anchor="middle" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,monospace">L2</text>
 <text x="160" y="252" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">5/5</text>
-<rect x="218" y="46" width="44" height="150" rx="3" fill="#39d2c0"/>
+<rect x="218" y="192" width="44" height="4" rx="1" fill="#39d2c0"/>
 <text x="240" y="224" font-size="22" fill="#39d2c0" text-anchor="middle" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,monospace">L3</text>
-<text x="240" y="252" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">2/2</text>
+<text x="240" y="252" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">0/2</text>
 <rect x="298" y="192" width="44" height="4" rx="1" fill="#bc8cff"/>
 <text x="320" y="224" font-size="22" fill="#bc8cff" text-anchor="middle" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,monospace">L4</text>
 <text x="320" y="252" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">0/5</text>
@@ -46,9 +46,9 @@ toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-buil
 <path d="M46 353L512 353" stroke="#ffa657" stroke-width="2" stroke-dasharray="6 5"/>
 <text x="8" y="347" font-size="22" fill="#ffa657" font-weight="600">70%</text>
 <path d="M46 458L512 458" stroke="#2f3b4a" stroke-width="2"/>
-<rect x="58" y="308" width="44" height="150" rx="3" fill="#39d2c0"/>
+<rect x="58" y="383" width="44" height="75" rx="3" fill="#39d2c0"/>
 <text x="80" y="486" font-size="22" fill="#39d2c0" text-anchor="middle" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,monospace">R1</text>
-<text x="80" y="514" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">2/2</text>
+<text x="80" y="514" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">1/2</text>
 <rect x="138" y="338" width="44" height="120" rx="3" fill="#bc8cff"/>
 <text x="160" y="486" font-size="22" fill="#bc8cff" text-anchor="middle" font-weight="600" font-family="'IBM Plex Mono',ui-monospace,monospace">R2</text>
 <text x="160" y="514" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">4/5</text>
@@ -66,10 +66,10 @@ toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-buil
 <text x="480" y="514" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">2/2</text>
 </g>
 </svg>
-<figcaption><b>Figure 1.</b> The score worked out on one run, Isaac 0.5 Expert · 21k · sync: the share in the asked slot at each rack slot, with the rollouts behind it. Teal: slots 1, 3 and 6, the destinations the demonstrations used; violet: slots 2, 4 and 5, held out. From <code>by_destination</code> in <code>src/data/results.json</code> at commit <code>8065309</code>; drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 1.</b> The score worked out on one run, Isaac Apple · 26k · sync: the share in the asked slot at each rack slot, with the rollouts behind it. Teal: slots 1, 3 and 6, the destinations the demonstrations used; violet: slots 2, 4 and 5, held out. From <code>by_destination</code> in <code>src/data/results.json</code>, read on 7 December; drawn in the page source from the record.</figcaption>
 </figure>
 <div>
-<div class="bs-specs"><div><span class="bs-label">Trained slots</span><b>91.7%</b></div><div><span class="bs-label">Held-out slots</span><b>30%</b></div><div><span class="bs-label">Score</span><b>60.8% ≈ 61%</b></div></div>
+<div class="bs-specs"><div><span class="bs-label">Trained slots</span><b>66.7%</b></div><div><span class="bs-label">Held-out slots</span><b>30%</b></div><div><span class="bs-label">Score</span><b>48.3% ≈ 48%</b></div></div>
 <div class="bs-part bs-teal"><span class="bs-label">The definition</span><ul>
 <li><b>Share of a slot</b>: rollouts that ended in the asked slot, over the rollouts asked to end there.</li>
 <li><b>Score</b>: the plain mean of the shares of the rack slots that had at least one rollout. The trained-slot and held-out shares are the same mean over slots 1, 3, 6 and over 2, 4, 5 of both racks.</li>
@@ -79,7 +79,7 @@ toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-buil
 </div>
 </div>
 
-[Figure 1](#fig-score) shows the score on the newest run scored from the operator's notes. Its six trained slots average 91.7% and its six held-out slots 30%, so the score is 60.8%; with 2 to 5 rollouts per slot it is still disqualified. Pooled over every rollout it would be 20 of 42, 48%, and the median of its shares is 90%: four slots at 0% pull the mean down where a median would hide them. The score is defined once, in `src/lib/score.ts`, "as agreed with the supervisor on 24 Nov 2026" ([the score of a run](evaluation-record.html#the-score-of-a-run)). What the runs scored is in [Results](results.html).
+[Figure 1](#fig-score) shows the score on the newest run scored from the operator's notes, as the website's Testing page does. Its six trained slots average 66.7% and its six held-out slots 30%, so the score is 48.3%; with 2 to 5 rollouts per slot it is disqualified. Pooled over every rollout it would be 17 of 42, 40%, and five of its slots are at 0%. Isaac 0.5 Expert · 21k · sync, the newest before it, on the same 42 moves, scores 60.8%: 91.7% on the trained slots and 30% on the held-out ones. Pooled it has 20 of 42, 48%, and the median of its shares is 90%: four slots at 0% pull the mean down where a median would hide them. The score is defined once, in `src/lib/score.ts`, "as agreed with the supervisor on 24 Nov 2026" ([the score of a run](evaluation-record.html#the-score-of-a-run)). What the runs scored is in [Results](results.html).
 
 </section>
 
@@ -193,12 +193,12 @@ toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-buil
 <section class="card" id="how-a-rollout-is-scored">
 <span id="from-the-arm-the-scorer"></span><span id="eye-checks"></span><span id="from-the-operators-notes"></span><span id="the-notes-format"></span><span id="from-a-note-to-an-outcome-scriptsnotes_to_yamlpy"></span>
 
-## Three runs are scored from the operator's notes; the other 19 from the arm, which cannot see the vial
+## Four runs are scored from the operator's notes; the other 19 from the arm, which cannot see the vial
 
 <p class="bs-lead">A run is scored one way only: from what the operator saw and wrote at the robot, or from the arm's joint angles by a scorer that a person's eye check sometimes overrules.</p>
 
 <div class="fig-cols fig-right">
-<div class="bs-part bs-teal"><span class="bs-label">From the operator's notes</span><h3>Isaac 0.5 Expert, Plain Bagel, Mango Pudding</h3><ul>
+<div class="bs-part bs-teal"><span class="bs-label">From the operator's notes</span><h3>Isaac Apple, Isaac 0.5 Expert, Plain Bagel, Mango Pudding</h3><ul>
 <li>The operator types one line per move, <code>&lt;n&gt;: &lt;source&gt; &lt;destination&gt;: &lt;what happened&gt;</code>.</li>
 <li><code>scripts/notes_to_yaml.py</code> reads only the part after the last "then" and applies fixed rules in order; a note no rule reads stops the script, "so nothing is guessed".</li>
 <li>The note is the score: these rollouts are not counted as eye checks.</li>
@@ -242,7 +242,7 @@ The writing guide printed in each notes file, a few of its lines:
 6: R1 L2: success (restart: vial knocked over)
 ```
 
-A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. The full guide, the eight reading rules and the three notes files are in the record ([the notes format](evaluation-record.html#the-notes-format), [from a note to an outcome](evaluation-record.html#from-a-note-to-an-outcome-scriptsnotes_to_yamlpy)).
+A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. The full guide, the eight reading rules and the four notes files are in the record ([the notes format](evaluation-record.html#the-notes-format), [from a note to an outcome](evaluation-record.html#from-a-note-to-an-outcome-scriptsnotes_to_yamlpy)).
 
 <!-- /fold -->
 
@@ -251,17 +251,17 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 <section class="card" id="what-is-scored-and-what-is-left-out">
 <span id="resets-restarts-and-retries"></span>
 
-## 291 rollouts in 22 runs are scored; restarts are the largest group left out
+## 333 rollouts in 23 runs are scored; restarts are the largest group left out
 
 <p class="bs-lead">Every rollout over 3 s with a readable command is scored, moves no demonstration contains included; a noted try counts once. A first try the note says failed counts too; a take restarted after a wrong setup is left out.</p>
 
 <div class="fig-cols">
 <figure id="fig-left-out">
-<svg class="inline-fig" viewBox="0 0 520 386" role="img" aria-label="Rollouts left out of the counts: 16 restarts of a move noted once, 11 that ended within 3 seconds, 11 from the earlier table layout of 7 October and 2 whose command the scorer cannot read. Isaac's first session, 4 takes, is not counted at all.">
+<svg class="inline-fig" viewBox="0 0 520 386" role="img" aria-label="Rollouts left out of the counts: 17 restarts of a move noted once, 11 that ended within 3 seconds, 11 from the earlier table layout of 7 October and 2 whose command the scorer cannot read. Isaac's first session, 4 takes, is not counted at all.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <text x="10" y="32" font-size="22" fill="#a9b4c2">restarts of a move noted once</text>
-<rect x="10" y="42" width="320" height="30" rx="3" fill="#ffa657"/>
-<text x="338" y="65" font-size="22" fill="#ffa657" font-weight="600">16</text>
+<rect x="10" y="42" width="340" height="30" rx="3" fill="#ffa657"/>
+<text x="358" y="65" font-size="22" fill="#ffa657" font-weight="600">17</text>
 <text x="10" y="106" font-size="22" fill="#a9b4c2">ended within 3 seconds</text>
 <rect x="10" y="116" width="220" height="30" rx="3" fill="#ffa657"/>
 <text x="238" y="139" font-size="22" fill="#ffa657" font-weight="600">11</text>
@@ -276,17 +276,17 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 <text x="98" y="361" font-size="22" fill="#7d8896" font-weight="600">4</text>
 </g>
 </svg>
-<figcaption><b>Figure 5.</b> What is left out of the counts, as rebuilt on 6 December (<code>left_out</code> in <code>src/data/results.json</code>, <code>SESSION_RUN</code> in <code>scripts/build_data.py</code>). Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 5.</b> What is left out of the counts, as rebuilt on 7 December (<code>left_out</code> in <code>src/data/results.json</code>, <code>SESSION_RUN</code> in <code>scripts/build_data.py</code>). Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-orange"><span class="bs-label">Restarts and retries</span><ul>
-<li>A <b>restart</b> is a new take of the same move that the notes do not mention: Sari Abdan started it again because the scene was set up wrong. It is left out and counted as such. The notes guide's <code>&lt;result&gt; (restart: &lt;why&gt;)</code> is used by no note.</li>
+<li>A <b>restart</b> is a new take of the same move that the notes do not mention, or, since 7 December, a take of another move that the next note names as a restart: Sari Abdan started it again because the scene was set up wrong. It is left out and counted as such. One note uses the notes guide's <code>&lt;result&gt; (restart: &lt;why&gt;)</code>: #12 of Isaac Apple's test, run after a move typed by mistake.</li>
 <li>A <b>retry</b> the note mentions, <code>&lt;first try&gt;, then &lt;final result&gt;</code>, counts both tries when the first has a take of its own, the first as a failure (Sari Abdan, 6 December). A recovery within one rollout counts once.</li>
-<li>Of the 291 scored rollouts, 95 are on moves no demonstration contains, held-out slots included.</li>
+<li>Of the 333 scored rollouts, 125 are on moves no demonstration contains, held-out slots included.</li>
 <li>Isaac's first session, 25 Nov, came before the noted sheet; it gets a run of its own that no model claims.</li>
 </ul></div>
 </div>
 
-[Figure 5](#fig-left-out) shows that restarts are the largest share of what is left out. Restarts in the data: 3 for Isaac 0.5 Expert, 9 for Plain Bagel, 4 for Mango Pudding ([what is scored and what is left out](evaluation-record.html#what-is-scored-and-what-is-left-out), [resets, restarts and retries](evaluation-record.html#resets-restarts-and-retries)).
+[Figure 5](#fig-left-out) shows that restarts are the largest share of what is left out. Restarts in the data: 1 for Isaac Apple, 3 for Isaac 0.5 Expert, 9 for Plain Bagel, 4 for Mango Pudding ([what is scored and what is left out](evaluation-record.html#what-is-scored-and-what-is-left-out), [resets, restarts and retries](evaluation-record.html#resets-restarts-and-retries)).
 
 </section>
 
@@ -299,27 +299,30 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 
 <div class="fig-cols">
 <figure id="fig-rates">
-<svg class="inline-fig" viewBox="0 0 520 356" role="img" aria-label="Actions a second on the arm against the target of 30: pi 0.5 in sync mode about 24 to 26, Isaac 0.5 in sync mode about 21, Crispy Falafel on FLUX 15.5 and Sweet Corn on FLUX 15.3 on 7 October, the two FLUX sessions whose rate was logged.">
+<svg class="inline-fig" viewBox="0 0 520 432" role="img" aria-label="Actions a second on the arm against the target of 30: pi 0.5 in sync mode about 24 to 26, Isaac 0.5 Expert in sync mode about 21, Isaac Apple in sync mode about 18.5 on a free GPU, Crispy Falafel on FLUX 15.5 and Sweet Corn on FLUX 15.3 on 7 October, the two FLUX sessions whose rate was logged.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<path d="M460 20L460 330" stroke="#ffa657" stroke-width="2.5" stroke-dasharray="6 5"/>
-<text x="454" y="344" font-size="22" fill="#ffa657" text-anchor="end" font-weight="600">target 30</text>
+<path d="M460 20L460 406" stroke="#ffa657" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="454" y="420" font-size="22" fill="#ffa657" text-anchor="end" font-weight="600">target 30</text>
 <text x="10" y="32" font-size="22" fill="#e6edf3">π0.5, sync</text>
 <rect x="10" y="42" width="360" height="30" rx="3" fill="#39d2c0"/>
 <rect x="370" y="42" width="30" height="30" rx="0" fill="#39d2c0"/>
 <rect x="370" y="42" width="30" height="30" fill="#0d1117" fill-opacity=".45"/>
 <text x="362" y="65" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">about 24 to 26</text>
-<text x="10" y="108" font-size="22" fill="#e6edf3">Isaac 0.5, sync</text>
+<text x="10" y="108" font-size="22" fill="#e6edf3">Isaac 0.5 Expert, sync, two cameras</text>
 <rect x="10" y="118" width="315" height="30" rx="3" fill="#79c0ff"/>
 <text x="333" y="141" font-size="22" fill="#79c0ff" font-weight="600">about 21</text>
-<text x="10" y="184" font-size="22" fill="#e6edf3">Crispy Falafel, FLUX</text>
-<rect x="10" y="194" width="232.5" height="30" rx="3" fill="#bc8cff"/>
-<text x="250.5" y="217" font-size="22" fill="#bc8cff" font-weight="600">15.5</text>
-<text x="10" y="260" font-size="22" fill="#e6edf3">Sweet Corn, FLUX, 7 Oct</text>
-<rect x="10" y="270" width="229.5" height="30" rx="3" fill="#7d8896"/>
-<text x="247.5" y="293" font-size="22" fill="#7d8896" font-weight="600">15.3</text>
+<text x="10" y="184" font-size="22" fill="#e6edf3">Isaac Apple, sync, five cameras</text>
+<rect x="10" y="194" width="277.5" height="30" rx="3" fill="#79c0ff"/>
+<text x="295.5" y="217" font-size="22" fill="#79c0ff" font-weight="600">about 18.5</text>
+<text x="10" y="260" font-size="22" fill="#e6edf3">Crispy Falafel, FLUX</text>
+<rect x="10" y="270" width="232.5" height="30" rx="3" fill="#bc8cff"/>
+<text x="250.5" y="293" font-size="22" fill="#bc8cff" font-weight="600">15.5</text>
+<text x="10" y="336" font-size="22" fill="#e6edf3">Sweet Corn, FLUX, 7 Oct</text>
+<rect x="10" y="346" width="229.5" height="30" rx="3" fill="#7d8896"/>
+<text x="247.5" y="369" font-size="22" fill="#7d8896" font-weight="600">15.3</text>
 </g>
 </svg>
-<figcaption><b>Figure 6.</b> Actions a second on the arm, as the Testing page and the models' "On the robot" notes give them. The π0.5 bar shows its stated range, 24 to 26. Sweet Corn was not scored. Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 6.</b> Actions a second on the arm, as the Testing page and the models' "On the robot" notes give them, and for Isaac Apple its Lab note, on a free GPU. The π0.5 bar shows its stated range, 24 to 26. Sweet Corn was not scored. Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-teal"><span class="bs-label">One rollout</span><ol>
 <li><b>Home pose</b>: so a crash in the last session cannot shift "home".</li>
@@ -330,7 +333,7 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 </ol></div>
 </div>
 
-[Figure 6](#fig-rates) shows why sync mode is slow: the arm waits at each replan. π0.5 replans every 15 actions in the sessions of 8–9 Nov, FLUX 3 Action every 32 with a freeze of about 1.3 s, and Isaac 0.5 plans 60 actions in about half a second and runs 30. Of the 22 runs, 16 are sync and 6 are RTC. From 4 Nov 18:33 every arm test ran with the across-the-table camera shifted ([Task and rig](task-and-rig.html#camera-position-changes); [how a rollout is run](evaluation-record.html#how-a-rollout-is-run)).
+[Figure 6](#fig-rates) shows why sync mode is slow: the arm waits at each replan. π0.5 replans every 15 actions in the sessions of 8–9 Nov, FLUX 3 Action every 32 with a freeze of about 1.3 s, and Isaac 0.5 plans 60 actions and runs 30: Isaac 0.5 Expert plans them in about half a second, Isaac Apple, with five cameras, in about 0.62 s. Of the 23 runs, 17 are sync and 6 are RTC. From 4 Nov 18:33 every arm test ran with the across-the-table camera shifted ([Task and rig](task-and-rig.html#camera-position-changes); [how a rollout is run](evaluation-record.html#how-a-rollout-is-run)).
 
 </section>
 
@@ -395,7 +398,7 @@ A slot is a side and a number: L or R, 1–6 with 1 nearest the arm, or `bin`. T
 </div>
 </div>
 
-[Figure 7](#fig-gate) shows both sessions against the two pass marks, at least 9 of 12 right slot and at least 11 of 12 right vial. Restated on 4 December, with a missed drop as a failure, neither passes: Plain Bagel put 7 of 12 in the right slot and Mango Pudding 5. Mango Lassi on 4 Nov was "not met", over all 35 rollouts. Isaac's notes carry a stopping rule of the same kind; 6 of its 16 held-out moves in blocks 1–4 ended in the asked slot, and the test went on ([the 12-move gate](evaluation-record.html#the-12-move-gate)).
+[Figure 7](#fig-gate) shows both sessions against the two pass marks, at least 9 of 12 right slot and at least 11 of 12 right vial. Restated on 4 December, with a missed drop as a failure, neither passes: Plain Bagel put 7 of 12 in the right slot and Mango Pudding 5. Mango Lassi on 4 Nov was "not met", over all 35 rollouts. Isaac 0.5 Expert's notes carry a stopping rule of the same kind; 6 of its 16 held-out moves in blocks 1–4 ended in the asked slot, and the test went on. Isaac Apple's test of 7 December, counted the same way, had 6 of 16 as well and also went on ([the 12-move gate](evaluation-record.html#the-12-move-gate)).
 
 </section>
 

@@ -1,0 +1,109 @@
+14:43:20 loading ~/lerobot/outputs/isaac_expert_ws212_5cam_b12_26000/checkpoints/026000/pretrained_model
+14:44:02   PerceptronIsaacStateFrameTransformStep: signs=[1.0, -1.0, 1.0, 1.0, 1.0, 1.0] offsets=[0.0, 90.0, 90.0, 0.0, 0.0, 0.0]
+14:44:02   PerceptronIsaacTrainingActionFrameTransformStep: signs=[1.0, -1.0, 1.0, 1.0, 1.0, 1.0] offsets=[0.0, 90.0, 90.0, 0.0, 0.0, 0.0]
+14:44:02   PerceptronIsaacActionFrameTransformStep: signs=[1.0, -1.0, 1.0, 1.0, 1.0, 1.0] offsets=[0.0, 90.0, 90.0, 0.0, 0.0, 0.0]
+14:44:02 loaded in 43 s, 0.0 GiB on the GPU; image slots ['top', 'side', 'left_top', 'left_bottom', 'right']
+isaac_unlock: H100-only check skipped on NVIDIA RTX PRO 6000 Blackwell Workstation Edition (SM120); torch 2.10.0+cu128 / CUDA 12.8 as qualified
+14:44:21 warm-up chunk 18633 ms
+14:44:21 ready on /tmp/isaac_srv_j5a2rmz_/s
+14:44:21 client connected
+14:45:07 chunk t=  0.00s  661 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:09 chunk t=  1.00s  688 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:10 chunk t=  2.00s  652 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:12 chunk t=  3.00s  723 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:14 chunk t=  4.00s 1100 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:16 chunk t=  5.00s 1072 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:18 chunk t=  6.00s  890 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:20 chunk t=  7.00s  924 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:22 chunk t=  8.00s 1093 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:24 chunk t=  9.00s 1237 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:26 chunk t= 10.00s 1093 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:28 chunk t= 11.00s 1143 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:31 chunk t= 12.00s 1224 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:33 chunk t= 13.00s 1181 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:35 chunk t= 14.00s 1190 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:37 chunk t= 15.00s 1135 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:39 chunk t= 16.00s 1152 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:41 chunk t= 17.00s 1241 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:45:44 chunk t= 18.00s 1206 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:46:04 chunk t=  0.00s  644 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:06 chunk t=  1.00s  633 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:07 chunk t=  2.00s  612 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:09 chunk t=  3.00s  637 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:10 chunk t=  4.00s  628 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:12 chunk t=  5.00s  671 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:14 chunk t=  6.00s  673 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:15 chunk t=  7.00s  651 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:17 chunk t=  8.00s  626 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:19 chunk t=  9.00s  664 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:20 chunk t= 10.00s  656 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:22 chunk t= 11.00s  759 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:24 chunk t= 12.00s 1019 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:26 chunk t= 13.00s  993 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:28 chunk t= 14.00s  962 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:30 chunk t= 15.00s  913 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:32 chunk t= 16.00s  949 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:34 chunk t= 17.00s 1090 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:36 chunk t= 18.00s 1173 ms  Move the vial from position 1 of the left rack to slot 3 of the right rack.
+14:46:58 chunk t=  0.00s 1244 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:01 chunk t=  1.00s 1175 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:03 chunk t=  2.00s 1142 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:05 chunk t=  3.00s 1062 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:07 chunk t=  4.00s 1272 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:09 chunk t=  5.00s 1190 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:11 chunk t=  6.00s 1225 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:13 chunk t=  7.00s  653 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:15 chunk t=  8.00s  677 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:16 chunk t=  9.00s  624 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:18 chunk t= 10.00s  617 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:20 chunk t= 11.00s  611 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:21 chunk t= 12.00s  752 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:23 chunk t= 13.00s  673 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:25 chunk t= 14.00s  680 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:26 chunk t= 15.00s  702 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:28 chunk t= 16.00s  674 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:30 chunk t= 17.00s  725 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:31 chunk t= 18.00s  653 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:33 chunk t= 19.00s 1092 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:47:35 chunk t= 20.00s 1083 ms  Move the vial from position 1 of the left rack to slot 4 of the right rack.
+14:49:17 chunk t=  0.00s 1229 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:19 chunk t=  1.00s 1037 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:21 chunk t=  2.00s 1264 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:23 chunk t=  3.00s 1174 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:26 chunk t=  4.00s 1356 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:28 chunk t=  5.00s 1095 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:29 chunk t=  6.00s  673 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:31 chunk t=  7.00s  649 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:33 chunk t=  8.00s  648 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:34 chunk t=  9.00s  617 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:36 chunk t= 10.00s  618 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:37 chunk t= 11.00s  711 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:39 chunk t= 12.00s  666 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:41 chunk t= 13.00s  684 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:42 chunk t= 14.00s  678 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:44 chunk t= 15.00s  682 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:46 chunk t= 16.00s  738 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:47 chunk t= 17.00s  637 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:49 chunk t= 18.00s 1070 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:51 chunk t= 19.00s  883 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:53 chunk t= 20.00s  904 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:55 chunk t= 21.00s  968 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:57 chunk t= 22.00s 1004 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:49:59 chunk t= 23.00s 1161 ms  Move the vial from position 1 of the left rack to slot 5 of the right rack.
+14:51:11 chunk t=  0.00s 1000 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:14 chunk t=  1.00s 1308 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:16 chunk t=  2.00s 1073 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:18 chunk t=  3.00s 1113 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:20 chunk t=  4.00s 1252 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:22 chunk t=  5.00s 1127 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:24 chunk t=  6.00s 1124 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:27 chunk t=  7.00s 1069 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:29 chunk t=  8.00s 1152 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:31 chunk t=  9.00s 1247 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:33 chunk t= 10.00s 1097 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:35 chunk t= 11.00s 1067 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:37 chunk t= 12.00s 1308 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:40 chunk t= 13.00s 1312 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:42 chunk t= 14.00s 1071 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:51:44 chunk t= 15.00s 1120 ms  Move the vial from position 1 of the left rack to slot 2 of the right rack.
+14:57:32 closed by the client

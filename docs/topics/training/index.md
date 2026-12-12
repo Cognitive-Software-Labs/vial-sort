@@ -397,13 +397,13 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <section class="card" id="the-runs">
 <span id="training-logs-per-run"></span><span id="interruptions-and-resumes"></span><span id="loss-curves"></span><span id="learning-rate-schedules-and-lengths"></span><span id="readings-at-commit-8065309"></span>
 
-## Eight runs have a loss curve, and a low loss does not say how the arm behaves
+## Nine runs have a loss curve, and a low loss does not say how the arm behaves
 
 <p class="bs-lead">Plain Bagel and Mango Pudding both end at a loss of 0.009 from different starting weights, and their results on the arm differ widely.</p>
 
 <div class="fig-cols">
 <figure id="fig-loss">
-<svg class="inline-fig" viewBox="0 0 520 620" role="img" aria-label="Start loss at step 100, hollow, and end loss, filled, of the eight runs with a loss curve, on a log scale. pi 0.5: Spicy Chicken 0.125 to 0.009, Mango Rice 0.105 to 0.007, Mango Lassi 0.069 to 0.014, Mango Pudding 0.085 to 0.009, Plain Bagel 0.099 to 0.009. Isaac 0.5 Expert 0.041 to 0.003. FLUX 3 Action: Crispy Falafel 0.2342 to 0.088, Sweet Corn 0.2668 to 0.085.">
+<svg class="inline-fig" viewBox="0 0 520 676" role="img" aria-label="Start loss at step 100, hollow, and end loss, filled, of the nine runs with a loss curve, on a log scale. pi 0.5: Spicy Chicken 0.125 to 0.009, Mango Rice 0.105 to 0.007, Mango Lassi 0.069 to 0.014, Mango Pudding 0.085 to 0.009, Plain Bagel 0.099 to 0.009. Isaac 0.5: Isaac 0.5 Expert 0.041 to 0.003, Isaac Apple 0.045 to 0.002. FLUX 3 Action: Crispy Falafel 0.2342 to 0.088, Sweet Corn 0.2668 to 0.085.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <text x="10" y="30" font-size="22" fill="#a9b4c2" font-weight="600">π0.5</text>
 <text x="10" y="62" font-size="22" fill="#e6edf3">Spicy Chicken  0.125 → 0.009</text>
@@ -425,37 +425,40 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <text x="10" y="382" font-size="22" fill="#e6edf3">Isaac 0.5 Expert  0.041 → 0.003</text>
 <path d="M47.4983 398L289.336 398" stroke="#79c0ff" stroke-width="3"/>
 <circle cx="289.3" cy="398" r="7" fill="#0d1117" stroke="#79c0ff" stroke-width="3"/><circle cx="47.5" cy="398" r="7" fill="#79c0ff"/>
-<text x="10" y="446" font-size="22" fill="#a9b4c2" font-weight="600">FLUX 3 Action</text>
-<text x="10" y="478" font-size="22" fill="#e6edf3">Crispy Falafel  0.2342 → 0.088</text>
-<path d="M359.97 494L450.495 494" stroke="#bc8cff" stroke-width="3"/>
-<circle cx="450.5" cy="494" r="7" fill="#0d1117" stroke="#bc8cff" stroke-width="3"/><circle cx="360.0" cy="494" r="7" fill="#bc8cff"/>
-<text x="10" y="534" font-size="22" fill="#e6edf3">Sweet Corn  0.2668 → 0.085</text>
-<path d="M356.762 550L462.548 550" stroke="#bc8cff" stroke-width="3"/>
-<circle cx="462.5" cy="550" r="7" fill="#0d1117" stroke="#bc8cff" stroke-width="3"/><circle cx="356.8" cy="550" r="7" fill="#bc8cff"/>
-<path d="M47.4983 576L47.4983 584" stroke="#7d8896" stroke-width="2"/>
-<text x="47.4983" y="610" font-size="22" fill="#7d8896">0.003</text>
-<path d="M158.844 576L158.844 584" stroke="#7d8896" stroke-width="2"/>
-<text x="158.844" y="610" font-size="22" fill="#7d8896" text-anchor="middle">0.01</text>
-<path d="M260.446 576L260.446 584" stroke="#7d8896" stroke-width="2"/>
-<text x="260.446" y="610" font-size="22" fill="#7d8896" text-anchor="middle">0.03</text>
-<path d="M371.792 576L371.792 584" stroke="#7d8896" stroke-width="2"/>
-<text x="371.792" y="610" font-size="22" fill="#7d8896" text-anchor="middle">0.1</text>
-<path d="M473.395 576L473.395 584" stroke="#7d8896" stroke-width="2"/>
-<text x="473.395" y="610" font-size="22" fill="#7d8896" text-anchor="end">0.3</text>
-<path d="M10 576L500 576" stroke="#2f3b4a" stroke-width="2"/>
+<text x="10" y="438" font-size="22" fill="#e6edf3">Isaac Apple  0.045 → 0.002</text>
+<path d="M10 454L297.9 454" stroke="#79c0ff" stroke-width="3"/>
+<circle cx="297.9" cy="454" r="7" fill="#0d1117" stroke="#79c0ff" stroke-width="3"/><circle cx="10" cy="454" r="7" fill="#79c0ff"/>
+<text x="10" y="502" font-size="22" fill="#a9b4c2" font-weight="600">FLUX 3 Action</text>
+<text x="10" y="534" font-size="22" fill="#e6edf3">Crispy Falafel  0.2342 → 0.088</text>
+<path d="M359.97 550L450.495 550" stroke="#bc8cff" stroke-width="3"/>
+<circle cx="450.5" cy="550" r="7" fill="#0d1117" stroke="#bc8cff" stroke-width="3"/><circle cx="360.0" cy="550" r="7" fill="#bc8cff"/>
+<text x="10" y="590" font-size="22" fill="#e6edf3">Sweet Corn  0.2668 → 0.085</text>
+<path d="M356.762 606L462.548 606" stroke="#bc8cff" stroke-width="3"/>
+<circle cx="462.5" cy="606" r="7" fill="#0d1117" stroke="#bc8cff" stroke-width="3"/><circle cx="356.8" cy="606" r="7" fill="#bc8cff"/>
+<path d="M47.4983 632L47.4983 640" stroke="#7d8896" stroke-width="2"/>
+<text x="47.4983" y="666" font-size="22" fill="#7d8896">0.003</text>
+<path d="M158.844 632L158.844 640" stroke="#7d8896" stroke-width="2"/>
+<text x="158.844" y="666" font-size="22" fill="#7d8896" text-anchor="middle">0.01</text>
+<path d="M260.446 632L260.446 640" stroke="#7d8896" stroke-width="2"/>
+<text x="260.446" y="666" font-size="22" fill="#7d8896" text-anchor="middle">0.03</text>
+<path d="M371.792 632L371.792 640" stroke="#7d8896" stroke-width="2"/>
+<text x="371.792" y="666" font-size="22" fill="#7d8896" text-anchor="middle">0.1</text>
+<path d="M473.395 632L473.395 640" stroke="#7d8896" stroke-width="2"/>
+<text x="473.395" y="666" font-size="22" fill="#7d8896" text-anchor="end">0.3</text>
+<path d="M10 632L500 632" stroke="#2f3b4a" stroke-width="2"/>
 </g>
 </svg>
-<figcaption><b>Figure 7.</b> Start loss at step 100 (hollow) and end loss (filled) of each run with a curve, readings at commit <code>8065309</code> (<code>points</code> in <code>src/data/training.json</code>). Each kind measures its loss its own way, so compare runs only within a kind. Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 7.</b> Start loss at step 100 (hollow) and end loss (filled) of each run with a curve, readings at commit <code>8065309</code> and, for Isaac Apple, of 7 December (<code>points</code> in <code>src/data/training.json</code>). Each kind measures its loss its own way, so compare runs only within a kind. Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-muted"><span class="bs-label">What a curve cannot say</span><ul>
 <li>There is no validation loss for the π0.5 and FLUX runs: every demonstration is used for training, so a curve cannot show when a model starts to memorise. The robot is the only test.</li>
-<li>Isaac 0.5 Expert is the exception: 8 demonstrations were set aside for the offline check, left out of training and scored offline.</li>
+<li>Isaac 0.5 Expert and Isaac Apple are the exception: 8 demonstrations were set aside for the offline check, left out of training and scored offline.</li>
 <li>Crispy Falafel's loss was flat from about 8,000 steps.</li>
 <li>Runs with more than one log were stopped and resumed from a saved checkpoint: Plain Bagel and Mango Pudding from 8,000, Spicy Chicken from 7,000 and again from 8,000, Crispy Falafel from 10,000.</li>
 </ul></div>
 </div>
 
-[Figure 7](#fig-loss) puts the eight curves' ends side by side. The 4 Nov Lab note records an overfit ceiling for π0.5 near 3 passes, about 21,000 steps on the 220 demonstrations; the retrains were set to 16,000 steps, 2.3 passes. The full curves are on the website's [Training page](https://cognitive-software-labs.github.io/vial-sort/training/) ([the runs](training-record.html#the-runs), [loss curves](training-record.html#loss-curves)).
+[Figure 7](#fig-loss) puts the nine curves' ends side by side ([readings](training-record.html#readings-at-commit-8065309)). The 4 Nov Lab note records an overfit ceiling for π0.5 near 3 passes, about 21,000 steps on the 220 demonstrations; the retrains were set to 16,000 steps, 2.3 passes. The full curves are on the website's [Training page](https://cognitive-software-labs.github.io/vial-sort/training/) ([the runs](training-record.html#the-runs), [loss curves](training-record.html#loss-curves)).
 
 </section>
 
@@ -471,7 +474,7 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <thead><tr><th>Change</th><th>First used in</th><th>What it is</th><th>Why</th></tr></thead>
 <tbody>
 <tr><th>Idle start and end cut</th><td>Pretzel One; corrected for Pretzel Two and Mango Rice</td><td>The corrected trim cuts at the widest opening after the grasp, the real let-go, not at the first loosening</td><td>The idle home pose was both the cue to go and the cue to stay</td></tr>
-<tr><th>Operator-free start</th><td>Pretzel One and every later π0.5 run; Isaac on the wrist camera only</td><td>The first frames, where the operator is in the wrist camera's view, replaced by views of the arm at home with nobody near it</td><td>Spicy Chicken had learned the operator in the wrist camera's view as its cue to move</td></tr>
+<tr><th>Operator-free start</th><td>Pretzel One and every later π0.5 run; Isaac 0.5 Expert on the wrist camera only; Isaac Apple on the wrist and near-table-level cameras, as the π0.5 runs</td><td>The first frames, where the operator is in the wrist camera's view, replaced by views of the arm at home with nobody near it</td><td>Spicy Chicken had learned the operator in the wrist camera's view as its cue to move</td></tr>
 <tr><th>One sentence per move</th><td>Mango Rice and later</td><td>The 100 wordings replaced by 32 canonical sentences</td><td>The 100 named each slot four ways: too few repeats per wording to learn the numbers</td></tr>
 <tr><th>Two cameras only</th><td>Crispy Falafel, Sweet Corn</td><td>One scene view and the wrist view</td><td>The FLUX input</td></tr>
 </tbody>
@@ -480,7 +483,7 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 
 <div class="bs-grid g2">
 <div class="bs-part bs-teal"><span class="bs-label">Image augmentation</span><ul>
-<li>π0.5 runs with a config and Isaac 0.5 Expert: colour jitter (brightness ±20%, contrast ±20%, saturation ±50%, hue ±0.05), sharpness, and a small shift and rotation (≤5% and ±5°), up to 3 per image.</li>
+<li>π0.5 runs with a config, Isaac 0.5 Expert and Isaac Apple: colour jitter (brightness ±20%, contrast ±20%, saturation ±50%, hue ±0.05), sharpness, and a small shift and rotation (≤5% and ±5°), up to 3 per image.</li>
 <li>FLUX: no augmentation recorded; prompt dropout 0.1 instead.</li>
 </ul></div>
 <div class="bs-part bs-violet"><span class="bs-label">How each family scales its data</span><ul>

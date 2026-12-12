@@ -28,6 +28,7 @@ Ordered as `models.yaml` lists them (newest first), then the earlier FLUX run th
 
 | Name on the website | Names in the Lab notes and files | Run id | Family | Started from | Trained on | Cameras | Steps | Published |
 |---|---|---|---|---|---|---|---|---|
+| Isaac Apple | "I5 26000" in its notes, "the five-camera fine-tune" in its Lab note | `isaac-5cam-26k` | Isaac 0.5 (Perceptron) | `PerceptronAI/Isaac-0.5-SO100_101` | `vial-sort-slots-220` minus 8 set aside for the offline check | all five | 26,000 | `sari-abdan/vial-sort-isaac05-ws212-5cam-expert-26000`, the trained part only |
 | Isaac 0.5 Expert | none in this repository | `isaac-i21k` | Isaac 0.5 (Perceptron) | `PerceptronAI/Isaac-0.5-SO100_101` | `vial-sort-slots-220` minus 8 set aside for the offline check | top_down, wrist | 21,000 | `sari-abdan/vial-sort-isaac05-ws212-expert-21000`, the trained part only |
 | Plain Bagel | "A", "A at 16000" | `pi05-a16k` | π0.5 | `lerobot/pi05_base` | `vial-sort-slots-220` | all five | 16,000 | `sari-abdan/vial-sort-pi05-ws220-a-16000` |
 | Mango Pudding | "B", "B at 16000" | `pi05-b16k` | π0.5 | Mango Rice at 12,000 steps | `vial-sort-slots-220` | all five | 16,000 | `sari-abdan/vial-sort-pi05-ws220-b-16000` |
@@ -88,6 +89,26 @@ The settings of each model are `hyper` of its entry in `src/data/experiments.jso
 The seven π0.5 models with a saved `train_config.json` (Plain Bagel, Mango Pudding, Mango Lassi, Mango Sorbet, Mango Chutney, Spicy Chicken, Mango Rice) share every setting except a few; the differences are in each model's section and under [readings](#readings-at-commit-8065309). The π0.5 config sets warm-up to 1,000 steps and decay to 30,000, and both are scaled to fit the run. What the shared settings are, in plain words, is in the [training record](../training/training.md) (image augmentation, normalisation) and on the Models page.
 
 The Hugging Face cards written by `scripts/upload_hf.py` add: inputs are five 640×480 colour cameras, the 6 joint positions and the prompt; output is 6 joint targets in chunks of 50, run with `n_action_steps=15`.
+
+## Isaac Apple
+
+- **Notes name:** "I5 26000" in `notes/I5_26000.txt`, "the five-camera fine-tune" in its [Lab note](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md). Run id `isaac-5cam-26k`.
+- **Name:** chosen by Sari Abdan on 2026-12-07, after its arm test, in their words: "how about isaac apple :)". The two-camera model keeps the name Isaac 0.5 Expert, which the Lab notes and the hero caption use. That name was given when the model was added on 27 Nov, after its base model and the part of it that trains, the action expert; it never got a food name like the π0.5 and FLUX models, and no reason is recorded. Known weakness: the two names do not show that the two models share a recipe.
+- **Family:** Isaac 0.5, by Perceptron.
+- **Started from:** `PerceptronAI/Isaac-0.5-SO100_101`, as Isaac 0.5 Expert did, with a starting package given five camera slots instead of two.
+- **Trained on:** the same copy as Isaac 0.5 Expert: `vial-sort-slots-220` minus the 8 set aside for the offline check (108,253 frames), idle start and end cut, the operator removed from the start frames of the wrist and near-table-level cameras, one sentence per move. The five-camera copy holds the same 212 demonstrations as the two-camera one (`WS212_RUNS` in `scripts/build_data.py`).
+- **Cameras:** all five. `wrist` and `top_down` go into the same two slots as for Isaac 0.5 Expert, Isaac's `top` and `side`, and `left_top`, `left_bottom` and `right` into slots of their own (`camera_order` in its `config.json`).
+- **Checkpoints:** saved at 13,000 and 26,000 steps; 26,000 was run on the robot.
+- **Training log and config:** `isaac/isaac_expert_ws212_5cam_b12_26000.log`; `isaac_expert_ws212_5cam_b12_26000/checkpoints/026000/pretrained_model/train_config.json` (paths under the workstation's `outputs/`).
+- **Published:** `sari-abdan/vial-sort-isaac05-ws212-5cam-expert-26000`, with the trained action expert only, and the same for the checkpoint at 13,000 steps. Its card, read on 2026-12-07, still says it has not been evaluated offline or on the arm.
+
+Settings: `hyper` of its entry (`isaac-apple`) in `src/data/experiments.json`, read from the `train_config.json` saved with the checkpoint; the Models page shows them.
+
+Story (`models.yaml`):
+
+- **How it was trained:** 27 to 29 November, on the workstation's RTX PRO 6000 (96 GB), in 30 hours: 26,000 steps at batch 12, 2.88 passes over the data, 4.1 s per step, 89.5 GB of GPU memory. Only the action expert trained, 0.58 billion of the 36 billion parameters; its flow loss fell from 0.045 to 0.002.
+- **Tested without the robot:** on 4 December, on the 8 demonstrations set aside for the offline check, its predicted next second is 2.83° off per joint on average, against 2.79° for Isaac 0.5 Expert and 5.2° for holding still, and 2.94° at 13,000 steps. The gripper opened or closed the right way 19 times in 21. A chunk takes about 0.6 s to predict, a third longer than with two cameras.
+- **On the robot, 7 December:** the same 42 moves as Isaac 0.5 Expert, in the same eight blocks, scored from the operator's notes. In the asked slot in 17 of 42, against 20; to slots 1, 3 and 6: 8 of 12; to slot 2: 9 of 10; to slots 4 and 5: 0 of 20 (slot 3 twelve times, slot 2 four times, slot 4 twice in place of the asked 5, and twice never picked up). Never in slot 5. The right vial was picked up in 40 of 42. It runs about 18.5 actions a second on the arm; the first five moves ran while another user's job shared the GPU, at about 16. One more rollout is left out as a restart: before #12, R3 → L6 was typed by mistake on a scene set up for L3 → R6. The move-by-move account is in the [Lab note](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#the-test-7-december).
 
 ## Isaac 0.5 Expert
 
@@ -319,6 +340,14 @@ These readings were counted from `src/data/registry.json` and `src/data/experime
 - **Rollouts per model** (`rollouts`): Isaac 0.5 Expert 42, Plain Bagel 82, Mango Pudding 31, Mango Lassi 37, Mango Sorbet 11, Mango Chutney 7, Spicy Chicken 27, Mango Rice 10, Pretzel One 3, Pretzel Two 17, Crispy Falafel 20, Sweet Corn 0 (`scored` is `false`).
 - **Rollouts left out** (`left_out`): Isaac 0.5 Expert 3, Plain Bagel 11 and Mango Pudding 6 (restarts); Mango Lassi 3, Mango Rice 2, Pretzel One 1 and Crispy Falafel 1 (short); Spicy Chicken 2 unreadable and 2 short; Sweet Corn 2 short and 11 on the earlier scene layout.
 - **Settings read from** (`hyper_source`): the `train_config.json` for every model except Pretzel One and Pretzel Two, whose settings come from the project notes.
+
+## Readings of 2026-12-07
+
+Counted from `src/data/registry.json` on 2026-12-07, after Isaac Apple was added. They rerun nothing and change no conclusion. When the data is rebuilt, check them again before quoting them as current.
+
+- **Rollouts per model** (`rollouts`): Isaac Apple 42, Isaac 0.5 Expert 42, Plain Bagel 84, Mango Pudding 33, Mango Lassi 37, Mango Sorbet 11, Mango Chutney 7, Spicy Chicken 27, Mango Rice 10, Pretzel One 3, Pretzel Two 17, Crispy Falafel 20, Sweet Corn 0 (`scored` is `false`). Plain Bagel and Mango Pudding have 2 more each than at commit 8065309: since 2026-12-06 a failed first try counts ([evaluation record](../evaluation/evaluation.md#resets-restarts-and-retries)).
+- **Rollouts left out** (`left_out`): Isaac Apple 1, Isaac 0.5 Expert 3, Plain Bagel 9 and Mango Pudding 4 (restarts); the others as at commit 8065309.
+- **Settings read from** (`hyper_source`): Isaac Apple's from the `train_config.json` saved with its checkpoint, as for every model except Pretzel One and Pretzel Two.
 
 ## Where sources disagree
 

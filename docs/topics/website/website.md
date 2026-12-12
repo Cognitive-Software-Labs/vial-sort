@@ -41,7 +41,7 @@ The site is read in a browser pane of about 1024×768. A page is judged by what 
 - **Rollout videos**: `src/components/Clip.astro` is a card with the outcome and the asked move on one line, the video, the rack diagram and the note. The full-screen control is a corner icon, styled as `.fs` in `global.css` and added to every video by the script in `Base.astro`. The Results page shows at most two cards per row.
 - **First paint**: the document gets the class `js` in the head. Elements a script will hide carry `data-init-off`, and a view that a script fills carries `data-await`; the script removes both once it has drawn. Without this a page first shows every row.
 - **The home page** keeps its hero and tells the story in numbered chapters (`src/components/Chapter.astro`). The hero fits one screen at 1024×768.
-- **Starting state**: the Results page opens on the run with the highest score (`topRunKey` in `src/lib/score.ts`). The home page's "In short" band describes the run with the latest test day.
+- **Starting state**: the Results page opens on the run with the highest score (`topRunKey` in `src/lib/score.ts`). The home page's "In short" band and its chapter 04 clips describe the run of the model named by `headline` in `curation.yaml`, its sync run without EMA weights at the most steps: since 2026-12-07 Isaac 0.5 Expert · 21k · sync, called "the best-scoring model so far". Sari Abdan approved this on 2026-12-07, when the newer Isaac Apple scored lower, 48% against 61%. Without the key the band describes the run with the latest test day, called "the newest model". `scripts/build_data.py` stops when a run of 20 rollouts or more scores higher than the headline run, so the words stay true; a run with fewer is not checked.
 
 ## Publishing
 
@@ -139,6 +139,7 @@ Every case is in a table under "Where sources disagree" in the records for [mode
 
 - On 2026-11-27 this stopped it on `notes/I_21000.txt`, until Isaac 0.5 Expert was added to `models.yaml` that afternoon.
 - On 2026-12-06 it stops it on `notes/I5_26000.txt`, the sheet of the [five-camera arm test](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md), which is not committed. Its first line names "isaac 0.5 expert, five cameras", which `models.yaml` does not have. Its lines have no results yet either, and `scripts/notes_to_yaml.py` stops on a line without one. So no run on the workstation gets past step 3 until the test is noted and its model is on the site.
+- Since 2026-12-07 no sheet stops it: `notes/I5_26000.txt` is filled in, its first line reads "I5 26000: isaac apple", and Isaac Apple is in `models.yaml`. `scripts/update_site.py --no-deploy` ran through on 2026-12-07. The defect itself is not fixed: the next notes file for a model the site lacks will stop it the same way.
 
 ## Checked on the workstation
 

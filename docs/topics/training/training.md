@@ -41,6 +41,7 @@ The hardware and dates of each run are not in the data. As the sources record th
 
 | Model | Run id | Hardware | Dates |
 |---|---|---|---|
+| Isaac Apple | `isaac-5cam-26k` | workstation RTX PRO 6000 (96 GB) (`models.yaml`) | 27 Nov, 18:08 to 29 Nov, 00:15 (its log) |
 | Isaac 0.5 Expert | `isaac-i21k` | workstation RTX PRO 6000 (96 GB) (`models.yaml`) | 24–25 Nov |
 | Plain Bagel | `pi05-a16k` | one A100 80 GB, university cluster (`models.yaml`, Lab note) | 7 Nov |
 | Mango Pudding | `pi05-b16k` | one A100 80 GB, university cluster | 6–7 Nov |
@@ -78,7 +79,7 @@ The Training page (`src/pages/training.astro`, drawn by `src/charts/training.ts`
 What the curves can and cannot say:
 
 - There is no validation loss for the π0.5 and FLUX runs: every demonstration is used for training, so a curve cannot show when a model starts to memorise (`src/data/experiments.json`). The Training page gives the reason as "every demonstration has its own wording". The robot is the only test.
-- Isaac 0.5 Expert is the exception: 8 demonstrations were set aside for the offline check, left out of training and scored offline (see [the offline probes](#the-offline-probes)).
+- Isaac 0.5 Expert and Isaac Apple are the exception: 8 demonstrations were set aside for the offline check, left out of training and scored offline (see [the offline probes](#the-offline-probes)).
 - Loss says how well the model fits the recorded actions, not how it behaves on the arm (`docs/experiments/2026-11-07-retrains-on-the-cluster/retrains-on-the-cluster.md`; glossary entry "Loss").
 - Crispy Falafel's loss was flat from about 8,000 steps (`models.yaml`).
 - Plain Bagel and Mango Pudding both ended near 0.009 although they started from different weights; their robot results differ widely (the [results record](../results/results.md)).
@@ -98,7 +99,7 @@ The trims and frame replacements are data changes; their definitions belong to t
 | Change | First used in | What it is | Why |
 |---|---|---|---|
 | Idle start and end cut | Pretzel One (first trim, 42,089 frames); corrected for Pretzel Two and Mango Rice (46,361 of 58,650 frames) | The first trim cut each demonstration at the first slight loosening of the gripper over the hole; the corrected trim cuts at the widest opening after the grasp, the real let-go | The idle home pose was both the cue to go and the cue to stay; the first trim taught Pretzel One to loosen over the rack and stop |
-| Operator-free start | Pretzel One, Pretzel Two, Mango Rice and all later π0.5 runs; Isaac on the wrist camera only | Images of the first frames, where the operator is in the wrist camera's view, replaced by views of the arm at home with nobody near it; about 8% of the home-pose samples for Mango Rice; the wrist and left_bottom views, taken from other demonstrations and rollout recordings (Hugging Face card) | Spicy Chicken had learned the operator in the wrist camera's view as its cue to move |
+| Operator-free start | Pretzel One, Pretzel Two, Mango Rice and all later π0.5 runs; Isaac 0.5 Expert on the wrist camera only, and Isaac Apple, with five cameras, on the wrist and `left_bottom` cameras as the π0.5 runs (`lab/training/isaac/finetune.py`) | Images of the first frames, where the operator is in the wrist camera's view, replaced by views of the arm at home with nobody near it; about 8% of the home-pose samples for Mango Rice; the wrist and left_bottom views, taken from other demonstrations and rollout recordings (Hugging Face card) | Spicy Chicken had learned the operator in the wrist camera's view as its cue to move |
 | One sentence per move | Mango Rice and later | The 100 wordings of `vial-sort-slots-100` replaced by 32 canonical sentences, one per move | The 100 named a slot four ways, so each number had only a few demonstrations per wording, and on 19 October π0.5 had not learned to read the numbers; one sentence, the one typed at the robot, gives every number clean repeats (`tools/relabel_prompts.py`, quoted in the [demonstrations record](../demonstrations/demonstrations.md)) |
 | Two cameras only | Crispy Falafel, Sweet Corn | FLUX takes one scene view and the wrist view | the FLUX input; the camera choice is in the [models record](../models/models.md#which-camera-flux-looked-through) |
 
@@ -106,7 +107,7 @@ The trims and frame replacements are data changes; their definitions belong to t
 
 | Models | Augmentation (`src/data/experiments.json`) |
 |---|---|
-| All π0.5 runs with a config, and Isaac 0.5 Expert | colour jitter (brightness ±20%, contrast ±20%, saturation ±50%, hue ±0.05), sharpness, and a small shift and rotation (≤5% and ±5°); up to 3 applied to each image |
+| All π0.5 runs with a config, Isaac 0.5 Expert and Isaac Apple | colour jitter (brightness ±20%, contrast ±20%, saturation ±50%, hue ±0.05), sharpness, and a small shift and rotation (≤5% and ±5°); up to 3 applied to each image |
 | Crispy Falafel, Sweet Corn | no augmentation is recorded; FLUX instead has prompt dropout 0.1 (share of samples shown without their prompt) |
 | Pretzel One, Pretzel Two | the same as the other π0.5 runs, by the configs printed in their training logs (read on 2026-12-06) |
 
@@ -204,6 +205,7 @@ An offline test runs a saved checkpoint on recorded frames and commands without 
 | `probe_digits` | same | SOURCE (R1 > R3 > R6, spread ≥ 15), ROLES, DEST (slot 1/3/6 ordered, spread ≥ 10, on ≥ 4 of 7 frames) | both pass SOURCE and ROLES; DEST fails for both: B 0 of 7 at every checkpoint, A 1 to 2 of 7. A's spread is larger on the same frames | 9 Nov Lab note |
 | `probe_shortcut` | same, jobs 37843 and 37844, 1 h 17 to 20 min each | destination from the prompt or from the cameras, 1 s after the grasp | flat across checkpoints; neither model passes the old "prompt swap ≥ 80%" line; A leans less on the scene cameras than B. The note judges that the probe does not separate A from B on the contrastive data | 9 Nov Lab note |
 | Offline check | Isaac 0.5 Expert, its four checkpoints 5,250 to 21,000, on the 8 demonstrations set aside for it | predicted next second against what the demonstration did | 2.8° off per joint on average, against 5.2° for holding still and 8.4° for the checkpoint before training; gripper direction right 19 times in 21; checkpoints within 0.15° of each other, so the last was kept | `models.yaml` |
+| Offline check | Isaac Apple, its checkpoints 13,000 and 26,000, and Isaac 0.5 Expert's 21,000 run again, on 4 Dec | the same | 2.83° at 26,000 and 2.94° at 13,000, against 2.79° for Isaac 0.5 Expert's 21,000 and 5.2° for holding still; gripper direction right 19 times in 21 for all three | [Lab note of 2026-12-04](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#the-offline-check-before-the-arm) |
 
 ### The offline gate of Mango Rice
 
@@ -297,6 +299,11 @@ These readings were counted from `src/data/training.json`, `src/data/gate.json` 
 - **Start and end loss** (`points`, step 100 and the last step): Isaac 0.5 Expert 0.041 → 0.003, Plain Bagel 0.099 → 0.009, Mango Pudding 0.085 → 0.009, Mango Lassi 0.069 → 0.014, Spicy Chicken 0.125 → 0.009, Mango Rice 0.105 → 0.007, Crispy Falafel 0.2342 → 0.088 (action error 0.2256 → 0.038), Sweet Corn 0.2668 → 0.085 (action error 0.2932 → 0.0438). Plain Bagel and Mango Pudding both end at 0.009 although they started from different weights.
 - **Resumed runs** (`logs` in `models.yaml`): Plain Bagel and Mango Pudding from 8,000 steps; Spicy Chicken from 7,000 and again from 8,000; Crispy Falafel from 10,000. Every other run has one log.
 - **The offline gate of Mango Rice** (`checkpoints` in `src/data/gate.json`, 1k to 12k): it leaves home on 9 of 9 frames at every checkpoint; the reach follows the source at 2k and from 5k on, and not at 1k, 3k and 4k; it never binds the two numbers to their roles; it reads the destination on 0 of 7 frames at every checkpoint. The insertion error falls from 4.8° to 1.4° and the gripper error from 7.1° to 1.7°. The predicted pan for slots 1, 3 and 6 goes from 17 / 16 / 12° at 1k to 32 / 25 / 11° at 12k; the demonstrations' `recorded_pan` is 36 / 21 / 3°.
+
+Added on 2026-12-07, after Isaac Apple was added to `models.yaml`, counted from `src/data/training.json` the same way. It reruns nothing and changes no earlier conclusion:
+
+- **Nine runs have a loss curve**: the eight above and Isaac Apple.
+- **Isaac Apple's start and end loss**: 0.045 → 0.002, over 26,000 steps; 30.1 hours, 4.14 s per step, 89.5 GB at the peak, in one log.
 
 ## Where sources disagree
 

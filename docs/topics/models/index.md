@@ -10,15 +10,15 @@ toc = [["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-r
 # Models
 
 <section class="card" id="all-models">
-<span id="scope"></span><span id="where-the-facts-come-from"></span><span id="per-model-facts-at-a-glance"></span><span id="readings-at-commit-8065309"></span>
+<span id="scope"></span><span id="where-the-facts-come-from"></span><span id="per-model-facts-at-a-glance"></span><span id="readings-at-commit-8065309"></span><span id="readings-of-2026-12-07"></span>
 
 ## Every model descends from one of three starting checkpoints, and most π0.5 models are fine-tunes of one another
 
-<p class="bs-lead">The π0.5, Isaac 0.5 and FLUX 3 Action models were all fine-tuned on the project's demonstrations; Plain Bagel, with 82, has the most scored rollouts.</p>
+<p class="bs-lead">The π0.5, Isaac 0.5 and FLUX 3 Action models were all fine-tuned on the project's demonstrations; Plain Bagel, with 84, has the most scored rollouts.</p>
 
 <div class="fig-cols">
 <figure id="fig-family">
-<svg class="inline-fig" viewBox="0 0 520 884" role="img" aria-label="The family tree of the twelve trained models, with the scored rollouts of each. From the pi 0.5 base weights: Spicy Chicken, on the 100 demonstrations as recorded, 12k steps, 27 rollouts; its probes Pretzel One, 361 steps, 3 rollouts, and Pretzel Two, 500 steps, 17 rollouts; Mango Rice, on a cleaned copy of the 100, 12k steps, 10 rollouts; from Mango Rice, Mango Lassi on the 220, 4k steps, 37 rollouts, with Mango Sorbet, ranges set back, 11, and Mango Chutney, gripper set back, 7; and Mango Pudding on the 220, 16k steps, 33 rollouts; Plain Bagel from the base on the 220, 16k steps, 84 rollouts. From Isaac 0.5 for SO-100 and SO-101: Isaac 0.5 Expert on the 220 minus 8, 21k steps, 42 rollouts. From FLUX 3 Action for SO-101: Crispy Falafel on the 100 with two cameras, 30k steps, 20 rollouts, and Sweet Corn on one task, 10k steps, none scored.">
+<svg class="inline-fig" viewBox="0 0 520 942" role="img" aria-label="The family tree of the thirteen trained models, with the scored rollouts of each. From the pi 0.5 base weights: Spicy Chicken, on the 100 demonstrations as recorded, 12k steps, 27 rollouts; its probes Pretzel One, 361 steps, 3 rollouts, and Pretzel Two, 500 steps, 17 rollouts; Mango Rice, on a cleaned copy of the 100, 12k steps, 10 rollouts; from Mango Rice, Mango Lassi on the 220, 4k steps, 37 rollouts, with Mango Sorbet, ranges set back, 11, and Mango Chutney, gripper set back, 7; and Mango Pudding on the 220, 16k steps, 33 rollouts; Plain Bagel from the base on the 220, 16k steps, 84 rollouts. From Isaac 0.5 for SO-100 and SO-101: Isaac 0.5 Expert on the 220 minus 8 with two cameras, 21k steps, 42 rollouts, and Isaac Apple on the same data with five cameras, 26k steps, 42 rollouts. From FLUX 3 Action for SO-101: Crispy Falafel on the 100 with two cameras, 30k steps, 20 rollouts, and Sweet Corn on one task, 10k steps, none scored.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
 <text x="510" y="26" font-size="22" fill="#a9b4c2" text-anchor="end">rollouts</text>
 <text x="10" y="78" font-size="22" fill="#a9b4c2" font-weight="600">π0.5 base weights</text>
@@ -69,28 +69,33 @@ toc = [["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-r
 <path d="M18 88V569H32" fill="none" stroke="#2f3b4a" stroke-width="2"/>
 <text x="10" y="646" font-size="22" fill="#a9b4c2" font-weight="600">Isaac 0.5 SO-100/101</text>
 <text x="36" y="680" font-size="22" fill="#79c0ff" font-weight="600">Isaac 0.5 Expert</text>
-<text x="36" y="706" font-size="22" fill="#7d8896">220 minus 8 · 21k</text>
+<text x="36" y="706" font-size="22" fill="#7d8896">220 minus 8, two cameras · 21k</text>
 <rect x="395" y="664" width="58.8" height="22" rx="2" fill="#79c0ff"/>
 <text x="388" y="682" font-size="22" fill="#79c0ff" text-anchor="end" font-weight="600">42</text>
 <path d="M18 656V673H32" fill="none" stroke="#2f3b4a" stroke-width="2"/>
-<text x="10" y="750" font-size="22" fill="#a9b4c2" font-weight="600">FLUX 3 Action SO-101</text>
-<text x="36" y="784" font-size="22" fill="#bc8cff" font-weight="600">Crispy Falafel</text>
-<text x="36" y="810" font-size="22" fill="#7d8896">100, two cameras · 30k</text>
-<rect x="395" y="768" width="28" height="22" rx="2" fill="#bc8cff"/>
-<text x="388" y="786" font-size="22" fill="#bc8cff" text-anchor="end" font-weight="600">20</text>
-<path d="M18 760V777H32" fill="none" stroke="#2f3b4a" stroke-width="2"/>
-<text x="36" y="842" font-size="22" fill="#bc8cff" font-weight="600">Sweet Corn</text>
-<text x="36" y="868" font-size="22" fill="#7d8896">one task · 10k</text>
-<text x="388" y="844" font-size="22" fill="#7d8896" text-anchor="end" font-weight="600">0</text>
-<path d="M18 760V835H32" fill="none" stroke="#2f3b4a" stroke-width="2"/>
+<text x="36" y="738" font-size="22" fill="#79c0ff" font-weight="600">Isaac Apple</text>
+<text x="36" y="764" font-size="22" fill="#7d8896">220 minus 8, five cameras · 26k</text>
+<rect x="395" y="722" width="58.8" height="22" rx="2" fill="#79c0ff"/>
+<text x="388" y="740" font-size="22" fill="#79c0ff" text-anchor="end" font-weight="600">42</text>
+<path d="M18 656V731H32" fill="none" stroke="#2f3b4a" stroke-width="2"/>
+<text x="10" y="808" font-size="22" fill="#a9b4c2" font-weight="600">FLUX 3 Action SO-101</text>
+<text x="36" y="842" font-size="22" fill="#bc8cff" font-weight="600">Crispy Falafel</text>
+<text x="36" y="868" font-size="22" fill="#7d8896">100, two cameras · 30k</text>
+<rect x="395" y="826" width="28" height="22" rx="2" fill="#bc8cff"/>
+<text x="388" y="844" font-size="22" fill="#bc8cff" text-anchor="end" font-weight="600">20</text>
+<path d="M18 818V835H32" fill="none" stroke="#2f3b4a" stroke-width="2"/>
+<text x="36" y="900" font-size="22" fill="#bc8cff" font-weight="600">Sweet Corn</text>
+<text x="36" y="926" font-size="22" fill="#7d8896">one task · 10k</text>
+<text x="388" y="902" font-size="22" fill="#7d8896" text-anchor="end" font-weight="600">0</text>
+<path d="M18 818V893H32" fill="none" stroke="#2f3b4a" stroke-width="2"/>
 </g>
 </svg>
-<figcaption><b>Figure 1.</b> What each model started from, what it was trained on and for how many steps, and its scored rollouts (<code>rollouts</code> in <code>src/data/registry.json</code>, readings at commit <code>8065309</code>). "100" and "220" are the demonstration sets. Sweet Corn's rollouts are on the earlier table layout and are not scored. Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 1.</b> What each model started from, what it was trained on and for how many steps, and its scored rollouts (<code>rollouts</code> in <code>src/data/registry.json</code>, readings of 7 December). "100" and "220" are the demonstration sets. Sweet Corn's rollouts are on the earlier table layout and are not scored. Drawn in the page source from the record.</figcaption>
 </figure>
 <div>
 <div class="bs-part bs-teal"><span class="bs-label">Read the figure</span><ul>
 <li><b>π0.5</b> (teal): two runs from the base on the 100 demonstrations, Spicy Chicken and Mango Rice, and their fine-tunes; Plain Bagel from the base on the 220.</li>
-<li><b>Isaac 0.5</b> (blue), by Perceptron: only its action expert trained, from a checkpoint already fine-tuned on SO-100 and SO-101 arms.</li>
+<li><b>Isaac 0.5</b> (blue), by Perceptron: only its action expert trained, from a checkpoint already fine-tuned on SO-100 and SO-101 arms. Isaac 0.5 Expert and Isaac Apple share the start and the data; Isaac Apple sees all five cameras.</li>
 <li><b>FLUX 3 Action</b> (violet), by Black Forest Labs: LoRA fine-tunes that see two cameras.</li>
 <li>The Lab notes call Plain Bagel "A", Mango Pudding "B" and Mango Rice "base12k".</li>
 </ul></div>
@@ -101,7 +106,7 @@ toc = [["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-r
 </div>
 </div>
 
-[Figure 1](#fig-family) shows why the models must be read as a family: Mango Lassi, Mango Pudding, Mango Sorbet and Mango Chutney all carry Mango Rice's weights, and Pretzel One and Pretzel Two carry Spicy Chicken's. The rollout counts are readings of the data at one commit; a rebuild can change them ([all models](models-record.html#all-models), [readings at commit 8065309](models-record.html#readings-at-commit-8065309)). Their scores are in [Results](results.html).
+[Figure 1](#fig-family) shows why the models must be read as a family: Mango Lassi, Mango Pudding, Mango Sorbet and Mango Chutney all carry Mango Rice's weights, and Pretzel One and Pretzel Two carry Spicy Chicken's. The rollout counts are readings of the data on one day; a rebuild can change them ([all models](models-record.html#all-models), [readings of 2026-12-07](models-record.html#readings-of-2026-12-07)). Their scores are in [Results](results.html).
 
 </section>
 
@@ -235,50 +240,74 @@ The table gives the settings in which the runs differ, as each model's section o
 </section>
 
 <section class="card" id="isaac-05-expert">
+<span id="isaac-apple"></span>
 
-## Isaac 0.5 Expert put the vial in the asked slot almost every time at slots 1, 2, 3 and 6, and never at slots 4 and 5
+## Isaac 0.5 Expert put the vial in the asked slot almost every time at slots 1, 2, 3 and 6 and never at slots 4 and 5; Isaac Apple, with five cameras, did no better
 
-<p class="bs-lead">Of 42 moves scored from the operator's notes it put 20 in the asked slot: almost every one to slots 1, 2, 3 and 6, and none of the 20 to slots 4 and 5.</p>
+<p class="bs-lead">On the same 42 moves, scored from the operator's notes, Isaac 0.5 Expert put the vial in the asked slot 20 times and Isaac Apple, the same recipe on all five cameras, 17 times; neither did once in the 20 moves to slots 4 and 5.</p>
 
 <div class="fig-cols">
 <figure id="fig-isaac">
-<svg class="inline-fig" viewBox="0 0 520 438" role="img" aria-label="Isaac 0.5 Expert. On the robot, 25 to 27 November, in the asked slot: slots 1, 3 and 6, 11 of 12; slot 2, 9 of 10; slots 4 and 5, 0 of 20. On the 8 demonstrations set aside for the offline check, its predicted next second is 2.8 degrees off per joint, against 5.2 for holding still and 8.4 for the checkpoint before this training.">
+<svg class="inline-fig" viewBox="0 0 520 664" role="img" aria-label="Isaac 0.5 Expert, with two cameras, and Isaac Apple, with five, on the same 42 moves. In the asked slot: slots 1, 3 and 6, 11 of 12 against 8 of 12; slot 2, 9 of 10 for both; slots 4 and 5, 0 of 20 for both. On the 8 demonstrations set aside for the offline check, the predicted next second is 2.79 degrees off per joint for Isaac 0.5 Expert and 2.83 for Isaac Apple, against 5.2 for holding still and 8.4 for the checkpoint before training.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<text x="10" y="26" font-size="22" fill="#a9b4c2">in the asked slot, 25–27 Nov</text>
-<text x="10" y="68" font-size="22" fill="#e6edf3">slots 1, 3, 6</text>
-<rect x="170" y="44" width="300" height="32" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
-<rect x="170" y="44" width="275" height="32" rx="3" fill="#79c0ff"/>
-<text x="437" y="68" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">11/12</text>
-<text x="10" y="114" font-size="22" fill="#e6edf3">slot 2</text>
-<rect x="170" y="90" width="300" height="32" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
-<rect x="170" y="90" width="270" height="32" rx="3" fill="#79c0ff"/>
-<text x="432" y="114" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">9/10</text>
-<text x="10" y="160" font-size="22" fill="#e6edf3">slots 4 and 5</text>
-<rect x="170" y="136" width="300" height="32" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
-<text x="178" y="160" font-size="22" fill="#ff7b72" font-weight="600">0/20</text>
-<text x="10" y="214" font-size="22" fill="#a9b4c2">offline: next second, error per joint</text>
-<text x="10" y="246" font-size="22" fill="#e6edf3">Isaac 0.5 Expert</text>
-<rect x="10" y="254" width="134.4" height="30" rx="3" fill="#79c0ff"/>
-<text x="152.4" y="277" font-size="22" fill="#79c0ff" font-weight="600">2.8°</text>
-<text x="10" y="316" font-size="22" fill="#e6edf3">holding still</text>
-<rect x="10" y="324" width="249.6" height="30" rx="3" fill="#7d8896"/>
-<text x="267.6" y="347" font-size="22" fill="#7d8896" font-weight="600">5.2°</text>
-<text x="10" y="386" font-size="22" fill="#e6edf3">before this training</text>
-<rect x="10" y="394" width="403.2" height="30" rx="3" fill="#7d8896"/>
-<text x="421.2" y="417" font-size="22" fill="#7d8896" font-weight="600">8.4°</text>
+<text x="10" y="26" font-size="22" fill="#a9b4c2">in the asked slot, the same 42 moves</text>
+<rect x="10" y="42" width="30" height="22" rx="3" fill="#79c0ff"/>
+<text x="50" y="60" font-size="22" fill="#e6edf3">Isaac 0.5 Expert, two cameras</text>
+<rect x="11.25" y="75.25" width="27.5" height="19.5" rx="3" fill="#16324d" stroke="#79c0ff" stroke-width="2.5"/>
+<text x="50" y="92" font-size="22" fill="#e6edf3">Isaac Apple, five cameras</text>
+<text x="10" y="153" font-size="22" fill="#e6edf3">slots 1, 3, 6</text>
+<rect x="170" y="114" width="300" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
+<rect x="170" y="114" width="275" height="28" rx="3" fill="#79c0ff"/>
+<text x="437" y="135" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">11/12</text>
+<rect x="170" y="148" width="300" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
+<rect x="171.25" y="149.25" width="197.5" height="25.5" rx="3" fill="#16324d" stroke="#79c0ff" stroke-width="2.5"/>
+<text x="360" y="169" font-size="22" fill="#e6edf3" text-anchor="end" font-weight="600">8/12</text>
+<text x="10" y="231" font-size="22" fill="#e6edf3">slot 2</text>
+<rect x="170" y="192" width="300" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
+<rect x="170" y="192" width="270" height="28" rx="3" fill="#79c0ff"/>
+<text x="432" y="213" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">9/10</text>
+<rect x="170" y="226" width="300" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
+<rect x="171.25" y="227.25" width="267.5" height="25.5" rx="3" fill="#16324d" stroke="#79c0ff" stroke-width="2.5"/>
+<text x="430" y="247" font-size="22" fill="#e6edf3" text-anchor="end" font-weight="600">9/10</text>
+<text x="10" y="309" font-size="22" fill="#e6edf3">slots 4 and 5</text>
+<rect x="170" y="270" width="300" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
+<text x="178" y="291" font-size="22" fill="#ff7b72" font-weight="600">0/20</text>
+<rect x="170" y="304" width="300" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="2"/>
+<text x="178" y="325" font-size="22" fill="#ff7b72" font-weight="600">0/20</text>
+<text x="10" y="376" font-size="22" fill="#a9b4c2">offline: next second, error per joint</text>
+<text x="10" y="410" font-size="22" fill="#e6edf3">Isaac 0.5 Expert</text>
+<rect x="10" y="418" width="133.9" height="30" rx="3" fill="#79c0ff"/>
+<text x="151.9" y="441" font-size="22" fill="#79c0ff" font-weight="600">2.79°</text>
+<text x="10" y="480" font-size="22" fill="#e6edf3">Isaac Apple</text>
+<rect x="11.25" y="489.25" width="133.3" height="27.5" rx="3" fill="#16324d" stroke="#79c0ff" stroke-width="2.5"/>
+<text x="153.8" y="511" font-size="22" fill="#79c0ff" font-weight="600">2.83°</text>
+<text x="10" y="550" font-size="22" fill="#e6edf3">holding still</text>
+<rect x="10" y="558" width="249.6" height="30" rx="3" fill="#7d8896"/>
+<text x="267.6" y="581" font-size="22" fill="#7d8896" font-weight="600">5.2°</text>
+<text x="10" y="620" font-size="22" fill="#e6edf3">before training</text>
+<rect x="10" y="628" width="403.2" height="30" rx="3" fill="#7d8896"/>
+<text x="421.2" y="651" font-size="22" fill="#7d8896" font-weight="600">8.4°</text>
 </g>
 </svg>
-<figcaption><b>Figure 4.</b> Isaac 0.5 Expert on the robot, by destination, and on the 8 demonstrations set aside for the offline check. Asked for slot 4 or 5, the vial went to slot 3 fifteen times and slot 4 five times. Drawn in the page source from the record.</figcaption>
+<figcaption><b>Figure 4.</b> Isaac 0.5 Expert (solid) and Isaac Apple (outlined) on the robot, by destination, and on the 8 demonstrations set aside for the offline check. Asked for slot 4 or 5, Isaac 0.5 Expert's vial went to slot 3 fifteen times and slot 4 five times; Isaac Apple's went to slot 3 twelve times, slot 2 four times and slot 4 twice, and twice it never picked the vial up. Holding still and the checkpoint before training are from Isaac 0.5 Expert's check. Drawn in the page source from the record.</figcaption>
 </figure>
-<div class="bs-part bs-teal"><span class="bs-label">The model</span><ul>
+<div>
+<div class="bs-part bs-teal"><span class="bs-label">Isaac 0.5 Expert, two cameras</span><ul>
 <li>Started from Perceptron's Isaac 0.5, already fine-tuned on SO-100 and SO-101 arms. Only the action expert trains, 579 million of the 36 billion parameters: training them all needs far more memory than the project's GPUs have.</li>
 <li>Trained on the 220 demonstrations minus 8, kept out so that the offline check tests it on demonstrations it has never seen; 24–25 Nov, in 13 hours on the workstation's RTX PRO 6000 (96 GB).</li>
 <li>It sees two cameras, overhead and wrist: the checkpoint has exactly two camera slots.</li>
 <li>It plans 60 actions in about half a second and runs 30, about 21 actions a second on the arm. The right vial was picked up in 41 of 42.</li>
 </ul></div>
+<div class="bs-part bs-blue"><span class="bs-label">Isaac Apple, five cameras</span><ul>
+<li>The same start and the same data, with a starting package given five camera slots instead of two, so it sees all five cameras.</li>
+<li>27 to 29 Nov, 26,000 steps in 30 hours on the same GPU; again only the action expert trained.</li>
+<li>It plans 60 actions in about 0.62 s and runs 30, about 18.5 actions a second on the arm. The right vial was picked up in 40 of 42.</li>
+<li>Tested on 7 Dec on Isaac 0.5 Expert's 42 moves, in the same order and blocks.</li>
+</ul></div>
+</div>
 </div>
 
-[Figure 4](#fig-isaac) shows the gap between the slots the demonstrations used and slots 4 and 5: slot 2 is also held out as a destination and still worked 9 times in 10. The bin and source slots 2 and 5 were not tried ([Isaac 0.5 Expert](models-record.html#isaac-05-expert)).
+[Figure 4](#fig-isaac) shows the gap between the slots the demonstrations used and slots 4 and 5: slot 2 is also held out as a destination and still worked 9 times in 10 for both models. Seeing all five cameras did not open slots 4 and 5, and the three moves on which the two models differ all went Isaac 0.5 Expert's way, all to a trained slot. Offline the two are equally close to the demonstrations, so that check could not tell them apart; only the arm could. The bin and source slots 2 and 5 were not tried ([Isaac Apple](models-record.html#isaac-apple), [Isaac 0.5 Expert](models-record.html#isaac-05-expert)). The test of 7 December, move by move, is in its [Lab note](isaac-5cam-arm-test.html#the-test-7-december).
 
 </section>
 

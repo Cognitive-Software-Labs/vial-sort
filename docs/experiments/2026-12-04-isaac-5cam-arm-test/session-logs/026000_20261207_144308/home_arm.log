@@ -1,0 +1,9 @@
+joint          now     home    off
+  shoulder_pan    -7.5     -2.9    -4.6  <--
+  shoulder_lift -106.2   -106.2    +0.0
+  elbow_flex      96.4     96.4    +0.0
+  wrist_flex    -102.8   -102.8    -0.0
+  wrist_roll    -166.3   -165.8    -0.5
+  gripper          0.3      0.3    +0.0
+moving home over 2.0 s ...
+done -- within 0.5 deg of the training home pose (torque stays on, the rollout takes over)

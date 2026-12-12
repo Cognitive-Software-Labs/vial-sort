@@ -64,9 +64,10 @@ Who gives the command: the operator at the robot. Sari Abdan types `/go R3 L1` t
 | π0.5 | RTC | the script's default, 15 in today's `lab/rollout/pi05.sh`: the October commands in the workstation's shell history give no action-step flag | never logged; the script says RTC holds the 30-a-second loop, where sync measured about 24 | `src/pages/method.astro`; the shell history; `tools/pi05/rollout.sh` |
 | FLUX 3 Action (Crispy Falafel) | always sync: FLUX has no RTC | 32, with a freeze of about 1.3 s | 15.5 a second against the 30 target; one of the two FLUX sessions whose rate was logged | `src/pages/method.astro`; "On the robot" note of Crispy Falafel in `src/data/experiments.json` |
 | FLUX 3 Action (Sweet Corn, 7 Oct, not scored) | sync | 32, freezing 1.3 s | 15.3 a second; the 7-billion-parameter model takes 95% of each loop | `src/data/experiments.json`, Sweet Corn |
-| Isaac 0.5 | sync | plans 60 actions in about half a second and runs 30 of them | about 21 actions a second | `src/data/experiments.json`, Isaac 0.5 Expert "On the robot" and its "Action chunk" setting |
+| Isaac 0.5 (Isaac 0.5 Expert, two cameras) | sync | plans 60 actions in about half a second and runs 30 of them | about 21 actions a second | `src/data/experiments.json`, Isaac 0.5 Expert "On the robot" and its "Action chunk" setting |
+| Isaac 0.5 (Isaac Apple, five cameras) | sync | plans 60 actions in about 0.62 s and runs 30 of them | about 18.5 actions a second on a free GPU | [Lab note of 2026-12-04, the test of 7 December](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#the-test-7-december) |
 
-Of the 22 runs in `src/data/results.json`, 16 are sync and 6 are RTC. In `src/data/rollouts.json`, 38 of 61 sessions carry `mode_inferred: true` (23 sync, 10 RTC, 5 "unknown"): sessions before `tools/rollout_logged.py` carry no checkpoint path or mode, and `scripts/build_data.py` (`run_of`) reads them off the shell history and what each training run kept.
+Of the 23 runs in `src/data/results.json`, 17 are sync and 6 are RTC. In `src/data/rollouts.json`, 38 of 64 sessions carry `mode_inferred: true` (23 sync, 10 RTC, 5 "unknown"), counted on 2026-12-07: sessions before `tools/rollout_logged.py` carry no checkpoint path or mode, and `scripts/build_data.py` (`run_of`) reads them off the shell history and what each training run kept.
 
 ### Session settings recorded in the Lab notes
 
@@ -76,17 +77,18 @@ Of the 22 runs in `src/data/results.json`, 16 are sync and 6 are RTC. In `src/da
 | 8–9 Nov, Mango Pudding (B at 16000) | Sync mode, 15 actions per replan, 60 s max per rollout. 37 recorded rollouts for 31 moves | `docs/experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md` |
 | 9 Nov, Plain Bagel (A at 16000) | Sync, 15 actions per replan. 37 rollout starts for 31 moves | `docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md` |
 | 25–27 Nov, Isaac 0.5 Expert | Eight blocks of five or six moves, each block from one source slot to the other rack | `notes/I_21000.txt`; `src/data/experiments.json` |
+| 7 Dec, Isaac Apple | The same 42 moves in the same eight blocks; sync, 30 of each 60 actions per chunk, at most 60 s a rollout; three sessions, 43 rollouts for 42 moves | `docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md` |
 
-Checked on 2026-12-06 in the session records (`session.json`, written by `tools/rollout_logged.py`): every session that has one ran in sync mode. The 19 π0.5 sessions ran with 15 actions per replan and 60 s per take, the 6 Isaac sessions with 30 and 60 s, and the one FLUX session with 90 s per take. The October π0.5 commands kept in the workstation's shell history (Pretzel One, Pretzel Two and Mango Rice) ask for 90 s per take.
+Checked on 2026-12-06 in the session records (`session.json`, written by `tools/rollout_logged.py`): every session that has one ran in sync mode. The 19 π0.5 sessions ran with 15 actions per replan and 60 s per take, the 6 Isaac sessions with 30 and 60 s, and the one FLUX session with 90 s per take; the three Isaac Apple sessions of 2026-12-07 ran with 30 and 60 s as well. The October π0.5 commands kept in the workstation's shell history (Pretzel One, Pretzel Two and Mango Rice) ask for 90 s per take.
 
 From 4 Nov 18:33 every arm test ran with the left_top camera shifted about 12 px down and 6 px left from where 150 of the 220 training demonstrations were recorded; whether that matters is not proven (`docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md`).
 
 ### Resets, restarts and retries
 
 - The arm starts every rollout from the home pose (`src/pages/method.astro`), and Sari Abdan puts the vials back by hand before each rollout (confirmed on 2026-12-06).
-- A restart is a new take of the same move that the notes do not mention. Sari Abdan started those again because they had set the scene up wrong; in their words of 2026-12-06, "i stopped em cuz i would set the scenario in a wrong way!". So a restart is left out of the counts and counted as such (`scripts/build_data.py`, comments above `NOTE_STAGE` and in `october`). The notes guide writes a restart that was not the model's fault as `<result> (restart: <why>)` (`notes/*.txt`, "HOW TO WRITE A LINE"); no note uses it, and Sari Abdan does not usually write it.
+- A restart is a new take of the same move that the notes do not mention, or, since 2026-12-07, a take of another move that the next note names as a restart. Sari Abdan started those again because they had set the scene up wrong; in their words of 2026-12-06, "i stopped em cuz i would set the scenario in a wrong way!". So a restart is left out of the counts and counted as such (`scripts/build_data.py`, comments above `NOTE_STAGE` and in `october`). The notes guide writes a restart that was not the model's fault as `<result> (restart: <why>)` (`notes/*.txt`, "HOW TO WRITE A LINE"). One note uses it, #12 of `notes/I5_26000.txt`, 7 Dec: "success (restart: typed R3 L6 by mistake, no vial at R3)", a move typed by mistake and run on the scene set up for #12. Since that day `scripts/notes_to_yaml.py` (`align`) gives such a take of another move to the next note when that note says "(restart", and `scripts/build_data.py` (`RESTART_NOTE`) leaves it out as a restart; any other take must still be the note's own move. Sari Abdan does not usually write the restart in the notes.
 - A retry the note mentions is written `<first try>, then <final result>`, and the yaml marks the move `retried: true`. Since 2026-12-06 both tries count, the failed first one as a failure, as Sari Abdan decided that day: "both tries should count, once as success and once as failure". `scripts/notes_to_yaml.py` reads the part before the first "then" as `first_try` (for "ran it twice", the same result as the final one), and `scripts/build_data.py` puts it on the move's take before the last. A recovery within one rollout, such as "didnt grasp it at first but then grasp and success", has no take of its own: it stays one rollout, scored by its final result. Four first tries count: Plain Bagel's #26b and #30 and Mango Pudding's #12 and #24. Until 2026-12-06 a retried move counted only its final result.
-- Restarts in the data: 3 for Isaac 0.5 Expert, 9 for Plain Bagel, 4 for Mango Pudding, 16 in all (`restarts` per row and `left_out.restart` in `src/data/results.json`, rebuilt on 2026-12-06; 11, 6 and 20 before the first tries counted).
+- Restarts in the data: 1 for Isaac Apple, 3 for Isaac 0.5 Expert, 9 for Plain Bagel, 4 for Mango Pudding, 17 in all (`restarts` per row and `left_out.restart` in `src/data/results.json`, rebuilt on 2026-12-07; 16 on 2026-12-06, before Isaac Apple; 11, 6 and 20 before the first tries counted).
 - In the 9 Nov session three moves were restarted after 8–13 s without a note, and the first try of L3 → R3 ran 39 s and never let go; the note says "success", so the scored result is the second try (`docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md`). The notes do not mention these first tries, so they stay restarts.
 - Rollouts that end in under 3 s are left out of arm scoring as ended before the policy moved (`SHORT_TAKE_S = 3` in `scripts/build_data.py`).
 - Rollouts 8 and 9 of 4 Nov were lost to a USB hub dropping the wrist camera, the right camera and both arms; the Lab note calls them not valid data (`docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md`). A robot bus error stopped the first session of 8 Nov once (`docs/experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md`).
@@ -97,7 +99,7 @@ A rollout is scored one of two ways, and a run is scored only one way: `scripts/
 
 | Scored from | Runs | How "in the asked slot" is decided |
 |---|---|---|
-| The operator's notes | Isaac 0.5 Expert, Plain Bagel, Mango Pudding (`noted_models` in `src/data/results.json`) | What the operator saw at the robot |
+| The operator's notes | Isaac Apple, Isaac 0.5 Expert, Plain Bagel, Mango Pudding (`noted_models` in `src/data/results.json`) | What the operator saw at the robot |
 | The arm | All other 19 runs | The scorer: the arm letting go at the asked slot, within half a slot, unless a person saw the vial was not in it |
 
 ### From the arm: the scorer
@@ -151,6 +153,7 @@ The notes files in the repository:
 | `notes/B_16000.txt` | Mango Pudding (B at 16000) | 31, 8–9 Nov | Free wording, before the guide (e.g. "missed placing ( a bit in front of the rack") |
 | `notes/A_16000.txt` | Plain Bagel (A at 16000) | 82: the same 31 moves on 9 Nov, then blocks 32–82 on 24 Nov | Free wording for 1–30; the 24 Nov blocks closer to the guide |
 | `notes/I_21000.txt` | Isaac 0.5 Expert | 42, 25–27 Nov, in eight blocks | The guide's wording |
+| `notes/I5_26000.txt` | Isaac Apple | 42, 7 Dec: the moves of `notes/I_21000.txt`, in the same order and blocks | The guide's wording, with one restart written as the guide says |
 
 #### From a note to an outcome: `scripts/notes_to_yaml.py`
 
@@ -225,7 +228,7 @@ Scored rollouts are every rollout over 3 s with a readable command, moves the mo
 | Left out: restarts of a move the operator noted once | 20 | `left_out.restart` |
 | Not counted at all: Isaac's first test session on 25 Nov (4 takes), before the noted sheet | 4 | `SESSION_RUN` in `scripts/build_data.py`; session `021000_20261125_204715` in `src/data/rollouts.json` |
 
-Rebuilt on 2026-12-06, with the failed first tries counted: 291 scored rollouts, 95 of them on moves no demonstration contains, and 16 restarts left out.
+Rebuilt on 2026-12-06, with the failed first tries counted: 291 scored rollouts, 95 of them on moves no demonstration contains, and 16 restarts left out. Rebuilt on 2026-12-07, with Isaac Apple: 333 scored rollouts in 23 runs, 125 of them on moves no demonstration contains, and 17 restarts left out.
 
 Isaac's first session has no notes; scoring it from the arm beside the noted sheet would mix the two in one row, so `scripts/build_data.py` gives it a run of its own that no model claims, and it appears in no Results row.
 
@@ -302,6 +305,16 @@ The Testing page works the score out on the newest run scored from the operator'
 
 Verdict: Disqualified: under 10 rollouts at 12 of 12 slots. Pooled over the rack slots it has 20 of 42 (48%) against 61% balanced; its 12 slot shares have a median of 90% against a mean of 61%, because 4 of its slots are at 0%.
 
+Since 2026-12-07 the newest run scored from the operator's notes is Isaac Apple · 26k · sync, so the page works the score out on that one. Recomputed on 2026-12-07 from its `by_destination` in `src/data/results.json`, the same way:
+
+| Part | Shares (in the asked slot / asked) | Mean |
+|---|---|---|
+| Trained slots | L1 2/2 = 100, L3 0/2 = 0, L6 2/2 = 100, R1 1/2 = 50, R3 1/2 = 50, R6 2/2 = 100 | 400 ÷ 6 = 66.7% |
+| Held-out slots | L2 5/5 = 100, L4 0/5 = 0, L5 0/5 = 0, R2 4/5 = 80, R4 0/5 = 0, R5 0/5 = 0 | 180 ÷ 6 = 30% |
+| Total | (400 + 180) ÷ 12 | 48.3% ≈ 48% |
+
+Verdict: Disqualified: under 10 rollouts at 12 of 12 slots. Pooled over the rack slots it has 17 of 42 (40%) against 48% balanced; its 12 slot shares have a median of 50% against a mean of 48%, and 5 of its slots are at 0%.
+
 ### The fixed slot split and the training sets
 
 `src/lib/score.ts` splits trained and held-out slots the same fixed way for every run. The per-destination demonstration counts in `demo_sets` of `src/data/results.json` show that each of the three training sets, `vial-sort-slots-100`, `vial-sort-slots-220` and `vial-sort-slots-220 minus 8 set aside for the offline check` (Isaac's), has destinations L1, L3, L6, R1, R3, R6 and the bin only, so the fixed split matches every set as recorded there. On 2026-12-04 the destinations were counted again from the datasets themselves in the workstation's `~/lerobot/data/` (`vial-sort-ws212_isaac`, `vial-sort-ws220_canon` and `vial-sort-ws100_trim_canon`, read from each `meta/episodes`): the same counts per destination, and no demonstration ends at slot 2, 4 or 5. The Results page's dashed vials, by contrast, are drawn from the run's own training set (`src/components/SlotVials.astro`): a slot with no demonstration in that role is drawn as held out. For sources that is slots 2 and 5, for destinations 2, 4 and 5, in all three sets.
@@ -330,7 +343,7 @@ The notes of both November sessions open with these 12 commands in this order, w
 
 Caveat written with the 8 Nov result: L1 → L6 is in none of the 220 training demonstrations; without it the gate still fails.
 
-Isaac's notes carry a stopping rule of the same kind: after block 4, "3 or fewer of the 16 held-out (2, 4, 5) in the asked slot -> stop" (`notes/I_21000.txt`). Counted from that file for this record: 6 of the 16 held-out moves in blocks 1–4 ended in the asked slot (every slot-2 move; no slot-4 or slot-5 move), and the test went on to all eight blocks.
+Isaac's notes carry a stopping rule of the same kind: after block 4, "3 or fewer of the 16 held-out (2, 4, 5) in the asked slot -> stop" (`notes/I_21000.txt`). Counted from that file for this record: 6 of the 16 held-out moves in blocks 1–4 ended in the asked slot (every slot-2 move; no slot-4 or slot-5 move), and the test went on to all eight blocks. The five-camera test of 7 Dec, counted the same way from `notes/I5_26000.txt`, had 6 of 16 as well, with the same pattern, and also went on.
 
 ## The offline gate
 

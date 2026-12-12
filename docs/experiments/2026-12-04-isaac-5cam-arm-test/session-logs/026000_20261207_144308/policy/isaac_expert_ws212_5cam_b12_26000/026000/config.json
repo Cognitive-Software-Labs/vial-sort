@@ -1,0 +1,97 @@
+{
+  "type": "isaac_remote",
+  "isaac_checkpoint": "~/lerobot/outputs/isaac_expert_ws212_5cam_b12_26000/checkpoints/026000/pretrained_model",
+  "isaac_python": "~/isaac/lerobot/.venv/bin/python",
+  "wrist_camera": "wrist",
+  "fixed_camera": "top_down",
+  "camera_map": [
+    [
+      "top",
+      "wrist"
+    ],
+    [
+      "side",
+      "top_down"
+    ],
+    [
+      "left_top",
+      "left_top"
+    ],
+    [
+      "left_bottom",
+      "left_bottom"
+    ],
+    [
+      "right",
+      "right"
+    ]
+  ],
+  "chunk_size": 60,
+  "n_action_steps": 30,
+  "fps": 30,
+  "action_feature_names": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "device": "cpu",
+  "input_features": {
+    "observation.images.wrist": {
+      "type": "VISUAL",
+      "shape": [
+        3,
+        480,
+        640
+      ]
+    },
+    "observation.images.top_down": {
+      "type": "VISUAL",
+      "shape": [
+        3,
+        480,
+        640
+      ]
+    },
+    "observation.images.left_top": {
+      "type": "VISUAL",
+      "shape": [
+        3,
+        480,
+        640
+      ]
+    },
+    "observation.images.left_bottom": {
+      "type": "VISUAL",
+      "shape": [
+        3,
+        480,
+        640
+      ]
+    },
+    "observation.images.right": {
+      "type": "VISUAL",
+      "shape": [
+        3,
+        480,
+        640
+      ]
+    },
+    "observation.state": {
+      "type": "STATE",
+      "shape": [
+        6
+      ]
+    }
+  },
+  "output_features": {
+    "action": {
+      "type": "ACTION",
+      "shape": [
+        6
+      ]
+    }
+  }
+}

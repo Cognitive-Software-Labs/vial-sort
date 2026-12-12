@@ -2,6 +2,26 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-07: Isaac Apple, the five-camera Isaac fine-tune, is on the site after its arm test
+
+Sari Abdan ran the five-camera fine-tune at 26,000 steps on the arm on 2026-12-07, on the 42 moves of the two-camera test, and asked to put it on the site and to name it: "lets do the whole things to put it on the site and what should we name it? ... how about isaac apple :)".
+
+- **The test** ([Lab note](experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#the-test-7-december)): the vial ended in the asked slot in 17 of 42 moves, against 20 for Isaac 0.5 Expert. To slots 1, 3 and 6 in 8 of 12 against 11 of 12; to slot 2 in 9 of 10 and to slots 4 and 5 in 0 of 20, for both. The site's score is 48% against 61%. A chunk takes 0.62 s against 0.46 to 0.48 s, so the arm runs at about 18.5 actions a second against 20.5. The Lab note is closed with the three sessions, the 42 moves beside the two-camera ones, the reading, its inputs and run output, and the total after attempt 2. `inputs-and-run-output.sha256` in its folder lists the 104 files on the workstation by SHA-256; the recordings and the checkpoint's small files are the same files as on Hugging Face.
+- **The name.** Isaac Apple, Sari Abdan's choice; the two-camera model keeps Isaac 0.5 Expert ([models record](topics/models/models.md#isaac-apple)).
+- **The site.** `models.yaml` has Isaac Apple as its first entry. `scripts/build_data.py` maps the checkpoint `isaac_expert_ws212_5cam_b12_26000` to its run, counts its 212 demonstrations as Isaac 0.5 Expert's, and writes its cameras setting from the checkpoint's camera slots. `notes/I5_26000.txt` and its yaml are committed, and three clips of the test are cut, one per outcome.
+- **The restart before #12.** The operator typed R3 → L6 by mistake on the scene set up for L3 → R6 and wrote so in the note, "(restart: …)". `scripts/notes_to_yaml.py` and `scripts/build_data.py` now take such a take of another move as a restart when the note says so. No other notes file has "(restart", so their yamls are unchanged.
+- **The home page** keeps leading with Isaac 0.5 Expert, as Sari Abdan approved on 2026-12-07: `headline: isaac-expert` in `curation.yaml`, and the "In short" band calls it "the best-scoring model so far". `scripts/build_data.py` stops if a run of 20 rollouts or more scores higher. Without the key the band would show the newest run, Isaac Apple.
+- **Records.** The records for models, training, evaluation, results, task and rig, and the website add Isaac Apple; the models, training and results records add readings of 2026-12-07; the list of Lab notes no longer calls the test still to come.
+- **Open work.** The arm-test line is done and deleted. The test's session logs were copied into the Lab note's folder on 2026-12-09, as Sari Abdan chose, with 15 lines changed for privacy. Added: the step back across experiments, and the Hugging Face cards of Isaac recordings, which name no model.
+
+Finished experiments, counted for the step back across experiments: five, the Lab notes of 4, 7, 8 and 9 Nov and the five-camera arm test. None has been reviewed that way; the review was asked of Sari Abdan on 2026-12-07 ([Lab notes](experiments/experiments.md#step-back-across-experiments)).
+
+Two landings, not one. The website part landed first, as `e97a6c3` on 2026-12-07, because Sari Abdan asked for it alone: "lets update the main site of vial sort and not the docs of vial sort site rn and the others we can do later", then "commit and publish for the website". The kit keeps code and its documentation in one commit; these records and pages follow in the commit that contains this entry.
+
+Checks of `e97a6c3`: `scripts/update_site.py --no-deploy` passed, with every noted model's numbers on the site equal to its notes ("isaac-apple: 42 noted tries in 42 moves = the site's numbers"), and `scripts/build_data.py --offline` wrote the same data twice. On a clean copy of the commit, the data and `notes/I5_26000.yaml` came out identical, and `astro build`, `scripts/check_text.py`, `docsite.py build`, `lint --strict` and `build --check-reader` passed. The deploy succeeded, and the live pages showed Isaac Apple on Results, Models, Testing and Data and Isaac 0.5 Expert in the home page's band.
+
+The website: `e97a6c3`. These records: the commit that contains this entry.
+
 ## 2026-12-06: A README for the whole repository, with pictures
 
 Sari Abdan asked for "a readme file for the whole repo with an index and photos so that we make it looking good". `README.md` now opens with a rollout of Isaac 0.5 Expert and has a contents list and sections: the task, the rig with its photo and the five camera views, a demonstration seen by all five cameras, a diagram of how a model is made, what the tests show, the repository's folders, running the website and the lab code, the records, and the first campaign with its rig's photo.

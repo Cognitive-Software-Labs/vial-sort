@@ -62,7 +62,7 @@ What was demonstrated is in the [demonstrations record](../demonstrations/demons
 |---|---|---|
 | 2026-11-04 | The USB hub `9-2` carries the wrist camera, the right camera and both arms. Its devices re-enumerated about 66 times that day; rollouts 8 and 9 of that session ("arm was moving very fast that it shutdown") are not valid data because of it. The note's fix: move both arm cables to motherboard ports or use a powered hub. Whether this was done is not stated. Resolved since: Sari Abdan fixed it and no longer remembers how (2026-12-05). The same symptoms came back on 2026-12-06 (below). | [Arm test, 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md) |
 | 2026-11-09, 00:05:28 | The follower stopped answering (`Failed to sync read 'Present_Position' on ids=[1, 2, 3, 4, 5, 6]`): the motor bus dropped out, once. | [Arm test, 8–9 Nov](../../experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md) |
-| 2026-12-06, 02:10 and 02:14 | During tries of the five-camera Isaac 0.5 Expert, the follower stopped answering mid-rollout, and both arms and two cameras reconnected on the USB at 02:10:54. Four minutes later the wrist camera failed to read, and two cameras reconnected at 02:14:48. | [Arm test: Isaac 0.5 Expert on five cameras](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#tries-on-6-december-before-the-test) |
+| 2026-12-06, 02:10 and 02:14 | During tries of Isaac Apple, the five-camera fine-tune, the follower stopped answering mid-rollout, and both arms and two cameras reconnected on the USB at 02:10:54. Four minutes later the wrist camera failed to read, and two cameras reconnected at 02:14:48. | [Arm test: Isaac 0.5 Expert on five cameras](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md#tries-on-6-december-before-the-test) |
 
 The camera that was bumped on 2026-11-04 is listed under [the five cameras](#the-five-cameras); what it means for the recorded data is in the [demonstrations record](../demonstrations/demonstrations.md#camera-differences-between-batches).
 
@@ -129,6 +129,7 @@ From `cams` and `cams_note` in `src/data/registry.json`; rollout recordings stor
 | Cameras | Models (website names) | Model kind |
 |---|---|---|
 | All five colour cameras: `top_down`, `left_top`, `left_bottom`, `right`, `wrist` | Plain Bagel, Mango Pudding, Mango Lassi, Mango Sorbet, Mango Chutney, Spicy Chicken, Mango Rice, Pretzel One, Pretzel Two | π0.5 |
+| All five colour cameras | Isaac Apple | Isaac 0.5 |
 | `top_down` and `wrist` | Isaac 0.5 Expert | Isaac 0.5 |
 | `top_down` and `wrist` | Crispy Falafel | FLUX 3 Action |
 | `left` (re-aimed high) and `wrist`, "from the earlier camera layout" | Sweet Corn | FLUX 3 Action |

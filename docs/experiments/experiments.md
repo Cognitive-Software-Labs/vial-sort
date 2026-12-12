@@ -1,12 +1,12 @@
 # Lab notes
 
-Dated records of arm tests and retrains, each written at the time of the session. They cover the work after the October pages of the website: demonstrations recorded so the destination comes from the command, two retrains of π0.5, and how each one did on the arm.
+Dated records of arm tests and retrains, each written at the time of the session. They cover the work after the October pages of the website: demonstrations recorded so the destination comes from the command, two retrains of π0.5 and how each one did on the arm, and Isaac Apple, the five-camera Isaac fine-tune, against the two-camera one.
 
 Newest first:
 
 | Date | Note | What it records |
 |---|---|---|
-| 2026-12-04 | [Arm test: Isaac 0.5 Expert on five cameras, 26,000 steps](2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md) | The plan and the offline check of the five-camera fine-tune; the session at the arm is still to come |
+| 2026-12-04 | [Arm test: Isaac 0.5 Expert on five cameras, 26,000 steps](2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md) | The five-camera fine-tune, Isaac Apple: the plan, the offline check and the test of 7 Dec against Isaac 0.5 Expert, 17 against 20 of 42 moves in the asked slot |
 | 2026-11-09 | [Arm test: π0.5 A at 16000 steps, against B](2026-11-09-a16000-arm-test/a16000-arm-test.md) | A, trained from the pi05 base, on the same 31 moves as B; the probes and the camera check |
 | 2026-11-08 | [Arm test: π0.5 B at 16000 steps](2026-11-08-b16000-arm-test/b16000-arm-test.md) | B at 16000 steps on the arm |
 | 2026-11-07 | [Retraining π0.5 on a university cluster](2026-11-07-retrains-on-the-cluster/retrains-on-the-cluster.md) | The two full fine-tunes on the 220 demonstrations |
@@ -42,3 +42,15 @@ The notes are kept as written. Where their counts differ from the site's data, t
 ## Writing a new note
 
 One folder per session, `docs/experiments/<date>-<subject>/`, with the note named after its subject. Read `.docs-kit/rules/experiments/workflow.md` before designing a session and `.docs-kit/rules/records.md` before writing it up. Add the note to the table above and register it in `docs/site/site.toml` so it has a stable address.
+
+## Step back across experiments
+
+The kit asks for a review across experiments after every third finished one ("Step back across experiments" in `.docs-kit/rules/experiments/workflow.md`): a fresh agent reads the capability map, the experiment records with their totals, the tooling tree and the worklog, changes nothing, and says which needs were solved more than once, what the person keeps doing by hand, and what the totals show.
+
+Counted on 2026-12-07: five experiments are finished, the Lab notes of 4, 7, 8 and 9 Nov and the five-camera arm test, and none has been reviewed this way. Asked of Sari Abdan on 2026-12-07:
+
+- **Question.** Run the review now, once this test has landed?
+- **Recommendation.** Yes: one read-only review, whose findings go to Sari Abdan and into the [capability map](../CAPABILITY_MAP.md#seen-but-not-built), each with its decision open.
+- **The case against.** Only the five-camera arm test records the totals the review reads; the four notes of November were written before the kit asked for them, so the review can say little about totals.
+- **What waits.** Nothing is blocked. The capability map's list of needs seen but not built waits for it.
+

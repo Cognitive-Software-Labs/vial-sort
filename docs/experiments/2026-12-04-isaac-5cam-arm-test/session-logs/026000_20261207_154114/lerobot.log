@@ -1,0 +1,686 @@
+INFO 2026-12-07 15:41:21 _rollout.py:245 Building rollout context...
+INFO 2026-12-07 15:41:21 /context.py:330 Loading policy from 'outputs/isaac_rollouts/_sessions/026000_20261207_154114/policy/isaac_expert_ws212_5cam_b12_26000/026000'...
+INFO 2026-12-07 15:42:15 /context.py:361 Policy loaded: type=isaac_remote, device=cpu
+INFO 2026-12-07 15:42:15 /context.py:392 Connecting robot (so100_follower)...
+INFO 2026-12-07 15:42:16 a_opencv.py:195 OpenCVCamera(/dev/video10) connected.
+INFO 2026-12-07 15:42:19 a_opencv.py:195 OpenCVCamera(/dev/video12) connected.
+INFO 2026-12-07 15:42:20 a_opencv.py:195 OpenCVCamera(/dev/video4) connected.
+INFO 2026-12-07 15:42:22 a_opencv.py:195 OpenCVCamera(/dev/video8) connected.
+INFO 2026-12-07 15:42:24 a_opencv.py:195 OpenCVCamera(/dev/video7) connected.
+INFO 2026-12-07 15:42:24 follower.py:131 so_follower SOFollower connected.
+INFO 2026-12-07 15:42:24 /context.py:395 Robot connected: so_follower
+INFO 2026-12-07 15:42:24 /context.py:400 Captured initial robot position (6 keys)
+INFO 2026-12-07 15:42:24 /context.py:500 Setting up dataset (repo_id=sari-abdan/rollout_isaac_026000)...
+INFO 2026-12-07 15:42:24 /context.py:547 Dataset ready: sari-abdan/rollout_isaac_026000_20261207_154224 (0 existing episodes)
+INFO 2026-12-07 15:42:24 /context.py:575 Creating inference engine (type=sync)...
+INFO 2026-12-07 15:42:24 e/factory.py:99 Creating inference engine: sync
+INFO 2026-12-07 15:42:24 ence/sync.py:63 SyncInferenceEngine initialized (device=cpu, action_keys=6)
+INFO 2026-12-07 15:42:24 /context.py:597 Rollout context assembled successfully
+INFO 2026-12-07 15:42:24 _rollout.py:249 Rollout strategy: sentry
+INFO 2026-12-07 15:42:24 _rollout.py:250 Robot: so100_follower | FPS: 30 | Duration: 60.0s
+INFO 2026-12-07 15:42:24 gies/core.py:96 Starting inference engine...
+INFO 2026-12-07 15:42:24 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:42:24 ence/sync.py:71 SyncInferenceEngine started (inline mode — no background thread)
+INFO 2026-12-07 15:42:24 ies/core.py:100 Inference engine started
+INFO 2026-12-07 15:42:24 es/sentry.py:92 Sentry strategy ready (episode_duration=1820s, upload_every=100000 eps)
+INFO 2026-12-07 15:42:24 _rollout.py:260 Rollout setup complete — starting interactive session (robot idle until /start)
+INFO 2026-12-07 15:43:01 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the left rack to slot 2 of the right rack.'
+INFO 2026-12-07 15:43:01 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:43:01 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:43:01 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:43:02 c_remote.py:156 isaac chunk at t=0.00 s: server 635 ms, round trip 647 ms
+WARNING 2026-12-07 15:43:02 le_timer.py:407 Control loop is running slower (3.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:04 c_remote.py:156 isaac chunk at t=1.00 s: server 611 ms, round trip 614 ms
+WARNING 2026-12-07 15:43:04 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:06 c_remote.py:156 isaac chunk at t=2.00 s: server 610 ms, round trip 611 ms
+WARNING 2026-12-07 15:43:06 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:07 c_remote.py:156 isaac chunk at t=3.00 s: server 609 ms, round trip 611 ms
+WARNING 2026-12-07 15:43:07 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:09 c_remote.py:156 isaac chunk at t=4.00 s: server 633 ms, round trip 635 ms
+WARNING 2026-12-07 15:43:09 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:10 c_remote.py:156 isaac chunk at t=5.00 s: server 626 ms, round trip 628 ms
+WARNING 2026-12-07 15:43:10 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:12 c_remote.py:156 isaac chunk at t=6.00 s: server 633 ms, round trip 635 ms
+WARNING 2026-12-07 15:43:12 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:14 c_remote.py:156 isaac chunk at t=7.00 s: server 616 ms, round trip 621 ms
+WARNING 2026-12-07 15:43:14 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:15 c_remote.py:156 isaac chunk at t=8.00 s: server 632 ms, round trip 634 ms
+WARNING 2026-12-07 15:43:15 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:17 c_remote.py:156 isaac chunk at t=9.00 s: server 638 ms, round trip 640 ms
+WARNING 2026-12-07 15:43:17 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:18 c_remote.py:156 isaac chunk at t=10.00 s: server 641 ms, round trip 643 ms
+WARNING 2026-12-07 15:43:18 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:20 c_remote.py:156 isaac chunk at t=11.00 s: server 639 ms, round trip 644 ms
+WARNING 2026-12-07 15:43:20 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:22 c_remote.py:156 isaac chunk at t=12.00 s: server 639 ms, round trip 641 ms
+WARNING 2026-12-07 15:43:22 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:23 c_remote.py:156 isaac chunk at t=13.00 s: server 630 ms, round trip 632 ms
+WARNING 2026-12-07 15:43:23 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:25 c_remote.py:156 isaac chunk at t=14.00 s: server 620 ms, round trip 622 ms
+WARNING 2026-12-07 15:43:25 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:26 c_remote.py:156 isaac chunk at t=15.00 s: server 626 ms, round trip 628 ms
+WARNING 2026-12-07 15:43:26 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:28 c_remote.py:156 isaac chunk at t=16.00 s: server 638 ms, round trip 639 ms
+WARNING 2026-12-07 15:43:28 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:30 c_remote.py:156 isaac chunk at t=17.00 s: server 643 ms, round trip 645 ms
+WARNING 2026-12-07 15:43:30 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:31 c_remote.py:156 isaac chunk at t=18.00 s: server 627 ms, round trip 630 ms
+WARNING 2026-12-07 15:43:31 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:33 nce/base.py:159 Task changed: 'Move the vial from position 6 of the left rack to slot 2 of the right rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:43:33 c_remote.py:156 isaac chunk at t=19.00 s: server 614 ms, round trip 616 ms
+WARNING 2026-12-07 15:43:33 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:33 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:43:33 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:43:33 ls/utils.py:150 Episode 1 saved
+INFO 2026-12-07 15:43:33 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:43:54 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the left rack to slot 1 of the right rack.'
+INFO 2026-12-07 15:43:54 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:43:54 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:43:54 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:43:54 c_remote.py:156 isaac chunk at t=0.00 s: server 623 ms, round trip 626 ms
+WARNING 2026-12-07 15:43:54 le_timer.py:407 Control loop is running slower (4.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:56 c_remote.py:156 isaac chunk at t=1.00 s: server 612 ms, round trip 614 ms
+WARNING 2026-12-07 15:43:56 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:58 c_remote.py:156 isaac chunk at t=2.00 s: server 601 ms, round trip 607 ms
+WARNING 2026-12-07 15:43:58 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:43:59 c_remote.py:156 isaac chunk at t=3.00 s: server 637 ms, round trip 639 ms
+WARNING 2026-12-07 15:43:59 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:01 c_remote.py:156 isaac chunk at t=4.00 s: server 629 ms, round trip 633 ms
+WARNING 2026-12-07 15:44:01 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:02 c_remote.py:156 isaac chunk at t=5.00 s: server 631 ms, round trip 634 ms
+WARNING 2026-12-07 15:44:02 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:04 c_remote.py:156 isaac chunk at t=6.00 s: server 609 ms, round trip 613 ms
+WARNING 2026-12-07 15:44:04 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:06 c_remote.py:156 isaac chunk at t=7.00 s: server 615 ms, round trip 617 ms
+WARNING 2026-12-07 15:44:06 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:07 c_remote.py:156 isaac chunk at t=8.00 s: server 641 ms, round trip 643 ms
+WARNING 2026-12-07 15:44:07 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:09 c_remote.py:156 isaac chunk at t=9.00 s: server 644 ms, round trip 646 ms
+WARNING 2026-12-07 15:44:09 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:10 c_remote.py:156 isaac chunk at t=10.00 s: server 634 ms, round trip 636 ms
+WARNING 2026-12-07 15:44:10 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:12 c_remote.py:156 isaac chunk at t=11.00 s: server 628 ms, round trip 630 ms
+WARNING 2026-12-07 15:44:12 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:14 c_remote.py:156 isaac chunk at t=12.00 s: server 621 ms, round trip 623 ms
+WARNING 2026-12-07 15:44:14 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:15 c_remote.py:156 isaac chunk at t=13.00 s: server 629 ms, round trip 631 ms
+WARNING 2026-12-07 15:44:15 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:17 c_remote.py:156 isaac chunk at t=14.00 s: server 630 ms, round trip 632 ms
+WARNING 2026-12-07 15:44:17 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:18 nce/base.py:159 Task changed: 'Move the vial from position 6 of the left rack to slot 1 of the right rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:44:19 c_remote.py:156 isaac chunk at t=15.00 s: server 632 ms, round trip 634 ms
+WARNING 2026-12-07 15:44:19 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:19 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:44:19 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:44:19 ls/utils.py:150 Episode 2 saved
+INFO 2026-12-07 15:44:19 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:44:56 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the left rack to slot 4 of the right rack.'
+INFO 2026-12-07 15:44:56 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:44:56 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:44:56 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:44:57 c_remote.py:156 isaac chunk at t=0.00 s: server 648 ms, round trip 651 ms
+WARNING 2026-12-07 15:44:57 le_timer.py:407 Control loop is running slower (4.3 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:44:59 c_remote.py:156 isaac chunk at t=1.00 s: server 613 ms, round trip 615 ms
+WARNING 2026-12-07 15:44:59 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:00 c_remote.py:156 isaac chunk at t=2.00 s: server 615 ms, round trip 617 ms
+WARNING 2026-12-07 15:45:00 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:02 c_remote.py:156 isaac chunk at t=3.00 s: server 631 ms, round trip 634 ms
+WARNING 2026-12-07 15:45:02 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:03 c_remote.py:156 isaac chunk at t=4.00 s: server 631 ms, round trip 633 ms
+WARNING 2026-12-07 15:45:03 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:05 c_remote.py:156 isaac chunk at t=5.00 s: server 620 ms, round trip 623 ms
+WARNING 2026-12-07 15:45:05 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:07 c_remote.py:156 isaac chunk at t=6.00 s: server 616 ms, round trip 619 ms
+WARNING 2026-12-07 15:45:07 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:08 c_remote.py:156 isaac chunk at t=7.00 s: server 643 ms, round trip 646 ms
+WARNING 2026-12-07 15:45:08 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:10 c_remote.py:156 isaac chunk at t=8.00 s: server 647 ms, round trip 650 ms
+WARNING 2026-12-07 15:45:10 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:12 c_remote.py:156 isaac chunk at t=9.00 s: server 645 ms, round trip 648 ms
+WARNING 2026-12-07 15:45:12 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:13 c_remote.py:156 isaac chunk at t=10.00 s: server 627 ms, round trip 630 ms
+WARNING 2026-12-07 15:45:13 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:15 c_remote.py:156 isaac chunk at t=11.00 s: server 632 ms, round trip 634 ms
+WARNING 2026-12-07 15:45:15 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:16 c_remote.py:156 isaac chunk at t=12.00 s: server 633 ms, round trip 636 ms
+WARNING 2026-12-07 15:45:16 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:18 c_remote.py:156 isaac chunk at t=13.00 s: server 627 ms, round trip 630 ms
+WARNING 2026-12-07 15:45:18 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:20 c_remote.py:156 isaac chunk at t=14.00 s: server 626 ms, round trip 629 ms
+WARNING 2026-12-07 15:45:20 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:21 c_remote.py:156 isaac chunk at t=15.00 s: server 626 ms, round trip 628 ms
+WARNING 2026-12-07 15:45:21 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:23 c_remote.py:156 isaac chunk at t=16.00 s: server 628 ms, round trip 631 ms
+WARNING 2026-12-07 15:45:23 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:24 c_remote.py:156 isaac chunk at t=17.00 s: server 626 ms, round trip 629 ms
+WARNING 2026-12-07 15:45:24 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:26 c_remote.py:156 isaac chunk at t=18.00 s: server 627 ms, round trip 630 ms
+WARNING 2026-12-07 15:45:26 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:28 c_remote.py:156 isaac chunk at t=19.00 s: server 615 ms, round trip 618 ms
+WARNING 2026-12-07 15:45:28 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:29 c_remote.py:156 isaac chunk at t=20.00 s: server 628 ms, round trip 630 ms
+WARNING 2026-12-07 15:45:29 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:31 c_remote.py:156 isaac chunk at t=21.00 s: server 634 ms, round trip 636 ms
+WARNING 2026-12-07 15:45:31 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:33 c_remote.py:156 isaac chunk at t=22.00 s: server 632 ms, round trip 635 ms
+WARNING 2026-12-07 15:45:33 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:34 c_remote.py:156 isaac chunk at t=23.00 s: server 624 ms, round trip 627 ms
+WARNING 2026-12-07 15:45:34 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:36 c_remote.py:156 isaac chunk at t=24.00 s: server 628 ms, round trip 630 ms
+WARNING 2026-12-07 15:45:36 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:37 c_remote.py:156 isaac chunk at t=25.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:45:37 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:39 c_remote.py:156 isaac chunk at t=26.00 s: server 649 ms, round trip 651 ms
+WARNING 2026-12-07 15:45:39 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:41 c_remote.py:156 isaac chunk at t=27.00 s: server 620 ms, round trip 622 ms
+WARNING 2026-12-07 15:45:41 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:42 c_remote.py:156 isaac chunk at t=28.00 s: server 618 ms, round trip 621 ms
+WARNING 2026-12-07 15:45:42 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:44 c_remote.py:156 isaac chunk at t=29.00 s: server 626 ms, round trip 629 ms
+WARNING 2026-12-07 15:45:44 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:45 c_remote.py:156 isaac chunk at t=30.00 s: server 624 ms, round trip 627 ms
+WARNING 2026-12-07 15:45:45 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:47 c_remote.py:156 isaac chunk at t=31.00 s: server 637 ms, round trip 639 ms
+WARNING 2026-12-07 15:45:47 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:49 c_remote.py:156 isaac chunk at t=32.00 s: server 630 ms, round trip 633 ms
+WARNING 2026-12-07 15:45:49 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:50 c_remote.py:156 isaac chunk at t=33.00 s: server 627 ms, round trip 630 ms
+WARNING 2026-12-07 15:45:50 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:52 c_remote.py:156 isaac chunk at t=34.00 s: server 629 ms, round trip 631 ms
+WARNING 2026-12-07 15:45:52 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:53 c_remote.py:156 isaac chunk at t=35.00 s: server 628 ms, round trip 631 ms
+WARNING 2026-12-07 15:45:53 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:55 c_remote.py:156 isaac chunk at t=36.00 s: server 617 ms, round trip 620 ms
+WARNING 2026-12-07 15:45:55 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:56 nce/base.py:159 Task changed: 'Move the vial from position 6 of the left rack to slot 4 of the right rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:45:57 c_remote.py:156 isaac chunk at t=37.00 s: server 634 ms, round trip 636 ms
+WARNING 2026-12-07 15:45:57 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:45:57 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:45:57 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:45:57 ls/utils.py:150 Episode 3 saved
+INFO 2026-12-07 15:45:57 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:46:12 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the left rack to slot 3 of the right rack.'
+INFO 2026-12-07 15:46:12 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:46:12 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:46:12 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:46:13 c_remote.py:156 isaac chunk at t=0.00 s: server 633 ms, round trip 635 ms
+WARNING 2026-12-07 15:46:13 le_timer.py:407 Control loop is running slower (4.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:15 c_remote.py:156 isaac chunk at t=1.00 s: server 620 ms, round trip 623 ms
+WARNING 2026-12-07 15:46:15 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:16 c_remote.py:156 isaac chunk at t=2.00 s: server 624 ms, round trip 626 ms
+WARNING 2026-12-07 15:46:16 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:18 c_remote.py:156 isaac chunk at t=3.00 s: server 631 ms, round trip 633 ms
+WARNING 2026-12-07 15:46:18 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:20 c_remote.py:156 isaac chunk at t=4.00 s: server 649 ms, round trip 652 ms
+WARNING 2026-12-07 15:46:20 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:21 c_remote.py:156 isaac chunk at t=5.00 s: server 612 ms, round trip 614 ms
+WARNING 2026-12-07 15:46:21 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:23 c_remote.py:156 isaac chunk at t=6.00 s: server 637 ms, round trip 640 ms
+WARNING 2026-12-07 15:46:23 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:24 c_remote.py:156 isaac chunk at t=7.00 s: server 613 ms, round trip 616 ms
+WARNING 2026-12-07 15:46:24 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:26 c_remote.py:156 isaac chunk at t=8.00 s: server 613 ms, round trip 616 ms
+WARNING 2026-12-07 15:46:26 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:28 c_remote.py:156 isaac chunk at t=9.00 s: server 611 ms, round trip 616 ms
+WARNING 2026-12-07 15:46:28 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:29 c_remote.py:156 isaac chunk at t=10.00 s: server 640 ms, round trip 643 ms
+WARNING 2026-12-07 15:46:29 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:31 c_remote.py:156 isaac chunk at t=11.00 s: server 639 ms, round trip 641 ms
+WARNING 2026-12-07 15:46:31 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:32 c_remote.py:156 isaac chunk at t=12.00 s: server 627 ms, round trip 631 ms
+WARNING 2026-12-07 15:46:32 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:34 c_remote.py:156 isaac chunk at t=13.00 s: server 636 ms, round trip 638 ms
+WARNING 2026-12-07 15:46:34 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:36 c_remote.py:156 isaac chunk at t=14.00 s: server 636 ms, round trip 639 ms
+WARNING 2026-12-07 15:46:36 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:37 c_remote.py:156 isaac chunk at t=15.00 s: server 615 ms, round trip 617 ms
+WARNING 2026-12-07 15:46:37 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:39 c_remote.py:156 isaac chunk at t=16.00 s: server 617 ms, round trip 620 ms
+WARNING 2026-12-07 15:46:39 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:40 c_remote.py:156 isaac chunk at t=17.00 s: server 619 ms, round trip 621 ms
+WARNING 2026-12-07 15:46:40 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:42 c_remote.py:156 isaac chunk at t=18.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:46:42 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:44 c_remote.py:156 isaac chunk at t=19.00 s: server 621 ms, round trip 624 ms
+WARNING 2026-12-07 15:46:44 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:45 c_remote.py:156 isaac chunk at t=20.00 s: server 614 ms, round trip 616 ms
+WARNING 2026-12-07 15:46:45 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:47 c_remote.py:156 isaac chunk at t=21.00 s: server 628 ms, round trip 630 ms
+WARNING 2026-12-07 15:46:47 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:46:47 nce/base.py:159 Task changed: 'Move the vial from position 6 of the left rack to slot 3 of the right rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:46:47 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:46:47 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:46:48 ls/utils.py:150 Episode 4 saved
+INFO 2026-12-07 15:46:48 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:50:12 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the left rack to slot 5 of the right rack.'
+INFO 2026-12-07 15:50:12 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:50:12 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:50:12 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:50:13 c_remote.py:156 isaac chunk at t=0.00 s: server 632 ms, round trip 635 ms
+WARNING 2026-12-07 15:50:13 le_timer.py:407 Control loop is running slower (4.2 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:15 c_remote.py:156 isaac chunk at t=1.00 s: server 628 ms, round trip 630 ms
+WARNING 2026-12-07 15:50:15 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:16 c_remote.py:156 isaac chunk at t=2.00 s: server 613 ms, round trip 616 ms
+WARNING 2026-12-07 15:50:16 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:18 c_remote.py:156 isaac chunk at t=3.00 s: server 622 ms, round trip 624 ms
+WARNING 2026-12-07 15:50:18 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:19 c_remote.py:156 isaac chunk at t=4.00 s: server 631 ms, round trip 636 ms
+WARNING 2026-12-07 15:50:19 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:21 c_remote.py:156 isaac chunk at t=5.00 s: server 614 ms, round trip 616 ms
+WARNING 2026-12-07 15:50:21 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:23 c_remote.py:156 isaac chunk at t=6.00 s: server 624 ms, round trip 628 ms
+WARNING 2026-12-07 15:50:23 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:24 c_remote.py:156 isaac chunk at t=7.00 s: server 628 ms, round trip 631 ms
+WARNING 2026-12-07 15:50:24 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:26 c_remote.py:156 isaac chunk at t=8.00 s: server 619 ms, round trip 622 ms
+WARNING 2026-12-07 15:50:26 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:27 c_remote.py:156 isaac chunk at t=9.00 s: server 633 ms, round trip 636 ms
+WARNING 2026-12-07 15:50:27 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:29 c_remote.py:156 isaac chunk at t=10.00 s: server 644 ms, round trip 647 ms
+WARNING 2026-12-07 15:50:29 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:31 c_remote.py:156 isaac chunk at t=11.00 s: server 634 ms, round trip 636 ms
+WARNING 2026-12-07 15:50:31 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:32 c_remote.py:156 isaac chunk at t=12.00 s: server 612 ms, round trip 614 ms
+WARNING 2026-12-07 15:50:32 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:34 c_remote.py:156 isaac chunk at t=13.00 s: server 637 ms, round trip 639 ms
+WARNING 2026-12-07 15:50:34 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:35 c_remote.py:156 isaac chunk at t=14.00 s: server 626 ms, round trip 628 ms
+WARNING 2026-12-07 15:50:35 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:37 c_remote.py:156 isaac chunk at t=15.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:50:37 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:39 c_remote.py:156 isaac chunk at t=16.00 s: server 632 ms, round trip 634 ms
+WARNING 2026-12-07 15:50:39 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:40 c_remote.py:156 isaac chunk at t=17.00 s: server 622 ms, round trip 626 ms
+WARNING 2026-12-07 15:50:40 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:42 c_remote.py:156 isaac chunk at t=18.00 s: server 640 ms, round trip 643 ms
+WARNING 2026-12-07 15:50:42 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:43 nce/base.py:159 Task changed: 'Move the vial from position 6 of the left rack to slot 5 of the right rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:50:43 c_remote.py:156 isaac chunk at t=19.00 s: server 634 ms, round trip 636 ms
+WARNING 2026-12-07 15:50:43 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:50:43 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:50:43 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:50:44 ls/utils.py:150 Episode 5 saved
+INFO 2026-12-07 15:50:44 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:51:02 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the left rack to slot 6 of the right rack.'
+INFO 2026-12-07 15:51:02 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:51:02 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:51:02 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:51:03 c_remote.py:156 isaac chunk at t=0.00 s: server 620 ms, round trip 623 ms
+WARNING 2026-12-07 15:51:03 le_timer.py:407 Control loop is running slower (4.9 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:04 c_remote.py:156 isaac chunk at t=1.00 s: server 635 ms, round trip 638 ms
+WARNING 2026-12-07 15:51:04 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:06 c_remote.py:156 isaac chunk at t=2.00 s: server 616 ms, round trip 618 ms
+WARNING 2026-12-07 15:51:06 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:08 c_remote.py:156 isaac chunk at t=3.00 s: server 611 ms, round trip 614 ms
+WARNING 2026-12-07 15:51:08 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:09 c_remote.py:156 isaac chunk at t=4.00 s: server 617 ms, round trip 620 ms
+WARNING 2026-12-07 15:51:09 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:11 c_remote.py:156 isaac chunk at t=5.00 s: server 617 ms, round trip 619 ms
+WARNING 2026-12-07 15:51:11 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:12 c_remote.py:156 isaac chunk at t=6.00 s: server 611 ms, round trip 613 ms
+WARNING 2026-12-07 15:51:12 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:14 c_remote.py:156 isaac chunk at t=7.00 s: server 618 ms, round trip 621 ms
+WARNING 2026-12-07 15:51:14 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:16 c_remote.py:156 isaac chunk at t=8.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:51:16 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:17 c_remote.py:156 isaac chunk at t=9.00 s: server 617 ms, round trip 619 ms
+WARNING 2026-12-07 15:51:17 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:19 c_remote.py:156 isaac chunk at t=10.00 s: server 635 ms, round trip 637 ms
+WARNING 2026-12-07 15:51:19 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:20 c_remote.py:156 isaac chunk at t=11.00 s: server 630 ms, round trip 634 ms
+WARNING 2026-12-07 15:51:20 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:22 c_remote.py:156 isaac chunk at t=12.00 s: server 626 ms, round trip 628 ms
+WARNING 2026-12-07 15:51:22 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:24 c_remote.py:156 isaac chunk at t=13.00 s: server 629 ms, round trip 631 ms
+WARNING 2026-12-07 15:51:24 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:25 c_remote.py:156 isaac chunk at t=14.00 s: server 620 ms, round trip 623 ms
+WARNING 2026-12-07 15:51:25 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:27 c_remote.py:156 isaac chunk at t=15.00 s: server 617 ms, round trip 619 ms
+WARNING 2026-12-07 15:51:27 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:29 c_remote.py:156 isaac chunk at t=16.00 s: server 633 ms, round trip 636 ms
+WARNING 2026-12-07 15:51:29 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:30 nce/base.py:159 Task changed: 'Move the vial from position 6 of the left rack to slot 6 of the right rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:51:30 c_remote.py:156 isaac chunk at t=17.00 s: server 632 ms, round trip 634 ms
+WARNING 2026-12-07 15:51:30 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:30 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:51:30 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:51:31 ls/utils.py:150 Episode 6 saved
+INFO 2026-12-07 15:51:31 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:51:48 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the right rack to slot 2 of the left rack.'
+INFO 2026-12-07 15:51:48 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:51:48 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:51:48 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:51:49 c_remote.py:156 isaac chunk at t=0.00 s: server 633 ms, round trip 635 ms
+WARNING 2026-12-07 15:51:49 le_timer.py:407 Control loop is running slower (4.3 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:50 c_remote.py:156 isaac chunk at t=1.00 s: server 620 ms, round trip 623 ms
+WARNING 2026-12-07 15:51:50 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:52 c_remote.py:156 isaac chunk at t=2.00 s: server 627 ms, round trip 629 ms
+WARNING 2026-12-07 15:51:52 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:54 c_remote.py:156 isaac chunk at t=3.00 s: server 613 ms, round trip 616 ms
+WARNING 2026-12-07 15:51:54 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:55 c_remote.py:156 isaac chunk at t=4.00 s: server 636 ms, round trip 639 ms
+WARNING 2026-12-07 15:51:55 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:57 c_remote.py:156 isaac chunk at t=5.00 s: server 633 ms, round trip 636 ms
+WARNING 2026-12-07 15:51:57 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:51:58 c_remote.py:156 isaac chunk at t=6.00 s: server 616 ms, round trip 618 ms
+WARNING 2026-12-07 15:51:58 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:00 c_remote.py:156 isaac chunk at t=7.00 s: server 618 ms, round trip 621 ms
+WARNING 2026-12-07 15:52:00 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:02 c_remote.py:156 isaac chunk at t=8.00 s: server 612 ms, round trip 615 ms
+WARNING 2026-12-07 15:52:02 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:03 c_remote.py:156 isaac chunk at t=9.00 s: server 630 ms, round trip 632 ms
+WARNING 2026-12-07 15:52:03 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:05 c_remote.py:156 isaac chunk at t=10.00 s: server 636 ms, round trip 638 ms
+WARNING 2026-12-07 15:52:05 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:06 c_remote.py:156 isaac chunk at t=11.00 s: server 631 ms, round trip 633 ms
+WARNING 2026-12-07 15:52:06 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:08 c_remote.py:156 isaac chunk at t=12.00 s: server 636 ms, round trip 638 ms
+WARNING 2026-12-07 15:52:08 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:10 c_remote.py:156 isaac chunk at t=13.00 s: server 624 ms, round trip 626 ms
+WARNING 2026-12-07 15:52:10 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:11 c_remote.py:156 isaac chunk at t=14.00 s: server 626 ms, round trip 628 ms
+WARNING 2026-12-07 15:52:11 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:13 c_remote.py:156 isaac chunk at t=15.00 s: server 620 ms, round trip 622 ms
+WARNING 2026-12-07 15:52:13 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:14 nce/base.py:159 Task changed: 'Move the vial from position 6 of the right rack to slot 2 of the left rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:52:14 c_remote.py:156 isaac chunk at t=16.00 s: server 624 ms, round trip 626 ms
+WARNING 2026-12-07 15:52:14 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:14 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:52:14 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:52:15 ls/utils.py:150 Episode 7 saved
+INFO 2026-12-07 15:52:15 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:52:25 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the right rack to slot 1 of the left rack.'
+INFO 2026-12-07 15:52:25 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:52:25 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:52:25 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:52:26 c_remote.py:156 isaac chunk at t=0.00 s: server 622 ms, round trip 624 ms
+WARNING 2026-12-07 15:52:26 le_timer.py:407 Control loop is running slower (4.3 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:27 c_remote.py:156 isaac chunk at t=1.00 s: server 628 ms, round trip 630 ms
+WARNING 2026-12-07 15:52:27 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:29 c_remote.py:156 isaac chunk at t=2.00 s: server 622 ms, round trip 626 ms
+WARNING 2026-12-07 15:52:29 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:31 c_remote.py:156 isaac chunk at t=3.00 s: server 624 ms, round trip 626 ms
+WARNING 2026-12-07 15:52:31 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:32 c_remote.py:156 isaac chunk at t=4.00 s: server 618 ms, round trip 620 ms
+WARNING 2026-12-07 15:52:32 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:34 c_remote.py:156 isaac chunk at t=5.00 s: server 627 ms, round trip 630 ms
+WARNING 2026-12-07 15:52:34 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:35 c_remote.py:156 isaac chunk at t=6.00 s: server 619 ms, round trip 622 ms
+WARNING 2026-12-07 15:52:35 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:37 c_remote.py:156 isaac chunk at t=7.00 s: server 637 ms, round trip 639 ms
+WARNING 2026-12-07 15:52:37 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:39 c_remote.py:156 isaac chunk at t=8.00 s: server 638 ms, round trip 640 ms
+WARNING 2026-12-07 15:52:39 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:40 c_remote.py:156 isaac chunk at t=9.00 s: server 625 ms, round trip 627 ms
+WARNING 2026-12-07 15:52:40 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:42 c_remote.py:156 isaac chunk at t=10.00 s: server 632 ms, round trip 635 ms
+WARNING 2026-12-07 15:52:42 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:43 c_remote.py:156 isaac chunk at t=11.00 s: server 626 ms, round trip 628 ms
+WARNING 2026-12-07 15:52:43 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:45 c_remote.py:156 isaac chunk at t=12.00 s: server 631 ms, round trip 633 ms
+WARNING 2026-12-07 15:52:45 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:47 c_remote.py:156 isaac chunk at t=13.00 s: server 630 ms, round trip 631 ms
+WARNING 2026-12-07 15:52:47 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:48 c_remote.py:156 isaac chunk at t=14.00 s: server 637 ms, round trip 639 ms
+WARNING 2026-12-07 15:52:48 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:50 c_remote.py:156 isaac chunk at t=15.00 s: server 637 ms, round trip 639 ms
+WARNING 2026-12-07 15:52:50 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:51 c_remote.py:156 isaac chunk at t=16.00 s: server 624 ms, round trip 626 ms
+WARNING 2026-12-07 15:52:51 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:53 c_remote.py:156 isaac chunk at t=17.00 s: server 612 ms, round trip 614 ms
+WARNING 2026-12-07 15:52:53 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:55 c_remote.py:156 isaac chunk at t=18.00 s: server 619 ms, round trip 621 ms
+WARNING 2026-12-07 15:52:55 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:56 c_remote.py:156 isaac chunk at t=19.00 s: server 627 ms, round trip 629 ms
+WARNING 2026-12-07 15:52:56 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:57 nce/base.py:159 Task changed: 'Move the vial from position 6 of the right rack to slot 1 of the left rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:52:58 c_remote.py:156 isaac chunk at t=20.00 s: server 618 ms, round trip 620 ms
+WARNING 2026-12-07 15:52:58 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:52:58 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:52:58 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:52:58 ls/utils.py:150 Episode 8 saved
+INFO 2026-12-07 15:52:58 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:53:13 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the right rack to slot 4 of the left rack.'
+INFO 2026-12-07 15:53:13 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:53:13 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:53:13 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:53:14 c_remote.py:156 isaac chunk at t=0.00 s: server 630 ms, round trip 633 ms
+WARNING 2026-12-07 15:53:14 le_timer.py:407 Control loop is running slower (4.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:16 c_remote.py:156 isaac chunk at t=1.00 s: server 617 ms, round trip 619 ms
+WARNING 2026-12-07 15:53:16 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:17 c_remote.py:156 isaac chunk at t=2.00 s: server 613 ms, round trip 615 ms
+WARNING 2026-12-07 15:53:17 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:19 c_remote.py:156 isaac chunk at t=3.00 s: server 624 ms, round trip 626 ms
+WARNING 2026-12-07 15:53:19 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:21 c_remote.py:156 isaac chunk at t=4.00 s: server 614 ms, round trip 616 ms
+WARNING 2026-12-07 15:53:21 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:22 c_remote.py:156 isaac chunk at t=5.00 s: server 627 ms, round trip 629 ms
+WARNING 2026-12-07 15:53:22 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:24 c_remote.py:156 isaac chunk at t=6.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:53:24 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:25 c_remote.py:156 isaac chunk at t=7.00 s: server 641 ms, round trip 644 ms
+WARNING 2026-12-07 15:53:25 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:27 c_remote.py:156 isaac chunk at t=8.00 s: server 607 ms, round trip 610 ms
+WARNING 2026-12-07 15:53:27 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:29 c_remote.py:156 isaac chunk at t=9.00 s: server 639 ms, round trip 642 ms
+WARNING 2026-12-07 15:53:29 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:30 c_remote.py:156 isaac chunk at t=10.00 s: server 640 ms, round trip 642 ms
+WARNING 2026-12-07 15:53:30 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:32 c_remote.py:156 isaac chunk at t=11.00 s: server 622 ms, round trip 624 ms
+WARNING 2026-12-07 15:53:32 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:33 c_remote.py:156 isaac chunk at t=12.00 s: server 634 ms, round trip 637 ms
+WARNING 2026-12-07 15:53:33 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:35 c_remote.py:156 isaac chunk at t=13.00 s: server 630 ms, round trip 632 ms
+WARNING 2026-12-07 15:53:35 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:37 c_remote.py:156 isaac chunk at t=14.00 s: server 621 ms, round trip 624 ms
+WARNING 2026-12-07 15:53:37 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:38 c_remote.py:156 isaac chunk at t=15.00 s: server 618 ms, round trip 620 ms
+WARNING 2026-12-07 15:53:38 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:40 c_remote.py:156 isaac chunk at t=16.00 s: server 616 ms, round trip 619 ms
+WARNING 2026-12-07 15:53:40 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:41 c_remote.py:156 isaac chunk at t=17.00 s: server 628 ms, round trip 631 ms
+WARNING 2026-12-07 15:53:41 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:43 c_remote.py:156 isaac chunk at t=18.00 s: server 630 ms, round trip 633 ms
+WARNING 2026-12-07 15:53:43 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:45 c_remote.py:156 isaac chunk at t=19.00 s: server 624 ms, round trip 626 ms
+WARNING 2026-12-07 15:53:45 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:46 c_remote.py:156 isaac chunk at t=20.00 s: server 622 ms, round trip 624 ms
+WARNING 2026-12-07 15:53:46 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:48 c_remote.py:156 isaac chunk at t=21.00 s: server 630 ms, round trip 632 ms
+WARNING 2026-12-07 15:53:48 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:50 c_remote.py:156 isaac chunk at t=22.00 s: server 631 ms, round trip 632 ms
+WARNING 2026-12-07 15:53:50 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:51 c_remote.py:156 isaac chunk at t=23.00 s: server 625 ms, round trip 628 ms
+WARNING 2026-12-07 15:53:51 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:53 c_remote.py:156 isaac chunk at t=24.00 s: server 629 ms, round trip 631 ms
+WARNING 2026-12-07 15:53:53 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:54 c_remote.py:156 isaac chunk at t=25.00 s: server 635 ms, round trip 637 ms
+WARNING 2026-12-07 15:53:54 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:56 c_remote.py:156 isaac chunk at t=26.00 s: server 633 ms, round trip 635 ms
+WARNING 2026-12-07 15:53:56 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:58 c_remote.py:156 isaac chunk at t=27.00 s: server 631 ms, round trip 633 ms
+WARNING 2026-12-07 15:53:58 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:53:59 c_remote.py:156 isaac chunk at t=28.00 s: server 616 ms, round trip 617 ms
+WARNING 2026-12-07 15:53:59 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:01 c_remote.py:156 isaac chunk at t=29.00 s: server 637 ms, round trip 640 ms
+WARNING 2026-12-07 15:54:01 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:02 c_remote.py:156 isaac chunk at t=30.00 s: server 621 ms, round trip 623 ms
+WARNING 2026-12-07 15:54:02 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:04 c_remote.py:156 isaac chunk at t=31.00 s: server 616 ms, round trip 618 ms
+WARNING 2026-12-07 15:54:04 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:06 c_remote.py:156 isaac chunk at t=32.00 s: server 625 ms, round trip 627 ms
+WARNING 2026-12-07 15:54:06 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:07 c_remote.py:156 isaac chunk at t=33.00 s: server 614 ms, round trip 615 ms
+WARNING 2026-12-07 15:54:07 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:09 c_remote.py:156 isaac chunk at t=34.00 s: server 619 ms, round trip 621 ms
+WARNING 2026-12-07 15:54:09 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:10 c_remote.py:156 isaac chunk at t=35.00 s: server 634 ms, round trip 637 ms
+WARNING 2026-12-07 15:54:10 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:11 nce/base.py:159 Task changed: 'Move the vial from position 6 of the right rack to slot 4 of the left rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:54:11 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:54:11 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:54:12 ls/utils.py:150 Episode 9 saved
+INFO 2026-12-07 15:54:12 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:54:44 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the right rack to slot 3 of the left rack.'
+INFO 2026-12-07 15:54:44 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:54:44 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:54:44 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:54:45 c_remote.py:156 isaac chunk at t=0.00 s: server 641 ms, round trip 643 ms
+WARNING 2026-12-07 15:54:45 le_timer.py:407 Control loop is running slower (4.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:47 c_remote.py:156 isaac chunk at t=1.00 s: server 625 ms, round trip 628 ms
+WARNING 2026-12-07 15:54:47 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:48 c_remote.py:156 isaac chunk at t=2.00 s: server 631 ms, round trip 634 ms
+WARNING 2026-12-07 15:54:48 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:50 c_remote.py:156 isaac chunk at t=3.00 s: server 630 ms, round trip 632 ms
+WARNING 2026-12-07 15:54:50 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:52 c_remote.py:156 isaac chunk at t=4.00 s: server 629 ms, round trip 631 ms
+WARNING 2026-12-07 15:54:52 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:53 c_remote.py:156 isaac chunk at t=5.00 s: server 628 ms, round trip 630 ms
+WARNING 2026-12-07 15:54:53 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:55 c_remote.py:156 isaac chunk at t=6.00 s: server 641 ms, round trip 643 ms
+WARNING 2026-12-07 15:54:55 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:56 c_remote.py:156 isaac chunk at t=7.00 s: server 635 ms, round trip 638 ms
+WARNING 2026-12-07 15:54:56 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:54:58 c_remote.py:156 isaac chunk at t=8.00 s: server 617 ms, round trip 619 ms
+WARNING 2026-12-07 15:54:58 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:00 c_remote.py:156 isaac chunk at t=9.00 s: server 619 ms, round trip 621 ms
+WARNING 2026-12-07 15:55:00 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:01 c_remote.py:156 isaac chunk at t=10.00 s: server 631 ms, round trip 634 ms
+WARNING 2026-12-07 15:55:01 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:03 c_remote.py:156 isaac chunk at t=11.00 s: server 627 ms, round trip 630 ms
+WARNING 2026-12-07 15:55:03 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:05 c_remote.py:156 isaac chunk at t=12.00 s: server 639 ms, round trip 642 ms
+WARNING 2026-12-07 15:55:05 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:06 c_remote.py:156 isaac chunk at t=13.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:55:06 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:08 c_remote.py:156 isaac chunk at t=14.00 s: server 618 ms, round trip 621 ms
+WARNING 2026-12-07 15:55:08 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:09 c_remote.py:156 isaac chunk at t=15.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:55:09 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:11 c_remote.py:156 isaac chunk at t=16.00 s: server 618 ms, round trip 620 ms
+WARNING 2026-12-07 15:55:11 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:13 c_remote.py:156 isaac chunk at t=17.00 s: server 618 ms, round trip 621 ms
+WARNING 2026-12-07 15:55:13 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:14 c_remote.py:156 isaac chunk at t=18.00 s: server 617 ms, round trip 619 ms
+WARNING 2026-12-07 15:55:14 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:16 c_remote.py:156 isaac chunk at t=19.00 s: server 610 ms, round trip 612 ms
+WARNING 2026-12-07 15:55:16 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:17 c_remote.py:156 isaac chunk at t=20.00 s: server 615 ms, round trip 618 ms
+WARNING 2026-12-07 15:55:17 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:18 nce/base.py:159 Task changed: 'Move the vial from position 6 of the right rack to slot 3 of the left rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:55:19 c_remote.py:156 isaac chunk at t=21.00 s: server 645 ms, round trip 647 ms
+WARNING 2026-12-07 15:55:19 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:19 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:55:19 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:55:20 ls/utils.py:150 Episode 10 saved
+INFO 2026-12-07 15:55:20 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:55:32 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the right rack to slot 5 of the left rack.'
+INFO 2026-12-07 15:55:32 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:55:32 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:55:32 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:55:33 c_remote.py:156 isaac chunk at t=0.00 s: server 612 ms, round trip 615 ms
+WARNING 2026-12-07 15:55:33 le_timer.py:407 Control loop is running slower (6.2 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-07 15:55:34 le_timer.py:407 Control loop is running slower (9.7 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:35 c_remote.py:156 isaac chunk at t=1.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:55:35 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:36 c_remote.py:156 isaac chunk at t=2.00 s: server 622 ms, round trip 629 ms
+WARNING 2026-12-07 15:55:36 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:38 c_remote.py:156 isaac chunk at t=3.00 s: server 635 ms, round trip 638 ms
+WARNING 2026-12-07 15:55:38 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:40 c_remote.py:156 isaac chunk at t=4.00 s: server 629 ms, round trip 634 ms
+WARNING 2026-12-07 15:55:40 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:41 c_remote.py:156 isaac chunk at t=5.00 s: server 632 ms, round trip 634 ms
+WARNING 2026-12-07 15:55:41 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:43 c_remote.py:156 isaac chunk at t=6.00 s: server 634 ms, round trip 636 ms
+WARNING 2026-12-07 15:55:43 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:45 c_remote.py:156 isaac chunk at t=7.00 s: server 624 ms, round trip 627 ms
+WARNING 2026-12-07 15:55:45 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:46 c_remote.py:156 isaac chunk at t=8.00 s: server 627 ms, round trip 630 ms
+WARNING 2026-12-07 15:55:46 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:48 c_remote.py:156 isaac chunk at t=9.00 s: server 614 ms, round trip 616 ms
+WARNING 2026-12-07 15:55:48 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:49 c_remote.py:156 isaac chunk at t=10.00 s: server 605 ms, round trip 607 ms
+WARNING 2026-12-07 15:55:49 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:51 c_remote.py:156 isaac chunk at t=11.00 s: server 637 ms, round trip 640 ms
+WARNING 2026-12-07 15:55:51 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:53 c_remote.py:156 isaac chunk at t=12.00 s: server 636 ms, round trip 640 ms
+WARNING 2026-12-07 15:55:53 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:54 c_remote.py:156 isaac chunk at t=13.00 s: server 623 ms, round trip 626 ms
+WARNING 2026-12-07 15:55:54 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:56 c_remote.py:156 isaac chunk at t=14.00 s: server 630 ms, round trip 633 ms
+WARNING 2026-12-07 15:55:56 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:57 c_remote.py:156 isaac chunk at t=15.00 s: server 622 ms, round trip 625 ms
+WARNING 2026-12-07 15:55:57 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:55:59 c_remote.py:156 isaac chunk at t=16.00 s: server 633 ms, round trip 636 ms
+WARNING 2026-12-07 15:55:59 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:00 nce/base.py:159 Task changed: 'Move the vial from position 6 of the right rack to slot 5 of the left rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:56:01 c_remote.py:156 isaac chunk at t=17.00 s: server 648 ms, round trip 651 ms
+WARNING 2026-12-07 15:56:01 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:01 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:56:01 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:56:01 ls/utils.py:150 Episode 11 saved
+INFO 2026-12-07 15:56:01 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:56:11 nce/base.py:159 Task changed: 'Move the vial from position 3 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 6 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:56:11 ence/sync.py:79 Resetting sync inference state (policy + processors)
+INFO 2026-12-07 15:56:11 ls/utils.py:150 Starting rollout
+INFO 2026-12-07 15:56:11 s/sentry.py:120 Sentry recording started (episode_duration=1820s)
+INFO 2026-12-07 15:56:12 c_remote.py:156 isaac chunk at t=0.00 s: server 637 ms, round trip 640 ms
+WARNING 2026-12-07 15:56:12 le_timer.py:407 Control loop is running slower (3.9 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:14 c_remote.py:156 isaac chunk at t=1.00 s: server 630 ms, round trip 632 ms
+WARNING 2026-12-07 15:56:14 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:15 c_remote.py:156 isaac chunk at t=2.00 s: server 611 ms, round trip 613 ms
+WARNING 2026-12-07 15:56:15 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:17 c_remote.py:156 isaac chunk at t=3.00 s: server 624 ms, round trip 627 ms
+WARNING 2026-12-07 15:56:17 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:18 c_remote.py:156 isaac chunk at t=4.00 s: server 615 ms, round trip 618 ms
+WARNING 2026-12-07 15:56:18 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:20 c_remote.py:156 isaac chunk at t=5.00 s: server 636 ms, round trip 639 ms
+WARNING 2026-12-07 15:56:20 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:22 c_remote.py:156 isaac chunk at t=6.00 s: server 630 ms, round trip 633 ms
+WARNING 2026-12-07 15:56:22 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:23 c_remote.py:156 isaac chunk at t=7.00 s: server 641 ms, round trip 644 ms
+WARNING 2026-12-07 15:56:23 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:25 c_remote.py:156 isaac chunk at t=8.00 s: server 632 ms, round trip 635 ms
+WARNING 2026-12-07 15:56:25 le_timer.py:407 Control loop is running slower (1.5 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:26 c_remote.py:156 isaac chunk at t=9.00 s: server 613 ms, round trip 617 ms
+WARNING 2026-12-07 15:56:26 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:28 c_remote.py:156 isaac chunk at t=10.00 s: server 624 ms, round trip 627 ms
+WARNING 2026-12-07 15:56:28 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:30 c_remote.py:156 isaac chunk at t=11.00 s: server 620 ms, round trip 622 ms
+WARNING 2026-12-07 15:56:30 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:31 c_remote.py:156 isaac chunk at t=12.00 s: server 612 ms, round trip 615 ms
+WARNING 2026-12-07 15:56:31 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:33 c_remote.py:156 isaac chunk at t=13.00 s: server 625 ms, round trip 628 ms
+WARNING 2026-12-07 15:56:33 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:34 c_remote.py:156 isaac chunk at t=14.00 s: server 619 ms, round trip 621 ms
+WARNING 2026-12-07 15:56:34 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:36 c_remote.py:156 isaac chunk at t=15.00 s: server 615 ms, round trip 617 ms
+WARNING 2026-12-07 15:56:36 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:38 c_remote.py:156 isaac chunk at t=16.00 s: server 612 ms, round trip 615 ms
+WARNING 2026-12-07 15:56:38 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:39 c_remote.py:156 isaac chunk at t=17.00 s: server 623 ms, round trip 625 ms
+WARNING 2026-12-07 15:56:39 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:41 nce/base.py:159 Task changed: 'Move the vial from position 6 of the right rack to slot 6 of the left rack.' -> 'Move the vial from position 3 of the right rack to slot 6 of the left rack.'
+INFO 2026-12-07 15:56:41 c_remote.py:156 isaac chunk at t=18.00 s: server 620 ms, round trip 622 ms
+WARNING 2026-12-07 15:56:41 le_timer.py:407 Control loop is running slower (1.6 Hz) than the target FPS (30 Hz). Dataset frames might be dropped and robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-07 15:56:41 s/sentry.py:193 Sentry control loop ended
+INFO 2026-12-07 15:56:41 s/sentry.py:228 Saving the segment's final (partial) episode
+INFO 2026-12-07 15:56:41 ls/utils.py:150 Episode 12 saved
+INFO 2026-12-07 15:56:41 ls/utils.py:150 Resetting robot to initial position
+INFO 2026-12-07 15:56:46 ls/utils.py:150 Interactive session ended
+INFO 2026-12-07 15:56:46 s/sentry.py:260 Stopping sentry recording
+INFO 2026-12-07 15:56:46 ls/utils.py:150 Stopping sentry recording
+INFO 2026-12-07 15:56:46 s/sentry.py:265 Shutting down push executor (waiting for pending pushes)...
+INFO 2026-12-07 15:56:46 s/sentry.py:275 Finalizing dataset...
+INFO 2026-12-07 15:56:46 ies/core.py:209 Stopping inference engine...
+INFO 2026-12-07 15:56:46 ence/sync.py:75 SyncInferenceEngine stopped
+INFO 2026-12-07 15:56:46 ies/core.py:214 Returning robot to initial position before shutdown...
+INFO 2026-12-07 15:56:49 ies/core.py:220 Disconnecting robot...
+INFO 2026-12-07 15:56:49 a_opencv.py:634 OpenCVCamera(/dev/video10) disconnected.
+INFO 2026-12-07 15:56:49 a_opencv.py:634 OpenCVCamera(/dev/video12) disconnected.
+INFO 2026-12-07 15:56:50 a_opencv.py:634 OpenCVCamera(/dev/video4) disconnected.
+INFO 2026-12-07 15:56:50 a_opencv.py:634 OpenCVCamera(/dev/video8) disconnected.
+INFO 2026-12-07 15:56:50 a_opencv.py:634 OpenCVCamera(/dev/video7) disconnected.
+INFO 2026-12-07 15:56:50 follower.py:262 so_follower SOFollower disconnected.
+INFO 2026-12-07 15:56:50 s/sentry.py:296 Sentry strategy teardown complete
+INFO 2026-12-07 15:56:50 _rollout.py:272 Rollout finished

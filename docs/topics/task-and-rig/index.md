@@ -174,56 +174,62 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 
 ## Most models see all five colour cameras; two see only the overhead and wrist views
 
-<p class="bs-lead">The π0.5 models take all five colour cameras, Isaac 0.5 Expert and Crispy Falafel take two, and no model is trained on depth.</p>
+<p class="bs-lead">The π0.5 models and Isaac Apple take all five colour cameras, Isaac 0.5 Expert and Crispy Falafel take two, and no model is trained on depth.</p>
 
 <div class="fig-cols">
 <figure id="fig-camera-matrix" class="fig-switch">
-<svg class="inline-fig fig-wide" viewBox="0 0 600 400" role="img" aria-label="A matrix of cameras against models. The pi 0.5 models see top_down, left_top, left_bottom, right and wrist. Isaac 0.5 Expert and Crispy Falafel see top_down and wrist. Sweet Corn sees left, from the earlier camera layout, and wrist. No model sees rs_depth.">
+<svg class="inline-fig fig-wide" viewBox="0 0 660 400" role="img" aria-label="A matrix of cameras against models. The pi 0.5 models and Isaac Apple see top_down, left_top, left_bottom, right and wrist. Isaac 0.5 Expert and Crispy Falafel see top_down and wrist. Sweet Corn sees left, from the earlier camera layout, and wrist. No model sees rs_depth.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif" font-size="22" font-weight="600" fill="#e6edf3" text-anchor="middle">
-<text x="262" y="34">π0.5</text><text x="262" y="62">models</text>
-<text x="348" y="34">Isaac 0.5</text><text x="348" y="62">Expert</text>
-<text x="434" y="34">Crispy</text><text x="434" y="62">Falafel</text>
-<text x="520" y="34">Sweet</text><text x="520" y="62">Corn</text>
+<text x="250" y="34">π0.5</text><text x="250" y="62">models</text>
+<text x="342" y="34">Isaac</text><text x="342" y="62">Apple</text>
+<text x="434" y="34">Isaac 0.5</text><text x="434" y="62">Expert</text>
+<text x="526" y="34">Crispy</text><text x="526" y="62">Falafel</text>
+<text x="618" y="34">Sweet</text><text x="618" y="62">Corn</text>
 </g>
 <g stroke="#2f3b4a" stroke-width="2">
-<path d="M16 80H584M16 125H584M16 170H584M16 215H584M16 260H584"/>
-<path d="M16 305H584" stroke="#7d8896" stroke-width="3"/>
-<path d="M16 350H584M16 395H584"/>
+<path d="M16 80H644M16 125H644M16 170H644M16 215H644M16 260H644"/>
+<path d="M16 305H644" stroke="#7d8896" stroke-width="3"/>
+<path d="M16 350H644M16 395H644"/>
 </g>
 <g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="22" fill="#e6edf3">
 <text x="20" y="110">top_down</text><text x="20" y="155">left_top</text><text x="20" y="200">left_bottom</text><text x="20" y="245">right</text><text x="20" y="290">wrist</text>
 <text x="20" y="335" fill="#a9b4c2">rs_depth</text><text x="20" y="380" fill="#a9b4c2">left (earlier)</text>
 </g>
 <g fill="#39d2c0">
-<circle cx="262" cy="102" r="11"/><circle cx="262" cy="147" r="11"/><circle cx="262" cy="192" r="11"/><circle cx="262" cy="237" r="11"/><circle cx="262" cy="282" r="11"/>
-<circle cx="348" cy="102" r="11"/><circle cx="348" cy="282" r="11"/>
+<circle cx="250" cy="102" r="11"/><circle cx="250" cy="147" r="11"/><circle cx="250" cy="192" r="11"/><circle cx="250" cy="237" r="11"/><circle cx="250" cy="282" r="11"/>
+<circle cx="342" cy="102" r="11"/><circle cx="342" cy="147" r="11"/><circle cx="342" cy="192" r="11"/><circle cx="342" cy="237" r="11"/><circle cx="342" cy="282" r="11"/>
 <circle cx="434" cy="102" r="11"/><circle cx="434" cy="282" r="11"/>
-<circle cx="520" cy="282" r="11"/><circle cx="520" cy="372" r="11"/>
+<circle cx="526" cy="102" r="11"/><circle cx="526" cy="282" r="11"/>
+<circle cx="618" cy="282" r="11"/><circle cx="618" cy="372" r="11"/>
 </g>
-<text x="391" y="335" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Sans',system-ui,sans-serif">no model</text>
+<text x="434" y="335" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Sans',system-ui,sans-serif">no model</text>
 </svg>
-<svg class="inline-fig fig-narrow" viewBox="0 0 450 392" role="img" aria-label="A matrix of cameras against models, drawn for a narrow screen. The pi 0.5 models see top_down, left_top, left_bottom, right and wrist. Isaac 0.5 Expert and Crispy Falafel see top_down and wrist. Sweet Corn sees left, from the earlier camera layout, and wrist. No model sees rs_depth.">
+<svg class="inline-fig fig-narrow" viewBox="0 0 466 392" role="img" aria-label="A matrix of cameras against models, drawn for a narrow screen. The pi 0.5 models and Isaac Apple see top_down, left_top, left_bottom, right and wrist. Isaac 0.5 Expert and Crispy Falafel see top_down and wrist. Sweet Corn sees left, from the earlier camera layout, and wrist. No model sees rs_depth.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif" font-size="20" font-weight="600" fill="#e6edf3" text-anchor="middle">
-<text x="186" y="52">π0.5</text><text x="186" y="76">models</text><text x="260" y="28">Isaac</text><text x="260" y="52">0.5</text><text x="260" y="76">Expert</text><text x="334" y="52">Crispy</text><text x="334" y="76">Falafel</text><text x="408" y="52">Sweet</text><text x="408" y="76">Corn</text>
+<text x="162" y="52">π0.5</text><text x="162" y="76">models</text><text x="230" y="52">Isaac</text><text x="230" y="76">Apple</text><text x="300" y="28">Isaac</text><text x="300" y="52">0.5</text><text x="300" y="76">Expert</text><text x="368" y="52">Crispy</text><text x="368" y="76">Falafel</text><text x="436" y="52">Sweet</text><text x="436" y="76">Corn</text>
 </g>
 <g stroke="#2f3b4a" stroke-width="2">
-<path d="M8 90H444M8 132H444M8 172H444M8 212H444M8 252H444"/>
-<path d="M8 292H444" stroke="#7d8896" stroke-width="3"/>
-<path d="M8 332H444M8 388H444"/>
+<path d="M4 90H462M4 132H462M4 172H462M4 212H462M4 252H462"/>
+<path d="M4 292H462" stroke="#7d8896" stroke-width="3"/>
+<path d="M4 332H462M4 388H462"/>
 </g>
 <g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="20" fill="#e6edf3">
-<text x="10" y="119">top_down</text><text x="10" y="159">left_top</text><text x="10" y="199">left_bottom</text><text x="10" y="239">right</text><text x="10" y="279">wrist</text>
-<text x="10" y="319" fill="#a9b4c2">rs_depth</text><text x="10" y="356" fill="#a9b4c2">left</text><text x="10" y="380" fill="#a9b4c2">(earlier)</text>
+<text x="6" y="119">top_down</text><text x="6" y="159">left_top</text><text x="6" y="199">left_bottom</text><text x="6" y="239">right</text><text x="6" y="279">wrist</text>
+<text x="6" y="319" fill="#a9b4c2">rs_depth</text><text x="6" y="356" fill="#a9b4c2">left</text><text x="6" y="380" fill="#a9b4c2">(earlier)</text>
 </g>
 <g fill="#39d2c0">
-<circle cx="186" cy="112" r="10"/><circle cx="260" cy="112" r="10"/><circle cx="334" cy="112" r="10"/><circle cx="186" cy="152" r="10"/><circle cx="186" cy="192" r="10"/><circle cx="186" cy="232" r="10"/><circle cx="186" cy="272" r="10"/><circle cx="260" cy="272" r="10"/><circle cx="334" cy="272" r="10"/><circle cx="408" cy="272" r="10"/><circle cx="408" cy="360" r="10"/>
+<circle cx="162" cy="112" r="10"/><circle cx="162" cy="152" r="10"/><circle cx="162" cy="192" r="10"/><circle cx="162" cy="232" r="10"/><circle cx="162" cy="272" r="10"/>
+<circle cx="230" cy="112" r="10"/><circle cx="230" cy="152" r="10"/><circle cx="230" cy="192" r="10"/><circle cx="230" cy="232" r="10"/><circle cx="230" cy="272" r="10"/>
+<circle cx="300" cy="112" r="10"/><circle cx="300" cy="272" r="10"/>
+<circle cx="368" cy="112" r="10"/><circle cx="368" cy="272" r="10"/>
+<circle cx="436" cy="272" r="10"/><circle cx="436" cy="360" r="10"/>
 </g>
-<text x="297" y="319" font-size="20" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Sans',system-ui,sans-serif">no model</text>
+<text x="300" y="319" font-size="20" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Sans',system-ui,sans-serif">no model</text>
 </svg>
 <figcaption><b>Figure 5.</b> Which model sees which camera, from <code>cams</code> in <code>src/data/registry.json</code>. The five colour cameras are above the thick line. Drawn in the page source from the record.</figcaption>
 </figure>
 <div class="bs-part bs-teal"><span class="bs-label">Read the figure</span><h3>Three groups of models</h3><ul>
-<li><b>π0.5, all five colour cameras</b>: Plain Bagel, Mango Pudding, Mango Lassi, Mango Sorbet, Mango Chutney, Spicy Chicken, Mango Rice, Pretzel One and Pretzel Two.</li>
+<li><b>All five colour cameras</b>: the π0.5 models Plain Bagel, Mango Pudding, Mango Lassi, Mango Sorbet, Mango Chutney, Spicy Chicken, Mango Rice, Pretzel One and Pretzel Two, and Isaac Apple (Isaac 0.5).</li>
 <li><b>Overhead and wrist only</b>: Isaac 0.5 Expert (Isaac 0.5) and Crispy Falafel (FLUX 3 Action).</li>
 <li><b>An earlier layout</b>: Sweet Corn (FLUX 3 Action) saw <code>left</code>, re-aimed high, which is today's <code>left_top</code>, and <code>wrist</code>.</li>
 <li>Rollout recordings store the same cameras the model saw.</li>
@@ -236,7 +242,7 @@ toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#th
 <li>It is not exactly back: Sari Abdan tried to put it back, and its port on the USB hub has probably changed too.</li>
 </ul></div>
 
-[Figure 5](#fig-camera-matrix) shows which models a camera change can reach: `left_top` feeds every π0.5 model and none of the models that see only the overhead and wrist views ([which models see which cameras](task-and-rig-record.html#which-models-see-which-cameras), [camera position changes](task-and-rig-record.html#camera-position-changes)). What the change means for the recorded data is in [Demonstrations](demonstrations.html#camera-differences-between-batches); the bump itself is in the [Arm test, 9 Nov](a16000-arm-test-9nov.html).
+[Figure 5](#fig-camera-matrix) shows which models a camera change can reach: `left_top` feeds every π0.5 model and Isaac Apple, and none of the models that see only the overhead and wrist views ([which models see which cameras](task-and-rig-record.html#which-models-see-which-cameras), [camera position changes](task-and-rig-record.html#camera-position-changes)). What the change means for the recorded data is in [Demonstrations](demonstrations.html#camera-differences-between-batches); the bump itself is in the [Arm test, 9 Nov](a16000-arm-test-9nov.html).
 
 </section>
 

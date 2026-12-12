@@ -1,0 +1,90 @@
+{
+  "started": "2026-12-07T15:41:20",
+  "host": "<workstation>",
+  "launcher": "lab/rollout/isaac.sh",
+  "checkpoint": "outputs/isaac_rollouts/_sessions/026000_20261207_154114/policy/isaac_expert_ws212_5cam_b12_26000/026000",
+  "step": 26000,
+  "inference": "sync",
+  "n_action_steps": "30",
+  "duration_s": "60",
+  "fps": "30",
+  "task": "Move the vial from position 3 of the right rack to slot 6 of the left rack.",
+  "recording": "outputs/isaac_rollouts/026000_20261207_154114",
+  "robot_port": "/dev/ttyACM1",
+  "cameras": {
+    "top_down": {
+      "type": "opencv",
+      "index_or_path": "/dev/video10",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "MJPG"
+    },
+    "left_top": {
+      "type": "opencv",
+      "index_or_path": "/dev/video12",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "YUYV"
+    },
+    "left_bottom": {
+      "type": "opencv",
+      "index_or_path": "/dev/video4",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "YUYV"
+    },
+    "right": {
+      "type": "opencv",
+      "index_or_path": "/dev/video8",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "YUYV"
+    },
+    "wrist": {
+      "type": "opencv",
+      "index_or_path": "/dev/video7",
+      "fps": 30,
+      "width": 640,
+      "height": 480,
+      "fourcc": "MJPG"
+    }
+  },
+  "training": {
+    "steps": 26000,
+    "batch_size": 12,
+    "output_dir": "outputs/isaac_expert_ws212_5cam_b12_26000",
+    "dataset_root": "data/vial-sort-ws212_isaac_5cam",
+    "dataset_repo_id": "local/vial-sort-ws212_isaac_5cam"
+  },
+  "training_prompts": {
+    "root": "data/vial-sort-ws212_isaac_5cam",
+    "distinct": 48
+  },
+  "argv": [
+    "--robot.type=so101_follower",
+    "--robot.port=/dev/ttyACM1",
+    "--robot.id=so_follower",
+    "--robot.calibration_dir=lab/config/calibration/robots/so_follower",
+    "--robot.cameras={\"top_down\": {\"type\": \"opencv\", \"index_or_path\": \"/dev/video10\", \"fps\": 30, \"width\": 640, \"height\": 480, \"fourcc\": \"MJPG\"}, \"left_top\": {\"type\": \"opencv\", \"index_or_path\": \"/dev/video12\", \"fps\": 30, \"width\": 640, \"height\": 480, \"fourcc\": \"YUYV\"}, \"left_bottom\": {\"type\": \"opencv\", \"index_or_path\": \"/dev/video4\", \"fps\": 30, \"width\": 640, \"height\": 480, \"fourcc\": \"YUYV\"}, \"right\": {\"type\": \"opencv\", \"index_or_path\": \"/dev/video8\", \"fps\": 30, \"width\": 640, \"height\": 480, \"fourcc\": \"YUYV\"}, \"wrist\": {\"type\": \"opencv\", \"index_or_path\": \"/dev/video7\", \"fps\": 30, \"width\": 640, \"height\": 480, \"fourcc\": \"MJPG\"}}",
+    "--policy.path=outputs/isaac_rollouts/_sessions/026000_20261207_154114/policy/isaac_expert_ws212_5cam_b12_26000/026000",
+    "--policy.device=cpu",
+    "--policy.n_action_steps=30",
+    "--task=Move the vial from position 3 of the right rack to slot 6 of the left rack.",
+    "--fps=30",
+    "--duration=60",
+    "--interactive=true",
+    "--display_data=false",
+    "--strategy.type=sentry",
+    "--strategy.upload_every_n_episodes=100000",
+    "--dataset.repo_id=sari-abdan/rollout_isaac_026000",
+    "--dataset.root=outputs/isaac_rollouts/026000_20261207_154114",
+    "--dataset.single_task=Move the vial from position 3 of the right rack to slot 6 of the left rack.",
+    "--dataset.fps=30",
+    "--dataset.push_to_hub=false",
+    "--dataset.num_image_writer_threads_per_camera=2"
+  ]
+}

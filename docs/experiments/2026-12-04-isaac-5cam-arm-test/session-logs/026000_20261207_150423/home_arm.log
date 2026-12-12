@@ -1,0 +1,8 @@
+joint          now     home    off
+  shoulder_pan    -3.2     -2.9    -0.3
+  shoulder_lift -105.9   -106.2    +0.3
+  elbow_flex      96.2     96.4    -0.2
+  wrist_flex    -102.5   -102.8    +0.3
+  wrist_roll    -165.9   -165.8    -0.1
+  gripper          0.6      0.3    +0.3
+arm is at the training home pose (every joint within 3 deg)
