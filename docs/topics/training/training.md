@@ -55,6 +55,10 @@ Runs without a loss curve: Mango Sorbet and Mango Chutney (no training, patched 
 
 The losses and the runs resumed from a saved checkpoint that this record argues from are under [readings](#readings-at-commit-8065309).
 
+### Decisions about the five-camera run
+
+On 2026-11-27 Sari Abdan dropped the planned offline check over all 12 slots and chose to train Isaac 0.5 on all five cameras for about 30 hours instead, in their words: "forget bout this". They asked to keep only two checkpoints, 13,000 and 26,000 steps, in their words: "cuz of the storage". Known weakness: no offline screen for the held-out slots exists, and with two checkpoints the run cannot show how its behaviour changed along the way.
+
 ### Training logs per run
 
 Each model's training logs are `logs` of its entry in `models.yaml`: a list of `[file, first step]`, oldest first, each file under the workstation's `outputs/`; an empty list means no loss curve. `scripts/build_data.py` reads them for the loss curves and the run facts above. Runs with more than one log were stopped and resumed from a saved checkpoint. Each model's section in the [models record](../models/models.md) names its logs and config.

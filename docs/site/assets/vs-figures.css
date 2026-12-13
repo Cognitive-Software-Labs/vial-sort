@@ -1,0 +1,90 @@
+/* The documentation's generated figures (scripts/docs_figures) and the controls of the
+   figures the reader can change (docs/site/components/vs-explore.js). A page that includes
+   a figure lists this file in page_css and, for a changeable one, vs-explore in components.
+
+   Each panel holds a wide SVG (1200 units) and a phone SVG (420 units). The phone one shows
+   when the chapter is narrower than 842 px, so no label renders below 11 px; outside the
+   chapter reader, with no chapter container, the viewport decides. Two panels compared
+   side by side show their phone drawings, stacked when the chapter is narrow. */
+.vs-fig { margin: 20px 0 24px; }
+.vs-fig figcaption { margin-top: 10px; }
+.vs-svg { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--border); }
+.vs-svg.vs-phone { display: none; max-width: 480px; margin: 0 auto; }
+.vs-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.vs-panel { min-width: 0; }
+.vs-panel[hidden] { display: none; }
+.vs-stage.is-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.vs-stage.is-compare .vs-svg.vs-wide { display: none; }
+.vs-stage.is-compare .vs-svg.vs-phone { display: block; }
+@container chapter (max-width: 841px) {
+  .vs-fig .vs-svg.vs-wide { display: none; }
+  .vs-fig .vs-svg.vs-phone { display: block; }
+  .vs-stage.is-compare { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 841px) {
+  body:not(.reader-enabled) .vs-fig .vs-svg.vs-wide { display: none; }
+  body:not(.reader-enabled) .vs-fig .vs-svg.vs-phone { display: block; }
+  body:not(.reader-enabled) .vs-stage.is-compare { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Controls: one row of segmented buttons per setting, then the takeaway cards. */
+.vs-controls { display: grid; gap: 10px; margin: 0 0 14px; }
+.vs-controls[hidden] { display: none; }
+.vs-row, .vs-cards { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 6px 12px; align-items: start; }
+.vs-row[hidden] { display: none; }
+.vs-row-label { padding-top: 11px; color: var(--muted); font: 600 13px/1.3 "IBM Plex Sans", var(--sans);
+  letter-spacing: .04em; text-transform: uppercase; }
+.vs-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.vs-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 6px 14px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--text);
+  font: 500 15px/1.25 "IBM Plex Sans", var(--sans); cursor: pointer; transition: background .15s, border-color .15s; }
+.vs-btn[hidden] { display: none; }
+.vs-btn:hover { border-color: var(--control-hover); background: var(--panel2); }
+.vs-btn[aria-pressed="true"] { border-color: var(--accent); background: rgba(var(--accent-rgb), .14); color: var(--bright); }
+.vs-btn:focus-visible, .vs-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vs-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.vs-card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.vs-card { display: grid; gap: 4px; min-height: 44px; padding: 10px 14px; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--bg2);
+  color: var(--text); font: 400 14.5px/1.45 var(--sans); transition: background .15s, border-color .15s; }
+.vs-card b { color: var(--bright); font: 600 15px/1.3 "IBM Plex Sans", var(--sans); }
+.vs-card:hover { background: var(--panel); }
+.vs-card[aria-pressed="true"] { background: rgba(var(--accent-rgb), .10); border-color: var(--accent); }
+.vs-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+/* Below 842 px of chapter each row's label stands above its buttons. On a phone, below
+   561 px, a row scrolls sideways instead of wrapping, so the controls do not push the
+   drawing off the screen; the cut-off button at the edge shows that the row goes on. */
+@container chapter (max-width: 841px) {
+  .vs-row, .vs-cards { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .vs-row-label { padding-top: 0; }
+}
+@container chapter (max-width: 560px) {
+  .vs-row .vs-seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding: 4px 4px 6px; margin: -4px -4px 0; }
+  .vs-btn { flex: none; }
+}
+@media (max-width: 841px) {
+  body:not(.reader-enabled) .vs-row, body:not(.reader-enabled) .vs-cards { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  body:not(.reader-enabled) .vs-row-label { padding-top: 0; }
+}
+@media (max-width: 560px) {
+  body:not(.reader-enabled) .vs-row .vs-seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding: 4px 4px 6px; margin: -4px -4px 0; }
+  body:not(.reader-enabled) .vs-btn { flex: none; }
+}
+
+/* Marks: the ring a takeaway lights, and the guide of a line plot. */
+.vs-svg .vs-hl { display: none; }
+.vs-svg .vs-hl.is-on { display: inline; animation: vs-ring 1.6s ease-in-out 2; }
+@keyframes vs-ring { 50% { stroke-opacity: .35; } }
+.vs-svg [data-vs-guide] { cursor: crosshair; }
+@media (prefers-reduced-motion: reduce) {
+  .vs-btn, .vs-card { transition: none; }
+  .vs-svg .vs-hl.is-on { animation: none; }
+}
+
+/* Printing shows the default panel, as without JavaScript. */
+@media print {
+  .vs-controls { display: none !important; }
+  .vs-stage { display: block !important; }
+  .vs-panel { display: none !important; }
+  .vs-panel.is-default { display: block !important; }
+}

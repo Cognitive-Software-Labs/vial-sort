@@ -2,7 +2,7 @@
 
 ## Scope
 
-This record owns the project's conventions that cut across topics. Today that is one list: the [terms](#terms) that have more than one name, or whose words on the website differ from the names in the data and code. Each term is defined in the record linked beside it; this list defines nothing itself. A rename changes this list first, then every surface: records, website pages, components, scripts and data labels.
+This record owns the project's conventions that cut across topics. Today that is two lists: the [terms](#terms) that have more than one name, or whose words on the website differ from the names in the data and code, and the [colours of the documentation's figures](#colours-in-the-documentations-figures). Each term is defined in the record linked beside it; this list defines nothing itself. A rename changes this list first, then every surface: records, website pages, components, scripts and data labels.
 
 ## Terms
 
@@ -31,3 +31,20 @@ The data keys `released` and `carried` are kept on purpose, "so older data and c
 - "Held out" means only the slots: slots 2 and 5 are never a source, and slots 2, 4 and 5 never a destination.
 - The 8 demonstrations are "set aside for the offline check". The set name became `vial-sort-slots-220 minus 8 set aside for the offline check` in `scripts/build_data.py` (`WS212_SET`) and `models.yaml`, and `src/data/` was rebuilt from them.
 - Known weakness: the new name is long, and worklog entries written before the decision keep the old wording, as the worklog is append-only.
+
+## Colours in the documentation's figures
+
+The figures of the documentation site use one colour per meaning on every page; `MEANINGS` in `scripts/docs_figures/core.py` holds the values, taken from the kit's dark palette. The hues follow the website's (`--m-pi05`, `--m-isaac`, `--m-flux` in `src/styles/global.css`), so a model family has the same colour on both sites.
+
+| Colour | Meaning |
+|---|---|
+| Blue | π0.5 models |
+| Violet | Isaac 0.5 models |
+| Orange | FLUX 3 Action models |
+| Teal, the accent | the one series of a figure that shows a single kind |
+| Grey | shared, or not tested |
+| Red | a problem, with a label; never a series |
+
+Two runs of one family in one drawing, such as Plain Bagel and Mango Pudding, are told apart by shade: the first in the family's colour, the second in a darker shade of it (for π0.5, `#79c0ff` and `#388bfd`), each named in text. Plain Bagel, π0.5 A, is the first wherever the two meet, and Mango Pudding, π0.5 B, is in the darker shade on every figure, even alone. Runs that stand in their own named rows, such as one bar per model with the name beside it, all take the family's colour.
+
+Trained and held-out rack slots are told apart by fill, never by hue: trained slots solid, held-out slots hatched with a dashed edge, untried slots a dashed grey outline. Blue and violet are close for a reader with a colour deficiency, so every π0.5 and Isaac mark is named in text as well. Proposed by the assistant on 2026-12-12 with the rebuild of the documentation, from the website's hues, and approved by Sari Abdan on 2026-12-13, in their words: "approve the colours" ([who the documentation is for](../PROJECT_CONTEXT.md#project-choices)).

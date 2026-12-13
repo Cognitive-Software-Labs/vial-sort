@@ -56,6 +56,8 @@ A rollout is one autonomous attempt at one command. The robot is the follower ar
 
 Who gives the command: the operator at the robot. Sari Abdan types `/go R3 L1` to start, `/note <what happened>` for an observation and `/stop` at the end ([task and rig record](../task-and-rig/task-and-rig.md#what-a-command-looks-like)). The Lab notes show the short code typed as `/t R3 L1` and an optional `/note <what happened>` so the scorer can read the session back (`docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md`, "Test protocol").
 
+Every recorded session goes to Hugging Face, public, and the website links it: Sari Abdan's decision of 2026-11-24, in their words: "i wam=nted em to be at hugging face!!!!!". Known weakness: the dataset cards of the Isaac sessions name no model ([open work](../../open/OPEN.md)).
+
 ### Execution modes and replanning
 
 | Model family | Mode | Actions per replan | Rate on the arm | Source |
@@ -240,6 +242,17 @@ For runs scored from the operator's notes, `scripts/build_data.py` (`confusion_o
 
 - Recall of slot s: the rollouts asked for s that ended in s, over all rollouts asked for s. This is the share the score uses.
 - Precision of slot s: of the vials that ended at s, the share that were asked to end there. A false positive is a vial that ended at s while another slot was asked. Precision is not part of the score.
+
+### Decisions behind the scoring
+
+Sari Abdan made these choices while the scoring was built, in November 2026 (their words from the working sessions):
+
+- **The operator's notes are the score of a noted run** (2026-11-23), not the scorer that reads the arm, in their words: "My notes (Recommended)". Known weakness: the score rests on what one operator typed at the robot; only the [eye checks](#eye-checks) compare notes and video.
+- **n is the total** (2026-11-24): a run's count includes every scored rollout, moves the model never trained on included, in their words: "just n is always the total". A share over part of the rollouts says which part in a note. Known weakness: a run tried more often on held-out slots looks worse than one tried mostly on trained moves, so runs with different mixes of moves are not directly comparable.
+- **Three outcome stages, each shown with a labelled clip** (2026-11-24), in their words: "Yes, 3 outcomes". Known weakness: "picked up, not in the asked slot" holds both a drop at the asked slot and a vial put in another slot; only the notes tell them apart.
+- **The share over the trained slots is shown, but not on the home page** (2026-11-24), decided when the supervisor's score was taken up, in their words: "trained yes, home no". The website's Results page gives each run's trained-slot and held-out shares beside its score; its home page gives the score only. For the documentation site's home page, which came later, Sari Abdan decided on 2026-12-13 that its Figure 3 keeps each top run's trained-slot and held-out shares beside its score, in their words: "keep figure 3"; its opening paragraph gives the score only. Known weakness: none was recorded.
+- **Notes #72 and #75 of Plain Bagel count as wrong slot** (2026-11-24), in their words: "Count as wrong slot (Recommended)". Known weakness: none was recorded when it was decided.
+- **A missed drop is a failure** (2026-11-24) and **a failed first try counts** (2026-12-06) are kept with their rules: [the outcome kinds](#the-outcome-kinds-and-how-they-map-to-the-stages) and [resets, restarts and retries](#resets-restarts-and-retries).
 
 ## The score of a run
 

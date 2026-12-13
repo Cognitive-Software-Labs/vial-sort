@@ -42,7 +42,7 @@ These readings were counted from the data at commit 8065309 (2026-11-28). They r
 
 Counted from `src/data/results.json` and `src/data/rollouts.json` on 2026-12-07, after the test of Isaac Apple that day. They rerun nothing and change no earlier conclusion. When the data is rebuilt, check them again before quoting them as current.
 
-- **No run passed.** The data holds 23 runs and 333 scored rollouts. Since the failed first tries count (2026-12-06), Plain Bagel has 10 rollouts at R6; every other slot of every run has fewer than 10, so every verdict is still "Disqualified".
+- **No run passed.** The data holds 23 runs and 333 scored rollouts. Since the failed first tries count (2026-12-06), Plain Bagel has 10 rollouts at R6, 7 of them in the slot (read on 2026-12-12); every other slot of every run has fewer than 10, so every verdict is still "Disqualified".
 - **The highest score.** Isaac 0.5 Expert · 21k · sync has the highest score of the 23 runs: 61%, with 92% on the trained slots and 30% on the held-out ones. Next come Mango Rice · 10k · sync, 50% on 2 rollouts; Isaac Apple · 26k · sync, 48%; and Plain Bagel · 16k · sync, 46%. The score is `scoreRun` in `src/lib/score.ts`; `site_score` in `scripts/build_data.py` computes the same mean, and the build stops if a run of 20 rollouts or more scores higher than the home page's headline run.
 - **Held-out destinations.** Six runs have a rollout asked for a held-out destination, Isaac Apple's included.
 - **Isaac Apple's far slots.** Of the 20 rollouts asked for slot 4 or 5, 12 ended at slot 3, 4 at slot 2, 2 at slot 4 and none at slot 5; twice the vial was never picked up (`confusion`).
@@ -74,6 +74,15 @@ The home page lists it under "What is not solved" (`src/pages/index.astro`), wit
 - **Not a planned evaluation.** These are test runs made during development; see [Evaluation](../evaluation/evaluation.md).
 
 The Lab note of 9 Nov names what was left for Plain Bagel then: mostly the drop (6 missed drops at the right slot, opening within 3–5° per joint of the successful releases), and the bumped left_top camera, whose effect is not proven.
+
+### What was decided about the held-out slots
+
+Sari Abdan's choices of 25 to 27 November about what to try next, from the working sessions:
+
+- **A slot lookup table does not count** (2026-11-25): mapping each slot number to a fixed release pose would place the vial, but it is not the generalisation the project asks for, in their words: "i dont think that this is generalization". Known weakness: it rules out the quickest route to a higher score.
+- **The aim is the held-out slots** (2026-11-25): a new model is worth a full test when it beats Plain Bagel there, in their words: "better than the 24 percent". The 24% is Plain Bagel's share in the asked slot at the held-out destinations in the data of that day, as an unpublished working report read it. Read again on 2026-12-12 from `src/data/results.json` (the data of 7 December, failed first tries counted), computed as the score is, the share per rack slot and then the mean over the six slots of each kind (`by_destination` of `plain-bagel-16000-sync`): 24% over the held-out slots (L2 1/3, L4 1/3, L5 3/5, R2 0/3, R4 1/5, R5 0/3; 1.47 ÷ 6) and 67% over the trained ones (L1 7/9, L3 6/7, L6 5/7, R1 5/8, R3 3/8, R6 7/10; 4.05 ÷ 6). This reruns nothing and changes no earlier conclusion. Known weakness: one model's share over a few dozen rollouts is the bar.
+- **Target-first is dropped** (2026-11-27): turning the slot number into a target position before the model acts was proposed and set aside, in their words: "isnt that hardcoding?". Known weakness: it was the approach the working report ranked first for the held-out slots, and it was not tried.
+- The offline check planned for the same purpose was dropped the same day; [Training, the runs](../training/training.md#the-runs) keeps that decision.
 
 ## Where sources disagree
 

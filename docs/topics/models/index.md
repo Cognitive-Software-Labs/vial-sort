@@ -1,18 +1,42 @@
 +++
 title = "Models"
-brand_sub = "the family tree · the shared recipe · October · November · Isaac · FLUX · earlier and planned · disagreements"
+brand_sub = "the family tree · the shared recipe · October · November · Isaac · FLUX · earlier and planned · disagreements · left open"
 description = "Every model of the project: what it started from, what it was trained on, what it saw, its settings and what it showed on the arm."
 components = ["toc", "nav", "filelinks"]
-page_css = ["build-sheet.css", "../site/assets/figure-columns.css"]
-toc = [["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-recipe"], ["October", "#spicy-chicken"], ["November", "#mango-lassi"], ["Isaac", "#isaac-05-expert"], ["FLUX", "#crispy-falafel"], ["Earlier and planned", "#the-august-policies"], ["Disagreements", "#where-sources-disagree"]]
+page_css = ["build-sheet.css", "../site/assets/figure-columns.css", "../site/assets/structure.css"]
+toc = [["Overview", "#overview"], ["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-recipe"], ["October", "#spicy-chicken"], ["November", "#mango-lassi"], ["Isaac", "#isaac-05-expert"], ["FLUX", "#crispy-falafel"], ["Earlier and planned", "#the-august-policies"], ["Disagreements", "#where-sources-disagree"], ["Left open", "#what-is-left-open"]]
 +++
 
 # Models
 
+<section class="card" id="overview">
+
+<p class="opening-kind"><span class="opening-label">The study · explanation</span><span class="opening-scope">Explains its record; adds no rule or result</span></p>
+
+## Models <span class="opening-sub">— every model and what it showed</span>
+
+<p class="bs-lead">Every model, what it started from, what it saw and its settings; the newest, Isaac Apple, with five cameras put the vial in the asked slot in 17 of 42 moves, against 20 for Isaac 0.5 Expert.</p>
+
+<p class="opening-records">Explains the <a href="models-record.html">Models record</a>; adds nothing to it.</p>
+
+<ol class="opening-plan" start="2" aria-label="Chapters of this page">
+<li><a href="#all-models">The family tree</a></li>
+<li><a href="#the-shared-pi05-recipe">Shared recipe</a></li>
+<li><a href="#spicy-chicken">October</a></li>
+<li><a href="#mango-lassi">November</a></li>
+<li><a href="#isaac-05-expert">Isaac</a></li>
+<li><a href="#crispy-falafel">FLUX</a></li>
+<li><a href="#the-august-policies">Earlier and planned</a></li>
+<li><a href="#where-sources-disagree">Disagreements</a></li>
+<li><a href="#what-is-left-open">Left open</a></li>
+</ol>
+
+</section>
+
 <section class="card" id="all-models">
 <span id="scope"></span><span id="where-the-facts-come-from"></span><span id="per-model-facts-at-a-glance"></span><span id="readings-at-commit-8065309"></span><span id="readings-of-2026-12-07"></span>
 
-## Every model descends from one of three starting checkpoints, and most π0.5 models are fine-tunes of one another
+## Every model descends from one of three starting checkpoints, and most <span class="nocase">π0.5</span> models are fine-tunes of one another
 
 <p class="bs-lead">The π0.5, Isaac 0.5 and FLUX 3 Action models were all fine-tuned on the project's demonstrations; Plain Bagel, with 84, has the most scored rollouts.</p>
 
@@ -113,7 +137,7 @@ toc = [["The family tree", "#all-models"], ["Shared recipe", "#the-shared-pi05-r
 <section class="card" id="the-shared-pi05-recipe">
 <span id="settings-shared-by-the-π05-runs"></span>
 
-## The π0.5 runs share one recipe and differ only in starting weights, learning rate and length
+## The <span class="nocase">π0.5</span> runs share one recipe and differ only in starting weights, learning rate and length
 
 <p class="bs-lead">The seven π0.5 models with a saved training config differ only in starting weights, learning rate, warm-up, decay, steps and passes; everything else, from the batch of 16 to the seed, is the same.</p>
 
@@ -150,7 +174,7 @@ The table gives the settings in which the runs differ, as each model's section o
 <section class="card" id="spicy-chicken">
 <span id="pretzel-one"></span><span id="pretzel-two"></span><span id="mango-rice"></span>
 
-## In October each π0.5 run fixed the last one's failure, until Mango Rice left home at every checkpoint and its reach followed the source slot
+## In October each <span class="nocase">π0.5</span> run fixed the last one's failure, until Mango Rice left home at every checkpoint and its reach followed the source slot
 
 <p class="bs-lead">Spicy Chicken froze at home, two short probes found why, and Mango Rice, trained from the base on a cleaned copy of the 100 demonstrations, moved but read the destination off the picture.</p>
 
@@ -423,5 +447,21 @@ The August policies are written into the data from the report and the project no
 </div>
 
 Every disagreement is in the record with both sources ([where sources disagree](models-record.html#where-sources-disagree), [not verified](models-record.html#not-verified)).
+
+</section>
+
+<section class="card" id="what-is-left-open">
+
+## MolmoAct2 is planned and not trained; where Flux five started and what stopped Spicy Chicken are not known
+
+<p class="bs-lead">The record names one model still to come and two facts of older runs that no surviving file states.</p>
+
+<div class="bs-checks open-points">
+<div class="bs-check"><span class="bs-badge bs-wait">Planned</span><h3>MolmoAct2</h3><p>By the Allen Institute for AI, planned on the 100 demonstrations and not trained; its memory figure is the authors', not measured here.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not stated</span><h3>Flux five's starting weights</h3><p>No training log or config of it survives. A base prepared on 5 October for a dataset of 5 demonstrations is still on the workstation and is probably its, but nothing says so.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not stated</span><h3>What stopped Spicy Chicken</h3><p>It ran in three stretches, to 7,000, 8,000 and 12,000 steps; the time budget that stopped it is not stated, and Sari Abdan does not know it.</p></div>
+</div>
+
+The record keeps each point with its source ([planned and considered](models-record.html#planned-and-considered), [not verified](models-record.html#not-verified)). The checks not made on the published checkpoints and on the logged numbers are listed in [Disagreements](#where-sources-disagree).
 
 </section>

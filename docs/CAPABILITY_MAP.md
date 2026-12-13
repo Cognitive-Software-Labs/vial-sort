@@ -9,7 +9,7 @@ and what each column holds.
 The Imported by column is generated from Python imports; never type it.
 `python .docs-kit/docsite.py capability-map --project .` rewrites it.
 
-All scripts except `check_text.py` and `shoot.mjs` read the data folder, the
+All scripts except `check_text.py`, `shoot.mjs` and `docs_figures/` read the data folder, the
 workstation's `~/lerobot`, with its datasets, recordings and outputs. Since
 2026-12-05 the project's own code moves into `lab/`, one folder at a time
 ([`lab/lab.md`](../lab/lab.md)); the rows below for `lab/` were run there.
@@ -24,6 +24,7 @@ workstation's `~/lerobot`, with its datasets, recordings and outputs. Since
 | Cut the site's videos and posters from the recordings and record their size and timing | [`scripts/make_clips.py`](../scripts/make_clips.py) | exists | no Python imports |
 | One frame from each of the five cameras at the same instant | [`scripts/make_cams.py`](../scripts/make_cams.py) | exists | no Python imports |
 | Label the photo of the rig | [`scripts/annotate_setup.py`](../scripts/annotate_setup.py) | exists | no Python imports |
+| Draw the documentation pages' figures from the site's data and check the numbers they state, built on Sari Abdan's decision of 2026-12-12 with the approved rebuild of the documentation: "the diagrams that can are editable like u can see this model and its loss graph" | [`scripts/docs_figures/`](../scripts/docs_figures/) | exists | no Python imports |
 | Run the whole path from notes to a rebuilt, published site with the checks between | [`scripts/update_site.py`](../scripts/update_site.py) | exists | no Python imports |
 | Publish checkpoints and robot sessions to Hugging Face | [`scripts/upload_hf.py`](../scripts/upload_hf.py) | exists | no Python imports |
 | Catch glued words and leaked private paths in the built pages | [`scripts/check_text.py`](../scripts/check_text.py) | exists | no Python imports |

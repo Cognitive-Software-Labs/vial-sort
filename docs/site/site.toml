@@ -2,6 +2,14 @@ title = "Vial sort"
 gh_repo = "https://github.com/Cognitive-Software-Labs/vial-sort"
 gh_ref = "main"
 chapter_reader = true
+# Figures the reader can change: docs/site/components/vs-explore.js shows and hides the
+# panels that scripts/docs_figures draws. A page lists it in `components`.
+extra_components = ["vs-explore"]
+# The Lab notes group starts closed; it opens on a Lab note's own page.
+folded_groups = ["Lab notes"]
+# The Overview pages (docs/topics/overview/<page>/index.md) only collect and link: the
+# timeline, the decisions and the glossary. Their folder is a topic group folder.
+topic_group_folders = ["overview"]
 # Every tracked Markdown file under docs/ becomes a page, listed in the
 # sidebar's Reference section, unless it starts with +++ frontmatter. To list
 # more, name the folders or single files in reference_roots, such as
@@ -28,6 +36,16 @@ tooling_roots = ["scripts/", "lab/evaluation/", "lab/recording/", "lab/rig/", "l
 # (.github/workflows/deploy.yml). Everything under docs/ is public by the owner's decision of 2026-11-28.
 [publication]
 pages = ["index.html"]
+
+# The menu groups keep the tones they had before the Overview group came first; Overview
+# takes the sixth tone. Without this table every group would move one tone along.
+[group_colors]
+"Overview" = "#9ad46b"
+"Methods" = "#6ee7c5"
+"Test bed" = "#b69cff"
+"The study" = "#ffb35c"
+"Lab notes" = "#5cc8ff"
+"repository" = "#ff8597"
 
 # The project's records, each at a short address and in the menu.
 # A record that has a page for people keeps its own address, <topic>-record.html;
@@ -93,39 +111,86 @@ slug = "retrains-on-the-cluster-7nov"
 source = "docs/experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md"
 slug = "b4000-arm-test-4nov"
 
+# The menu follows the structure Sari Abdan chose on 2026-12-12
+# (docs/PROJECT_CONTEXT.md, "Who the documentation is for").
 [[nav]]
 label = "Home"
 file = "index.html"
 
 [[nav]]
-label = "Task and rig"
-file = "task-and-rig.html"
-group = "project"
+label = "Timeline"
+file = "timeline.html"
+group = "Overview"
 
 [[nav]]
-label = "Demonstrations"
-file = "demonstrations.html"
-group = "project"
+label = "Decisions"
+file = "decisions.html"
+group = "Overview"
 
 [[nav]]
-label = "Models"
-file = "models.html"
-group = "project"
-
-[[nav]]
-label = "Training"
-file = "training.html"
-group = "project"
+label = "Glossary"
+file = "glossary.html"
+group = "Overview"
 
 [[nav]]
 label = "Evaluation"
 file = "evaluation.html"
-group = "project"
+group = "Methods"
+
+[[nav]]
+label = "Task and rig"
+file = "task-and-rig.html"
+group = "Test bed"
+
+[[nav]]
+label = "Demonstrations"
+file = "demonstrations.html"
+group = "Test bed"
+
+[[nav]]
+label = "Models"
+file = "models.html"
+group = "The study"
+
+[[nav]]
+label = "Training"
+file = "training.html"
+group = "The study"
 
 [[nav]]
 label = "Results"
 file = "results.html"
-group = "project"
+group = "The study"
+
+[[nav]]
+label = "All Lab notes"
+file = "lab-notes.html"
+group = "Lab notes"
+
+[[nav]]
+label = "7 Dec: Isaac Apple, five cameras"
+file = "isaac-5cam-arm-test.html"
+group = "Lab notes"
+
+[[nav]]
+label = "9 Nov: π0.5 A at 16000"
+file = "a16000-arm-test-9nov.html"
+group = "Lab notes"
+
+[[nav]]
+label = "8 Nov: π0.5 B at 16000"
+file = "b16000-arm-test-8nov.html"
+group = "Lab notes"
+
+[[nav]]
+label = "7 Nov: retrains on the cluster"
+file = "retrains-on-the-cluster-7nov.html"
+group = "Lab notes"
+
+[[nav]]
+label = "4 Nov: π0.5 B at 4000"
+file = "b4000-arm-test-4nov.html"
+group = "Lab notes"
 
 [[nav]]
 label = "The website"

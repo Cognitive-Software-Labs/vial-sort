@@ -21,14 +21,17 @@ Every number on the site is computed when the data is built, from the project's 
 3. `scripts/build_data.py` reads those, the training logs and the rollout reports from the `~/lerobot` checkout and writes `src/data/*.json`.
 4. `scripts/make_clips.py` cuts the videos and posters named in `curation.yaml` into `public/media/` and writes `src/data/media.json`.
 5. The pages import the JSON and render it.
+6. Since 2026-12-12, `scripts/docs_figures` draws the documentation site's figures from the same `src/data/*.json` into `docs/site/fragments/`, checks each number they print against the data, and checks the page sentences it lists. Since 2026-12-13 it also reads records: a date, phrase or quote a figure prints from a record, such as on the Timeline and Decisions pages, is checked word for word in that record, and the record is listed as the figure's input in the manifest; a sentence the new data no longer gives is a warning, not a stop. `--check` compares without writing.
 
-`scripts/update_site.py` runs these steps in order with checks between them and, unless told otherwise, pushes to `main`. `src/data/*.json` and `public/media/` are tracked, because the deploy builds from what is in Git and regenerates nothing.
+`scripts/update_site.py` runs these steps in order with checks between them and, unless told otherwise, pushes to `main`, with the redrawn `docs/site/fragments/`. `src/data/*.json` and `public/media/` are tracked, because the deploy builds from what is in Git and regenerates nothing.
 
 That is the planned route, but Sari Abdan has not published with it. In their words of 2026-12-06: "this is the plan but i didnt use the .py till now and i used the py once but it didnt work idk why". Its five publishing runs, three on 2026-11-24 and two on 2026-11-27, were started from Claude Code sessions, and the one data update since, on 2026-12-04, was committed by hand from one. No log or chat records Sari Abdan's run, so why it failed is not known. On 2026-11-27 they asked for its commands, to publish Isaac 0.5 Expert's notes, and until that model was added to `models.yaml` that afternoon the script stopped with the wrong reason ([known defects](#the-site-script-stops-on-notes-for-a-model-the-site-lacks)).
 
 A change to a number is therefore made in the notes, the yaml or a script, never in `src/data/`. The Windows development machine has no `~/lerobot` checkout, so the data cannot be rebuilt there; layout and text work can be.
 
 The score of a run is defined once, in `src/lib/score.ts` (`scoreRun`): the mean over the 12 rack slots of the share of rollouts that ended in the asked slot. The Testing page (`src/pages/method.astro`) explains it for readers.
+
+Sari Abdan asked for this path from notes to site on 2026-11-24, in their words: "how about we do a pipeline". Known weakness: it runs only on the workstation, where the recordings are, and stops on notes for a model the site does not have yet ([known defects](#the-site-script-stops-on-notes-for-a-model-the-site-lacks)).
 
 ## Page conventions
 
@@ -42,6 +45,8 @@ The site is read in a browser pane of about 1024×768. A page is judged by what 
 - **First paint**: the document gets the class `js` in the head. Elements a script will hide carry `data-init-off`, and a view that a script fills carries `data-await`; the script removes both once it has drawn. Without this a page first shows every row.
 - **The home page** keeps its hero and tells the story in numbered chapters (`src/components/Chapter.astro`). The hero fits one screen at 1024×768.
 - **Starting state**: the Results page opens on the run with the highest score (`topRunKey` in `src/lib/score.ts`). The home page's "In short" band and its chapter 04 clips describe the run of the model named by `headline` in `curation.yaml`, its sync run without EMA weights at the most steps: since 2026-12-07 Isaac 0.5 Expert · 21k · sync, called "the best-scoring model so far". Sari Abdan approved this on 2026-12-07, when the newer Isaac Apple scored lower, 48% against 61%. Without the key the band describes the run with the latest test day, called "the newest model". `scripts/build_data.py` stops when a run of 20 rollouts or more scores higher than the headline run, so the words stay true; a run with fewer is not checked.
+
+On 2026-12-12 Sari Abdan chose to leave the website as it is and to rebuild the documentation site instead, in their words: the website is "more than perfect" ([who the documentation is for](../../PROJECT_CONTEXT.md#project-choices)).
 
 ## Publishing
 

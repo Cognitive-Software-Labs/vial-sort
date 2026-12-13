@@ -1,0 +1,51 @@
+/* The home page, "Start here" (docs/topics/home/index.md): the idea, then one section per
+   step of the walk through the project, each with a claim, a figure, a link to the page
+   with the detail and a small box naming the section's main limit. Colours and fonts are
+   the kit's. The home page has no chapter reader, so each section is the container the
+   figures measure: a figure shows its phone drawing when its section is under 842 px. */
+.sh-hero { margin: 8px 0 40px; padding: 36px 40px 30px; border: 1px solid var(--border); border-radius: 18px;
+  background: radial-gradient(ellipse at 0 0, rgba(var(--accent-rgb), .14), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(var(--secondary-rgb), .10), transparent 55%), var(--panel); }
+.sh-label, .sh-kicker { margin: 0 0 12px; font: 600 12px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); }
+.sh-hero h1 { margin: 0 0 14px; max-width: 30ch; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12;
+  letter-spacing: -.015em; border: 0; padding: 0; color: var(--bright); }
+.sh-lead { max-width: 70ch; margin: 0 0 20px; font-size: 17px; line-height: 1.65; color: var(--text); }
+.sh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 26px 0 14px; }
+.sh-stats > div { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+.sh-stats dt { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.sh-stats dd { margin: 4px 0 0; font: 700 28px/1.1 var(--mono); color: var(--bright); }
+.sh-source { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+
+.sh-section { container: chapter / inline-size; margin: 0 0 28px; padding: 28px 30px 24px; border: 1px solid var(--border);
+  border-radius: 14px; background: var(--panel); scroll-margin-top: 16px; }
+.sh-kicker { display: flex; align-items: center; gap: 10px; }
+.sh-kicker span { color: var(--muted); }
+.sh-section h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: clamp(21px, 2.2vw, 27px); line-height: 1.25;
+  color: var(--bright); text-transform: none; letter-spacing: 0; }
+.sh-lede { max-width: 75ch; margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: var(--bright); }
+.sh-section > p { max-width: 80ch; font-size: 15.5px; line-height: 1.6; }
+.sh-section .vs-fig { margin: 8px 0 18px; }
+.sh-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 14px 24px; align-items: start;
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.sh-more { align-self: center; font-weight: 600; text-decoration: none; }
+.sh-limit { margin: 0; padding: 10px 14px; border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0;
+  background: rgba(var(--rule-rgb), .04); font-size: 14px; line-height: 1.55; color: var(--text); }
+.sh-limit b { display: block; margin-bottom: 2px; font: 600 11px/1.5 var(--mono); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--orange); }
+
+.sh-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sh-path { padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); }
+.sh-path h3 { margin: 0 0 6px; font-size: 17px; }
+.sh-path p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+
+@container chapter (max-width: 760px) {
+  .sh-foot { grid-template-columns: minmax(0, 1fr); }
+  .sh-paths { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .sh-hero { padding: 22px 18px 20px; }
+  .sh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-section { padding: 20px 16px 18px; }
+  .sh-lead, .sh-lede { font-size: 16px; }
+}

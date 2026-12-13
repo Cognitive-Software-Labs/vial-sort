@@ -1,0 +1,611 @@
+{
+  "home/arm-tests.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/home.py",
+    "page": "docs/topics/home/index.md",
+    "figure": 5,
+    "id": "fig-arm-tests",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "docs/topics/models/models.md",
+        "sha256": "46f068b55a34db76ad73ecccc3d37c562212c725f67a64a9d25596804515b59f"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      }
+    ]
+  },
+  "home/evidence.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/home.py",
+    "page": "docs/topics/home/index.md",
+    "figure": 6,
+    "id": "fig-evidence",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      }
+    ]
+  },
+  "home/life-of-a-model.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/home.py",
+    "page": "docs/topics/home/index.md",
+    "figure": 2,
+    "id": "fig-life-of-a-model",
+    "inputs": [
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      }
+    ]
+  },
+  "home/pass-rule.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/home.py",
+    "page": "docs/topics/home/index.md",
+    "figure": 3,
+    "id": "fig-pass-rule",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      },
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      }
+    ]
+  },
+  "home/slot-map.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/home/index.md",
+    "figure": 1,
+    "id": "fig-slot-map",
+    "inputs": [
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/october.json",
+        "sha256": "05bc20347d8fabcf9c3da6fe8968e62ddc55081bbe7d5d19c142a87289e5b536"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      }
+    ]
+  },
+  "home/test-bed.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/home.py",
+    "page": "docs/topics/home/index.md",
+    "figure": 4,
+    "id": "fig-test-bed",
+    "inputs": [
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/registry.json",
+        "sha256": "b4427ad1a69424ca9af07ac8e5c496c685f923df8abdf8c0f0d361adb3d620d4"
+      },
+      {
+        "path": "docs/topics/demonstrations/demonstrations.md",
+        "sha256": "b4cdf388270e7427111eafb76b9524ed7d7a25b76372f27a610446765241bc67"
+      },
+      {
+        "path": "docs/development/conventions.md",
+        "sha256": "5dbba482d331887699d645e3f26f5c6b426dc246a3e864c42269dfa995e57fdf"
+      }
+    ]
+  },
+  "overview/decisions/decisions-over-time.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/decisions/index.md",
+    "figure": 1,
+    "id": "fig-decisions-over-time",
+    "inputs": [
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      },
+      {
+        "path": "docs/topics/models/models.md",
+        "sha256": "46f068b55a34db76ad73ecccc3d37c562212c725f67a64a9d25596804515b59f"
+      },
+      {
+        "path": "docs/topics/training/training.md",
+        "sha256": "ecf82b45794b31a0a220f0f37b62efbdaa76adfa0546f75ea89bd034db08aec5"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      },
+      {
+        "path": "docs/topics/demonstrations/demonstrations.md",
+        "sha256": "b4cdf388270e7427111eafb76b9524ed7d7a25b76372f27a610446765241bc67"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      },
+      {
+        "path": "docs/topics/website/website.md",
+        "sha256": "38fd31c70e771f89a44074fdde3e57aaf69482966d2cc5296ea847edb7c05728"
+      },
+      {
+        "path": "docs/development/conventions.md",
+        "sha256": "5dbba482d331887699d645e3f26f5c6b426dc246a3e864c42269dfa995e57fdf"
+      },
+      {
+        "path": "docs/PROJECT_CONTEXT.md",
+        "sha256": "e42abfd9bd14e2535d10ab296f22b425f7d2cc63a1a826347efa1512cdeadbbd"
+      },
+      {
+        "path": "docs/worklog.md",
+        "sha256": "a51b621dd34d650a6047542b916e8be138aa3f7a87cc72d8c4031a90e2efb594"
+      },
+      {
+        "path": "docs/experiments/experiments.md",
+        "sha256": "739978dbcd1cefe85febef93b38c823dd5441f4ea249136f56321f0d54fa6638"
+      },
+      {
+        "path": "docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md",
+        "sha256": "e923860ad90cfb8aceb78c8653065e5878fa7efa1df2a74558e0dca782fd71f9"
+      },
+      {
+        "path": "docs/topics/code-migration/code-migration.md",
+        "sha256": "ef0641f9580a0a509e07a247f7326a759137ae367695a1a0c0978f86bc6e0194"
+      },
+      {
+        "path": "docs/open/human-review.md",
+        "sha256": "1f54652478f6b91340fabd6b292f5444fc4b5ba3b938fb567d994b2e621a9918"
+      }
+    ]
+  },
+  "overview/glossary/colour-key.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/glossary/index.md",
+    "figure": 2,
+    "id": "fig-colour-key",
+    "inputs": [
+      {
+        "path": "docs/development/conventions.md",
+        "sha256": "5dbba482d331887699d645e3f26f5c6b426dc246a3e864c42269dfa995e57fdf"
+      }
+    ]
+  },
+  "overview/glossary/slot-map.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/glossary/index.md",
+    "figure": 1,
+    "id": "fig-slot-map",
+    "inputs": [
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/october.json",
+        "sha256": "05bc20347d8fabcf9c3da6fe8968e62ddc55081bbe7d5d19c142a87289e5b536"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      }
+    ]
+  },
+  "overview/timeline/phase-campaign.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/timeline/index.md",
+    "figure": 2,
+    "id": "fig-phase-campaign",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/datasets.json",
+        "sha256": "5c188463cefc66e048b38717adac48a3715fea4c913ec32189981c8a26954ce0"
+      },
+      {
+        "path": "lab/history/history.md",
+        "sha256": "0eb9b5d020d127c9165fece37a1c14c7b5be8d74f4357d96839bd9481703a29d"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      },
+      {
+        "path": "docs/topics/demonstrations/demonstrations.md",
+        "sha256": "b4cdf388270e7427111eafb76b9524ed7d7a25b76372f27a610446765241bc67"
+      },
+      {
+        "path": "docs/topics/training/training.md",
+        "sha256": "ecf82b45794b31a0a220f0f37b62efbdaa76adfa0546f75ea89bd034db08aec5"
+      },
+      {
+        "path": "docs/topics/models/models.md",
+        "sha256": "46f068b55a34db76ad73ecccc3d37c562212c725f67a64a9d25596804515b59f"
+      },
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      },
+      {
+        "path": "docs/worklog.md",
+        "sha256": "a51b621dd34d650a6047542b916e8be138aa3f7a87cc72d8c4031a90e2efb594"
+      },
+      {
+        "path": "docs/topics/website/website.md",
+        "sha256": "38fd31c70e771f89a44074fdde3e57aaf69482966d2cc5296ea847edb7c05728"
+      },
+      {
+        "path": "docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md",
+        "sha256": "e923860ad90cfb8aceb78c8653065e5878fa7efa1df2a74558e0dca782fd71f9"
+      }
+    ]
+  },
+  "overview/timeline/phase-december.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/timeline/index.md",
+    "figure": 6,
+    "id": "fig-phase-december",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/datasets.json",
+        "sha256": "5c188463cefc66e048b38717adac48a3715fea4c913ec32189981c8a26954ce0"
+      },
+      {
+        "path": "lab/history/history.md",
+        "sha256": "0eb9b5d020d127c9165fece37a1c14c7b5be8d74f4357d96839bd9481703a29d"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      },
+      {
+        "path": "docs/topics/demonstrations/demonstrations.md",
+        "sha256": "b4cdf388270e7427111eafb76b9524ed7d7a25b76372f27a610446765241bc67"
+      },
+      {
+        "path": "docs/topics/training/training.md",
+        "sha256": "ecf82b45794b31a0a220f0f37b62efbdaa76adfa0546f75ea89bd034db08aec5"
+      },
+      {
+        "path": "docs/topics/models/models.md",
+        "sha256": "46f068b55a34db76ad73ecccc3d37c562212c725f67a64a9d25596804515b59f"
+      },
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      },
+      {
+        "path": "docs/worklog.md",
+        "sha256": "a51b621dd34d650a6047542b916e8be138aa3f7a87cc72d8c4031a90e2efb594"
+      },
+      {
+        "path": "docs/topics/website/website.md",
+        "sha256": "38fd31c70e771f89a44074fdde3e57aaf69482966d2cc5296ea847edb7c05728"
+      },
+      {
+        "path": "docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md",
+        "sha256": "e923860ad90cfb8aceb78c8653065e5878fa7efa1df2a74558e0dca782fd71f9"
+      }
+    ]
+  },
+  "overview/timeline/phase-november.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/timeline/index.md",
+    "figure": 5,
+    "id": "fig-phase-november",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/datasets.json",
+        "sha256": "5c188463cefc66e048b38717adac48a3715fea4c913ec32189981c8a26954ce0"
+      },
+      {
+        "path": "lab/history/history.md",
+        "sha256": "0eb9b5d020d127c9165fece37a1c14c7b5be8d74f4357d96839bd9481703a29d"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      },
+      {
+        "path": "docs/topics/demonstrations/demonstrations.md",
+        "sha256": "b4cdf388270e7427111eafb76b9524ed7d7a25b76372f27a610446765241bc67"
+      },
+      {
+        "path": "docs/topics/training/training.md",
+        "sha256": "ecf82b45794b31a0a220f0f37b62efbdaa76adfa0546f75ea89bd034db08aec5"
+      },
+      {
+        "path": "docs/topics/models/models.md",
+        "sha256": "46f068b55a34db76ad73ecccc3d37c562212c725f67a64a9d25596804515b59f"
+      },
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      },
+      {
+        "path": "docs/worklog.md",
+        "sha256": "a51b621dd34d650a6047542b916e8be138aa3f7a87cc72d8c4031a90e2efb594"
+      },
+      {
+        "path": "docs/topics/website/website.md",
+        "sha256": "38fd31c70e771f89a44074fdde3e57aaf69482966d2cc5296ea847edb7c05728"
+      },
+      {
+        "path": "docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md",
+        "sha256": "e923860ad90cfb8aceb78c8653065e5878fa7efa1df2a74558e0dca782fd71f9"
+      }
+    ]
+  },
+  "overview/timeline/phase-october.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/timeline/index.md",
+    "figure": 3,
+    "id": "fig-phase-october",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/datasets.json",
+        "sha256": "5c188463cefc66e048b38717adac48a3715fea4c913ec32189981c8a26954ce0"
+      },
+      {
+        "path": "lab/history/history.md",
+        "sha256": "0eb9b5d020d127c9165fece37a1c14c7b5be8d74f4357d96839bd9481703a29d"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      },
+      {
+        "path": "docs/topics/demonstrations/demonstrations.md",
+        "sha256": "b4cdf388270e7427111eafb76b9524ed7d7a25b76372f27a610446765241bc67"
+      },
+      {
+        "path": "docs/topics/training/training.md",
+        "sha256": "ecf82b45794b31a0a220f0f37b62efbdaa76adfa0546f75ea89bd034db08aec5"
+      },
+      {
+        "path": "docs/topics/models/models.md",
+        "sha256": "46f068b55a34db76ad73ecccc3d37c562212c725f67a64a9d25596804515b59f"
+      },
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      },
+      {
+        "path": "docs/worklog.md",
+        "sha256": "a51b621dd34d650a6047542b916e8be138aa3f7a87cc72d8c4031a90e2efb594"
+      },
+      {
+        "path": "docs/topics/website/website.md",
+        "sha256": "38fd31c70e771f89a44074fdde3e57aaf69482966d2cc5296ea847edb7c05728"
+      },
+      {
+        "path": "docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md",
+        "sha256": "e923860ad90cfb8aceb78c8653065e5878fa7efa1df2a74558e0dca782fd71f9"
+      }
+    ]
+  },
+  "overview/timeline/phase-the-220.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/timeline/index.md",
+    "figure": 4,
+    "id": "fig-phase-the-220",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/datasets.json",
+        "sha256": "5c188463cefc66e048b38717adac48a3715fea4c913ec32189981c8a26954ce0"
+      },
+      {
+        "path": "lab/history/history.md",
+        "sha256": "0eb9b5d020d127c9165fece37a1c14c7b5be8d74f4357d96839bd9481703a29d"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      },
+      {
+        "path": "docs/topics/demonstrations/demonstrations.md",
+        "sha256": "b4cdf388270e7427111eafb76b9524ed7d7a25b76372f27a610446765241bc67"
+      },
+      {
+        "path": "docs/topics/training/training.md",
+        "sha256": "ecf82b45794b31a0a220f0f37b62efbdaa76adfa0546f75ea89bd034db08aec5"
+      },
+      {
+        "path": "docs/topics/models/models.md",
+        "sha256": "46f068b55a34db76ad73ecccc3d37c562212c725f67a64a9d25596804515b59f"
+      },
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      },
+      {
+        "path": "docs/worklog.md",
+        "sha256": "a51b621dd34d650a6047542b916e8be138aa3f7a87cc72d8c4031a90e2efb594"
+      },
+      {
+        "path": "docs/topics/website/website.md",
+        "sha256": "38fd31c70e771f89a44074fdde3e57aaf69482966d2cc5296ea847edb7c05728"
+      },
+      {
+        "path": "docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md",
+        "sha256": "e923860ad90cfb8aceb78c8653065e5878fa7efa1df2a74558e0dca782fd71f9"
+      }
+    ]
+  },
+  "overview/timeline/whole-project.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/overview.py",
+    "page": "docs/topics/overview/timeline/index.md",
+    "figure": 1,
+    "id": "fig-whole-project",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      },
+      {
+        "path": "src/data/ws220.json",
+        "sha256": "98b9c12189cd132af5b83bef152e0804151b1d29beb356b66349182f06041197"
+      },
+      {
+        "path": "src/data/datasets.json",
+        "sha256": "5c188463cefc66e048b38717adac48a3715fea4c913ec32189981c8a26954ce0"
+      },
+      {
+        "path": "lab/history/history.md",
+        "sha256": "0eb9b5d020d127c9165fece37a1c14c7b5be8d74f4357d96839bd9481703a29d"
+      },
+      {
+        "path": "docs/topics/task-and-rig/task-and-rig.md",
+        "sha256": "c4508e882029f63b7014426bf00677f456c27c1da59066cef83f430a2048b886"
+      },
+      {
+        "path": "docs/topics/demonstrations/demonstrations.md",
+        "sha256": "b4cdf388270e7427111eafb76b9524ed7d7a25b76372f27a610446765241bc67"
+      },
+      {
+        "path": "docs/topics/training/training.md",
+        "sha256": "ecf82b45794b31a0a220f0f37b62efbdaa76adfa0546f75ea89bd034db08aec5"
+      },
+      {
+        "path": "docs/topics/models/models.md",
+        "sha256": "46f068b55a34db76ad73ecccc3d37c562212c725f67a64a9d25596804515b59f"
+      },
+      {
+        "path": "docs/topics/evaluation/evaluation.md",
+        "sha256": "22cf77e2cbe9cb5497de81ccf79d71392f34094ac94f805e68e785e73569ab6a"
+      },
+      {
+        "path": "docs/topics/results/results.md",
+        "sha256": "bc07dcf12e5eb507fc9df630d92bd1778ee0a4d1c67d19d57c06ad89b4e82449"
+      },
+      {
+        "path": "docs/worklog.md",
+        "sha256": "a51b621dd34d650a6047542b916e8be138aa3f7a87cc72d8c4031a90e2efb594"
+      },
+      {
+        "path": "docs/topics/website/website.md",
+        "sha256": "38fd31c70e771f89a44074fdde3e57aaf69482966d2cc5296ea847edb7c05728"
+      },
+      {
+        "path": "docs/experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md",
+        "sha256": "e923860ad90cfb8aceb78c8653065e5878fa7efa1df2a74558e0dca782fd71f9"
+      }
+    ]
+  },
+  "results/run-slots.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/results.py",
+    "page": "docs/topics/results/index.md",
+    "figure": 5,
+    "id": "fig-run-slots",
+    "inputs": [
+      {
+        "path": "src/data/results.json",
+        "sha256": "e9f11c3c32343f9fae6c94884973045e2e8f34d9d5f410cd2cd70cb0659cf846"
+      }
+    ]
+  },
+  "training/model-explorer.html": {
+    "script": "scripts/docs_figures",
+    "module": "scripts/docs_figures/training.py",
+    "page": "docs/topics/training/index.md",
+    "figure": 7,
+    "id": "fig-model-explorer",
+    "inputs": [
+      {
+        "path": "src/data/training.json",
+        "sha256": "3419445aa4cbc9d852dd473c6ce51fad6cef0789ca7ebf01de813afda876b00e"
+      }
+    ]
+  }
+}

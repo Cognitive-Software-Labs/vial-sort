@@ -1,13 +1,37 @@
 +++
 title = "Demonstrations"
-brand_sub = "the two sets · why the 220 · which moves · the wording · the batches · training copies · published · disagreements"
+brand_sub = "the two sets · why the 220 · which moves · the wording · the batches · training copies · published · disagreements · left open"
 description = "The demonstrations the models learned from: the 100 and the 220, why the 220 were recorded the way they were, which moves they cover, how the commands are worded and the copies the models trained on."
 components = ["toc", "nav", "filelinks", "panel-switcher"]
-page_css = ["build-sheet.css", "../site/assets/figure-columns.css"]
-toc = [["The two sets", "#the-two-training-sets"], ["Why the 220", "#why-the-220-were-recorded-the-way-they-were"], ["Which moves", "#coverage-move-by-move"], ["Wording", "#how-the-commands-are-worded"], ["The batches", "#camera-differences-between-batches"], ["Training copies", "#training-copies-of-the-sets"], ["Published", "#where-the-data-is-published"], ["Disagreements", "#where-the-sources-disagree"]]
+page_css = ["build-sheet.css", "../site/assets/figure-columns.css", "../site/assets/structure.css"]
+toc = [["Overview", "#overview"], ["The two sets", "#the-two-training-sets"], ["Why the 220", "#why-the-220-were-recorded-the-way-they-were"], ["Which moves", "#coverage-move-by-move"], ["Wording", "#how-the-commands-are-worded"], ["The batches", "#camera-differences-between-batches"], ["Training copies", "#training-copies-of-the-sets"], ["Published", "#where-the-data-is-published"], ["Disagreements", "#where-the-sources-disagree"], ["Left open", "#what-is-left-open"]]
 +++
 
 # Demonstrations
+
+<section class="card" id="overview">
+
+<p class="opening-kind"><span class="opening-label">Test bed · explanation</span><span class="opening-scope">Explains its record; adds no rule or result</span></p>
+
+## Demonstrations <span class="opening-sub">— what the models learned from</span>
+
+<p class="bs-lead">The models learned from two sets: the 100 of 14 October, and the 220, which add 150 recorded to three destinations per layout; the next demonstrations are to get a different wording each.</p>
+
+<p class="opening-records">Explains the <a href="demonstrations-record.html">Demonstrations record</a>; adds nothing to it.</p>
+
+<ol class="opening-plan" start="2" aria-label="Chapters of this page">
+<li><a href="#the-two-training-sets">The two sets</a></li>
+<li><a href="#why-the-220-were-recorded-the-way-they-were">Why the 220</a></li>
+<li><a href="#coverage-move-by-move">Which moves</a></li>
+<li><a href="#how-the-commands-are-worded">Wording</a></li>
+<li><a href="#camera-differences-between-batches">The batches</a></li>
+<li><a href="#training-copies-of-the-sets">Training copies</a></li>
+<li><a href="#where-the-data-is-published">Published</a></li>
+<li><a href="#where-the-sources-disagree">Disagreements</a></li>
+<li><a href="#what-is-left-open">Left open</a></li>
+</ol>
+
+</section>
 
 <section class="card" id="the-two-training-sets">
 <span id="scope"></span><span id="where-these-facts-come-from"></span><span id="what-a-demonstration-is"></span><span id="readings-at-commit-8065309"></span>
@@ -481,5 +505,21 @@ The table gives the published sets as read at commit `8065309` ([where the data 
 </div>
 
 Every disagreement and open point is in the record with its sources ([where the sources disagree](demonstrations-record.html#where-the-sources-disagree), [not verified](demonstrations-record.html#not-verified)). "Held out" now means only the slots never recorded; the 8 demonstrations left out of Isaac 0.5 Expert's copy are "set aside for the offline check" ([list of terms](docs.development.conventions.md.html#terms)).
+
+</section>
+
+<section class="card" id="what-is-left-open">
+
+## The next demonstrations get a different wording each, and two moves of the 220 still have no demonstration
+
+<p class="bs-lead">One decision waits for the next recording, one gap stays in the 220, and some numbers were never checked against their sources.</p>
+
+<div class="bs-checks open-points">
+<div class="bs-check"><span class="bs-badge bs-wait">Decided</span><h3>Paraphrased commands</h3><p>Sari Abdan decided on 4 December that later demonstrations keep a different wording of the command for each demonstration, as the 100 were written, instead of one sentence per move. LeRobot sets validation demonstrations aside per sentence, so a validation split would then have to be made per move.</p></div>
+<div class="bs-check"><span class="bs-badge bs-wait">Gap</span><h3>No L1 → L6, no L4 → L3</h3><p>Neither move is among the 220's commands or in the recording sheet of the 150; they were not left out on purpose. The 12-move gate used L1 → L6 anyway.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not checked</span><h3>Numbers from the Lab notes</h3><p>The camera offsets, release poses, gripper spans and same-rack share in the Lab notes were not checked against their sources, and the demonstrations per batch for each move are not in this repository.</p></div>
+</div>
+
+The decision is a line of [open work](docs.open.open.md.html); the record keeps each point with its source ([how the commands are worded](demonstrations-record.html#how-the-commands-are-worded), [known problems](demonstrations-record.html#known-problems), [not verified](demonstrations-record.html#not-verified)).
 
 </section>

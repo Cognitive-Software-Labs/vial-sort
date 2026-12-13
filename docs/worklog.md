@@ -2,6 +2,22 @@
 
 Append-only chronology, newest entries first. Keep detailed evidence in its producing experiment or topic.
 
+## 2026-12-13: The documentation site gets an Overview, a Start-here home page and its first generated figures
+
+Sari Abdan asked on 2026-12-12 for the documentation pages to be structured like the adapt project's, with "diagrams that can are editable like u can see this model and its loss graph", and said what they are for: "this /docs is gonna be for me to get back to it later to remember so that i wont forget and that i would understand it fast" ([project choices](PROJECT_CONTEXT.md#project-choices)). This is the first part of that rebuild, approved as a plan the same day; the kit stays at 6.0.0.
+
+- **The sidebar** has the groups Home, Overview, Methods, Test bed, The study, Lab notes (folded) and the repository. No page address changed.
+- **The Overview group** is new: Timeline, Decisions and Glossary. They are `page_only`: the decisions stay beside their subjects in the records, the dates in their records and this worklog, the names in the [development conventions](development/conventions.md). Decisions about privacy are left out of the Decisions page.
+- **Decisions made in chat are now in their records**, with date, who decided, the words and the known weakness where one was recorded: scoring in the evaluation record, Plain Bagel's second round in the models record, the held-out slots in the results record, the five-camera run in the training record, and the site update pipeline and the verdict on the website ("more than perfect") in the website record.
+- **Every study and test-bed page** opens with a chapter saying what it is, which record it explains and its plan, and ends with what is left open. The home page is now "Start here": the project in six sections, each with a figure, the page with the detail and its limit.
+- **Figures** are drawn by `scripts/docs_figures` from `src/data/*.json` and the records, a wide and a phone drawing each, into `docs/site/fragments/`. It checks every number a figure prints and the page sentences it lists; `--check` compares without writing, and `scripts/update_site.py` runs it. 17 figures so far, two of them changeable: on Training, pick a model to see its loss curve beside its rollouts on the arm; on Results, pick a run, or two, to see the share in the asked slot at each of the 12 rack slots. `docs/site/components/vs-explore.js` switches the pre-drawn panels; without JavaScript the default one shows.
+- **One colour per meaning**, in the [development conventions](development/conventions.md#colours-in-the-documentations-figures): the website's family hues (π0.5 blue, Isaac 0.5 violet, FLUX 3 Action orange), held-out slots hatched rather than given a hue, and Mango Pudding in a darker blue than Plain Bagel; proposed by the assistant and approved by Sari Abdan on 2026-12-13: "approve the colours". The docs home page keeps the trained and held-out shares in its Figure 3, as Sari Abdan chose the same day: "keep figure 3" ([decisions behind the scoring](topics/evaluation/evaluation.md#decisions-behind-the-scoring)). The hand-drawn figures of Training and Results were recoloured to match.
+- **Fixed on the way**: the demonstrations record no longer contradicts itself on the 8 demonstrations set aside; the task-and-rig record names the workstation's GPU; the evaluation page no longer says the scorer is outside this repository.
+
+Checks: `scripts/docs_figures --check` ("17 figures and 41 claims are current"), `docsite.py build`, `lint --strict` (0 warnings) and `build --check-reader` (9 pages) passed. `scripts/check_text.py` on the published docs gave 57 findings, all of three known kinds that do not apply to the docs: the website-only rule on "take", words it guesses are glued, and `topics/home/` read as a home folder. A scan of every changed file found no home path, address or host name, and no account name other than the Hugging Face account `sari-abdan`, which the pages name on purpose.
+
+These records and pages: the commit that contains this entry.
+
 ## 2026-12-07: Isaac Apple, the five-camera Isaac fine-tune, is on the site after its arm test
 
 Sari Abdan ran the five-camera fine-tune at 26,000 steps on the arm on 2026-12-07, on the 42 moves of the two-camera test, and asked to put it on the site and to name it: "lets do the whole things to put it on the site and what should we name it? ... how about isaac apple :)".

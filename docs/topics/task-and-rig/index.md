@@ -1,13 +1,36 @@
 +++
 title = "The task and the rig"
-brand_sub = "the task · the arm · racks and slots · cameras · commands · earlier rigs"
+brand_sub = "the task · the arm · racks and slots · cameras · commands · earlier rigs · left open"
 description = "What the robot is asked to do and the hardware it does it with: the arm pair, the racks and their slots, the vials, the five cameras and the earlier rigs."
 components = ["toc", "nav", "filelinks", "lightbox", "panel-switcher"]
-page_css = ["build-sheet.css", "../site/assets/figure-columns.css"]
-toc = [["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#the-five-cameras"], ["Who sees what", "#which-models-see-which-cameras"], ["Commands", "#what-a-command-looks-like"], ["Earlier rigs", "#earlier-rigs"], ["Not verified", "#not-verified"]]
+page_css = ["build-sheet.css", "../site/assets/figure-columns.css", "../site/assets/structure.css"]
+toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#the-five-cameras"], ["Who sees what", "#which-models-see-which-cameras"], ["Commands", "#what-a-command-looks-like"], ["Earlier rigs", "#earlier-rigs"], ["Not verified", "#not-verified"], ["Left open", "#what-is-left-open"]]
 +++
 
 # The task and the rig
+
+<section class="card" id="overview">
+
+<p class="opening-kind"><span class="opening-label">Test bed · explanation</span><span class="opening-scope">Explains its record; adds no rule or result</span></p>
+
+## The task and the rig <span class="opening-sub">— what the arm is asked to do, and with what</span>
+
+<p class="bs-lead">One typed command moves one vial between two six-slot racks and a bin, on an SO-101 arm pair under five cameras; the across-the-table camera is not exactly back where it stood before 4 November.</p>
+
+<p class="opening-records">Explains the <a href="task-and-rig-record.html">Task and rig record</a>; adds nothing to it.</p>
+
+<ol class="opening-plan" start="2" aria-label="Chapters of this page">
+<li><a href="#the-task">The task</a></li>
+<li><a href="#the-arm">The arm</a></li>
+<li><a href="#the-five-cameras">Five cameras</a></li>
+<li><a href="#which-models-see-which-cameras">Who sees what</a></li>
+<li><a href="#what-a-command-looks-like">Commands</a></li>
+<li><a href="#earlier-rigs">Earlier rigs</a></li>
+<li><a href="#not-verified">Not verified</a></li>
+<li><a href="#what-is-left-open">Left open</a></li>
+</ol>
+
+</section>
 
 <section class="card" id="the-task">
 <span id="scope"></span>
@@ -329,5 +352,21 @@ The table puts the three rigs in order, oldest first. The change that matters mo
 </div>
 
 Every point above is listed with its sources in the record's [not verified](task-and-rig-record.html#not-verified) section, and [where these facts come from](task-and-rig-record.html#where-these-facts-come-from) names the files they were read from. Facts the review did not touch are as read from those files. The [whole record](task-and-rig-record.html) is the authoritative text.
+
+</section>
+
+<section class="card" id="what-is-left-open">
+
+## The across-the-table camera is not back in its place, and two things about the earlier rigs are not known
+
+<p class="bs-lead">The record leaves three points open: one about the rig in use and two about the rigs before it.</p>
+
+<div class="bs-checks open-points">
+<div class="bs-check"><span class="bs-badge bs-wait">Open</span><h3>The across-the-table camera</h3><p>Since 4 November <code>left_top</code> has stood away from where 150 of the 220 training demonstrations were recorded. Sari Abdan tried to put it back, but it is not exactly back, and its port on the USB hub has probably changed too.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not stated</span><h3>The August rig</h3><p>Whether it used the same physical arm and vials as the current rig is not stated; its racks, arms and cameras stood in other positions.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not stated</span><h3>The early-October layout</h3><p>Where its <code>wrist</code> camera and its racks stood is not stated; its <code>left</code> camera was today's <code>left_top</code>.</p></div>
+</div>
+
+The record keeps each point with its source ([camera position changes](task-and-rig-record.html#camera-position-changes), [not verified](task-and-rig-record.html#not-verified)). The bump itself is described in [Who sees what](#camera-position-changes), and the earlier rigs are compared in [Earlier rigs](#earlier-rigs).
 
 </section>

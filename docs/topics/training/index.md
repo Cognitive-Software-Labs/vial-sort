@@ -1,13 +1,37 @@
 +++
 title = "Training"
-brand_sub = "the destination shortcut · the offline gate · the scaling fix · the cluster · the probes · the runs · the data · disagreements"
+brand_sub = "the destination shortcut · the offline gate · the scaling fix · the cluster · the probes · the runs · the data · disagreements · left open"
 description = "How the models were trained and tested without the robot: why the first models read the destination off the picture, the scaling mismatch and its fix, the cluster retrains, the offline probes and the loss curves."
-components = ["toc", "nav", "filelinks"]
-page_css = ["build-sheet.css", "../site/assets/figure-columns.css"]
-toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-picture"], ["Offline gate", "#the-offline-gate-of-mango-rice"], ["The scaling fix", "#normalisation-and-the-quantile-pinning"], ["The cluster", "#the-retrains-on-the-university-cluster"], ["Cluster probes", "#the-probes-of-the-cluster-retrains"], ["The runs", "#the-runs"], ["The data", "#data-preparation-that-training-depends-on"], ["Disagreements", "#where-sources-disagree"]]
+components = ["toc", "nav", "filelinks", "vs-explore"]
+page_css = ["build-sheet.css", "../site/assets/figure-columns.css", "../site/assets/structure.css", "../site/assets/vs-figures.css"]
+toc = [["Overview", "#overview"], ["The shortcut", "#why-the-first-models-read-the-destination-off-the-picture"], ["Offline gate", "#the-offline-gate-of-mango-rice"], ["The scaling fix", "#normalisation-and-the-quantile-pinning"], ["The cluster", "#the-retrains-on-the-university-cluster"], ["Cluster probes", "#the-probes-of-the-cluster-retrains"], ["The runs", "#the-runs"], ["The data", "#data-preparation-that-training-depends-on"], ["Disagreements", "#where-sources-disagree"], ["Left open", "#what-is-left-open"]]
 +++
 
 # Training
+
+<section class="card" id="overview">
+
+<p class="opening-kind"><span class="opening-label">The study · explanation</span><span class="opening-scope">Explains its record; adds no rule or result</span></p>
+
+## Training <span class="opening-sub">— how the models were made and checked without the arm</span>
+
+<p class="bs-lead">How the models were trained and checked without the robot: the 220 demonstrations were the fix for reading the destination off the picture, and pinning the gripper's scaling fixed the grasp that merging the datasets broke.</p>
+
+<p class="opening-records">Explains the <a href="training-record.html">Training record</a>; adds nothing to it.</p>
+
+<ol class="opening-plan" start="2" aria-label="Chapters of this page">
+<li><a href="#why-the-first-models-read-the-destination-off-the-picture">The shortcut</a></li>
+<li><a href="#the-offline-gate-of-mango-rice">Offline gate</a></li>
+<li><a href="#normalisation-and-the-quantile-pinning">The scaling fix</a></li>
+<li><a href="#the-retrains-on-the-university-cluster">The cluster</a></li>
+<li><a href="#the-probes-of-the-cluster-retrains">Cluster probes</a></li>
+<li><a href="#the-runs">The runs</a></li>
+<li><a href="#data-preparation-that-training-depends-on">The data</a></li>
+<li><a href="#where-sources-disagree">Disagreements</a></li>
+<li><a href="#what-is-left-open">Left open</a></li>
+</ol>
+
+</section>
 
 <section class="card" id="why-the-first-models-read-the-destination-off-the-picture">
 <span id="scope"></span><span id="where-the-numbers-come-from"></span><span id="the-destination-probe-of-21-october"></span><span id="the-offline-probes"></span>
@@ -20,40 +44,40 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <figure id="fig-probe">
 <svg class="inline-fig" viewBox="0 0 520 636" role="img" aria-label="The destination probe of 21 October, on Mango Rice at 12k and at 2k steps, on training frames. Replays its own demonstration's destination: 100% and 88%. Another source vial named: goes there 94% and 94%. Another destination named: follows it 19% and 31%. No command: follows the other destination 19% and 27%. All five camera images from the other demonstration: follows the cameras 81% and 75%. Joint positions from the other demonstration: 10% and 15%.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<rect x="10" y="8" width="18" height="18" rx="2" fill="#39d2c0"/>
+<rect x="10" y="8" width="18" height="18" rx="2" fill="#79c0ff"/>
 <text x="36" y="25" font-size="22" fill="#e6edf3">at 12k</text>
-<rect x="140" y="8" width="18" height="18" rx="2" fill="#bc8cff"/>
+<rect x="140" y="8" width="18" height="18" rx="2" fill="#388bfd"/>
 <text x="166" y="25" font-size="22" fill="#e6edf3">at 2k</text>
 <text x="10" y="68" font-size="22" fill="#a9b4c2">replays its own demonstration</text>
-<rect x="10" y="78" width="400" height="24" rx="2" fill="#39d2c0"/>
-<text x="418" y="98" font-size="22" fill="#39d2c0" font-weight="600">100%</text>
-<rect x="10" y="106" width="352" height="24" rx="2" fill="#bc8cff"/>
-<text x="370" y="126" font-size="22" fill="#bc8cff" font-weight="600">88%</text>
+<rect x="10" y="78" width="400" height="24" rx="2" fill="#79c0ff"/>
+<text x="418" y="98" font-size="22" fill="#79c0ff" font-weight="600">100%</text>
+<rect x="10" y="106" width="352" height="24" rx="2" fill="#388bfd"/>
+<text x="370" y="126" font-size="22" fill="#388bfd" font-weight="600">88%</text>
 <text x="10" y="166" font-size="22" fill="#a9b4c2">another source named: goes there</text>
-<rect x="10" y="176" width="376" height="24" rx="2" fill="#39d2c0"/>
-<text x="394" y="196" font-size="22" fill="#39d2c0" font-weight="600">94%</text>
-<rect x="10" y="204" width="376" height="24" rx="2" fill="#bc8cff"/>
-<text x="394" y="224" font-size="22" fill="#bc8cff" font-weight="600">94%</text>
+<rect x="10" y="176" width="376" height="24" rx="2" fill="#79c0ff"/>
+<text x="394" y="196" font-size="22" fill="#79c0ff" font-weight="600">94%</text>
+<rect x="10" y="204" width="376" height="24" rx="2" fill="#388bfd"/>
+<text x="394" y="224" font-size="22" fill="#388bfd" font-weight="600">94%</text>
 <text x="10" y="264" font-size="22" fill="#e6edf3" font-weight="600">another destination named: follows it</text>
-<rect x="10" y="274" width="76" height="24" rx="2" fill="#39d2c0"/>
-<text x="94" y="294" font-size="22" fill="#39d2c0" font-weight="600">19%</text>
-<rect x="10" y="302" width="124" height="24" rx="2" fill="#bc8cff"/>
-<text x="142" y="322" font-size="22" fill="#bc8cff" font-weight="600">31%</text>
+<rect x="10" y="274" width="76" height="24" rx="2" fill="#79c0ff"/>
+<text x="94" y="294" font-size="22" fill="#79c0ff" font-weight="600">19%</text>
+<rect x="10" y="302" width="124" height="24" rx="2" fill="#388bfd"/>
+<text x="142" y="322" font-size="22" fill="#388bfd" font-weight="600">31%</text>
 <text x="10" y="362" font-size="22" fill="#a9b4c2">no command: follows the other one</text>
-<rect x="10" y="372" width="76" height="24" rx="2" fill="#39d2c0"/>
-<text x="94" y="392" font-size="22" fill="#39d2c0" font-weight="600">19%</text>
-<rect x="10" y="400" width="108" height="24" rx="2" fill="#bc8cff"/>
-<text x="126" y="420" font-size="22" fill="#bc8cff" font-weight="600">27%</text>
+<rect x="10" y="372" width="76" height="24" rx="2" fill="#79c0ff"/>
+<text x="94" y="392" font-size="22" fill="#79c0ff" font-weight="600">19%</text>
+<rect x="10" y="400" width="108" height="24" rx="2" fill="#388bfd"/>
+<text x="126" y="420" font-size="22" fill="#388bfd" font-weight="600">27%</text>
 <text x="10" y="460" font-size="22" fill="#e6edf3" font-weight="600">all cameras swapped: follows them</text>
-<rect x="10" y="470" width="324" height="24" rx="2" fill="#39d2c0"/>
-<text x="342" y="490" font-size="22" fill="#39d2c0" font-weight="600">81%</text>
-<rect x="10" y="498" width="300" height="24" rx="2" fill="#bc8cff"/>
-<text x="318" y="518" font-size="22" fill="#bc8cff" font-weight="600">75%</text>
+<rect x="10" y="470" width="324" height="24" rx="2" fill="#79c0ff"/>
+<text x="342" y="490" font-size="22" fill="#79c0ff" font-weight="600">81%</text>
+<rect x="10" y="498" width="300" height="24" rx="2" fill="#388bfd"/>
+<text x="318" y="518" font-size="22" fill="#388bfd" font-weight="600">75%</text>
 <text x="10" y="558" font-size="22" fill="#a9b4c2">joint positions swapped: follows them</text>
-<rect x="10" y="568" width="40" height="24" rx="2" fill="#39d2c0"/>
-<text x="58" y="588" font-size="22" fill="#39d2c0" font-weight="600">10%</text>
-<rect x="10" y="596" width="60" height="24" rx="2" fill="#bc8cff"/>
-<text x="78" y="616" font-size="22" fill="#bc8cff" font-weight="600">15%</text>
+<rect x="10" y="568" width="40" height="24" rx="2" fill="#79c0ff"/>
+<text x="58" y="588" font-size="22" fill="#79c0ff" font-weight="600">10%</text>
+<rect x="10" y="596" width="60" height="24" rx="2" fill="#388bfd"/>
+<text x="78" y="616" font-size="22" fill="#388bfd" font-weight="600">15%</text>
 </g>
 </svg>
 <figcaption><b>Figure 1.</b> The destination probe of 21 October: how often Mango Rice does what each row says, on training frames, at 12k and at 2k steps (<code>src/lib/probe.ts</code>). The two rows in bold are the finding. Drawn in the page source from the record.</figcaption>
@@ -241,19 +265,19 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <path d="M80 105L440 105" stroke="#2f3b4a" stroke-width="1"/>
 <text x="70" y="113" font-size="22" fill="#7d8896" text-anchor="end">15</text>
 <text x="130" y="362" font-size="22" fill="#a9b4c2" text-anchor="middle" font-weight="600">meant</text>
-<text x="390" y="362" font-size="22" fill="#ff7b72" text-anchor="middle" font-weight="600">became</text>
-<path d="M130 255L390 228" stroke="#ff7b72" stroke-width="2.5"/>
-<circle cx="130" cy="255" r="6" fill="#39d2c0"/><circle cx="390" cy="228" r="6" fill="#ff7b72"/>
-<text x="120" y="263" font-size="22" fill="#39d2c0" text-anchor="end" font-weight="600">5.0</text>
-<text x="400" y="236" font-size="22" fill="#ff7b72" font-weight="600">6.8</text>
-<path d="M130 210L390 166.5" stroke="#ff7b72" stroke-width="2.5"/>
-<circle cx="130" cy="210" r="6" fill="#39d2c0"/><circle cx="390" cy="166.5" r="6" fill="#ff7b72"/>
-<text x="120" y="218" font-size="22" fill="#39d2c0" text-anchor="end" font-weight="600">8.0</text>
-<text x="400" y="174.5" font-size="22" fill="#ff7b72" font-weight="600">10.9</text>
-<path d="M130 150L390 85.5" stroke="#ff7b72" stroke-width="2.5"/>
-<circle cx="130" cy="150" r="6" fill="#39d2c0"/><circle cx="390" cy="85.5" r="6" fill="#ff7b72"/>
-<text x="120" y="158" font-size="22" fill="#39d2c0" text-anchor="end" font-weight="600">12.0</text>
-<text x="400" y="93.5" font-size="22" fill="#ff7b72" font-weight="600">16.3</text>
+<text x="390" y="362" font-size="22" fill="#39d2c0" text-anchor="middle" font-weight="600">became</text>
+<path d="M130 255L390 228" stroke="#39d2c0" stroke-width="2.5"/>
+<circle cx="130" cy="255" r="6" fill="#a9b4c2"/><circle cx="390" cy="228" r="6" fill="#39d2c0"/>
+<text x="120" y="263" font-size="22" fill="#a9b4c2" text-anchor="end" font-weight="600">5.0</text>
+<text x="400" y="236" font-size="22" fill="#39d2c0" font-weight="600">6.8</text>
+<path d="M130 210L390 166.5" stroke="#39d2c0" stroke-width="2.5"/>
+<circle cx="130" cy="210" r="6" fill="#a9b4c2"/><circle cx="390" cy="166.5" r="6" fill="#39d2c0"/>
+<text x="120" y="218" font-size="22" fill="#a9b4c2" text-anchor="end" font-weight="600">8.0</text>
+<text x="400" y="174.5" font-size="22" fill="#39d2c0" font-weight="600">10.9</text>
+<path d="M130 150L390 85.5" stroke="#39d2c0" stroke-width="2.5"/>
+<circle cx="130" cy="150" r="6" fill="#a9b4c2"/><circle cx="390" cy="85.5" r="6" fill="#39d2c0"/>
+<text x="120" y="158" font-size="22" fill="#a9b4c2" text-anchor="end" font-weight="600">12.0</text>
+<text x="400" y="93.5" font-size="22" fill="#39d2c0" font-weight="600">16.3</text>
 </g>
 </svg>
 <figcaption><b>Figure 3.</b> Gripper commands Mango Rice meant and what they became with the merged data's scale, as the 4 Nov Lab note gives them. On the arm: "failed pickup (but not missed)". Drawn in the page source from the record.</figcaption>
@@ -264,16 +288,16 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <text x="10" y="26" font-size="22" fill="#a9b4c2">grasp, on its own rollouts</text>
 <text x="10" y="64" font-size="22" fill="#e6edf3" font-weight="600">Mango Lassi</text>
 <rect x="10" y="74" width="400" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="1.5"/>
-<rect x="10" y="74" width="240" height="28" rx="3" fill="#ff7b72"/>
-<text x="258" y="96" font-size="22" fill="#ff7b72" font-weight="600">60%, 21 of 35</text>
+<rect x="10" y="74" width="240" height="28" rx="3" fill="#79c0ff"/>
+<text x="258" y="96" font-size="22" fill="#79c0ff" font-weight="600">60%, 21 of 35</text>
 <text x="10" y="132" font-size="22" fill="#7d8896">q99: gripper 50.8, wrist 31.5</text>
 <text x="10" y="172" font-size="22" fill="#e6edf3" font-weight="600">Mango Chutney</text>
 <rect x="10" y="182" width="400" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="1.5"/>
-<text x="18" y="204" font-size="22" fill="#ff7b72" font-weight="600">0%, 0 of 4</text>
+<text x="18" y="204" font-size="22" fill="#79c0ff" font-weight="600">0%, 0 of 4</text>
 <text x="10" y="240" font-size="22" fill="#7d8896">q99: gripper 37.4, wrist 31.5</text>
 <text x="10" y="280" font-size="22" fill="#e6edf3" font-weight="600">Mango Sorbet</text>
 <rect x="10" y="290" width="400" height="28" rx="3" fill="#121a24" stroke="#2f3b4a" stroke-width="1.5"/>
-<rect x="10" y="290" width="360" height="28" rx="3" fill="#39d2c0"/>
+<rect x="10" y="290" width="360" height="28" rx="3" fill="#79c0ff"/>
 <text x="362" y="312" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">90%, 9 of 10</text>
 <text x="10" y="348" font-size="22" fill="#7d8896">q99: gripper 37.4, wrist 43.2</text>
 </g>
@@ -304,12 +328,12 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <text x="330" y="244" font-size="22" fill="#7d8896" text-anchor="middle">Sat 12:00</text>
 <path d="M490 30L490 214" stroke="#2f3b4a" stroke-width="1.5" stroke-dasharray="4 6"/>
 <text x="490" y="244" font-size="22" fill="#7d8896" text-anchor="end">Sun 00:00</text>
-<text x="32.4444" y="48" font-size="22" fill="#bc8cff" font-weight="600">Mango Pudding</text>
-<rect x="32.4444" y="60" width="288.222" height="30" rx="4" fill="#bc8cff"/>
+<text x="32.4444" y="48" font-size="22" fill="#388bfd" font-weight="600">Mango Pudding</text>
+<rect x="32.4444" y="60" width="288.222" height="30" rx="4" fill="#388bfd"/>
 <text x="40.4444" y="82" font-size="22" fill="#0d1117" font-weight="600">Fri 13:41</text>
 <text x="312.667" y="82" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">Sat 11:18</text>
-<text x="190.889" y="148" font-size="22" fill="#39d2c0" font-weight="600">Plain Bagel</text>
-<rect x="190.889" y="160" width="288" height="30" rx="4" fill="#39d2c0"/>
+<text x="190.889" y="148" font-size="22" fill="#79c0ff" font-weight="600">Plain Bagel</text>
+<rect x="190.889" y="160" width="288" height="30" rx="4" fill="#79c0ff"/>
 <text x="198.889" y="182" font-size="22" fill="#0d1117" font-weight="600">Sat 01:34</text>
 <text x="470.889" y="182" font-size="22" fill="#0d1117" text-anchor="end" font-weight="600">Sat 23:10</text>
 </g>
@@ -339,45 +363,45 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 <figure id="fig-shortcut">
 <svg class="inline-fig" viewBox="0 0 520 528" role="img" aria-label="probe_shortcut on the two cluster retrains: the share of frames, 1 second after the grasp, where the model follows the swapped episode, as a range over checkpoints 8,000 and 10,000 to 16,000. Prompt names another destination: Mango Pudding 12 to 21%, Plain Bagel 12 to 21%. No prompt: 31 to 33% and 21 to 42%. Four scene cameras swapped: 62 to 65% and 46 to 58%. All five cameras swapped: 75 to 83% and 71 to 79%. Source, another vial named, at the start frame: 81 to 94% and 88 to 94%.">
 <g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<rect x="10" y="8" width="18" height="18" rx="2" fill="#bc8cff"/>
+<rect x="10" y="8" width="18" height="18" rx="2" fill="#388bfd"/>
 <text x="36" y="25" font-size="22" fill="#e6edf3">Mango Pudding</text>
-<rect x="220" y="8" width="18" height="18" rx="2" fill="#39d2c0"/>
+<rect x="220" y="8" width="18" height="18" rx="2" fill="#79c0ff"/>
 <text x="246" y="25" font-size="22" fill="#e6edf3">Plain Bagel</text>
 <text x="10" y="68" font-size="22" fill="#a9b4c2">prompt names another destination</text>
 <path d="M10 89L410 89" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="58" y="78" width="36" height="22" rx="3" fill="#bc8cff"/>
-<text x="104" y="97" font-size="22" fill="#bc8cff" font-weight="600">12–21%</text>
+<rect x="58" y="78" width="36" height="22" rx="3" fill="#388bfd"/>
+<text x="104" y="97" font-size="22" fill="#388bfd" font-weight="600">12–21%</text>
 <path d="M10 115L410 115" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="58" y="104" width="36" height="22" rx="3" fill="#39d2c0"/>
-<text x="104" y="123" font-size="22" fill="#39d2c0" font-weight="600">12–21%</text>
+<rect x="58" y="104" width="36" height="22" rx="3" fill="#79c0ff"/>
+<text x="104" y="123" font-size="22" fill="#79c0ff" font-weight="600">12–21%</text>
 <text x="10" y="164" font-size="22" fill="#a9b4c2">no prompt</text>
 <path d="M10 185L410 185" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="134" y="174" width="8" height="22" rx="3" fill="#bc8cff"/>
-<text x="152" y="193" font-size="22" fill="#bc8cff" font-weight="600">31–33%</text>
+<rect x="134" y="174" width="8" height="22" rx="3" fill="#388bfd"/>
+<text x="152" y="193" font-size="22" fill="#388bfd" font-weight="600">31–33%</text>
 <path d="M10 211L410 211" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="94" y="200" width="84" height="22" rx="3" fill="#39d2c0"/>
-<text x="188" y="219" font-size="22" fill="#39d2c0" font-weight="600">21–42%</text>
+<rect x="94" y="200" width="84" height="22" rx="3" fill="#79c0ff"/>
+<text x="188" y="219" font-size="22" fill="#79c0ff" font-weight="600">21–42%</text>
 <text x="10" y="260" font-size="22" fill="#a9b4c2">4 scene cameras swapped</text>
 <path d="M10 281L410 281" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="258" y="270" width="12" height="22" rx="3" fill="#bc8cff"/>
-<text x="280" y="289" font-size="22" fill="#bc8cff" font-weight="600">62–65%</text>
+<rect x="258" y="270" width="12" height="22" rx="3" fill="#388bfd"/>
+<text x="280" y="289" font-size="22" fill="#388bfd" font-weight="600">62–65%</text>
 <path d="M10 307L410 307" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="194" y="296" width="48" height="22" rx="3" fill="#39d2c0"/>
-<text x="252" y="315" font-size="22" fill="#39d2c0" font-weight="600">46–58%</text>
+<rect x="194" y="296" width="48" height="22" rx="3" fill="#79c0ff"/>
+<text x="252" y="315" font-size="22" fill="#79c0ff" font-weight="600">46–58%</text>
 <text x="10" y="356" font-size="22" fill="#a9b4c2">all 5 cameras swapped</text>
 <path d="M10 377L410 377" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="310" y="366" width="32" height="22" rx="3" fill="#bc8cff"/>
-<text x="352" y="385" font-size="22" fill="#bc8cff" font-weight="600">75–83%</text>
+<rect x="310" y="366" width="32" height="22" rx="3" fill="#388bfd"/>
+<text x="352" y="385" font-size="22" fill="#388bfd" font-weight="600">75–83%</text>
 <path d="M10 403L410 403" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="294" y="392" width="32" height="22" rx="3" fill="#39d2c0"/>
-<text x="336" y="411" font-size="22" fill="#39d2c0" font-weight="600">71–79%</text>
+<rect x="294" y="392" width="32" height="22" rx="3" fill="#79c0ff"/>
+<text x="336" y="411" font-size="22" fill="#79c0ff" font-weight="600">71–79%</text>
 <text x="10" y="452" font-size="22" fill="#a9b4c2">source: other vial named</text>
 <path d="M10 473L410 473" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="334" y="462" width="52" height="22" rx="3" fill="#bc8cff"/>
-<text x="396" y="481" font-size="22" fill="#bc8cff" font-weight="600">81–94%</text>
+<rect x="334" y="462" width="52" height="22" rx="3" fill="#388bfd"/>
+<text x="396" y="481" font-size="22" fill="#388bfd" font-weight="600">81–94%</text>
 <path d="M10 499L410 499" stroke="#2f3b4a" stroke-width="1"/>
-<rect x="362" y="488" width="24" height="22" rx="3" fill="#39d2c0"/>
-<text x="396" y="507" font-size="22" fill="#39d2c0" font-weight="600">88–94%</text>
+<rect x="362" y="488" width="24" height="22" rx="3" fill="#79c0ff"/>
+<text x="396" y="507" font-size="22" fill="#79c0ff" font-weight="600">88–94%</text>
 </g>
 </svg>
 <figcaption><b>Figure 6.</b> <code>probe_shortcut</code> on the two retrains: the share of frames, 1 s after the grasp, where the model follows the swapped episode, as a range over the checkpoints, from the 9 Nov Lab note. Drawn in the page source from the record.</figcaption>
@@ -395,70 +419,23 @@ toc = [["The shortcut", "#why-the-first-models-read-the-destination-off-the-pict
 </section>
 
 <section class="card" id="the-runs">
-<span id="training-logs-per-run"></span><span id="interruptions-and-resumes"></span><span id="loss-curves"></span><span id="learning-rate-schedules-and-lengths"></span><span id="readings-at-commit-8065309"></span>
+<span id="training-logs-per-run"></span><span id="interruptions-and-resumes"></span><span id="loss-curves"></span><span id="learning-rate-schedules-and-lengths"></span><span id="readings-at-commit-8065309"></span><span id="fig-loss"></span>
 
 ## Nine runs have a loss curve, and a low loss does not say how the arm behaves
 
 <p class="bs-lead">Plain Bagel and Mango Pudding both end at a loss of 0.009 from different starting weights, and their results on the arm differ widely.</p>
 
-<div class="fig-cols">
-<figure id="fig-loss">
-<svg class="inline-fig" viewBox="0 0 520 676" role="img" aria-label="Start loss at step 100, hollow, and end loss, filled, of the nine runs with a loss curve, on a log scale. pi 0.5: Spicy Chicken 0.125 to 0.009, Mango Rice 0.105 to 0.007, Mango Lassi 0.069 to 0.014, Mango Pudding 0.085 to 0.009, Plain Bagel 0.099 to 0.009. Isaac 0.5: Isaac 0.5 Expert 0.041 to 0.003, Isaac Apple 0.045 to 0.002. FLUX 3 Action: Crispy Falafel 0.2342 to 0.088, Sweet Corn 0.2668 to 0.085.">
-<g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<text x="10" y="30" font-size="22" fill="#a9b4c2" font-weight="600">π0.5</text>
-<text x="10" y="62" font-size="22" fill="#e6edf3">Spicy Chicken  0.125 → 0.009</text>
-<path d="M149.1 78L392.429 78" stroke="#39d2c0" stroke-width="3"/>
-<circle cx="392.4" cy="78" r="7" fill="#0d1117" stroke="#39d2c0" stroke-width="3"/><circle cx="149.1" cy="78" r="7" fill="#39d2c0"/>
-<text x="10" y="118" font-size="22" fill="#e6edf3">Mango Rice  0.105 → 0.007</text>
-<path d="M125.858 134L376.305 134" stroke="#39d2c0" stroke-width="3"/>
-<circle cx="376.3" cy="134" r="7" fill="#0d1117" stroke="#39d2c0" stroke-width="3"/><circle cx="125.9" cy="134" r="7" fill="#39d2c0"/>
-<text x="10" y="174" font-size="22" fill="#e6edf3">Mango Lassi  0.069 → 0.014</text>
-<path d="M189.962 190L337.476 190" stroke="#39d2c0" stroke-width="3"/>
-<circle cx="337.5" cy="190" r="7" fill="#0d1117" stroke="#39d2c0" stroke-width="3"/><circle cx="190.0" cy="190" r="7" fill="#39d2c0"/>
-<text x="10" y="230" font-size="22" fill="#e6edf3">Mango Pudding  0.085 → 0.009</text>
-<path d="M149.1 246L356.762 246" stroke="#39d2c0" stroke-width="3"/>
-<circle cx="356.8" cy="246" r="7" fill="#0d1117" stroke="#39d2c0" stroke-width="3"/><circle cx="149.1" cy="246" r="7" fill="#39d2c0"/>
-<text x="10" y="286" font-size="22" fill="#e6edf3">Plain Bagel  0.099 → 0.009</text>
-<path d="M149.1 302L370.863 302" stroke="#39d2c0" stroke-width="3"/>
-<circle cx="370.9" cy="302" r="7" fill="#0d1117" stroke="#39d2c0" stroke-width="3"/><circle cx="149.1" cy="302" r="7" fill="#39d2c0"/>
-<text x="10" y="350" font-size="22" fill="#a9b4c2" font-weight="600">Isaac 0.5</text>
-<text x="10" y="382" font-size="22" fill="#e6edf3">Isaac 0.5 Expert  0.041 → 0.003</text>
-<path d="M47.4983 398L289.336 398" stroke="#79c0ff" stroke-width="3"/>
-<circle cx="289.3" cy="398" r="7" fill="#0d1117" stroke="#79c0ff" stroke-width="3"/><circle cx="47.5" cy="398" r="7" fill="#79c0ff"/>
-<text x="10" y="438" font-size="22" fill="#e6edf3">Isaac Apple  0.045 → 0.002</text>
-<path d="M10 454L297.9 454" stroke="#79c0ff" stroke-width="3"/>
-<circle cx="297.9" cy="454" r="7" fill="#0d1117" stroke="#79c0ff" stroke-width="3"/><circle cx="10" cy="454" r="7" fill="#79c0ff"/>
-<text x="10" y="502" font-size="22" fill="#a9b4c2" font-weight="600">FLUX 3 Action</text>
-<text x="10" y="534" font-size="22" fill="#e6edf3">Crispy Falafel  0.2342 → 0.088</text>
-<path d="M359.97 550L450.495 550" stroke="#bc8cff" stroke-width="3"/>
-<circle cx="450.5" cy="550" r="7" fill="#0d1117" stroke="#bc8cff" stroke-width="3"/><circle cx="360.0" cy="550" r="7" fill="#bc8cff"/>
-<text x="10" y="590" font-size="22" fill="#e6edf3">Sweet Corn  0.2668 → 0.085</text>
-<path d="M356.762 606L462.548 606" stroke="#bc8cff" stroke-width="3"/>
-<circle cx="462.5" cy="606" r="7" fill="#0d1117" stroke="#bc8cff" stroke-width="3"/><circle cx="356.8" cy="606" r="7" fill="#bc8cff"/>
-<path d="M47.4983 632L47.4983 640" stroke="#7d8896" stroke-width="2"/>
-<text x="47.4983" y="666" font-size="22" fill="#7d8896">0.003</text>
-<path d="M158.844 632L158.844 640" stroke="#7d8896" stroke-width="2"/>
-<text x="158.844" y="666" font-size="22" fill="#7d8896" text-anchor="middle">0.01</text>
-<path d="M260.446 632L260.446 640" stroke="#7d8896" stroke-width="2"/>
-<text x="260.446" y="666" font-size="22" fill="#7d8896" text-anchor="middle">0.03</text>
-<path d="M371.792 632L371.792 640" stroke="#7d8896" stroke-width="2"/>
-<text x="371.792" y="666" font-size="22" fill="#7d8896" text-anchor="middle">0.1</text>
-<path d="M473.395 632L473.395 640" stroke="#7d8896" stroke-width="2"/>
-<text x="473.395" y="666" font-size="22" fill="#7d8896" text-anchor="end">0.3</text>
-<path d="M10 632L500 632" stroke="#2f3b4a" stroke-width="2"/>
-</g>
-</svg>
-<figcaption><b>Figure 7.</b> Start loss at step 100 (hollow) and end loss (filled) of each run with a curve, readings at commit <code>8065309</code> and, for Isaac Apple, of 7 December (<code>points</code> in <code>src/data/training.json</code>). Each kind measures its loss its own way, so compare runs only within a kind. Drawn in the page source from the record.</figcaption>
-</figure>
+<!-- include: fragments/training/model-explorer.html -->
+
+<a href="#fig-model-explorer">Figure 7</a> puts each run's whole loss curve beside its rollouts on the arm, one square per rollout, solid when the vial ended in the asked slot. Pick a model to see its curve and its squares; then press the card *Same loss, different arm*, or pick Plain Bagel and compare it with Mango Pudding: the two curves end at the same loss, and a larger share of Plain Bagel's squares are solid. *Lower loss, fewer vials* does the same for the two Isaac 0.5 runs. The 4 Nov Lab note records an overfit ceiling for π0.5 near 3 passes, about 21,000 steps on the 220 demonstrations; the retrains were set to 16,000 steps, 2.3 passes ([readings](training-record.html#readings-at-commit-8065309), [the runs](training-record.html#the-runs), [loss curves](training-record.html#loss-curves)).
+
 <div class="bs-part bs-muted"><span class="bs-label">What a curve cannot say</span><ul>
 <li>There is no validation loss for the π0.5 and FLUX runs: every demonstration is used for training, so a curve cannot show when a model starts to memorise. The robot is the only test.</li>
 <li>Isaac 0.5 Expert and Isaac Apple are the exception: 8 demonstrations were set aside for the offline check, left out of training and scored offline.</li>
+<li>Isaac Apple kept only two checkpoints, 13,000 and 26,000 steps, for storage, so it cannot show how its behaviour changed along the way; the offline check over all 12 slots planned before it was dropped (<a href="training-record.html#decisions-about-the-five-camera-run">decisions about the five-camera run</a>).</li>
 <li>Crispy Falafel's loss was flat from about 8,000 steps.</li>
 <li>Runs with more than one log were stopped and resumed from a saved checkpoint: Plain Bagel and Mango Pudding from 8,000, Spicy Chicken from 7,000 and again from 8,000, Crispy Falafel from 10,000.</li>
 </ul></div>
-</div>
-
-[Figure 7](#fig-loss) puts the nine curves' ends side by side ([readings](training-record.html#readings-at-commit-8065309)). The 4 Nov Lab note records an overfit ceiling for π0.5 near 3 passes, about 21,000 steps on the 220 demonstrations; the retrains were set to 16,000 steps, 2.3 passes. The full curves are on the website's [Training page](https://cognitive-software-labs.github.io/vial-sort/training/) ([the runs](training-record.html#the-runs), [loss curves](training-record.html#loss-curves)).
 
 </section>
 
@@ -520,5 +497,21 @@ The table lists what training used; the trims and wordings as data belong to [De
 </div>
 
 Every disagreement is in the record with both sources ([where sources disagree](training-record.html#where-sources-disagree), [not verified](training-record.html#not-verified)).
+
+</section>
+
+<section class="card" id="what-is-left-open">
+
+## Whether Mango Lassi's planned probes ran is not known, and the October probes rest on notes outside this repository
+
+<p class="bs-lead">The record names three points about the probes that no file in this repository settles.</p>
+
+<div class="bs-checks open-points">
+<div class="bs-check"><span class="bs-badge bs-off">Not known</span><h3>Mango Lassi's probes</h3><p>Proposed in the 4 Nov Lab note for its checkpoints 2,000 and 4,000. Whether they ran is not stated: no file of theirs from 4 or 5 November was found on the workstation, and Sari Abdan does not know.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not kept</span><h3>The cluster probe outputs</h3><p>The outputs of the probes of the two cluster retrains were not kept; their results are as the Lab note of 9 Nov wrote them.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not here</span><h3>The October probes</h3><p>The freeze probe of 19 October and the destination probe of 21 October are described in the project notes, which are not in this repository; only their summaries are here.</p></div>
+</div>
+
+The record keeps each point with its source ([the offline probes](training-record.html#the-offline-probes), [not verified](training-record.html#not-verified)). The numbers that were not checked against the logs are listed in [Disagreements](#where-sources-disagree).
 
 </section>

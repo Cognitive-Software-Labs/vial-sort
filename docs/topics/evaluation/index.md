@@ -1,13 +1,38 @@
 +++
 title = "Evaluation"
-brand_sub = "the score · why · stages · notes or arm · left out · the rollout · the 12-move gate · caveats"
+brand_sub = "the score · why · stages · notes or arm · left out · the rollout · the 12-move gate · caveats · left open"
 description = "How a model is tested on the arm and scored: the score of a run, the three outcome stages, scoring from the operator's notes or from the arm, the 12-move gate and what the numbers cannot say."
 components = ["toc", "nav", "filelinks", "code"]
-page_css = ["build-sheet.css", "../site/assets/figure-columns.css"]
-toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-built-this-way"], ["Three stages", "#the-three-outcome-stages"], ["Notes or arm", "#how-a-rollout-is-scored"], ["Left out", "#what-is-scored-and-what-is-left-out"], ["A rollout", "#how-a-rollout-is-run"], ["12-move gate", "#the-12-move-gate"], ["Cannot say", "#what-the-numbers-cannot-say"], ["Disagreements", "#where-sources-disagree"]]
+page_css = ["build-sheet.css", "../site/assets/figure-columns.css", "../site/assets/structure.css"]
+toc = [["Overview", "#overview"], ["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-built-this-way"], ["Three stages", "#the-three-outcome-stages"], ["Notes or arm", "#how-a-rollout-is-scored"], ["Left out", "#what-is-scored-and-what-is-left-out"], ["A rollout", "#how-a-rollout-is-run"], ["12-move gate", "#the-12-move-gate"], ["Cannot say", "#what-the-numbers-cannot-say"], ["Disagreements", "#where-sources-disagree"], ["Left open", "#what-is-left-open"]]
 +++
 
 # Evaluation
+
+<section class="card" id="overview">
+
+<p class="opening-kind"><span class="opening-label">Methods · explanation</span><span class="opening-scope">Explains its record; adds no rule or result</span></p>
+
+## Evaluation <span class="opening-sub">— how a model is tested on the arm and scored</span>
+
+<p class="bs-lead">How a rollout is run, noted and scored: a run's score is the mean of its 12 rack-slot shares, and it passes at 70% only with 10 rollouts at every slot, which no run has yet.</p>
+
+<p class="opening-records">Explains the <a href="evaluation-record.html">Evaluation record</a>; adds nothing to it.</p>
+
+<ol class="opening-plan" start="2" aria-label="Chapters of this page">
+<li><a href="#the-score-of-a-run">The score</a></li>
+<li><a href="#why-it-is-built-this-way">Why this score</a></li>
+<li><a href="#the-three-outcome-stages">Three stages</a></li>
+<li><a href="#how-a-rollout-is-scored">Notes or arm</a></li>
+<li><a href="#what-is-scored-and-what-is-left-out">Left out</a></li>
+<li><a href="#how-a-rollout-is-run">A rollout</a></li>
+<li><a href="#the-12-move-gate">12-move gate</a></li>
+<li><a href="#what-the-numbers-cannot-say">Cannot say</a></li>
+<li><a href="#where-sources-disagree">Disagreements</a></li>
+<li><a href="#what-is-left-open">Left open</a></li>
+</ol>
+
+</section>
 
 <section class="card" id="the-score-of-a-run">
 <span id="scope"></span><span id="definition"></span><span id="worked-out-on-one-run"></span>
@@ -227,7 +252,7 @@ toc = [["The score", "#the-score-of-a-run"], ["Why this score", "#why-it-is-buil
 </div>
 </div>
 
-[Figure 4](#fig-eye-checks) is why a score from the arm is weaker evidence than one from notes: of the 56 rollouts a person watched, the vial was outside the slot in 42. The scorer and the rollout program are in the `~/lerobot` checkout, so what is known of them comes from the website's pages and the comments in `scripts/build_data.py` ([how a rollout is scored](evaluation-record.html#how-a-rollout-is-scored)).
+[Figure 4](#fig-eye-checks) is why a score from the arm is weaker evidence than one from notes: of the 56 rollouts a person watched, the vial was outside the slot in 42. The scorer is in this repository since 5 December, as `lab/evaluation/assess_rollouts.py`, and scores the old recordings exactly as before ([how a rollout is scored](evaluation-record.html#how-a-rollout-is-scored), [not verified](evaluation-record.html#not-verified)).
 
 <!-- fold: code How the operator writes a note -->
 
@@ -444,5 +469,21 @@ The list is the Testing page's "What the numbers cannot say" and the home page's
 </div>
 
 The full lists, with their sources, are in the record ([where sources disagree](evaluation-record.html#where-sources-disagree), [not verified](evaluation-record.html#not-verified)).
+
+</section>
+
+<section class="card" id="what-is-left-open">
+
+## Three facts of past sessions were never recorded: whether the vials stayed put in the gate, who checked by eye, and how long some takes could run
+
+<p class="bs-lead">The record names three facts that no file of the past sessions holds.</p>
+
+<div class="bs-checks open-points">
+<div class="bs-check"><span class="bs-badge bs-off">Not recorded</span><h3>The vials in the 12-move gate</h3><p>Whether the other vials stayed in place within each block is not recorded, and Sari Abdan does not remember.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not recorded</span><h3>Who checked by eye</h3><p><code>curation.yaml</code> lists which rollouts were checked by eye, but not by whom. Sari Abdan says most are theirs, and a few may be an AI agent's.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not known</span><h3>The time per take</h3><p>Known for the sessions with a session record, 60 s and 90 s for the FLUX session, and for the October commands, 90 s; for the other sessions it is not known.</p></div>
+</div>
+
+The record keeps each point with its source ([the 12-move gate](evaluation-record.html#the-12-move-gate), [not verified](evaluation-record.html#not-verified)). What the scores themselves cannot say is in [Cannot say](#what-the-numbers-cannot-say).
 
 </section>

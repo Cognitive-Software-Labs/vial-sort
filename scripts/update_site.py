@@ -15,9 +15,11 @@ with the model's name on the first line ("A 16000: plain bagel"). It stops at th
        warning  a number used twice or skipped, a '# vial in X' line whose moves start somewhere else,
                 a note that disagrees with the arm's measured release by more than 0.75 slot (worth a look),
                 a noted session that is not on Hugging Face as rollout_<policy>_<session>
-  5. scripts/build_data.py, scripts/make_clips.py, astro build, scripts/check_text.py
+  5. scripts/build_data.py, scripts/docs_figures (the documentation's figures from the new data; a page sentence
+     the new data no longer gives is a warning), scripts/make_clips.py, astro build, scripts/check_text.py
   6. each noted model's numbers on the site must equal its notes (error otherwise); prints what changed
-  7. unless --no-deploy: commits notes/, src/data/ and public/media/ and pushes to main, which redeploys the site.
+  7. unless --no-deploy: commits notes/, src/data/, public/media/ and docs/site/fragments/ and pushes to main, which
+     redeploys the site and its documentation.
      It refuses while other files have uncommitted changes, so the live site never gets data its code cannot show.
 """
 
@@ -37,7 +39,7 @@ SITE = Path(__file__).resolve().parents[1]
 LR = Path(os.environ.get("LEROBOT", Path.home() / "lerobot"))
 PY = sys.executable
 SITE_URL = "https://cognitive-software-labs.github.io/vial-sort/"
-OUTPUTS = ("notes/", "src/data/", "public/media/")  # what this script writes and publishes
+OUTPUTS = ("notes/", "src/data/", "public/media/", "docs/site/fragments/")  # what this script writes and publishes
 NOTE_STAGE = {"placed": "released", "drop_missed": "carried", "off_slot": "carried", "never_let_go": "carried",  # = build_data.py
               "no_grasp": "no_grasp", "wrong_vial": "no_grasp"}
 LINE = re.compile(r"^\s*(\d+)\s*:\s*([LR][1-6]|bin)\s+([LR][1-6]|bin)\s*:", re.I)
@@ -295,6 +297,14 @@ def main():
 
     step("5. rebuild the site")
     run([PY, "scripts/build_data.py", *(["--offline"] if a.offline else [])], quiet=True)
+    figures = subprocess.run([PY, "scripts/docs_figures"], cwd=SITE, capture_output=True, text=True)
+    if figures.returncode == 2:  # the figures are written; a page states what the new data no longer says
+        warnings.extend(f"documentation: {l.strip()}" for l in figures.stdout.splitlines()
+                        if l.strip() and not l.startswith(("wrote ", "  ")))
+    elif figures.returncode:
+        print((figures.stdout + figures.stderr)[-3000:])
+        sys.exit("\nSTOPPED: scripts/docs_figures failed. Nothing was published.")
+    print("  docs/site/fragments/: the documentation's figures, drawn from the new data")
     run([PY, "scripts/make_clips.py"], quiet=True)
     run(["npx", "astro", "build"], env=node_env(), quiet=True)
     run([PY, "scripts/check_text.py", "dist"])
