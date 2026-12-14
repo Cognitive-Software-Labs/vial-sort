@@ -40,6 +40,8 @@ toc = [["Overview", "#overview"], ["The path", "#the-path"], ["Where it runs", "
 
 <a href="#fig-path">Figure 1</a> is the whole path. Pick a model family and its launcher, its policy and its links light up. The three families share the menu, the devices, the session and the arm. They differ in the launcher and in where the policy runs. π0.5 and FLUX 3 Action run on the GPU inside the session's process. Isaac 0.5 cannot: it needs Perceptron's own LeRobot, so the session runs a stand-in that asks a second process for actions ([the path, stage by stage](architecture-record.html#the-path-stage-by-stage)).
 
+<div class="scroll" role="region" aria-label="The path from a typed command to arm motion, stage by stage" tabindex="0" data-reader-horizontal>
+
 | Stage | File | Hands on |
 |---|---|---|
 | Menu | `lab/rollout/rollout.sh`, `rollout_menu.py` | `RUN_DIR=<run> bash <launcher> <step>` |
@@ -47,6 +49,8 @@ toc = [["Overview", "#overview"], ["The path", "#the-path"], ["Where it runs", "
 | Devices, home pose | `lab/rig/ws_devices.sh`, `home_arm.py` | the arm's port, the cameras, the arm at home |
 | Session | `lab/rollout/rollout_logged.py` | the checked task, and a session log |
 | Policy | the checkpoint, or for Isaac 0.5 `isaac_remote` and `isaac_server.py` | a chunk of joint targets |
+
+</div>
 
 <!-- include: fragments/system/command-to-motion/checks.html -->
 
@@ -80,12 +84,16 @@ toc = [["Overview", "#overview"], ["The path", "#the-path"], ["Where it runs", "
 
 <a href="#fig-chunks">Figure 5</a> draws the chunks on one axis of actions sent. π0.5 predicts again every 15 actions, half a second; Isaac 0.5 every 30, one second; FLUX 3 Action every 32, a little over one. In sync mode the arm waits at each new chunk. Only π0.5 has real-time chunking, which computes the next chunk while the arm moves. The waits in the scripts' comments, about 0.3 s, 0.5 s and 1.3 s, are what their author wrote, not measurements; the rates measured on the arm are in the [evaluation record](evaluation-record.html#execution-modes-and-replanning).
 
+<div class="scroll" role="region" aria-label="Each model family's settings on the arm" tabindex="0" data-reader-horizontal>
+
 | | π0.5 | Isaac 0.5 | FLUX 3 Action |
 |---|---|---|---|
-| Actions in a chunk | 50 | 60 | not set by the launcher |
+| Actions in a chunk | 50 | 60 | 42, the checkpoint's own; the launcher does not set it |
 | Sent before the next chunk | 15 | 30 | 32 |
 | Seconds per take | 60 | 60 | 60; the menu passes 90 |
 | Real-time chunking | `--rtc` | refused | no flag |
+
+</div>
 
 <!-- include: fragments/system/command-to-motion/cameras.html -->
 
@@ -103,6 +111,8 @@ toc = [["Overview", "#overview"], ["The path", "#the-path"], ["Where it runs", "
 
 <a href="#fig-typed">Figure 7</a> follows a typed line. `/go R3 L1` becomes "Move the vial from position 3 of the right rack to slot 1 of the left rack." and starts a take. A `/subtask` text is read for a move; the training sentence replaces it, or nothing is sent. `/raw` sends the text unchecked. A note, or any line without `/`, goes only to `events.jsonl`. The task reaches LeRobot as `/subtask`, so the model is not reloaded ([how the typed command reaches the policy](architecture-record.html#how-the-typed-command-reaches-the-policy)).
 
+<div class="scroll" role="region" aria-label="What each typed command does" tabindex="0" data-reader-horizontal>
+
 | Typed | Does |
 |---|---|
 | `/go R3 L1` | set the move, then start a take |
@@ -110,6 +120,8 @@ toc = [["Overview", "#overview"], ["The path", "#the-path"], ["Where it runs", "
 | `/note <text>` | note the last take |
 | `/reset` | stop the take, arm back home |
 | `/stop` | end the session |
+
+</div>
 
 <!-- include: fragments/system/command-to-motion/saved.html -->
 

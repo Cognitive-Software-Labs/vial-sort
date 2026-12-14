@@ -42,6 +42,8 @@ toc = [["Overview", "#overview"], ["Every attempt", "#every-attempt"], ["What ch
 
 <a href="#fig-attempts">Figure 1</a> lists every attempt with its result and the record's verdict. Group it by month to follow the order: the October attempts on the first 100 demonstrations, the November ones on the 220, then the two Isaac models. Group it by outcome to see that the three that worked are the 150 new demonstrations, the joint ranges set back and training from the public base ([training record, why the first models read the destination off the picture](training-record.html#why-the-first-models-read-the-destination-off-the-picture); [the fix and the test](training-record.html#the-fix-and-the-test); [results record](results-record.html#readings-of-2026-12-13-for-the-documentations-figures)). Each attempt's card names the figure on the Models, Training, Results or Evaluation page that has its detail.
 
+<div class="scroll" role="region" aria-label="Every attempt, with its date, verdict and detail" tabindex="0" data-reader-horizontal>
+
 | # | Attempt | When | Verdict | Detail |
 |---|---|---|---|---|
 | 1 | FLUX 3 Action, LoRA, two cameras | late September to 19 October | partly | <a href="models.html#fig-flux">Models, Figure 11</a> |
@@ -55,6 +57,8 @@ toc = [["Overview", "#overview"], ["Every attempt", "#every-attempt"], ["What ch
 | 9 | From the public base, not from Mango Rice | 6 to 9 November | worked | <a href="results.html#fig-paired">Results, Figure 4</a> |
 | 10 | Isaac 0.5, only its action expert trained | 24 to 27 November | partly | <a href="models.html#fig-isaac">Models, Figure 9</a> |
 | 11 | Five cameras instead of two | 27 November to 7 December | did not | <a href="isaac-5cam-arm-test.html#what-it-shows">Lab note of 4 December</a> |
+
+</div>
 
 </section>
 

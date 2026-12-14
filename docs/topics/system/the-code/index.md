@@ -39,6 +39,8 @@ toc = [["Overview", "#overview"], ["The folders", "#the-folders"], ["The data pa
 
 <a href="#fig-folders">Figure 1</a> draws every folder by its tracked files at commit `190d318`. Hide `lab/history/` and the working code stands out. `public/` is large because it holds the website's videos and posters. Click a folder for what it is for and where to start reading ([the code map](architecture-record.html#the-code-map)). The lab guide, which the record links, lists each file of `lab/`.
 
+<div class="scroll" role="region" aria-label="Where to start reading for each task" tabindex="0" data-reader-horizontal>
+
 | To find | Start in |
 |---|---|
 | Running a model on the arm | `lab/rollout/` |
@@ -47,6 +49,8 @@ toc = [["Overview", "#overview"], ["The folders", "#the-folders"], ["The data pa
 | Scoring from the arm | `lab/evaluation/` |
 | The site's data | `scripts/update_site.py`, `scripts/build_data.py` |
 | This documentation's figures | `scripts/docs_figures/` |
+
+</div>
 
 <!-- include: fragments/system/the-code/calls.html -->
 
@@ -80,11 +84,15 @@ toc = [["Overview", "#overview"], ["The folders", "#the-folders"], ["The data pa
 
 <a href="#fig-two-sites">Figure 5</a> lights one site at a time. The website draws its charts in the browser from `src/data/*.json`. This documentation draws its figures ahead of time with `scripts/docs_figures`, from the same files and from the records ([two sites](architecture-record.html#two-sites)).
 
+<div class="scroll" role="region" aria-label="The website and the documentation site compared" tabindex="0" data-reader-horizontal>
+
 | | The website | The documentation site |
 |---|---|---|
 | Source | `src/`, `public/` | `docs/` |
 | Built by | `npm run build` | `.docs-kit/docsite.py build` |
 | Address | `/vial-sort/` | `/vial-sort/docs/` |
+
+</div>
 
 <!-- include: fragments/system/the-code/deploy.html -->
 

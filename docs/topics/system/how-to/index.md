@@ -61,12 +61,16 @@ toc = [["Overview", "#overview"], ["Four tasks", "#the-four-tasks"], ["A rollout
 
 <a href="#fig-session">Figure 4</a> is a session from launch to upload. The arm starts every rollout from the home pose, and the operator puts the vials back by hand before each one. The arm tests of the Isaac models ran their 42 moves in eight blocks of five or six ([evaluation record, session settings](evaluation-record.html#session-settings-recorded-in-the-lab-notes)).
 
+<div class="scroll" role="region" aria-label="The commands typed during a rollout session" tabindex="0" data-reader-horizontal>
+
 | Typed | Does |
 |---|---|
 | `/go R3 L1` | set the move, then start a take |
 | `/note <what happened>` | note the last take |
 | `/reset` | stop the take, arm back home |
 | `/stop` | end the session |
+
+</div>
 
 A failed upload can be run again by hand: `lab/.venv/bin/python lab/publishing/upload_session.py <recording folder>`.
 
@@ -98,12 +102,16 @@ A failed upload can be run again by hand: `lab/.venv/bin/python lab/publishing/u
 
 <a href="#fig-update-steps">Figure 7</a> is what the script runs. It needs the data folder with the recordings, so it runs on the workstation. It stops for the wrong reason on notes for a model the site does not have yet, a known defect. The [website record](website.html#where-the-numbers-come-from) owns this path, and records that Sari Abdan has not published with the script yet.
 
+<div class="scroll" role="region" aria-label="Training commands by task" tabindex="0" data-reader-horizontal>
+
 | To | Command |
 |---|---|
 | check and rebuild only | `lab/.venv/bin/python scripts/update_site.py --no-deploy` |
 | check, rebuild and publish | `lab/.venv/bin/python scripts/update_site.py` |
 | redraw this documentation's figures | `python3 scripts/docs_figures` |
 | check them without writing | `python3 scripts/docs_figures --check` |
+
+</div>
 
 </section>
 

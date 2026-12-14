@@ -423,7 +423,7 @@ def chunks(data: core.Data) -> Drawn:
             body.append(core.layer("family", f, m, f == "pi05"))
             last = max(last, yb)
         desc = ("Three lanes on one axis of actions sent, 0 to 66: π0.5 predicts 50 and sends 15 before the next chunk, "
-                "Isaac 0.5 predicts 60 and sends 30, FLUX 3 Action sends 32, its chunk length not set by the launcher. "
+                "Isaac 0.5 predicts 60 and sends 30, FLUX 3 Action predicts 42, its checkpoint's own, and sends 32. "
                 "Each chunk is a row: filled where its actions are sent, outlined where they are predicted and dropped.")
         return core.svg(sid, size, last + pad * 0.6, "How many actions each family predicts and sends", desc, body)
 

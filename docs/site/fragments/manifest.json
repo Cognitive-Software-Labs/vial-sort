@@ -2182,7 +2182,7 @@
       },
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md",
@@ -2235,7 +2235,7 @@
       },
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md",
@@ -2288,7 +2288,7 @@
       },
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md",
@@ -2341,7 +2341,7 @@
       },
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md",
@@ -2420,7 +2420,7 @@
       },
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/topics/demonstrations/demonstrations.md",
@@ -2489,7 +2489,7 @@
       },
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/topics/related-work/related-work.md",
@@ -3061,7 +3061,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3074,7 +3074,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3087,7 +3087,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3100,7 +3100,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3113,7 +3113,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3126,7 +3126,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3139,7 +3139,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3152,7 +3152,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3165,7 +3165,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/topics/training/training.md",
@@ -3182,7 +3182,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3208,7 +3208,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/topics/evaluation/evaluation.md",
@@ -3225,7 +3225,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3238,7 +3238,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3251,7 +3251,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3264,7 +3264,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3277,7 +3277,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/topics/website/website.md",
@@ -3294,7 +3294,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3307,7 +3307,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3320,7 +3320,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "docs/topics/website/website.md",
@@ -3337,7 +3337,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3350,7 +3350,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       },
       {
         "path": "lab/lab.md",
@@ -3367,7 +3367,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3380,7 +3380,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
@@ -3393,7 +3393,7 @@
     "inputs": [
       {
         "path": "docs/topics/architecture/architecture.md",
-        "sha256": "3540157b78cf3576589d6ba3473fb91bf08f27c7d172e991de52986ad3ec7930"
+        "sha256": "48b00cba23a838733441914baf3f5d405ac82e5a61b655c4348c5547241431e5"
       }
     ]
   },
