@@ -1,24 +1,26 @@
 +++
-title = "Timeline"
+title = "How the project got here"
 brand_sub = "the whole project · first campaign · first models · the 220 · scoring and Isaac · review and code · where the detail is"
 description = "The project from June to 7 December 2026 in five phases: demonstrations, training runs, arm tests and the work on the records, each dated from the data or from the record that states it."
 page_only = "gathers the dates that the data and the records hold into one timeline, each linked to its record; it states no fact of its own"
-components = ["toc", "nav", "filelinks"]
+components = ["toc", "nav", "filelinks", "vs-explore"]
 page_css = ["build-sheet.css", "../site/assets/structure.css", "../site/assets/vs-figures.css", "../site/assets/overview.css"]
 toc = [["Overview", "#overview"], ["The whole project", "#the-whole-project"], ["First campaign", "#the-first-campaign"], ["First models", "#the-first-models"], ["The 220", "#the-220"], ["Scoring and Isaac", "#scoring-and-isaac"], ["Review and code", "#review-and-code"], ["The detail", "#where-the-detail-is"]]
 +++
 
-# Timeline
+# How the project got here
 
 <section class="card" id="overview">
 
-<p class="opening-kind"><span class="opening-label">Overview · timeline</span><span class="opening-scope">Gathers from the records; adds no fact</span></p>
+<p class="opening-kind"><span class="opening-label">Overview · how it got here</span><span class="opening-scope">Gathers from the records; adds no fact</span></p>
 
-## Timeline <span class="opening-sub">— what happened when, from June to 7 December 2026</span>
+## How the project got here <span class="opening-sub">— what happened when, from June to 7 December 2026</span>
 
 <p class="bs-lead">Five phases: a first campaign on another rig, the first models on the current rig, the 220 demonstrations and the π0.5 retrains, the scoring and the Isaac models, then the review of the records, the move of the code and the five-camera Isaac test.</p>
 
 <p class="opening-records">Gathered from the data in <code>src/data/</code> (the days of every arm test, recording and upload) and from the records of <a href="task-and-rig-record.html">the task and rig</a>, <a href="demonstrations-record.html">demonstrations</a>, <a href="models-record.html">models</a>, <a href="training-record.html">training</a>, <a href="evaluation-record.html">evaluation</a>, <a href="results-record.html">results</a> and <a href="website.html">the website</a>, the <a href="lab-notes.html">Lab notes</a> and the <a href="docs.worklog.md.html">worklog</a>. Every other date in the figures is checked, word for word, against the record that states it.</p>
+
+<p class="ov-pages"><span>Overview, page 2 of 6</span> <a href="where-it-stands.html">Where the project stands</a> · <b>How the project got here</b> · <a href="what-was-tried.html">What was tried, and what came of it</a> · <a href="what-went-wrong.html">What went wrong, and how it was found</a> · <a href="decisions.html">Who decided what, and why</a> · <a href="glossary.html">What every name means</a></p>
 
 <ol class="opening-plan" start="2" aria-label="Chapters of this page">
 <li><a href="#the-whole-project">The whole project</a></li>
@@ -40,7 +42,7 @@ toc = [["Overview", "#overview"], ["The whole project", "#the-whole-project"], [
 
 <!-- include: fragments/overview/timeline/whole-project.html -->
 
-<a href="#fig-whole-project">Figure 1</a> puts the phases on one axis. The chapters below draw each phase on its own, one row per model or piece of work, with every date linked to its record. Each figure's marks are the same: a bar for a training run, a filled diamond for a scored arm test, a hollow one for a test that was not scored, a square for demonstrations, a dot for work on the records, the site or the code, and a red cross for a problem.
+<a href="#fig-whole-project">Figure 1</a> puts the phases on one axis. Click a numbered band to read what happened in that phase and which records keep it; turn a family or a kind of mark off to see the rest alone. The chapters below draw each phase on its own, one row per model or piece of work, with every date linked to its record, and each has the same <i>Show</i> buttons. Each figure's marks are the same: a bar for a training run, a filled diamond for a scored arm test, a hollow one for a test that was not scored, a square for demonstrations, a dot for work on the records, the site or the code, and a red cross for a problem.
 
 </section>
 
@@ -141,6 +143,6 @@ Why these models read the destination off the picture is in the [training record
 <div class="bs-check"><span class="bs-badge bs-ok">After 7 December</span><h3>The documentation rebuild</h3><p>On 12 December Sari Abdan chose to leave the website as it is and to rebuild this documentation (<a href="docs.project_context.md.html#project-choices">project choices</a>).</p></div>
 </div>
 
-Why each step was taken is on the <a href="decisions.html">Decisions</a> page; the names of the models and sets are in the <a href="glossary.html">Glossary</a>.
+Why each step was taken is on <a href="decisions.html">Who decided what, and why</a>; what each attempt showed on <a href="what-was-tried.html">What was tried</a>; the names of the models and sets on <a href="glossary.html">What every name means</a>.
 
 </section>

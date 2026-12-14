@@ -48,6 +48,67 @@ Counted from `src/data/results.json` and `src/data/rollouts.json` on 2026-12-07,
 - **Isaac Apple's far slots.** Of the 20 rollouts asked for slot 4 or 5, 12 ended at slot 3, 4 at slot 2, 2 at slot 4 and none at slot 5; twice the vial was never picked up (`confusion`).
 - **Rollouts not in any run.** `src/data/rollouts.json` holds 64 sessions and 378 takes: 333 scored, 41 left out (17 restarts of noted moves, 11 rollouts that ended within 3 s, 2 commands the scorer cannot read, 11 from the earlier table layout), and the 4 takes of Isaac's first session, 25 Nov, which belong to no run.
 
+## Readings of 2026-12-13 for the documentation's figures
+
+Read on 2026-12-13 from the data of 7 December (`src/data/results.json`, `src/data/rollouts.json`, `src/data/experiments.json`), for the figures of the documentation's Results page. `scripts/docs_figures/results.py`, `results_runs.py` and `results_tests.py` compute them from those files each time they draw the figures, and assert each one. They rerun nothing and change no earlier conclusion. When the data is rebuilt, check them again before quoting them as current.
+
+- **Rollouts at the rack slots.** A pass needs 10 rollouts at each of the 12 rack slots, so at least 120 asked for a rack slot; that is arithmetic from the definition in `src/lib/score.ts`, not a measurement. The most any run has is Plain Bagel's 71 (84 rollouts, 13 of them asked for the bin), then 42 for Isaac 0.5 Expert and for Isaac Apple, at most 5 at one slot. Counted per run as the `rollouts` of `by_destination` over the 12 rack slots. "Still missing" below is, over the 12 rack slots, 10 minus the slot's rollouts wherever it has fewer than 10: the fewest new rollouts that could give the run 10 at every slot. It is arithmetic too.
+
+| Run | Rollouts | At rack slots | Rack slots tried | Most at one slot | Still missing for 10 at every slot |
+|---|---|---|---|---|---|
+| Isaac 0.5 Expert · 21k · sync | 42 | 42 | 12 | 5 | 78 |
+| Isaac Apple · 26k · sync | 42 | 42 | 12 | 5 | 78 |
+| Plain Bagel · 16k · sync | 84 | 71 | 12 | 10 | 49 |
+| Mango Lassi · 4k · sync | 37 | 33 | 8 | 9 | 87 |
+| Mango Pudding · 16k · sync | 33 | 29 | 8 | 6 | 91 |
+| Spicy Chicken · 7k · sync | 9 | 3 | 3 | 1 | 117 |
+| Spicy Chicken · 9k · RTC | 3 | 2 | 1 | 2 | 118 |
+| Spicy Chicken · 12k · sync | 10 | 7 | 4 | 4 | 113 |
+| Spicy Chicken · 12k · RTC | 5 | 4 | 2 | 2 | 116 |
+| Pretzel Two · 500 · RTC | 17 | 11 | 4 | 6 | 109 |
+| Mango Sorbet · 4k · sync | 11 | 10 | 4 | 4 | 110 |
+| Mango Rice · 10k · sync | 2 | 2 | 2 | 1 | 118 |
+| Mango Rice · 10k · RTC | 1 | 1 | 1 | 1 | 119 |
+| Mango Rice · 12k · sync | 6 | 6 | 5 | 2 | 114 |
+| Mango Rice · 12k · RTC | 1 | 1 | 1 | 1 | 119 |
+| Mango Chutney · 4k · sync | 7 | 7 | 3 | 4 | 113 |
+| Pretzel One · 250 · RTC | 3 | 2 | 2 | 1 | 118 |
+| Crispy Falafel · 10k · sync | 8 | 6 | 3 | 4 | 114 |
+| Crispy Falafel · 20k · sync | 3 | 3 | 1 | 3 | 117 |
+| Crispy Falafel · 26k · sync | 1 | 1 | 1 | 1 | 119 |
+| Crispy Falafel · 26k · sync · EMA | 1 | 1 | 1 | 1 | 119 |
+| Crispy Falafel · 30k · sync | 4 | 4 | 3 | 2 | 116 |
+| Crispy Falafel · 30k · sync · EMA | 3 | 2 | 2 | 1 | 118 |
+
+- **How the 333 were scored.** 201 from the operator's notes, the four runs whose `scored_by` is `notes`, and 132 from the arm, the other 19 runs (`rollouts` of each row).
+- **The arm tests one by one.** Every scored rollout belongs to one of the tests below, grouped by run and by the Lab note that describes them. For runs scored from the notes, a rollout is an entry of the row's `noted_moves` in `src/data/experiments.json`; a failed first try that counts is an entry of its own, and Plain Bagel's two days are told apart by the day in each entry's `take`. For runs scored from the arm, it is a take of the row's `sessions` in `src/data/rollouts.json` that has a stage, is not a restart and has a readable move. The counts equal each row's `rollouts`. "Untrained moves" counts rollouts on a move no demonstration of the run's training set contains (`trained` false in `noted_moves`, `trained_move` false in the takes); they add up to the 125 of `untrained` in `src/data/results.json`. The restarts are left out of the rollouts; for the noted runs, `restarts` of each entry counts the restarted takes before it.
+
+| Test | Runs | Rollouts | In the asked slot | Picked up, not in the asked slot | Never picked it up | Untrained moves | Restarts left out | Scored from | Written up in |
+|---|---|---|---|---|---|---|---|---|---|
+| 16, 19 and 21 Oct | 16 runs of Spicy Chicken, Pretzel One, Pretzel Two, Crispy Falafel and Mango Rice | 77 | 7 | 13 | 57 | 7 | 0 | the arm | the [Models](../models/models.md) record, model by model |
+| 4 Nov | Mango Lassi, Mango Sorbet, Mango Chutney | 55 | 8 | 24 | 23 | 7 | 0 | the arm | [Lab note of 4 Nov](../../experiments/2026-11-04-b4000-arm-test/b4000-arm-test.md) |
+| 8–9 Nov | Mango Pudding | 33 | 11 | 13 | 9 | 8 | 4 | the notes | [Lab note of 8 Nov](../../experiments/2026-11-08-b16000-arm-test/b16000-arm-test.md) |
+| 9 Nov | Plain Bagel | 33 | 21 | 9 | 3 | 9 | 4 | the notes | [Lab note of 9 Nov](../../experiments/2026-11-09-a16000-arm-test/a16000-arm-test.md) |
+| 24 Nov | Plain Bagel | 51 | 30 | 17 | 4 | 34 | 5 | the notes | no Lab note; the [Models](../models/models.md#plain-bagel) record |
+| 25–27 Nov | Isaac 0.5 Expert | 42 | 20 | 21 | 1 | 30 | 3 | the notes | the [five-camera Lab note](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md), as its baseline |
+| 7 Dec | Isaac Apple | 42 | 17 | 23 | 2 | 30 | 1 | the notes | the [five-camera Lab note](../../experiments/2026-12-04-isaac-5cam-arm-test/isaac-5cam-arm-test.md) |
+
+- **Trained and untrained moves, test by test.** The same rollouts split by whether the run's training set contains the move, each part counted by stage (in the asked slot, picked up but not in it, never picked it up). Each test's rollouts are the sum of both parts. In the four tests of Plain Bagel and the Isaac runs, a smaller share of the rollouts on untrained moves than on trained ones ended in the asked slot; in Mango Pudding's it was 3 of 8 against 8 of 25.
+
+| Test | Trained moves: rollouts | In the asked slot | Picked up, not in it | Never picked it up | Untrained moves: rollouts | In the asked slot | Picked up, not in it | Never picked it up |
+|---|---|---|---|---|---|---|---|---|
+| 16, 19 and 21 Oct | 70 | 7 | 13 | 50 | 7 | 0 | 0 | 7 |
+| 4 Nov | 48 | 8 | 21 | 19 | 7 | 0 | 3 | 4 |
+| 8–9 Nov | 25 | 8 | 12 | 5 | 8 | 3 | 1 | 4 |
+| 9 Nov | 24 | 17 | 7 | 0 | 9 | 4 | 2 | 3 |
+| 24 Nov | 17 | 14 | 2 | 1 | 34 | 16 | 15 | 3 |
+| 25–27 Nov | 12 | 11 | 1 | 0 | 30 | 9 | 20 | 1 |
+| 7 Dec | 12 | 8 | 4 | 0 | 30 | 9 | 19 | 2 |
+
+- **The same 31 moves, 9 November.** Counting both failed first tries, each run has 33 rollouts on them: Plain Bagel 21 in the asked slot, 9 picked up but not in it, 3 never picked it up; Mango Pudding 11, 13 and 9. The final result of each move gives 21 and 11 in the asked slot and 1 and 7 never picked up, as the Lab note's tally has. Which run did better move by move stays the Lab note's ranking, A better on 16 moves, B on 5 and the same on 10, as the section on what the home page compares, below, gives it: the three stages tell fewer outcomes apart than the note does.
+- **For the arm-scored tests, where the arm let go.** For a rollout scored from the arm, the place shown is where the arm let go or held the vial, as the scorer read it from the arm (`to` of the take), not where the vial ended; a person's eye check, where one was made, is `checked` of the take.
+- **The demonstrations per destination.** From `demo_sets` in `src/data/results.json`. The 100: L1 15, L3 10, L6 10, R1 10, R3 15, R6 15, bin 25. The 220: L1 37, L3 31, L6 25, R1 27, R3 32, R6 27, bin 41. Mango Rice trained on the 100, Mango Pudding and Plain Bagel on the 220 (`train_set` of each row); Mango Pudding started from Mango Rice at 12k steps and Plain Bagel from `lerobot/pi05_base` (`base` in `src/data/experiments.json`).
+
 ## What the home page compares: π0.5 on the 100 demonstrations versus the 220
 
 Chapter 03 of the home page (`src/pages/index.astro`), "With the new data, the destination follows the command", draws three π0.5 runs, each the row with the most rollouts of its model: Mango Rice · 12k · sync (trained on the 100 demonstrations), Mango Pudding · 16k · sync (continued from Mango Rice, on the 220) and Plain Bagel · 16k · sync (trained from the base model on the 220). The Results page offers the same three as the preset "π0.5: 100 → 220 demonstrations" (`src/pages/results.astro`). Their numbers are those rows of `src/data/results.json`.

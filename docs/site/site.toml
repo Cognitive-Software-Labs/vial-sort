@@ -7,9 +7,10 @@ chapter_reader = true
 extra_components = ["vs-explore"]
 # The Lab notes group starts closed; it opens on a Lab note's own page.
 folded_groups = ["Lab notes"]
-# The Overview pages (docs/topics/overview/<page>/index.md) only collect and link: the
-# timeline, the decisions and the glossary. Their folder is a topic group folder.
-topic_group_folders = ["overview"]
+# The Overview pages (docs/topics/overview/<page>/index.md) only collect and link: where the
+# project stands, the timeline, what was tried, what went wrong, the decisions and the
+# glossary. Their folder is a topic group folder.
+topic_group_folders = ["overview", "related", "methods", "system"]
 # Every tracked Markdown file under docs/ becomes a page, listed in the
 # sidebar's Reference section, unless it starts with +++ frontmatter. To list
 # more, name the folders or single files in reference_roots, such as
@@ -39,9 +40,12 @@ pages = ["index.html"]
 
 # The menu groups keep the tones they had before the Overview group came first; Overview
 # takes the sixth tone. Without this table every group would move one tone along.
+# Related work is gold, approved by Sari Abdan on 2026-12-13: "gold is ok".
 [group_colors]
 "Overview" = "#9ad46b"
+"Related work" = "#e6cf5c"
 "Methods" = "#6ee7c5"
+"Architecture" = "#f29fd8"
 "Test bed" = "#b69cff"
 "The study" = "#ffb35c"
 "Lab notes" = "#5cc8ff"
@@ -81,6 +85,16 @@ slug = "results-record"
 description = "The record behind the Results page: where every run's numbers live, the dated readings and where sources disagree."
 
 [[source_pages]]
+source = "docs/topics/related-work/related-work.md"
+slug = "related-work-record"
+description = "The record behind the Related work pages: 32 published works, each checked at its source, and how each bears on this project."
+
+[[source_pages]]
+source = "docs/topics/architecture/architecture.md"
+slug = "architecture-record"
+description = "The record behind the Architecture pages: from a typed command to arm motion, the data path, the code map and the how-tos, written from the code."
+
+[[source_pages]]
 source = "docs/topics/website/website.md"
 slug = "website"
 description = "How the public website is built, checked and published."
@@ -118,24 +132,74 @@ label = "Home"
 file = "index.html"
 
 [[nav]]
-label = "Timeline"
+label = "Where the project stands"
+file = "where-it-stands.html"
+group = "Overview"
+
+[[nav]]
+label = "How the project got here"
 file = "timeline.html"
 group = "Overview"
 
 [[nav]]
-label = "Decisions"
+label = "What was tried, and what came of it"
+file = "what-was-tried.html"
+group = "Overview"
+
+[[nav]]
+label = "What went wrong, and how it was found"
+file = "what-went-wrong.html"
+group = "Overview"
+
+[[nav]]
+label = "Who decided what, and why"
 file = "decisions.html"
 group = "Overview"
 
 [[nav]]
-label = "Glossary"
+label = "What every name means"
 file = "glossary.html"
 group = "Overview"
+
+[[nav]]
+label = "Policies that read commands"
+file = "related-policies.html"
+group = "Related work"
+
+[[nav]]
+label = "Goals never shown"
+file = "related-goals.html"
+group = "Related work"
+
+[[nav]]
+label = "More data from few demos"
+file = "related-data.html"
+group = "Related work"
+
+[[nav]]
+label = "Learning from demos, the basics"
+file = "learning-basics.html"
+group = "Methods"
 
 [[nav]]
 label = "Evaluation"
 file = "evaluation.html"
 group = "Methods"
+
+[[nav]]
+label = "From a typed command to arm motion"
+file = "command-to-motion.html"
+group = "Architecture"
+
+[[nav]]
+label = "The code"
+file = "the-code.html"
+group = "Architecture"
+
+[[nav]]
+label = "How to"
+file = "how-to.html"
+group = "Architecture"
 
 [[nav]]
 label = "Task and rig"

@@ -121,6 +121,8 @@ The 7 Nov Lab note says the retrains used "the same" colour and shift augmentati
 
 ### How each family scales its data
 
+The gripper values in this section and the offline gate's gripper errors are given in degrees, as the Lab notes give them. In LeRobot as installed on 2026-12-13 the gripper is read on a 0 to 100 scale of its calibrated range, not in degrees, so they are probably on that scale ([demonstrations, readings from the data folders](../demonstrations/demonstrations.md#readings-of-2026-12-13-from-the-data-folders)).
+
 | Family | Normalisation (`src/data/experiments.json`) |
 |---|---|
 | π0.5 | State and action rescaled with the 1st and 99th percentile (q01/q99) of the training data set; images unchanged |
@@ -308,6 +310,16 @@ Added on 2026-12-07, after Isaac Apple was added to `models.yaml`, counted from 
 
 - **Nine runs have a loss curve**: the eight above and Isaac Apple.
 - **Isaac Apple's start and end loss**: 0.045 → 0.002, over 26,000 steps; 30.1 hours, 4.14 s per step, 89.5 GB at the peak, in one log.
+
+## Readings of 2026-12-13 for the documentation's figures
+
+Read on 2026-12-13 from the tracked files under `src/data/`, from `src/lib/probe.ts` and from this record, for the figures of the documentation's Training page. `scripts/docs_figures/training.py` draws them and asserts each value below against the data or this record every time it runs, so a figure follows a rebuild of the data; these readings do not, so check them again before quoting them as current. They rerun nothing and change no earlier conclusion.
+
+- **The offline gate of Mango Rice, checkpoint by checkpoint** (Figures 3 and 4). `checkpoints` in `src/data/gate.json`. The predicted shoulder (pan) angle for source slots 1, 3 and 6, in whole degrees: 1k 17 / 16 / 12; 2k 28 / 24 / 13; 3k 29 / 23 / 14; 4k 29 / 23 / 16; 5k 29 / 24 / 13; 6k 32 / 25 / 13; 7k and 8k 31 / 25 / 12; 9k 31 / 24 / 11; 10k to 12k 32 / 25 / 11. The insertion and gripper errors, in degrees: 1k 4.8 and 7.1; 2k 2.9 and 5.0; 3k 2.2 and 3.7; 4k 2.0 and 3.1; 5k 2.2 and 3.0; 6k 1.9 and 2.9; 7k 1.5 and 1.9; 8k 1.5 and 2.2; 9k 1.5 and 2.0; 10k 1.4 and 1.9; 11k and 12k 1.4 and 1.7. The angles are rounded: at 2k and 3k the spread from slot 1 to slot 6 reads 15° in both, and the check, which used the unrounded angles, passes at 2k and fails at 3k (see [where sources disagree](#where-sources-disagree)).
+- **Time and memory of each run** (Figure 8). `hours`, `step_s` and `mem_gb` of each run in `src/data/training.json`: Isaac Apple 30.1 h, 4.14 s a step, 89.5 GB; Isaac 0.5 Expert 13.0 h, 2.22 s, 88.1 GB; Plain Bagel and Mango Pudding 21.5 h, 4.81 s, 37.8 GB each; Mango Lassi 4.1 h, 3.8 s, 37.9 GB; Spicy Chicken 11.8 h, 3.5 s, 37.9 GB; Mango Rice 11.6 h, 3.45 s, 37.9 GB; Crispy Falafel 16.9 h, 2.02 s, 33.6 GB; Sweet Corn 6.4 h, 2.27 s, 32.4 GB. The two cluster runs took the longest a step of the nine, 4.81 s; Isaac Apple the most hours and the most memory. The hardware beside each run is the table in [the runs](#the-runs), with the card's memory, 80 GB on an A100 and 96 GB on the RTX PRO 6000, as this record and the [models record](../models/models.md#not-verified) give it.
+- **The data preparation** (Figure 13). The recorded set's 58,650 frames and the corrected trim's 46,361 are `frames` and `trim_frames` of `coverage` in `src/data/october.json`; its 100 wordings and 32 moves are `wordings` there; the first trim's 42,089 frames are `frames` of Pretzel One in `src/data/registry.json`. Each step's text is the table in [data preparation](#data-preparation-that-training-depends-on).
+- **The loss curves overlaid** (Figure 12). `points` of each run in `src/data/training.json`, as in the [readings](#readings-at-commit-8065309) above. Mango Lassi, which started from Mango Rice's weights, begins the 220 at 0.069, where Mango Rice had ended the 100 at 0.007.
+- **From this record and `src/lib/probe.ts`, not the data.** Figure 1 draws the table of [the destination probe of 21 October](#the-destination-probe-of-21-october); Figure 2 is a schematic of [why the first models read the destination off the picture](#why-the-first-models-read-the-destination-off-the-picture); Figures 5 and 6 the gripper commands and the table of [the fix and the test](#the-fix-and-the-test); Figure 7 the times of [the retrains on the university cluster](#the-retrains-on-the-university-cluster); Figures 9 and 10 the tables of [the probes of the cluster retrains](#the-probes-of-the-cluster-retrains), where Plain Bagel's DEST count at 11,000 is not given; Figure 14 the single readings in [where sources disagree](#where-sources-disagree) beside the 100-step means of `src/data/training.json`.
 
 ## Where sources disagree
 

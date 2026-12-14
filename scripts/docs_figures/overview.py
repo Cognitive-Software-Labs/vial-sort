@@ -1,4 +1,6 @@
-"""Figures of the Overview pages: Timeline, Decisions and Glossary (docs/topics/overview/<page>/index.md).
+"""Figures of the Overview pages How the project got here (timeline), Who decided what, and why (decisions) and
+What every name means (glossary), in docs/topics/overview/<page>/index.md. The other Overview pages' figures, and
+the newer figures of Decisions and Glossary, are in overview_pages.py.
 
 These pages only collect and link, so their figures draw facts the records state. A date
 that no file of src/data/ holds is drawn from the record that states it, and the script
@@ -12,7 +14,9 @@ import datetime as dt
 from dataclasses import dataclass, field
 
 import core
-from core import DIM, INK, LINE, PHONE, SUB, WIDE, Drawn, Legend, Panel, Size
+import ov_parts
+from core import DIM, INK, LINE, SUB, WIDE, Drawn, Legend, Panel, Size
+from mt_parts import PHONE  # the 18-unit phone drawing: the chapter reader gives a 390 px phone about 262 px
 from core import claim, esc, family_color, figure, hatch, line, rect, t, text_width  # noqa: F401
 
 ALERT, ACCENT = core.P.alert, core.P.accent
@@ -56,6 +60,8 @@ def short_day(d: dt.date) -> str:
 
 
 # ── The decisions ──────────────────────────────────────────────────────────────────────────
+SUBJECT_SHORT = {"scoring": "Scoring", "data": "Data", "models": "Models", "next": "Next", "site": "Site and code",
+                 "names": "Names"}   # as the Decisions page's chapters are named in its contents
 SUBJECTS = {
     "scoring": "Scoring and evaluation",
     "data": "Data and recording",
@@ -251,7 +257,8 @@ DECISIONS = [
              "Sari Abdan decided on 2026-12-12 that the documentation site is first of all their own memory"),
     Decision("2026-12-12", "site", "Sari Abdan", "The documentation kit stays at 6.0.0 for now",
              "A move to 6.6.0 was proposed and set aside: the rebuild plan Sari Abdan approved says “No kit upgrade”, in "
-             "the assistant's words.", (),
+             "the assistant's words; Sari Abdan confirmed the older version on 13 December.",
+             ("the kit version (old) is right cuz it was for me",),
              "6.1.0 and later add the full-screen zoom view on every drawing and the rules for result figures, which this "
              "site then lacks.",
              CONTEXT, "docs.project_context.md.html#project-choices", "Project context, project choices",
@@ -267,6 +274,28 @@ DECISIONS = [
              "Blue and violet are close for a reader with a colour deficiency, so every π0.5 and Isaac mark is named in text as well.",
              CONVENTIONS, "docs.development.conventions.md.html#colours-in-the-documentations-figures",
              "Development conventions, colours", "approved by Sari Abdan on 2026-12-13"),
+    Decision("2026-12-13", "site", "Sari Abdan", "The Related work group is gold in the menu",
+             "The sidebar colour of the new Related work group, #e6cf5c in the site's settings.", ("gold is ok",), None,
+             CONVENTIONS, "docs.development.conventions.md.html#colours-in-the-documentations-figures",
+             "Development conventions, colours", "was approved the same day"),
+    Decision("2026-12-13", "site", "Sari Abdan", "Agents check the pages by numbers; Sari Abdan reviews them by eye",
+             "Agents check console errors, widths, overlaps and every control by numbers, without screenshots; "
+             "saving time never means fewer changeable figures.",
+             ("what if i saw the section u changed and told u what is happening so that we wont use the vlm. and u would "
+              "use me!", "even for teh first point it can be only for the laptop"),
+             "What agents check by numbers is only what a script can measure.",
+             CONTEXT, "docs.project_context.md.html#the-documentation-site", "Project context, the documentation site",
+             "Since 2026-12-13 Sari Abdan reviews the documentation's pages by eye"),
+    Decision("2026-12-13", "site", "Sari Abdan", "Task and rig keeps the command for any move and drops the single example",
+             "Two figures opened on the same move, R3 → L6; the one that shows any move stays.", ("keep the more important",),
+             None, RIG, "task-and-rig-record.html#readings-of-2026-12-13-for-the-documentations-figures",
+             "Task and rig record, readings of 2026-12-13", "which Sari Abdan removed on 2026-12-13"),
+    Decision("2026-12-13", "data", "Sari Abdan", "Three rollout recordings of 7 October, as the record had it",
+             "The record names three; the data files list four each, five names in all.",
+             ("i really dunno, u can choose less in this case i guess",),
+             "No source says three; nothing depends on the count.",
+             RIG, "task-and-rig-record.html#not-verified", "Task and rig record, not verified",
+             "chose the lower count on 2026-12-13"),
     Decision("2026-12-03", "names", "Sari Abdan", "The camera left_bottom is “Near table level”",
              "It was “Near eye level” until then.", (), None,
              CONVENTIONS, "docs.development.conventions.md.html#terms", "Development conventions, terms",
@@ -289,9 +318,9 @@ DECISIONS = [
 ]
 
 
-@claim(DECISIONS_PAGE, "{} decisions from 3 November to 12 December 2026", [])
+@claim(DECISIONS_PAGE, "{} decisions from 3 November to {} December 2026", [])
 def _count(data):
-    return (len(DECISIONS),)
+    return len(DECISIONS), int(max(d.date for d in DECISIONS)[-2:])
 
 
 @claim(DECISIONS_PAGE, "For {} of the {} decisions the records keep no words of the person who made them, and for {} no "
@@ -333,6 +362,16 @@ KIND_LABELS = {"train": ("training run", "training"), "fuzzy": ("a span given in
                "offline": ("tested without the arm", "offline"), "data": ("demonstrations", "demonstrations"),
                "doc": ("records, site or code", "records, code"), "problem": ("a problem", "a problem")}
 FAMILY_ORDER = ["pi05", "isaac", "flux", None]
+# The on/off row "Show" of the timeline's figures groups the marks: the three marks of a test are one kind.
+KIND_GROUP = {"train": "train", "fuzzy": "words", "arm": "test", "arm-open": "test", "offline": "test", "data": "data",
+              "doc": "doc", "problem": "problem"}
+KIND_GROUP_LABEL = {"train": "Training", "words": "Spans in words", "test": "Tests", "data": "Demonstrations",
+                    "doc": "Records, site, code", "problem": "Problems"}
+
+
+def kind_row(kinds: set[str]) -> core.Row:
+    groups = [g for g in KIND_GROUP_LABEL if g in {KIND_GROUP[k] for k in kinds}]
+    return core.Row("kind", "Show", [core.Option(g, KIND_GROUP_LABEL[g], default=True) for g in groups], multi=True)
 FAMILY_LABEL = {"pi05": "π0.5", "isaac": "Isaac 0.5", "flux": "FLUX 3 Action", None: "no model"}
 
 
@@ -378,8 +417,10 @@ def fade(pid: str, color: str, opacity: float, left: bool = True, right: bool = 
             f'</linearGradient>')
 
 
-def legends(size: Size, sid: str, kinds: list[str], families: list, y: float) -> tuple[list[str], list[str], float]:
-    """The legend of marks, then the legend of colours."""
+def legends(size: Size, sid: str, kinds: list[str], families: list, y: float,
+            short: bool = False) -> tuple[list[str], list[str], float]:
+    """The legend of marks, then the legend of colours, unless there are no families to name. `short` names the
+    marks as the phone does, for a legend of one line."""
     pid = f"{sid}-legend-fuzzy"
 
     def swatch(kind):
@@ -390,7 +431,9 @@ def legends(size: Size, sid: str, kinds: list[str], families: list, y: float) ->
 
     kinds = [k for k in KIND_ORDER if k in kinds]
     families = [f for f in FAMILY_ORDER if f in families]
-    a, y = Legend([(swatch(k), *KIND_LABELS[k]) for k in kinds]).draw(size, y)
+    a, y = Legend([(swatch(k), *(KIND_LABELS[k][1:] if short else KIND_LABELS[k])) for k in kinds]).draw(size, y)
+    if not families:
+        return [a], [fade(pid, SUB, 0.75)], y
     b, y = Legend([(dot(colour_of(f)), FAMILY_LABEL[f]) for f in families]).draw(size, y + size.label * 0.5)
     return [a, b], [fade(pid, SUB, 0.75)], y
 
@@ -415,7 +458,7 @@ def date_ticks(first: dt.date, last: dt.date, most: int) -> list[dt.date]:
 
 def gantt(sid: str, size: Size, events: list[Event], first: dt.date, last: dt.date, title: str, desc: str) -> str:
     """One row per event, one column per day. The label stands left of its marks, above them on the phone."""
-    wide = size is WIDE
+    wide = size.variant == "wide"
     s, pad = size.label, size.pad
     kinds = {m.kind for e in events for m in e.marks}
     leg, defs, y = legends(size, sid, kinds, {e.family for e in events}, pad)
@@ -428,7 +471,11 @@ def gantt(sid: str, size: Size, events: list[Event], first: dt.date, last: dt.da
     y += s * 1.4
     ticks = date_ticks(first, last, 9 if wide else 4)
     for d in ticks:
-        body.append(t(xd(d) + dw / 2, y + s, short_day(d), s, DIM, "middle", mono=True))
+        lab, x = short_day(d), xd(d) + dw / 2
+        half = len(lab) * s * 0.61 / 2
+        anchor = "end" if x + half > size.w - pad else "start" if x - half < pad else "middle"
+        x = min(x, size.w - pad) if anchor == "end" else max(x, pad) if anchor == "start" else x
+        body.append(t(x, y + s, lab, s, DIM, anchor, mono=True))
     y += s * 1.6
     top = y
     rows = []
@@ -437,7 +484,7 @@ def gantt(sid: str, size: Size, events: list[Event], first: dt.date, last: dt.da
         lines = core.wrap_text(e.label, (label_w - s * 1.6) if wide else (size.w - 2 * pad - s * 1.1), s)
         assert len(lines) <= 2, f"timeline label too long for the {size.variant} drawing: {e.label}"
         if wide:
-            h = s * (1.6 + 1.3 * len(lines))
+            h = s * (1.3 + 1.3 * len(lines))
             cy = y + h / 2
             ly = cy + s * 0.35 - (len(lines) - 1) * s * 0.65
         else:
@@ -454,7 +501,7 @@ def gantt(sid: str, size: Size, events: list[Event], first: dt.date, last: dt.da
             pid = f"{sid}-fz{i}-{k}"
             if m.kind == "fuzzy":
                 defs.append(fade(pid, color, 0.75))
-            rows.append(draw_mark(m, xd(a), xd(b) + dw, cy, s, color, pid))
+            rows.append(core.layer("kind", KIND_GROUP[m.kind], draw_mark(m, xd(a), xd(b) + dw, cy, s, color, pid), True))
         y += h
         if i < len(events) - 1:
             rows.append(line(pad, y, x1, y, LINE, 1, ' stroke-opacity="0.6"'))
@@ -670,12 +717,12 @@ def phase_figure(name, make, first, last, number, title):
         a, b = day(first), day(last)
         desc = describe(events)
         panel = Panel(name, title, *(gantt(f"{fid}-{sz.variant}", sz, events, a, b, title, desc) for sz in (WIDE, PHONE)))
-        caption = (f"{title}: one row per model or piece of work, one column per day. The colour names the model "
-                   "family; grey is what no model owns. Arm-test days are read from <code>src/data/results.json</code>, "
-                   "recording and upload days from <code>src/data/ws220.json</code> and <code>src/data/datasets.json</code>; "
-                   "every other date is checked, word for word, against the record that states it. A soft-edged bar is a "
-                   "span the records give only in words. A pointer over a mark says what it is.")
-        return Drawn(core.static_body(panel), caption, title)
+        caption = (f"{title}: one row per model or piece of work, one column per day. Arm-test days are read from "
+                   "<code>src/data/results.json</code>, recording and upload days from <code>src/data/ws220.json</code> and "
+                   "<code>src/data/datasets.json</code>; every other date is checked, word for word, against the record "
+                   "that states it. A pointer over a mark says what it is.")
+        rows = [kind_row({m.kind for e in events for m in e.marks})]
+        return Drawn(core.explorer_body(fid, rows, [panel], {}, name), caption, title)
     return draw
 
 
@@ -689,6 +736,63 @@ LANE_OF = {"data": "Demonstrations", "arm": "Arm tests", "arm-open": "Arm tests"
 BANDS = [("2026-06-01", "2026-09-10", "1", False, True), ("2026-09-24", "2026-10-21", "2", True, False),
          ("2026-10-28", "2026-11-10", "3", False, False), ("2026-11-23", "2026-11-29", "4", False, False),
          ("2026-12-03", "2026-12-07", "5", False, False)]
+# Where each phase is recorded: the records its chapter's lines link, in the order of the chapters.
+PHASE_RECORDS = {
+    "campaign": "the first campaign's files in lab/history/; the demonstrations record, earlier sets; the task and rig "
+                "record, earlier rigs; the models record, the August policies",
+    "october": "the training record, the runs; the models record, model by model; the demonstrations record, the 100",
+    "the-220": "the demonstrations record, the batches; the training record, the mismatch and the cluster retrains; the "
+               "task and rig record, camera position changes; the Lab notes of 4, 8 and 9 November",
+    "november": "the evaluation record, decisions behind the scoring; the models record, Isaac 0.5 Expert; the results "
+                "record, the held-out slots; the training record, the five-camera run; the worklog",
+    "december": "the worklog; the website record, hero video; the models record, Isaac Apple; review by a person; the code "
+                "migration plan; the Lab note of 4 December",
+}
+
+
+def phase_card_wide(x: float, y: float, w: float, title: str, rows: list[tuple[str, str]], size: Size) -> tuple[str, float]:
+    """The card of a phase on the wide drawing: its title, its work in two columns, each with its days before it,
+    and where it is recorded. Shorter than a card of labelled lines, so the figure fits a laptop's screen."""
+    s = size.label
+    inner, iw = x + s * 1.1, w - s * 1.9
+    out = []
+    m, yy = ov_parts.para(inner, y + s * 1.6, title, iw, size.head, INK, 650, step=1.3)
+    out.append(m)
+    yy += s * 0.25
+    work, (rec_label, rec_text) = rows[:-1], rows[-1]
+    gap = s * 1.6
+    col_w = (iw - gap) / 2
+    per = -(-len(work) // 2)
+    ends = []
+    for c in range(2):
+        yl = yy
+        col = work[c * per:(c + 1) * per]
+        span_w = max((text_width(b, s, mono=True) for _a, b in col), default=0) + s * 0.7
+        for label, span in col:
+            xx = inner + c * (col_w + gap)
+            out.append(t(xx, yl, span, s, SUB, mono=True))
+            m, yl = ov_parts.para(xx + span_w, yl, label, col_w - span_w, s)
+            out.append(m)
+        ends.append(yl)
+    yy = max(ends) + s * 0.2
+    lw = text_width(rec_label, s, weight=600) + s * 0.55
+    out.append(t(inner, yy, rec_label, s, SUB, weight=600))
+    for j, part in enumerate(ov_parts.wrap_after(rec_text, iw - lw, iw, s)):
+        if part:
+            out.append(t(inner + (lw if j == 0 else 0), yy, part, s, INK))
+        yy += s * 1.36
+    bottom = yy - s * 0.4
+    frame = rect(x, y, w, bottom - y, ov_parts.BG, LINE, 1.2, rx=10) + rect(x, y, 5, bottom - y, ACCENT, rx=2)
+    return frame + "".join(out), bottom
+
+
+def phase_card_rows(events: list[Event], name: str) -> list[tuple[str, str]]:
+    rows = []
+    for e in events:
+        a = min(m.start for m in e.marks)
+        b = max((m.end or m.start) for m in e.marks)
+        rows.append((e.label, span_text(a, b)))
+    return rows + [("Recorded in", PHASE_RECORDS[name])]
 
 
 @figure(1, "overview/timeline", "whole-project", TIMELINE_INPUTS)
@@ -702,14 +806,17 @@ def whole_project(data: core.Data) -> Drawn:
                     marks[lane].append((m, e.family, e.label))
     title = "The project from June to 7 December 2026, in five phases"
     first, last = day("2026-06-01"), day("2026-12-12")
+    phase_events = [(name, make(data), ptitle, a, b) for name, make, a, b, _n, ptitle in PHASES]
+    default_phase = "4"
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"fig-whole-project-{size.variant}"
         kinds = {m.kind for lane in LANES for m, _f, _n in marks[lane]}
         fams = {f for lane in LANES for _m, f, _n in marks[lane]}
-        body, defs, y = legends(size, sid, kinds, fams, pad)
+        # The wide drawing names the families only on the Family buttons, whose dots carry their colours.
+        body, defs, y = legends(size, sid, kinds, [] if wide else fams, pad, short=wide)
         label_w = 250 if wide else 0
         x0, x1 = pad + label_w, size.w - pad
         dw = (x1 - x0) / ((last - first).days + 1)
@@ -720,8 +827,14 @@ def whole_project(data: core.Data) -> Drawn:
             bx0, bx1 = xd(day(a)), max(xd(day(b)) + dw, xd(day(a)) + s * 1.5)
             pid = f"{sid}-band{i}"
             defs.append(fade(pid, ACCENT, 0.32, fa, fb))
-            body.append(rect(bx0, y, bx1 - bx0, bh, f"url(#{pid})", rx=4))
-            body.append(t((bx0 + bx1) / 2, y + bh * 0.7, text, s, INK, "middle", 700, mono=True))
+            band = (rect(bx0, y, bx1 - bx0, bh, f"url(#{pid})", rx=4) +
+                    t((bx0 + bx1) / 2, y + bh * 0.7, text, s, INK, "middle", 700, mono=True))
+            hit = rect(min(bx0, (bx0 + bx1) / 2 - s * 1.2), y - 4, max(bx1 - bx0, s * 2.4), bh + 8, "transparent")
+            body.append(core.clickable(f"<title>{esc(phase_events[i][2])}</title>{hit}{band}", {"phase": text},
+                                       f"Show phase {text}: {phase_events[i][2]}"))
+            body.append(core.layer("phase", text, rect(min(bx0, (bx0 + bx1) / 2 - s * 1.2) - 3, y - 4,
+                                                       max(bx1 - bx0, s * 2.4) + 6, bh + 8, "none", INK, 2.5, rx=6),
+                                   text == default_phase))
         y += bh + s * 0.6
         ticks = date_ticks(first, last, 12)
         for d in ticks:
@@ -731,7 +844,7 @@ def whole_project(data: core.Data) -> Drawn:
         rows = []
         for i, lane in enumerate(LANES):
             if wide:
-                h = s * 2.3
+                h = s * 2.0
                 cy = y + h / 2
                 rows.append(t(pad, cy + s * 0.35, lane, s, INK))
             else:
@@ -744,13 +857,27 @@ def whole_project(data: core.Data) -> Drawn:
                 if m.kind == "fuzzy":
                     defs.append(fade(pid, color, 0.75))
                 a, b = max(m.start, first), min(m.end or m.start, last)
-                rows.append(draw_mark(m, xd(a), xd(b) + dw, cy, s * (1 if wide else 0.85), color, pid))
+                mark = draw_mark(m, xd(a), xd(b) + dw, cy, s * (1 if wide else 0.85), color, pid)
+                rows.append(core.layer("family", fam or "none", core.layer("kind", KIND_GROUP[m.kind], mark, True), True))
             y += h
             if i < len(LANES) - 1:
                 rows.append(line(pad, y, x1, y, LINE, 1, ' stroke-opacity="0.6"'))
         for d in ticks:
             body.append(line(xd(d), top - s * 0.2, xd(d), y, LINE, 1, ' stroke-dasharray="2 4"'))
         body.extend(rows)
+        body.append(line(pad, y + s * 0.6, x1, y + s * 0.6, LINE, 1))
+        y += s * 1.4
+        bottom = y
+        for i, (name, events, ptitle, a, b) in enumerate(phase_events):
+            if wide:
+                m, yb = phase_card_wide(pad, y, size.w - 2 * pad, f"Phase {i + 1}: {ptitle}", phase_card_rows(events, name),
+                                        size)
+            else:
+                m, yb = ov_parts.card(pad, y, size.w - 2 * pad, f"Phase {i + 1}: {ptitle}", phase_card_rows(events, name),
+                                      size, kicker=span_text(day(a), day(b)))
+            body.append(core.layer("phase", str(i + 1), m, str(i + 1) == default_phase))
+            bottom = max(bottom, yb)
+        y = bottom
         desc = ("Five phases: 1, the first campaign on the Jetson Thor rig, June to early September; 2, the first models "
                 "on the current rig, late September to 21 October; 3, the 220 demonstrations and the π0.5 retrains, 28 "
                 "October to 10 November; 4, scoring and the Isaac models, 23 to 29 November; 5, review, code and Isaac "
@@ -758,12 +885,18 @@ def whole_project(data: core.Data) -> Drawn:
         return core.svg(sid, size, y + pad * 0.8, title, desc, body, "".join(defs))
 
     panel = Panel("all", title, draw(WIDE), draw(PHONE))
-    caption = ("The whole project on one axis, June to 12 December 2026: one lane per kind of work, one mark per training "
-               "run, arm test, recording or piece of work on the records, coloured by model family (grey: no model). The "
-               "numbered bands are the phases of the chapters below: 1 the first campaign, 2 the first models on the "
-               "current rig, 3 the 220 demonstrations and the retrains, 4 scoring and the Isaac models, 5 review, code and "
-               "Isaac Apple. A band or bar with a soft edge is a span the records give only in words.")
-    return Drawn(core.static_body(panel), caption, title)
+    present = {f or "none" for lane in LANES for _m, f, _n in marks[lane]}
+    names = {"pi05": "π0.5", "isaac": "Isaac 0.5", "flux": "FLUX 3 Action", "none": "No model"}
+    options = [core.Option(k, names[k], color=colour_of(None if k == "none" else k), default=True)
+               for k in ("pi05", "isaac", "flux", "none") if k in present]
+    kinds = {m.kind for lane in LANES for m, _f, _n in marks[lane]}
+    rows = [core.Row("family", "Family", options, multi=True), kind_row(kinds),
+            core.Row("phase", "Phase", [core.Option(str(i + 1), f"{i + 1}") for i in range(len(PHASES))])]
+    body = core.explorer_body("fig-whole-project", rows, [panel], {"phase": default_phase}, "all")
+    caption = ("The whole project on one axis, June to 12 December 2026: a lane per kind of work, a mark per training run, "
+               "arm test, recording or piece of work, coloured by model family as on the <i>Family</i> buttons. The "
+               "numbered bands are the phases of the chapters below.")
+    return Drawn(body, caption, title)
 
 
 # ── The decisions over time ────────────────────────────────────────────────────────────────
@@ -780,24 +913,31 @@ def decisions_over_time(data: core.Data) -> Drawn:
         assert d.subject in SUBJECTS, d.subject
     first, last = day("2026-11-01"), day("2026-12-13")
     title = "The decisions on this page, by date and subject"
+    days = sorted({x.date for x in DECISIONS})
+    default_day = "2026-11-24"
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"fig-decisions-over-time-{size.variant}"
         body = []
-        label_w = 330 if wide else 0
+        label_w = 240 if wide else 0
         x0, x1 = pad + label_w, size.w - pad
         dw = (x1 - x0) / ((last - first).days + 1)
+        # The wide drawing: every circle as large, the count inside it, so that circles of neighbouring days stand
+        # side by side and none has to step up; the sentence that says so is in the caption.
+        radius = (lambda n: s * 0.54) if wide else (lambda n: s * (0.62 + 0.17 * (n - 1) ** 0.5))
+        assert not wide or 2 * radius(1) + 0.5 <= dw, "circles of neighbouring days would overlap"
         xd = lambda d: x0 + ((d - first).days + 0.5) * dw
         picks = ("2026-11-03", "2026-11-10", "2026-11-17", "2026-11-24", "2026-12-01", "2026-12-08") if wide else \
             ("2026-11-03", "2026-11-17", "2026-12-01")
         ticks = [day(x) for x in picks]
         y = pad
-        for part in core.wrap_text("A circle is one day; its number, how many decisions that day", size.w - 2 * pad, s):
+        for part in ([] if wide else
+                     core.wrap_text("A circle is one day; its number, how many decisions that day", size.w - 2 * pad, s)):
             body.append(t(pad, y + s, part, s, SUB))
             y += s * 1.35
-        y += s * 1.3
+        y += s * (0.9 if wide else 1.3)
         for d in ticks:
             body.append(t(xd(d), y, short_day(d), s, DIM, "middle", mono=True))
         y += s * 0.8
@@ -805,9 +945,11 @@ def decisions_over_time(data: core.Data) -> Drawn:
         rows = []
         for i, (key, name) in enumerate(SUBJECTS.items()):
             if wide:
-                h = s * 2.5
+                lines = ov_parts.wrap(name, label_w, s)
+                h = s * (2.5 if len(lines) > 1 else 2.2)
                 cy = y + h / 2
-                rows.append(t(pad, cy + s * 0.35, name, s, INK))
+                for j, part in enumerate(lines):
+                    rows.append(t(pad, cy + s * 0.35 + (j - (len(lines) - 1) / 2) * s * 1.2, part, s, INK))
             else:
                 h = s * 3.7
                 rows.append(t(pad, y + s * 1.15, name, s, INK))
@@ -816,29 +958,61 @@ def decisions_over_time(data: core.Data) -> Drawn:
             for dcs in DECISIONS:
                 if dcs.subject == key:
                     by_day.setdefault(day(dcs.date), []).append(dcs)
+            # Circles of days too close to stand side by side step up, so none hides another's number.
+            ends, level = [], {}
+            for d, ds in sorted(by_day.items()):
+                rr = radius(len(ds))
+                k = next((i for i, e in enumerate(ends) if e + (0.5 if wide else 6) <= xd(d) - rr), len(ends))
+                if k == len(ends):
+                    ends.append(0)
+                ends[k] = xd(d) + rr
+                level[d] = k
+            lift = 2 * max((radius(len(v)) for v in by_day.values()), default=0) + 10
+            if level and max(level.values()):
+                extra = max(level.values()) * lift
+                h += extra
+                cy += extra
             for d, ds in sorted(by_day.items()):
                 n = len(ds)
-                r = s * (0.5 + 0.17 * (n - 1) ** 0.5)
+                r = radius(n)
                 tip = f"{short_day(d)}: " + "; ".join(x.title for x in ds)
-                rows.append(f'<g><title>{esc(tip)}</title><circle cx="{xd(d):.1f}" cy="{cy:.1f}" r="{r:.1f}" '
-                            f'fill="{ACCENT}"/></g>')
+                ccy = cy - level[d] * lift
+                mark = (f'<circle cx="{xd(d):.1f}" cy="{ccy:.1f}" r="{r + 3:.1f}" fill="transparent"/>'
+                        f'<circle cx="{xd(d):.1f}" cy="{ccy:.1f}" r="{r:.1f}" fill="{ACCENT}"/>')
                 if n > 1:
-                    rows.append(t(xd(d), cy + s * 0.36, str(n), s, core.BG, "middle", 700, mono=True))
+                    mark += t(xd(d), ccy + s * 0.32, str(n), s * 0.9, core.BG, "middle", 700, mono=True)
+                rows.append(core.clickable(f"<title>{esc(tip)}</title>{mark}", {"day": d.isoformat()},
+                                           f"Show the decisions of {short_day(d)}"))
+                rows.append(core.layer("day", d.isoformat(), f'<circle cx="{xd(d):.1f}" cy="{ccy:.1f}" r="{r + 4:.1f}" '
+                                       f'fill="none" stroke="{INK}" stroke-width="2.5"/>', d.isoformat() == default_day))
             y += h
             if i < len(SUBJECTS) - 1:
                 rows.append(line(pad, y, x1, y, LINE, 1, ' stroke-opacity="0.6"'))
         for d in ticks:
             body.append(line(xd(d), top, xd(d), y, LINE, 1, ' stroke-dasharray="2 4"'))
         body.extend(rows)
+        body.append(line(pad, y + s * 0.6, x1, y + s * 0.6, LINE, 1))
+        y += s * 1.4
+        bottom = y
+        for dd in days:
+            these = [x for x in DECISIONS if x.date == dd]
+            # The wide card names each subject as the page's chapters do, short enough for one line a decision.
+            card_rows = [((SUBJECT_SHORT if wide else SUBJECTS)[x.subject], x.title) for x in these]
+            m, yb = ov_parts.card(pad, y, size.w - 2 * pad, f"{short_day(day(dd))}: {len(these)} decision"
+                                  f"{'s' if len(these) > 1 else ''}", card_rows, size, row_gap=0 if wide else 0.35)
+            body.append(core.layer("day", dd, m, dd == default_day))
+            bottom = max(bottom, yb)
         desc = "; ".join(f"{name}: " + ", ".join(f"{short_day(day(x.date))}, {x.title}" for x in DECISIONS if x.subject == key)
                          for key, name in SUBJECTS.items())
-        return core.svg(sid, size, y + pad * 0.8, title, desc, body)
+        return core.svg(sid, size, bottom + pad * 0.8, title, desc, body)
 
     panel = Panel("all", title, draw(WIDE), draw(PHONE))
     caption = (f"The {len(DECISIONS)} decisions this page shows, one row per subject, one column per day from 1 November "
-               "to 13 December 2026. A circle holds the decisions of one day; a pointer over it names them. The script "
-               "checks each card's words and date against the record that keeps it.")
-    return Drawn(core.static_body(panel), caption, title)
+               "to 13 December 2026. A circle holds the decisions of one day, its number how many; click it, or pick its "
+               "day, to list them. "
+               "The script checks each card's words and date against the record that keeps it.")
+    rows = [core.Row("day", "Day", [core.Option(dd, short_day(day(dd))) for dd in days])]
+    return Drawn(core.explorer_body("fig-decisions-over-time", rows, [panel], {"day": default_day}, "all"), caption, title)
 
 
 # ── The glossary: the table and its slots, the colours ─────────────────────────────────────
@@ -858,7 +1032,7 @@ def slot_map(data: core.Data) -> Drawn:
     title = "The table: two racks of six slots and the bin, and which slots the demonstrations use"
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"slot-map-{size.variant}"
         pid = f"{sid}-hatch"
@@ -937,13 +1111,18 @@ def slot_map(data: core.Data) -> Drawn:
             for part in core.wrap_text(f, size.w - 2 * pad, s):
                 body.append(t(pad, y, part, s, SUB))
                 y += s * 1.35
-        body.append(core.schematic(size))
+        if wide:
+            body.append(core.schematic(size))
+        else:  # on a phone the legend fills the top line, so the mark stands under the facts
+            body.append(t(size.w - pad, y + s * 0.4, "schematic", s, DIM, "end", italic=True))
+            y += s * 1.4
         desc = ("Left rack with slots L1 to L6, the bin, right rack with slots R1 to R6. Slots 1, 3 and 6 of each rack are "
                 "trained destinations; slots 2, 4 and 5 are held-out destinations, and slots 2 and 5 are never a source. "
                 "An arrow shows the move R3 to L6.")
         return core.svg(sid, size, y + pad * 0.3, title, desc, body, defs)
 
-    panel = Panel("all", title, draw(WIDE), draw(PHONE))
+    # A small diagram: the racks and the bin need 840 units, so it stands narrower than the column.
+    panel = Panel("all", title, draw(core.wide(880)), draw(PHONE))
     caption = ("The table drawn as every page draws it, not to scale: the left rack, the bin, the right rack, slots 1 to "
                "6 from left to right in each, left and right seen from the follower arm. A slot's fill gives its role as a "
                "destination in the 100 and the 220 demonstrations: solid, trained; hatched with a dashed edge, held out. "
@@ -951,7 +1130,7 @@ def slot_map(data: core.Data) -> Drawn:
     return Drawn(core.static_body(panel), caption, title)
 
 
-figure(1, "overview/glossary", "slot-map", ["ws220.json", "october.json", RIG])(slot_map)
+figure(3, "overview/glossary", "slot-map", ["ws220.json", "october.json", RIG])(slot_map)
 
 
 COLOUR_ROWS = [  # MEANINGS key, the conventions' name, the conventions' meaning
@@ -964,7 +1143,7 @@ COLOUR_ROWS = [  # MEANINGS key, the conventions' name, the conventions' meaning
 ]
 
 
-@figure(2, "overview/glossary", "colour-key", [CONVENTIONS])
+@figure(10, "overview/glossary", "colour-key", [CONVENTIONS])
 def colour_key(data: core.Data) -> Drawn:
     for _key, name, meaning in COLOUR_ROWS:
         says(data, CONVENTIONS, f"| {name} | {meaning} |")
@@ -972,7 +1151,7 @@ def colour_key(data: core.Data) -> Drawn:
     title = "The colours and fills of the documentation's figures"
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"colour-key-{size.variant}"
         pid = f"{sid}-hatch"
@@ -1022,7 +1201,8 @@ def colour_key(data: core.Data) -> Drawn:
             ". Trained slots solid, held-out slots hatched with a dashed edge, untried slots a dashed grey outline."
         return core.svg(sid, size, y + pad * 0.3, title, desc, body, hatch(pid, ACCENT))
 
-    panel = Panel("all", title, draw(WIDE), draw(PHONE))
+    # A key of six colours and three fills: it stands narrower than the column.
+    panel = Panel("all", title, draw(core.wide(900)), draw(PHONE))
     caption = ("The colour table of the development conventions, drawn with the colours the figures use "
                "(<code>MEANINGS</code> in <code>scripts/docs_figures/core.py</code>). Hue marks the model family; the "
                "role of a rack slot is told by fill, never by hue. Blue and violet are close for a reader with a colour "

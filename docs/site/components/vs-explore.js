@@ -9,19 +9,25 @@
 //       .vs-card[data-vs-set="k=v;…"][data-vs-marks="…"]   a takeaway: sets the rows, lights marks
 //     .vs-stage[data-vs-show="{key}"][data-vs-compare="{key}"]
 //       .vs-panel[data-vs-panel][hidden]   one state; the default one carries no `hidden`
+//       .vs-row[data-vs-multi]      on/off buttons instead: each shows or hides its layers
 //   .vs-plot[data-vs-guide]          a line plot: its .vs-pts circles and a hidden .vs-guide
 //   .vs-hl[data-vs-mark]             a ring a takeaway card shows
+//   [data-vs-layer="key=value"]      marks shown while that value is on (an on/off row) or
+//                                    picked (any other row); .vs-layer-off without JavaScript
+//   .vs-pick[data-vs-set]            a mark the reader can click or press Enter on; it sets
+//                                    the rows as a takeaway card does
 //
 // Without JavaScript the controls stay hidden and the default panel shows. The
 // component never moves focus, and scrolls only to bring a figure into view
 // when its takeaway card is pressed.
 (() => {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const has = (v, want) => (v instanceof Set ? v.has(want) : v === want);
   const holds = (cond, state) => {
     if (!cond) return true;
     const m = cond.match(/^([\w-]+)(!?=)(.*)$/);
     if (!m) return true;
-    return m[2] === '=' ? state[m[1]] === m[3] : state[m[1]] !== m[3];
+    return m[2] === '=' ? has(state[m[1]], m[3]) : !has(state[m[1]], m[3]);
   };
 
   function setup(fig) {
@@ -32,11 +38,26 @@
     const cards = [...controls.querySelectorAll('.vs-card')];
     const status = controls.querySelector('.vs-status');
     const panels = new Map([...stage.querySelectorAll(':scope > [data-vs-panel]')].map((p) => [p.dataset.vsPanel, p]));
+    const layers = [...stage.querySelectorAll('[data-vs-layer]')].map((el) => {
+      const at = el.dataset.vsLayer.indexOf('=');
+      return {el, key: el.dataset.vsLayer.slice(0, at), value: el.dataset.vsLayer.slice(at + 1)};
+    });
+    const picks = [...stage.querySelectorAll('.vs-pick[data-vs-set]')];
+    const multi = new Set(rows.filter((r) => r.hasAttribute('data-vs-multi')).map((r) => r.dataset.vsKey));
     const state = {};
     for (const row of rows) {
-      const on = row.querySelector('button[aria-pressed="true"]');
-      state[row.dataset.vsKey] = on ? on.dataset.vsValue : '';
+      const on = [...row.querySelectorAll('button[aria-pressed="true"]')];
+      state[row.dataset.vsKey] = multi.has(row.dataset.vsKey)
+        ? new Set(on.map((b) => b.dataset.vsValue)) : (on[0] ? on[0].dataset.vsValue : '');
     }
+    const assign = (sets) => {
+      for (const part of (sets || '').split(';')) {
+        const at = part.indexOf('=');
+        if (at <= 0) continue;
+        const key = part.slice(0, at), value = part.slice(at + 1);
+        state[key] = multi.has(key) ? new Set(value.split(/\s+/).filter(Boolean)) : value;
+      }
+    };
 
     function render() {
       const live = {};
@@ -44,6 +65,10 @@
         const key = row.dataset.vsKey;
         row.hidden = !holds(row.dataset.vsWhen, state);
         const buttons = [...row.querySelectorAll('button[data-vs-value]')];
+        if (multi.has(key)) {
+          for (const b of buttons) b.setAttribute('aria-pressed', String(state[key].has(b.dataset.vsValue)));
+          continue;
+        }
         for (const b of buttons) b.hidden = !holds(b.dataset.vsWhen, state);
         const shown = buttons.filter((b) => !b.hidden);
         if (!shown.some((b) => b.dataset.vsValue === state[key])) {
@@ -62,6 +87,7 @@
         panel.style.order = id === second ? '1' : '';
       }
       stage.classList.toggle('is-compare', Boolean(second));
+      for (const {el, key, value} of layers) el.classList.toggle('vs-layer-off', !has(state[key], value));
       if (status) {
         const names = [main, second].filter(Boolean).map((id) => panels.get(id)?.dataset.vsTitle).filter(Boolean);
         status.textContent = names.length ? `Showing ${names.join(' beside ')}` : '';
@@ -81,18 +107,39 @@
       row.addEventListener('click', (event) => {
         const b = event.target.closest('button[data-vs-value]');
         if (!b || b.hidden || !row.contains(b)) return;
-        state[row.dataset.vsKey] = b.dataset.vsValue;
+        const key = row.dataset.vsKey, value = b.dataset.vsValue;
+        if (multi.has(key)) {
+          if (state[key].has(value)) state[key].delete(value); else state[key].add(value);
+        } else state[key] = value;
         for (const c of cards) c.setAttribute('aria-pressed', 'false');
         light([]);
         render();
+        if (multi.has(key) && status) status.textContent = `${b.textContent.trim()} ${state[key].has(value) ? 'shown' : 'hidden'}`;
+      });
+    }
+    for (const pick of picks) {
+      const go = () => {
+        assign(pick.dataset.vsSet);
+        for (const c of cards) c.setAttribute('aria-pressed', 'false');
+        light([]);
+        render();
+        // A pick that hid its own panel would leave focus nowhere: move it to the same pick
+        // in the panel now shown, or else to the button the pick pressed.
+        if (!pick.getClientRects().length) {
+          const same = picks.find((p) => p !== pick && p.dataset.vsSet === pick.dataset.vsSet && p.getClientRects().length);
+          const first = (pick.dataset.vsSet || '').split(';')[0].split('=')[0];
+          const row = rows.find((r) => r.dataset.vsKey === first && !r.hidden);
+          (same || row?.querySelector('button[aria-pressed="true"]'))?.focus({preventScroll: true});
+        }
+      };
+      pick.addEventListener('click', go);
+      pick.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go(); }
       });
     }
     for (const card of cards) {
       card.addEventListener('click', () => {
-        for (const part of (card.dataset.vsSet || '').split(';')) {
-          const at = part.indexOf('=');
-          if (at > 0) state[part.slice(0, at)] = part.slice(at + 1);
-        }
+        assign(card.dataset.vsSet);
         render();
         for (const c of cards) c.setAttribute('aria-pressed', String(c === card));
         light((card.dataset.vsMarks || '').split(/\s+/).filter(Boolean));

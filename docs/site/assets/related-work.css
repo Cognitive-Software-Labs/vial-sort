@@ -1,0 +1,11 @@
+/* The Related work pages (docs/topics/related/<page>/index.md). A card per published work
+   uses the ledger of overview.css (.dc-list, .dc-card); this file adds the original figures
+   of CC BY 4.0 papers, shown on a white ground as the papers print them, with their credit
+   line under each. Colours and fonts are the kit's. */
+.rw-orig { margin: 20px 0 24px; }
+.rw-orig img { display: block; width: 100%; max-width: 1080px; height: auto; background: #fff;
+  border-radius: 10px; box-shadow: 0 0 0 1px var(--border); }
+.rw-orig.rw-small img { max-width: 720px; }
+.rw-orig figcaption { margin-top: 10px; }
+.rw-credit { display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.dc-card .dc-links { font-size: 14px; }

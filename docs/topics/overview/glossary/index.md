@@ -1,24 +1,26 @@
 +++
-title = "Glossary"
-brand_sub = "the task · places · cameras · testing and scoring · data sets · models · colours · where the detail is"
+title = "What every name means"
+brand_sub = "the task · places · cameras · testing and scoring · data sets · models · how models work · where things run · colours · where the detail is"
 description = "Every name the documentation uses, each with a short meaning and a link to the record that defines it: the task, the slots, the cameras, the scoring terms, the data sets, the models and the colours of the figures."
 page_only = "gathers the terms and names that the records define, each linked to its defining record; it defines no term of its own"
-components = ["toc", "nav", "filelinks"]
+components = ["toc", "nav", "filelinks", "vs-explore"]
 page_css = ["build-sheet.css", "../site/assets/structure.css", "../site/assets/vs-figures.css", "../site/assets/overview.css"]
-toc = [["Overview", "#overview"], ["The task", "#the-task"], ["Places", "#places"], ["Cameras", "#cameras"], ["Testing and scoring", "#testing-and-scoring"], ["Data sets", "#data-sets"], ["Models", "#models"], ["Colours", "#colours"], ["The detail", "#where-the-detail-is"]]
+toc = [["Overview", "#overview"], ["The task", "#the-task"], ["Places", "#places"], ["Cameras", "#cameras"], ["Testing and scoring", "#testing-and-scoring"], ["Data sets", "#data-sets"], ["Models", "#models"], ["How models work", "#how-the-models-work"], ["Where things run", "#where-things-run"], ["Colours", "#colours"], ["The detail", "#where-the-detail-is"]]
 +++
 
-# Glossary
+# What every name means
 
 <section class="card" id="overview">
 
-<p class="opening-kind"><span class="opening-label">Overview · glossary</span><span class="opening-scope">Gathers from the records; defines no term</span></p>
+<p class="opening-kind"><span class="opening-label">Overview · every name</span><span class="opening-scope">Gathers from the records; defines no term</span></p>
 
-## Glossary <span class="opening-sub">— every name the pages use, and where it is defined</span>
+## What every name means <span class="opening-sub">— every name the pages use, and where it is defined</span>
 
 <p class="bs-lead">The words of the task, the slots of the table, the five cameras, the scoring terms, the data sets, the models with all their other names, and the colours of the figures. Each row links the record that defines it.</p>
 
 <p class="opening-records">Gathered from the <a href="docs.development.conventions.md.html#terms">terms of the development conventions</a>, the <a href="evaluation-record.html#terms">terms of the evaluation record</a>, and the records of <a href="task-and-rig-record.html">the task and rig</a>, <a href="demonstrations-record.html">demonstrations</a> and <a href="models-record.html">models</a>. Where a term has older names, the row gives them so that an old note can still be read.</p>
+
+<p class="ov-pages"><span>Overview, page 6 of 6</span> <a href="where-it-stands.html">Where the project stands</a> · <a href="timeline.html">How the project got here</a> · <a href="what-was-tried.html">What was tried, and what came of it</a> · <a href="what-went-wrong.html">What went wrong, and how it was found</a> · <a href="decisions.html">Who decided what, and why</a> · <b>What every name means</b></p>
 
 <ol class="opening-plan" start="2" aria-label="Chapters of this page">
 <li><a href="#the-task">The task</a></li>
@@ -27,6 +29,8 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["Places", "#places
 <li><a href="#testing-and-scoring">Testing and scoring</a></li>
 <li><a href="#data-sets">Data sets</a></li>
 <li><a href="#models">Models</a></li>
+<li><a href="#how-the-models-work">How models work</a></li>
+<li><a href="#where-things-run">Where things run</a></li>
 <li><a href="#colours">Colours</a></li>
 <li><a href="#where-the-detail-is">The detail</a></li>
 </ol>
@@ -38,6 +42,14 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["Places", "#places
 ## A command names a source slot and a destination; one attempt of the arm at it is a rollout
 
 <p class="bs-lead">A person types one sentence, the command, and the follower arm takes one vial from the named slot and puts it in the named destination. Nobody steers it while it runs.</p>
+
+<!-- include: fragments/overview/glossary/command-parts.html -->
+
+<a href="#fig-command-parts">Figure 1</a> takes one command apart: the code the operator types, `/go R3 L6`, becomes one sentence, and each part of that sentence names the source or the destination by number and rack. The first 100 demonstrations wrote each part several ways; the 220 and every training copy write it one way.
+
+<!-- include: fragments/overview/glossary/run-session-take.html -->
+
+<a href="#fig-run-session-take">Figure 2</a> shows how the words of a test nest: a run is one model at one checkpoint in one mode, a session one launch of the rollout program, a take one recorded episode, and a rollout the take that counts.
 
 <div class="scroll" role="region" aria-label="Terms of the task" tabindex="0" data-reader-horizontal>
 <table class="gl-table">
@@ -83,7 +95,7 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["Places", "#places
 </table>
 </div>
 
-<a href="#fig-slot-map">Figure 1</a> draws the table with each slot's role as a destination. In August, on the earlier rig, the left rack was the one on the left of the side camera ([task and rig record, earlier rigs](task-and-rig-record.html#earlier-rigs)).
+<a href="#fig-slot-map">Figure 3</a> draws the table with each slot's role as a destination. In August, on the earlier rig, the left rack was the one on the left of the side camera ([task and rig record, earlier rigs](task-and-rig-record.html#earlier-rigs)).
 
 </section>
 
@@ -92,6 +104,10 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["Places", "#places
 ## Five cameras, each with a page name and a recording key
 
 <p class="bs-lead">The pages use the names; the recordings, the code and some records use the keys, which name the streams in the recorded datasets.</p>
+
+<!-- include: fragments/overview/glossary/camera-names.html -->
+
+<a href="#fig-camera-names">Figure 4</a> sets each name against its key and counts the models that read the camera: the overhead and the gripper cameras feed every model but Sweet Corn, which saw the earlier layout's cameras, and no model reads the depth stream.
 
 <div class="scroll" role="region" aria-label="The five cameras" tabindex="0" data-reader-horizontal>
 <table class="gl-table">
@@ -116,6 +132,10 @@ The names are in the [development conventions](docs.development.conventions.md.h
 ## A run's score is the mean of its 12 rack-slot shares; each rollout ends in one of three stages
 
 <p class="bs-lead">The words of a test: how a rollout ends, how it is scored, and how a run's numbers are summed up.</p>
+
+<!-- include: fragments/overview/glossary/scoring-terms.html -->
+
+<a href="#fig-scoring-terms">Figure 5</a> groups the table's words by what they describe, from the three ways a rollout can end to the pass a run needs.
 
 <div class="scroll" role="region" aria-label="Terms of testing and scoring" tabindex="0" data-reader-horizontal>
 <table class="gl-table">
@@ -147,6 +167,10 @@ The names are in the [development conventions](docs.development.conventions.md.h
 
 <p class="bs-lead">Each set has a published name and older names in the Lab notes and on the workstation.</p>
 
+<!-- include: fragments/overview/glossary/set-names.html -->
+
+<a href="#fig-set-names">Figure 6</a> puts each set's names side by side, so that “ws220”, `vial-sort-ws220_canon` and `vial-sort-slots-220` read as one set.
+
 <div class="scroll" role="region" aria-label="The data sets" tabindex="0" data-reader-horizontal>
 <table class="gl-table">
 <thead><tr><th scope="col">Name</th><th scope="col">What it is</th><th scope="col">Other names</th></tr></thead>
@@ -169,6 +193,10 @@ Where each set is published and how many demonstrations each move has are in the
 ## Every model has a name on the website, often other names in the notes, and a run id
 
 <p class="bs-lead">The website gives each model a name; the Lab notes and the files use letters and step counts. “A” is Plain Bagel and “B” is Mango Pudding.</p>
+
+<!-- include: fragments/overview/glossary/model-names.html -->
+
+<a href="#fig-model-names">Figure 7</a> is the quickest way back from a name in an old note to a model: pick one to see its website name, the names the Lab notes and files give it, its run id, its Hugging Face repository and its family together.
 
 <div class="scroll" role="region" aria-label="The models" tabindex="0" data-reader-horizontal>
 <table class="gl-table">
@@ -196,6 +224,67 @@ The repositories are under Sari Abdan's account on Hugging Face. The models of t
 
 </section>
 
+<section class="card" id="how-the-models-work">
+
+## A model reads the cameras, the joints and the command, and writes a chunk of joint targets
+
+<p class="bs-lead">The words the Methods, Related work and Architecture pages use for what goes into a model, what comes out and how it was trained. <a href="learning-basics.html">Learning from demos, the basics</a> explains them in order.</p>
+
+<!-- include: fragments/overview/glossary/model-terms.html -->
+
+<a href="#fig-model-terms">Figure 8</a> groups the table's words: what a model reads and writes, its parts, and how it was trained.
+
+<div class="scroll" role="region" aria-label="Terms of how the models work" tabindex="0" data-reader-horizontal>
+<table class="gl-table">
+<thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Defined in</th></tr></thead>
+<tbody>
+<tr><th scope="row">Leader arm, follower arm</th><td>The person moves the leader arm and the follower arm copies it. In a rollout the model drives the follower.</td><td><a href="demonstrations-record.html#what-a-demonstration-is">Demonstrations, what a demonstration is</a></td></tr>
+<tr><th scope="row"><code>action</code>, <code>observation.state</code></th><td>The two sets of six joint values in every recorded frame: <code>action</code> is the leader's position, the one the person set; <code>observation.state</code> is the follower's measured position. A model reads the second and learns to output the first.</td><td><a href="demonstrations-record.html#what-a-demonstration-is">Demonstrations, what a demonstration is</a></td></tr>
+<tr><th scope="row">Gripper value</th><td>In LeRobot as installed on 2026-12-13, the gripper is read on a 0 to 100 scale of its calibrated range, 0 closed, and the five arm joints in degrees. Many records and figures still give gripper values in degrees; whether the October and November recordings used the same scale is not checked.</td><td><a href="demonstrations-record.html#readings-of-2026-12-13-from-the-data-folders">Demonstrations, readings from the data folders</a></td></tr>
+<tr><th scope="row">Action chunk</th><td>A run of future joint targets predicted in one go; the arm runs the first part, then the model looks again. π0.5 predicts 50 and runs 15, Isaac 0.5 60 and 30, FLUX 3 Action 42 and 32.</td><td><a href="related-work-record.html#act-and-action-chunking-zhao-and-others-2023">Related work, ACT and action chunking</a></td></tr>
+<tr><th scope="row">Action expert</th><td>The part of π0.5 or Isaac 0.5 that writes the actions, beside the part that reads images and text: “a separate action expert that produces continuous actions via flow matching”.</td><td><a href="related-work-record.html#pi0-physical-intelligence-2024">Related work, π0</a></td></tr>
+<tr><th scope="row">Flow matching</th><td>The way the action experts of π0.5 and Isaac 0.5 are trained to produce continuous actions.</td><td><a href="related-work-record.html#flow-matching-lipman-and-others-2022">Related work, flow matching</a></td></tr>
+<tr><th scope="row">PaliGemma</th><td>The vision-language model π0.5 is built on: a SigLIP vision encoder and the Gemma-2B language model.</td><td><a href="related-work-record.html#paligemma-google-2024">Related work, PaliGemma</a></td></tr>
+<tr><th scope="row">FAST</th><td>An action tokenizer that turns actions into discrete tokens. π0.5's pre-training and Isaac 0.5 use it; the runs here train only the continuous heads.</td><td><a href="related-work-record.html#fast-physical-intelligence-2025">Related work, FAST</a></td></tr>
+<tr><th scope="row">Full fine-tune</th><td>Every weight of the model is trained, with no frozen part and no adapters: all about 3.6 billion of π0.5.</td><td><a href="models-record.html#readings-of-2026-12-13-from-the-checkpoints">Models, readings from the checkpoints</a></td></tr>
+<tr><th scope="row">LoRA</th><td>Low-rank adaptation: the large base model stays frozen and small added matrices are trained instead. The FLUX runs train about 137 million parameters this way.</td><td><a href="related-work-record.html#lora-hu-and-others-2021">Related work, LoRA</a></td></tr>
+<tr><th scope="row">EMA weights</th><td>A slowly moving average of the weights over training, saved next to the raw weights. A rollout is run with one or the other.</td><td><a href="models-record.html#crispy-falafel">Models, Crispy Falafel</a></td></tr>
+<tr><th scope="row">Quantiles, q01 and q99</th><td>The 1st and 99th percentile of each joint in the training data, used to scale the joints for the model. Merging the datasets changed the q99 of the gripper and the wrist; setting both back on Mango Lassi's weights fixed the grasp (Mango Sorbet).</td><td><a href="training-record.html#normalisation-and-the-quantile-pinning">Training, normalisation and the quantile pinning</a></td></tr>
+<tr><th scope="row">Operator-free start</th><td>Training frames from the start of a demonstration, where the operator is in view of the wrist camera, replaced by views of the arm with nobody near it.</td><td><a href="demonstrations-record.html#known-problems">Demonstrations, known problems</a></td></tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+<section class="card" id="where-things-run">
+
+## The arm, the cameras, every rollout and most trainings are on the workstation; two π0.5 retrains ran on the university cluster
+
+<p class="bs-lead">The words the Architecture pages use for the machines and the programs. <a href="the-code.html">The code</a> has the whole map.</p>
+
+<!-- include: fragments/overview/glossary/place-terms.html -->
+
+<a href="#fig-place-terms">Figure 9</a> groups the table's words into the machines, the programs and where things are kept.
+
+<div class="scroll" role="region" aria-label="Terms of where things run" tabindex="0" data-reader-horizontal>
+<table class="gl-table">
+<thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Defined in</th></tr></thead>
+<tbody>
+<tr><th scope="row">The workstation</th><td>The machine with the arm pair, the five cameras and an RTX PRO 6000 GPU. Every rollout runs here, and so do the trainings started from the menu and the site's data scripts.</td><td><a href="architecture-record.html#the-machines">Architecture, the machines</a></td></tr>
+<tr><th scope="row">The cluster</th><td>The university's cluster: the π0.5 retrains Plain Bagel and Mango Pudding, in chained 12-hour jobs on A100 cards, and the offline probes. A job for Isaac 0.5 exists there too, but both Isaac models trained on the workstation.</td><td><a href="architecture-record.html#the-machines">Architecture, the machines</a></td></tr>
+<tr><th scope="row">The Jetson Thor</th><td>The first campaign's rig, June to early September 2026. Nothing runs on it today; its files are an archive in <code>lab/history/</code>.</td><td><a href="architecture-record.html#the-machines">Architecture, the machines</a></td></tr>
+<tr><th scope="row">The data folder</th><td><code>~/lerobot</code> on the workstation: the recorded datasets, the training outputs and the rollout reports. It is not in this repository.</td><td><a href="architecture-record.html#where-each-kind-of-file-lives">Architecture, where each kind of file lives</a></td></tr>
+<tr><th scope="row">Launcher</th><td>The script that starts a rollout session for one family: <code>pi05.sh</code>, <code>isaac.sh</code> or <code>flux.sh</code> in <code>lab/rollout/</code>, chosen from <code>rollout_menu.py</code>.</td><td><a href="architecture-record.html#the-path-stage-by-stage">Architecture, the path stage by stage</a></td></tr>
+<tr><th scope="row">Isaac server</th><td><code>isaac_server.py</code>: Isaac 0.5 runs in a second process on the workstation, with its own LeRobot, and answers the session's requests for chunks over a local socket.</td><td><a href="architecture-record.html#the-isaac-server-a-second-process-not-a-second-machine">Architecture, the Isaac server</a></td></tr>
+<tr><th scope="row">Quest teleoperation</th><td>Driving the follower arm with a Meta Quest controller through the headset's browser, instead of the leader arm.</td><td><a href="architecture-record.html#from-the-arms-to-a-trained-model">Architecture, from the arms to a trained model</a></td></tr>
+<tr><th scope="row">The two sites</th><td>The public website, built with Astro from <code>src/</code>, and this documentation site, built by the documentation kit from <code>docs/</code>. A push to <code>main</code> publishes both.</td><td><a href="architecture-record.html#two-sites">Architecture, two sites</a></td></tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
 <section class="card" id="colours">
 
 ## One colour per model family on every page; a slot's role is shown by its fill
@@ -204,7 +293,7 @@ The repositories are under Sari Abdan's account on Hugging Face. The models of t
 
 <!-- include: fragments/overview/glossary/colour-key.html -->
 
-<a href="#fig-colour-key">Figure 2</a> is the key to every figure of this documentation. The colours are set in the [development conventions](docs.development.conventions.md.html#colours-in-the-documentations-figures).
+<a href="#fig-colour-key">Figure 10</a> is the key to every figure of this documentation. The colours are set in the [development conventions](docs.development.conventions.md.html#colours-in-the-documentations-figures).
 
 </section>
 
@@ -214,12 +303,16 @@ The repositories are under Sari Abdan's account on Hugging Face. The models of t
 
 <p class="bs-lead">The glossary is the short form. The records give each term's source in the code or the data.</p>
 
+<!-- include: fragments/overview/glossary/old-names.html -->
+
+<a href="#fig-old-names">Figure 11</a> lists the terms that replaced older names, so that an old note or worklog entry can still be read.
+
 <div class="bs-checks open-points">
 <div class="bs-check"><span class="bs-badge bs-ok">The terms</span><h3>Development conventions</h3><p>The term a record uses and the older names it replaces, with the decisions that settled them (<a href="docs.development.conventions.md.html#terms">terms</a>).</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">The models</span><h3>Models record</h3><p>Every model: what it started from, what it saw, its settings and its story (<a href="models-record.html#all-models">all models</a>).</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">The website</span><h3>Its own glossary</h3><p>The website prints the project's terms from <code>src/lib/glossary.ts</code>, the source the evaluation record's terms come from (<a href="evaluation-record.html#where-these-facts-come-from">where these facts come from</a>).</p></div>
 </div>
 
-When each model was trained and tested is on the <a href="timeline.html">Timeline</a>; why the names changed is on the <a href="decisions.html#names">Decisions</a> page.
+When each model was trained and tested is on <a href="timeline.html">How the project got here</a>; why the names changed is on <a href="decisions.html#names">Who decided what, and why</a>.
 
 </section>

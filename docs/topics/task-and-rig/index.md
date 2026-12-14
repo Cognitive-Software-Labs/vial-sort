@@ -2,8 +2,8 @@
 title = "The task and the rig"
 brand_sub = "the task · the arm · racks and slots · cameras · commands · earlier rigs · left open"
 description = "What the robot is asked to do and the hardware it does it with: the arm pair, the racks and their slots, the vials, the five cameras and the earlier rigs."
-components = ["toc", "nav", "filelinks", "lightbox", "panel-switcher"]
-page_css = ["build-sheet.css", "../site/assets/figure-columns.css", "../site/assets/structure.css"]
+components = ["toc", "nav", "filelinks", "lightbox", "panel-switcher", "vs-explore"]
+page_css = ["build-sheet.css", "../site/assets/figure-columns.css", "../site/assets/structure.css", "../site/assets/vs-figures.css"]
 toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-arm"], ["Five cameras", "#the-five-cameras"], ["Who sees what", "#which-models-see-which-cameras"], ["Commands", "#what-a-command-looks-like"], ["Earlier rigs", "#earlier-rigs"], ["Not verified", "#not-verified"], ["Left open", "#what-is-left-open"]]
 +++
 
@@ -40,63 +40,7 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 <p class="bs-lead">A person types one command, and the follower arm takes the vial from the named slot and puts it in the named slot of either rack or in the bin.</p>
 
 <span id="racks-slots-and-the-bin"></span>
-<style>
-/* Local to this page: a figure with a second, narrower drawing shows it when the figure is too narrow
-   for the wide drawing's labels to stay at 11 px or more. */
-.fig-switch {container-type:inline-size;container-name:figswitch;}
-.fig-switch > svg.fig-narrow {display:none;}
-@container figswitch (max-width: 359.98px) {
-  .fig-switch > svg.fig-wide {display:none;}
-  .fig-switch > svg.fig-narrow {display:block;}
-}
-</style>
-<figure id="fig-racks" class="fig-switch">
-<svg class="inline-fig fig-wide" viewBox="0 0 1000 310" role="img" aria-label="The website's drawing of the table: the left rack with slots L1 to L6, the bin, and the right rack with slots R1 to R6, slots numbered 1 to 6 from left to right in each rack. An arrow shows the recorded move R3 to L6. Slots 1, 3 and 6 have solid rings, slot 4 a half-dashed ring and slots 2 and 5 dashed rings.">
-<defs><marker id="fig-racks-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#39d2c0"/></marker></defs>
-<g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<rect x="26" y="160" width="416" height="80" rx="40" fill="#1b2430" stroke="#2f3b4a" stroke-width="2"/>
-<rect x="558" y="160" width="416" height="80" rx="40" fill="#1b2430" stroke="#2f3b4a" stroke-width="2"/>
-<rect x="460" y="164" width="80" height="72" rx="10" fill="none" stroke="#a9b4c2" stroke-width="3"/>
-<g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="34" font-weight="600" text-anchor="middle">
-<circle cx="64" cy="200" r="30" fill="#121a24" stroke="#e6edf3" stroke-width="3"/><text x="64" y="212" fill="#e6edf3">L1</text>
-<circle cx="132" cy="200" r="30" fill="#121a24" stroke="#7d8896" stroke-width="3" stroke-dasharray="7 6"/><text x="132" y="212" fill="#7d8896">L2</text>
-<circle cx="200" cy="200" r="30" fill="#121a24" stroke="#e6edf3" stroke-width="3"/><text x="200" y="212" fill="#e6edf3">L3</text>
-<circle cx="268" cy="200" r="30" fill="#121a24"/><path d="M238 200A30 30 0 0 1 298 200" fill="none" stroke="#e6edf3" stroke-width="3"/><path d="M298 200A30 30 0 0 1 238 200" fill="none" stroke="#e6edf3" stroke-width="3" stroke-dasharray="7 6"/><text x="268" y="212" fill="#e6edf3">L4</text>
-<circle cx="336" cy="200" r="30" fill="#121a24" stroke="#7d8896" stroke-width="3" stroke-dasharray="7 6"/><text x="336" y="212" fill="#7d8896">L5</text>
-<circle cx="404" cy="200" r="30" fill="#0f1d22" stroke="#39d2c0" stroke-width="4"/><text x="404" y="212" fill="#39d2c0">L6</text>
-<circle cx="596" cy="200" r="30" fill="#121a24" stroke="#e6edf3" stroke-width="3"/><text x="596" y="212" fill="#e6edf3">R1</text>
-<circle cx="664" cy="200" r="30" fill="#121a24" stroke="#7d8896" stroke-width="3" stroke-dasharray="7 6"/><text x="664" y="212" fill="#7d8896">R2</text>
-<circle cx="732" cy="200" r="30" fill="#0f1d22" stroke="#39d2c0" stroke-width="4"/><text x="732" y="212" fill="#39d2c0">R3</text>
-<circle cx="800" cy="200" r="30" fill="#121a24"/><path d="M770 200A30 30 0 0 1 830 200" fill="none" stroke="#e6edf3" stroke-width="3"/><path d="M830 200A30 30 0 0 1 770 200" fill="none" stroke="#e6edf3" stroke-width="3" stroke-dasharray="7 6"/><text x="800" y="212" fill="#e6edf3">R4</text>
-<circle cx="868" cy="200" r="30" fill="#121a24" stroke="#7d8896" stroke-width="3" stroke-dasharray="7 6"/><text x="868" y="212" fill="#7d8896">R5</text>
-<circle cx="936" cy="200" r="30" fill="#121a24" stroke="#e6edf3" stroke-width="3"/><text x="936" y="212" fill="#e6edf3">R6</text>
-</g>
-<path d="M716 160Q570 34 420 160" fill="none" stroke="#39d2c0" stroke-width="4" marker-end="url(#fig-racks-head)"/>
-<text x="568" y="62" font-size="36" font-weight="600" fill="#39d2c0" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,monospace">R3 → L6</text>
-<text x="234" y="292" font-size="34" fill="#a9b4c2" text-anchor="middle">left rack</text>
-<text x="500" y="292" font-size="34" fill="#a9b4c2" text-anchor="middle">bin</text>
-<text x="766" y="292" font-size="34" fill="#a9b4c2" text-anchor="middle">right rack</text>
-</g>
-</svg>
-<svg class="inline-fig fig-narrow" viewBox="0 0 420 360" role="img" aria-label="The website's drawing of the table, stacked for a narrow screen: the left rack with slots L1 to L6, the bin, and the right rack with slots R1 to R6, slots numbered 1 to 6 from left to right in each rack. An arrow shows the recorded move R3 to L6. Slots 1, 3 and 6 have solid rings, slot 4 a half-dashed ring and slots 2 and 5 dashed rings.">
-<defs><marker id="fig-racks-head-narrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#39d2c0"/></marker></defs>
-<g font-family="'IBM Plex Sans',system-ui,sans-serif">
-<text x="18" y="44" font-size="24" fill="#a9b4c2">left rack</text>
-<rect x="18" y="66" width="388" height="60" rx="30" fill="#1b2430" stroke="#2f3b4a" stroke-width="2"/>
-<rect x="175" y="160" width="70" height="56" rx="10" fill="none" stroke="#a9b4c2" stroke-width="3"/>
-<text x="163" y="196" font-size="24" fill="#a9b4c2" text-anchor="end">bin</text>
-<text x="18" y="258" font-size="24" fill="#a9b4c2">right rack</text>
-<rect x="18" y="280" width="388" height="60" rx="30" fill="#1b2430" stroke="#2f3b4a" stroke-width="2"/>
-<g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="23" font-weight="600" text-anchor="middle">
-<circle cx="52" cy="96" r="27" fill="#121a24" stroke="#e6edf3" stroke-width="3"/><text x="52" y="104" fill="#e6edf3">L1</text><circle cx="116" cy="96" r="27" fill="#121a24" stroke="#7d8896" stroke-width="3" stroke-dasharray="7 6"/><text x="116" y="104" fill="#7d8896">L2</text><circle cx="180" cy="96" r="27" fill="#121a24" stroke="#e6edf3" stroke-width="3"/><text x="180" y="104" fill="#e6edf3">L3</text><circle cx="244" cy="96" r="27" fill="#121a24"/><path d="M217 96A27 27 0 0 1 271 96" fill="none" stroke="#e6edf3" stroke-width="3"/><path d="M271 96A27 27 0 0 1 217 96" fill="none" stroke="#e6edf3" stroke-width="3" stroke-dasharray="7 6"/><text x="244" y="104" fill="#e6edf3">L4</text><circle cx="308" cy="96" r="27" fill="#121a24" stroke="#7d8896" stroke-width="3" stroke-dasharray="7 6"/><text x="308" y="104" fill="#7d8896">L5</text><circle cx="372" cy="96" r="27" fill="#0f1d22" stroke="#39d2c0" stroke-width="4"/><text x="372" y="104" fill="#39d2c0">L6</text>
-<circle cx="52" cy="310" r="27" fill="#121a24" stroke="#e6edf3" stroke-width="3"/><text x="52" y="318" fill="#e6edf3">R1</text><circle cx="116" cy="310" r="27" fill="#121a24" stroke="#7d8896" stroke-width="3" stroke-dasharray="7 6"/><text x="116" y="318" fill="#7d8896">R2</text><circle cx="180" cy="310" r="27" fill="#0f1d22" stroke="#39d2c0" stroke-width="4"/><text x="180" y="318" fill="#39d2c0">R3</text><circle cx="244" cy="310" r="27" fill="#121a24"/><path d="M217 310A27 27 0 0 1 271 310" fill="none" stroke="#e6edf3" stroke-width="3"/><path d="M271 310A27 27 0 0 1 217 310" fill="none" stroke="#e6edf3" stroke-width="3" stroke-dasharray="7 6"/><text x="244" y="318" fill="#e6edf3">R4</text><circle cx="308" cy="310" r="27" fill="#121a24" stroke="#7d8896" stroke-width="3" stroke-dasharray="7 6"/><text x="308" y="318" fill="#7d8896">R5</text><circle cx="372" cy="310" r="27" fill="#121a24" stroke="#e6edf3" stroke-width="3"/><text x="372" y="318" fill="#e6edf3">R6</text>
-</g>
-<path d="M184 282Q300 200 364 130" fill="none" stroke="#39d2c0" stroke-width="4" marker-end="url(#fig-racks-head-narrow)"/>
-<text x="404" y="244" font-size="24" font-weight="600" fill="#39d2c0" text-anchor="end" font-family="'IBM Plex Mono',ui-monospace,monospace">R3 → L6</text>
-</g>
-</svg>
-<figcaption><b>Figure 1.</b> The table as every page of the website draws it, with the recorded move <code>R3 → L6</code>. In the 100- and 220-demonstration sets, slots 1, 3 and 6 (solid rings) are sources and destinations, slot 4 (half dashed) is only a source, and slots 2 and 5 (dashed) are neither: they are held out. The bin is only ever a destination. A schematic drawn in the page source from the record, not a plan of the table.</figcaption>
-</figure>
+<!-- include: fragments/task-and-rig/racks.html -->
 
 <div class="bs-grid g2">
 <div class="bs-part bs-teal"><span class="bs-label">Read the figure</span><h3>Twelve slots and a bin, named by position</h3><ul>
@@ -113,7 +57,7 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 </ul></div>
 </div>
 
-[Figure 1](#fig-racks) is the drawing the website uses for every move. A move is the whole task: one vial, from one named slot to one named place, and nobody steers the arm while it runs. The held-out slots test whether a model can reach slots no demonstration used ([the task](task-and-rig-record.html#the-task), [racks, slots and the bin](task-and-rig-record.html#racks-slots-and-the-bin)). Everything on this page was read from the website's files and the Lab notes, and Sari Abdan reviewed it on 5 December ([not verified](#not-verified)).
+<a href="#fig-racks">Figure 1</a> is the table as the website draws it, slot by slot. Each slot shows its two roles at once: slot 4 is a source in both sets but never a destination, slots 2 and 5 are neither, and the bin is only a destination. Pick a place to see how many demonstrations start and end there, and how Plain Bagel did when asked for it. A move is the whole task: one vial, from one named slot to one named place, and nobody steers the arm while it runs. The held-out slots test whether a model can reach slots no demonstration used ([the task](task-and-rig-record.html#the-task), [racks, slots and the bin](task-and-rig-record.html#racks-slots-and-the-bin)). Everything on this page was read from the website's files and the Lab notes, and Sari Abdan reviewed it on 5 December ([not verified](#not-verified)).
 
 </section>
 
@@ -149,6 +93,14 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 
 [Figure 2](#fig-loop) is the whole method in three steps. The same follower arm both copies the person during a demonstration and acts alone in a rollout, so what a model learns is how this arm moved while a person drove it ([demonstrate, train, run](task-and-rig-record.html#demonstrate-train-run), [the arm](task-and-rig-record.html#the-arm)). Which moves were demonstrated is in [Demonstrations](demonstrations.html); how rollouts are run and scored is in [Evaluation](evaluation.html).
 
+<!-- include: fragments/task-and-rig/joints.html -->
+
+<a href="#fig-joints">Figure 3</a> draws the follower arm as the chain of joints the recordings name, from the base to the gripper. The records say little about most joints; the gripper and the wrist are the exceptions. A vial between the jaws stops them well clear of where empty jaws close, and the old 70 demonstrations released the vial with a flatter wrist than the 150 new ones ([the arm](task-and-rig-record.html#the-arm), [readings for the figures](task-and-rig-record.html#readings-of-2026-12-13-for-the-documentations-figures)).
+
+<!-- include: fragments/task-and-rig/incidents.html -->
+
+<a href="#fig-incidents">Figure 4</a> puts the rig's dated incidents on one line. The USB hub failed twice, a month apart, and the motor bus dropped out once. The across-the-table camera moved twice: once between the recordings, once after all of them. Pick an event to read what it cost ([wiring incidents](#wiring-incidents-recorded-in-the-lab-notes), [camera position changes](task-and-rig-record.html#camera-position-changes)).
+
 <!-- fold: detail Two wiring incidents in the Lab notes -->
 <span id="wiring-incidents-recorded-in-the-lab-notes"></span>
 
@@ -168,7 +120,7 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 <div class="bs-grid g2">
 <figure id="fig-rig-photo">
 <img src="../../public/img/setup_current.webp" width="1362" height="1599" loading="lazy" alt="The current rig, labelled: the right, top-down, left-top and left-bottom cameras on stands and an arm above the table, the wrist camera on the follower arm, two racks with coloured vials, the bin, the follower arm on the left and the leader arm in the foreground.">
-<figcaption><b>Figure 3.</b> The current rig, with the labels of the website's photograph (<code>public/img/setup_current.webp</code>).</figcaption>
+<figcaption><b>Figure 5.</b> The current rig, with the labels of the website's photograph (<code>public/img/setup_current.webp</code>).</figcaption>
 </figure>
 <figure id="fig-camera-stills">
 <div class="panel-switcher" data-panel-switcher data-panel-default="top_down">
@@ -185,11 +137,11 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 <div id="cam-right" data-panel="right"><img src="../../public/img/cams/right.webp" width="640" height="480" loading="lazy" alt="The side camera's wide view of the workspace."><p><code>right</code> <b>From the side</b>: a wide view of the workspace from the other side. The operator sits in the right 16% of this camera in every frame.</p></div>
 <div id="cam-wrist" data-panel="wrist"><img src="../../public/img/cams/wrist.webp" width="640" height="480" loading="lazy" alt="The wrist camera's close view from the gripper."><p><code>wrist</code> <b>On the gripper</b>: close up, mounted on the gripper; the vial fills the frame during a grasp.</p></div>
 </div>
-<figcaption><b>Figure 4.</b> What each camera sees: one demonstration frame per camera, as the website shows it (640 × 480 stills in <code>public/img/cams/</code>, made by <code>scripts/make_cams.py</code>). Each names the key in the recordings and the name the pages use.</figcaption>
+<figcaption><b>Figure 6.</b> What each camera sees: one demonstration frame per camera, as the website shows it (640 × 480 stills in <code>public/img/cams/</code>, made by <code>scripts/make_cams.py</code>). Each names the key in the recordings and the name the pages use.</figcaption>
 </figure>
 </div>
 
-[Figure 3](#fig-rig-photo) shows where the cameras stand around the table, and [Figure 4](#fig-camera-stills) what each of them sees; choose a camera above the still. A sixth stream, `rs_depth`, is the RealSense depth stream: it was recorded only in the second sitting of 3 November, loses the translucent vials, and no model is trained on it ([the five cameras](task-and-rig-record.html#the-five-cameras)). `left_bottom` sits near table level.
+[Figure 5](#fig-rig-photo) shows where the cameras stand around the table, and [Figure 6](#fig-camera-stills) what each of them sees; choose a camera above the still. A sixth stream, `rs_depth`, is the RealSense depth stream: it was recorded only in the second sitting of 3 November, loses the translucent vials, and no model is trained on it ([the five cameras](task-and-rig-record.html#the-five-cameras)). `left_bottom` sits near table level.
 
 </section>
 
@@ -199,73 +151,25 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 
 <p class="bs-lead">The π0.5 models and Isaac Apple take all five colour cameras, Isaac 0.5 Expert and Crispy Falafel take two, and no model is trained on depth.</p>
 
-<div class="fig-cols">
-<figure id="fig-camera-matrix" class="fig-switch">
-<svg class="inline-fig fig-wide" viewBox="0 0 660 400" role="img" aria-label="A matrix of cameras against models. The pi 0.5 models and Isaac Apple see top_down, left_top, left_bottom, right and wrist. Isaac 0.5 Expert and Crispy Falafel see top_down and wrist. Sweet Corn sees left, from the earlier camera layout, and wrist. No model sees rs_depth.">
-<g font-family="'IBM Plex Sans',system-ui,sans-serif" font-size="22" font-weight="600" fill="#e6edf3" text-anchor="middle">
-<text x="250" y="34">π0.5</text><text x="250" y="62">models</text>
-<text x="342" y="34">Isaac</text><text x="342" y="62">Apple</text>
-<text x="434" y="34">Isaac 0.5</text><text x="434" y="62">Expert</text>
-<text x="526" y="34">Crispy</text><text x="526" y="62">Falafel</text>
-<text x="618" y="34">Sweet</text><text x="618" y="62">Corn</text>
-</g>
-<g stroke="#2f3b4a" stroke-width="2">
-<path d="M16 80H644M16 125H644M16 170H644M16 215H644M16 260H644"/>
-<path d="M16 305H644" stroke="#7d8896" stroke-width="3"/>
-<path d="M16 350H644M16 395H644"/>
-</g>
-<g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="22" fill="#e6edf3">
-<text x="20" y="110">top_down</text><text x="20" y="155">left_top</text><text x="20" y="200">left_bottom</text><text x="20" y="245">right</text><text x="20" y="290">wrist</text>
-<text x="20" y="335" fill="#a9b4c2">rs_depth</text><text x="20" y="380" fill="#a9b4c2">left (earlier)</text>
-</g>
-<g fill="#39d2c0">
-<circle cx="250" cy="102" r="11"/><circle cx="250" cy="147" r="11"/><circle cx="250" cy="192" r="11"/><circle cx="250" cy="237" r="11"/><circle cx="250" cy="282" r="11"/>
-<circle cx="342" cy="102" r="11"/><circle cx="342" cy="147" r="11"/><circle cx="342" cy="192" r="11"/><circle cx="342" cy="237" r="11"/><circle cx="342" cy="282" r="11"/>
-<circle cx="434" cy="102" r="11"/><circle cx="434" cy="282" r="11"/>
-<circle cx="526" cy="102" r="11"/><circle cx="526" cy="282" r="11"/>
-<circle cx="618" cy="282" r="11"/><circle cx="618" cy="372" r="11"/>
-</g>
-<text x="434" y="335" font-size="22" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Sans',system-ui,sans-serif">no model</text>
-</svg>
-<svg class="inline-fig fig-narrow" viewBox="0 0 466 392" role="img" aria-label="A matrix of cameras against models, drawn for a narrow screen. The pi 0.5 models and Isaac Apple see top_down, left_top, left_bottom, right and wrist. Isaac 0.5 Expert and Crispy Falafel see top_down and wrist. Sweet Corn sees left, from the earlier camera layout, and wrist. No model sees rs_depth.">
-<g font-family="'IBM Plex Sans',system-ui,sans-serif" font-size="20" font-weight="600" fill="#e6edf3" text-anchor="middle">
-<text x="162" y="52">π0.5</text><text x="162" y="76">models</text><text x="230" y="52">Isaac</text><text x="230" y="76">Apple</text><text x="300" y="28">Isaac</text><text x="300" y="52">0.5</text><text x="300" y="76">Expert</text><text x="368" y="52">Crispy</text><text x="368" y="76">Falafel</text><text x="436" y="52">Sweet</text><text x="436" y="76">Corn</text>
-</g>
-<g stroke="#2f3b4a" stroke-width="2">
-<path d="M4 90H462M4 132H462M4 172H462M4 212H462M4 252H462"/>
-<path d="M4 292H462" stroke="#7d8896" stroke-width="3"/>
-<path d="M4 332H462M4 388H462"/>
-</g>
-<g font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="20" fill="#e6edf3">
-<text x="6" y="119">top_down</text><text x="6" y="159">left_top</text><text x="6" y="199">left_bottom</text><text x="6" y="239">right</text><text x="6" y="279">wrist</text>
-<text x="6" y="319" fill="#a9b4c2">rs_depth</text><text x="6" y="356" fill="#a9b4c2">left</text><text x="6" y="380" fill="#a9b4c2">(earlier)</text>
-</g>
-<g fill="#39d2c0">
-<circle cx="162" cy="112" r="10"/><circle cx="162" cy="152" r="10"/><circle cx="162" cy="192" r="10"/><circle cx="162" cy="232" r="10"/><circle cx="162" cy="272" r="10"/>
-<circle cx="230" cy="112" r="10"/><circle cx="230" cy="152" r="10"/><circle cx="230" cy="192" r="10"/><circle cx="230" cy="232" r="10"/><circle cx="230" cy="272" r="10"/>
-<circle cx="300" cy="112" r="10"/><circle cx="300" cy="272" r="10"/>
-<circle cx="368" cy="112" r="10"/><circle cx="368" cy="272" r="10"/>
-<circle cx="436" cy="272" r="10"/><circle cx="436" cy="360" r="10"/>
-</g>
-<text x="300" y="319" font-size="20" fill="#a9b4c2" text-anchor="middle" font-family="'IBM Plex Sans',system-ui,sans-serif">no model</text>
-</svg>
-<figcaption><b>Figure 5.</b> Which model sees which camera, from <code>cams</code> in <code>src/data/registry.json</code>. The five colour cameras are above the thick line. Drawn in the page source from the record.</figcaption>
-</figure>
+<!-- include: fragments/task-and-rig/camera-matrix.html -->
+
+<div class="bs-grid g2">
 <div class="bs-part bs-teal"><span class="bs-label">Read the figure</span><h3>Three groups of models</h3><ul>
 <li><b>All five colour cameras</b>: the π0.5 models Plain Bagel, Mango Pudding, Mango Lassi, Mango Sorbet, Mango Chutney, Spicy Chicken, Mango Rice, Pretzel One and Pretzel Two, and Isaac Apple (Isaac 0.5).</li>
 <li><b>Overhead and wrist only</b>: Isaac 0.5 Expert (Isaac 0.5) and Crispy Falafel (FLUX 3 Action).</li>
 <li><b>An earlier layout</b>: Sweet Corn (FLUX 3 Action) saw <code>left</code>, re-aimed high, which is today's <code>left_top</code>, and <code>wrist</code>.</li>
 <li>Rollout recordings store the same cameras the model saw.</li>
 </ul></div>
-</div>
-
 <div class="bs-part bs-orange" id="camera-position-changes"><span class="bs-label">Camera position changes</span><h3>Since 4 November the across-the-table camera has been off the place where most training demonstrations were recorded</h3><ul>
 <li><b>Between the 14 and the 28 October recordings.</b> <code>left_top</code> sits slightly differently in the first 70 of the 220 demonstrations than in the later 150; the operator said it "moved before the 2nd batch".</li>
 <li><b>4 November, 18:31–18:33.</b> It was bumped about 12 px down and 6 px left at 640×480, about 6 px at the model's 224×224 input. Every arm test since ran with it away from where 150 of the 220 training demonstrations were recorded. The other three scene cameras stayed within 1 px.</li>
 <li>It is not exactly back: Sari Abdan tried to put it back, and its port on the USB hub has probably changed too.</li>
 </ul></div>
+</div>
 
-[Figure 5](#fig-camera-matrix) shows which models a camera change can reach: `left_top` feeds every π0.5 model and Isaac Apple, and none of the models that see only the overhead and wrist views ([which models see which cameras](task-and-rig-record.html#which-models-see-which-cameras), [camera position changes](task-and-rig-record.html#camera-position-changes)). What the change means for the recorded data is in [Demonstrations](demonstrations.html#camera-differences-between-batches); the bump itself is in the [Arm test, 9 Nov](a16000-arm-test-9nov.html).
+<!-- include: fragments/task-and-rig/left-top-shift.html -->
+
+<a href="#fig-camera-matrix">Figure 7</a> shows which models a camera change can reach: `left_top` feeds every π0.5 model and Isaac Apple, and none of the models that see only the overhead and wrist views. <a href="#fig-left-top-shift">Figure 8</a> shows how far it moved: the recordings of 28 October sit within a pixel of 3 November, and from 4 November the picture sits about 12 px lower and 6 px further left ([which models see which cameras](task-and-rig-record.html#which-models-see-which-cameras), [camera position changes](task-and-rig-record.html#camera-position-changes)). What the change means for the recorded data is in [Demonstrations](demonstrations.html#camera-differences-between-batches); the bump itself is in the [Arm test, 9 Nov](a16000-arm-test-9nov.html).
 
 </section>
 
@@ -274,17 +178,6 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 ## A command names the source and the destination by position, never by colour
 
 <p class="bs-lead">So that a command stays unambiguous when two vials share a colour, it names slot and rack; which vial to move is left to the person typing.</p>
-
-<figure id="fig-command">
-<div class="bs-flow" role="img" aria-label="The typed sentence: move the vial from position 3 of the right rack to slot 6 of the left rack. It names the source, slot 3 of the right rack, and the destination, slot 6 of the left rack. The data writes the move as R3->L6, the pages as R3 → L6.">
-<div class="bs-node bs-teal"><span class="bs-label">Typed by a person</span><b>The command</b><ul><li>"Move the vial from <em>position 3 of the right rack</em> to <em>slot 6 of the left rack</em>."</li><li>one recorded wording of this move</li></ul></div>
-<div class="bs-arrow"><span>names</span></div>
-<div class="bs-node bs-violet"><span class="bs-label">Source and destination</span><b>The move</b><ul><li>source: slot 3 of the right rack</li><li>destination: slot 6 of the left rack</li><li>a destination can also be the bin</li></ul></div>
-<div class="bs-arrow"><span>written</span></div>
-<div class="bs-node bs-orange"><span class="bs-label">In the data and on pages</span><b><code>R3->L6</code> · <code>R3 → L6</code></b><ul><li>the data writes <code>&lt;source&gt;-&gt;&lt;destination&gt;</code>, such as <code>L3->bin</code></li><li>the pages draw an arrow</li></ul></div>
-</div>
-<figcaption><b>Figure 6.</b> One recorded command for the move <code>R3 → L6</code> (<code>wordings.example</code> in <code>src/data/october.json</code>) and the two ways the move is written. A diagram drawn in the page source from the record.</figcaption>
-</figure>
 
 <div class="bs-grid g2">
 <div class="bs-part bs-violet"><span class="bs-label">At the robot</span><h3>The operator starts a rollout with <code>/go</code></h3><ul>
@@ -298,7 +191,9 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 </ul></div>
 </div>
 
-[Figure 6](#fig-command) follows one command from the sentence to the move. The demonstrations use many wordings of each move; the pools they were drawn from are in [Demonstrations](demonstrations.html#how-the-commands-are-worded). The record has the exact forms ([what a command looks like](task-and-rig-record.html#what-a-command-looks-like), [the vials](task-and-rig-record.html#the-vials)).
+<!-- include: fragments/task-and-rig/command-builder.html -->
+
+<a href="#fig-command-builder">Figure 9</a> follows a command from the sentence to the move, for any move. The training copies and the published 220 word every move in one sentence, built by one function from the source and the destination, so the sentence is the move spelled out. Pick a held-out slot to see an untrained move, or <code>L1 → L6</code> for one of the two moves between trained slots that no demonstration covers. Only <code>R3 → L6</code> keeps the 100's own recorded wordings in the data; the pools they were drawn from are in [Demonstrations](demonstrations.html#how-the-commands-are-worded). The record has the exact forms ([what a command looks like](task-and-rig-record.html#what-a-command-looks-like), [the vials](task-and-rig-record.html#the-vials)).
 
 </section>
 
@@ -307,6 +202,8 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 ## The rig changed twice, and in August the racks were named from a different viewpoint
 
 <p class="bs-lead">The August work ran on a Jetson Thor rig with three cameras, in a different setup with the racks, arms and cameras in other positions; an early-October layout used two, and the current rig has used five since mid-October.</p>
+
+<!-- include: fragments/task-and-rig/earlier-rigs.html -->
 
 <div class="scroll" role="region" aria-label="The three rigs compared" tabindex="0" data-reader-horizontal>
 <table>
@@ -332,7 +229,7 @@ toc = [["Overview", "#overview"], ["The task", "#the-task"], ["The arm", "#the-a
 </ul></div>
 </div>
 
-The table puts the three rigs in order, oldest first. The change that matters most for reading old results is the naming: a slot code from August and the same code today need not name the same hole ([earlier rigs](task-and-rig-record.html#earlier-rigs)).
+<a href="#fig-earlier-rigs">Figure 10</a> shows what is left of each rig: six published demonstration sets of the earlier rig and four of the current one. The early-October layout has none on Hugging Face; its one set, `vial-flux25`, is known only as Sweet Corn's training data. The figure also shows how much the record leaves unstated about that middle layout. The table puts the three rigs in order, oldest first. The change that matters most for reading old results is the naming: a slot code from August and the same code today need not name the same hole ([earlier rigs](task-and-rig-record.html#earlier-rigs)).
 
 </section>
 
@@ -349,6 +246,7 @@ The table puts the three rigs in order, oldest first. The change that matters mo
 <div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>The arm</b><span>Its sixth joint is <code>wrist_roll</code>.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>The cameras</b><span>Every camera records at 640 × 480 and 30 frames a second.</span></div>
 <div class="bs-row"><span class="bs-state bs-ok">Checked</span><b>After 4 November</b><span><code>left_top</code> is not exactly back where it was, and its USB hub port has probably changed (Sari Abdan).</span></div>
+<div class="bs-row"><span class="bs-state bs-wait">Not settled</span><b>The early-October recordings</b><span>The record names three rollout recordings of 7 October; the data files list four each, five names in all. Sari Abdan kept the lower count: “i really dunno, u can choose less in this case i guess”.</span></div>
 </div>
 
 Every point above is listed with its sources in the record's [not verified](task-and-rig-record.html#not-verified) section, and [where these facts come from](task-and-rig-record.html#where-these-facts-come-from) names the files they were read from. Facts the review did not touch are as read from those files. The [whole record](task-and-rig-record.html) is the authoritative text.

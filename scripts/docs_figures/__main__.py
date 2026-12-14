@@ -14,7 +14,7 @@ left out because the data no longer says it; scripts/update_site.py lists
 these as warnings.
 
 To add a figure: write a function in the page's module (training.py,
-results.py, or a new <page>.py imported below), decorate it with
+results.py, or a new <page>.py, which is found and imported by itself), decorate it with
 @figure(number, page, name, inputs), return core.Drawn(body, caption, title),
 assert every number it prints against the data, run this script and include
 fragments/<page>/<name>.html in the page. core.py holds the colour table.
@@ -22,14 +22,17 @@ fragments/<page>/<name>.html in the page. core.py holds the colour table.
 from __future__ import annotations
 
 import argparse
+import importlib
 import sys
 from pathlib import Path
 
 import core
-import results  # noqa: F401  (registers its figures and claims)
-import training  # noqa: F401
-import overview  # noqa: F401  (the Overview pages: timeline, decisions, glossary)
-import home  # noqa: F401  (the home page; after overview, whose drawing it reuses)
+
+# Every other module of this folder is a page's figures; importing it registers them. A
+# module that reuses another's drawing imports it itself (home imports overview).
+for _module in sorted(p.stem for p in Path(__file__).resolve().parent.glob("*.py")
+                      if p.stem not in {"core", "__main__"}):
+    importlib.import_module(_module)
 
 
 def main() -> int:

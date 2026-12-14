@@ -59,7 +59,7 @@ def life_of_a_model(data: core.Data) -> Drawn:
     title = "The life of a model: record, fine-tune, run on the arm, score"
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"life-of-a-model-{size.variant}"
         body = [core.schematic(size)]
@@ -80,7 +80,7 @@ def life_of_a_model(data: core.Data) -> Drawn:
             h = max(heights)
             for i, (x, verb, what, lines) in enumerate(boxes):
                 body.append(rect(x, y, bw, h, core.BG, LINE, 1.5, rx=10))
-                body.append(t(x + 16, y + s * 1.6, f"0{i + 1}", s, ACCENT, weight=600, mono=True))
+                body.append(t(x + 16, y + s * 1.45, f"0{i + 1}", s, ACCENT, weight=600, mono=True))
                 assert text_width(f"{verb} {what}", s * 1.12, weight=700) < bw - 32, f"step title too wide: {verb} {what}"
                 body.append(t(x + 16, y + s * 3.0, f"{verb} {what}", s * 1.12, INK, weight=700))
                 for j, part in enumerate(lines):
@@ -142,7 +142,7 @@ def pass_rule(data: core.Data) -> Drawn:
     title = "The four highest scores against the pass mark of 70%, and the slots with the 10 rollouts a pass needs"
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"pass-rule-{size.variant}"
         pid = f"{sid}-hatch"
@@ -222,7 +222,7 @@ def pass_rule(data: core.Data) -> Drawn:
                          f"{full[k]} of 12 slots" for k, name in TOP_RUNS)
         return core.svg(sid, size, y + pad * 0.4, title, desc, body, defs)
 
-    panel = Panel("all", title, draw(WIDE), draw(PHONE))
+    panel = Panel("all", title, draw(core.wide(960)), draw(PHONE))
     caption = ("The four runs with the highest score of the 23, each with its score (grey), its mean over the trained "
                "slots (solid) and over the held-out slots (hatched); Mango Rice at 10k was never asked for a held-out "
                "slot. The dashed line is the pass mark. A pass also needs 10 rollouts at every one of the 12 rack slots; "
@@ -250,7 +250,7 @@ def test_bed(data: core.Data) -> Drawn:
     title = "The test bed: 220 demonstrations built from three recordings, seen by five cameras"
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"test-bed-{size.variant}"
         body = []
@@ -310,7 +310,7 @@ def test_bed(data: core.Data) -> Drawn:
             cy = y + (i // cols) * (s * 3.4)
             body.append(rect(cx + 2, cy, cw - 8, s * 2.9, core.BG, LINE, 1.2, rx=8))
             body.append(t(cx + 12, cy + s * 1.25, name, s, INK))
-            body.append(t(cx + 12, cy + s * 2.4, key, s * 0.9, DIM, mono=True))
+            body.append(t(cx + 12, cy + s * (2.4 if wide else 2.5), key, s * 0.9 if wide else s, DIM, mono=True))   # 11 px or more on a phone
         y += ((len(CAMERAS) - 1) // cols + 1) * s * 3.4
         desc = ("The 100 demonstrations of 14 October: 70 kept, 30 dropped as too dark. The 220: those 70, 51 recorded on 28 "
                 "October and 99 on 3 November; in the 150 new ones only the command names the destination. Five cameras: "
@@ -356,7 +356,7 @@ def arm_tests(data: core.Data) -> Drawn:
         return overview.span_text(ds[0], ds[-1])
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"arm-tests-{size.variant}"
         body = []
@@ -402,7 +402,7 @@ def arm_tests(data: core.Data) -> Drawn:
                          f"{rows[k]['rollouts']} in the asked slot" for k in ARM_TESTS)
         return core.svg(sid, size, y + pad * 0.5, title, desc, body)
 
-    panel = Panel("all", title, draw(WIDE), draw(PHONE))
+    panel = Panel("all", title, draw(core.wide(960)), draw(PHONE))
     caption = ("Ten of the 23 runs, one per model, in the order of their arm tests: where a model ran several "
                "checkpoints or modes, the run its record counts. The bar is the run's rollouts, its solid part those "
                "that ended in the asked slot. Pretzel One and Pretzel Two, two short fine-tunes, are left out. The runs "
@@ -427,7 +427,7 @@ def evidence(data: core.Data) -> Drawn:
     title = "What the scored rollouts rest on: who scored them, and what a person saw when checking the arm"
 
     def draw(size: Size) -> str:
-        wide = size is WIDE
+        wide = size.variant == "wide"
         s, pad = size.label, size.pad
         sid = f"evidence-{size.variant}"
         body = []
@@ -481,7 +481,7 @@ def evidence(data: core.Data) -> Drawn:
                 f"the slot in {e['in_slot']}, outside it in {e['not_in_slot']} and could not be told in {e['unclear']}.")
         return core.svg(sid, size, y + pad * 0.6, title, desc, body)
 
-    panel = Panel("all", title, draw(WIDE), draw(PHONE))
+    panel = Panel("all", title, draw(core.wide(900)), draw(PHONE))
     caption = ("Above, the scored rollouts by how they were scored, to scale: from the operator's notes, where the note is the "
                "score, or from the arm, which reads where the gripper let go. Below, the eye checks: of the rollouts the "
                "arm scored, those a person watched, and where the vial actually was. Read from "

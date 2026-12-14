@@ -9,6 +9,8 @@ Until a record is reviewed, treat it as a careful summary of the repository's fi
 | Record | What a reviewer who knows the project should check |
 |---|---|
 | [Moving the code here](../topics/code-migration/code-migration.md) | Whether the breakdown fits the code as it is on the workstation |
+| [Architecture](../topics/architecture/architecture.md) | Written from the code on 2026-12-13: whether the path from a typed command to arm motion, the machines and the how-tos match how the rig is really run, and the seven known problems found in the code |
+| [Related work](../topics/related-work/related-work.md) | Whether each paper is described fairly and whether the comparison with this project is fair |
 
 ## What the review should settle
 

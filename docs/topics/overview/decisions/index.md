@@ -1,24 +1,26 @@
 +++
-title = "Decisions"
+title = "Who decided what, and why"
 brand_sub = "over time · scoring · data · models · next · site and code · names · where the detail is"
 description = "The decisions the records keep, from 3 November to 12 December 2026: each with its date, the words it was made in, its known weakness and the record section that keeps it."
 page_only = "gathers the decisions that the records keep, each linked to its record section; it states no decision of its own"
-components = ["toc", "nav", "filelinks"]
+components = ["toc", "nav", "filelinks", "vs-explore"]
 page_css = ["build-sheet.css", "../site/assets/structure.css", "../site/assets/vs-figures.css", "../site/assets/overview.css"]
 toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#scoring-and-evaluation"], ["Data", "#data-and-recording"], ["Models", "#models-and-training"], ["Next", "#what-to-try-next"], ["Site and code", "#website-documentation-and-code"], ["Names", "#names"], ["The detail", "#where-the-detail-is"]]
 +++
 
-# Decisions
+# Who decided what, and why
 
 <section class="card" id="overview">
 
-<p class="opening-kind"><span class="opening-label">Overview · decisions</span><span class="opening-scope">Gathers from the records; adds no decision</span></p>
+<p class="opening-kind"><span class="opening-label">Overview · who decided what</span><span class="opening-scope">Gathers from the records; adds no decision</span></p>
 
-## Decisions <span class="opening-sub">— what was decided, when, in whose words, and at what cost</span>
+## Who decided what, and why <span class="opening-sub">— what was decided, when, in whose words, and at what cost</span>
 
-<p class="bs-lead">37 decisions from 3 November to 12 December 2026, grouped by subject. Each card gives the date, the decision, the words it was made in, its known weakness and the record section that keeps it.</p>
+<p class="bs-lead">41 decisions from 3 November to 13 December 2026, grouped by subject. Each card gives the date, the decision, the words it was made in, its known weakness and the record section that keeps it.</p>
 
 <p class="opening-records">Gathered from the records of <a href="evaluation-record.html">evaluation</a>, <a href="demonstrations-record.html">demonstrations</a>, <a href="models-record.html">models</a>, <a href="training-record.html">training</a>, <a href="results-record.html">results</a> and <a href="website.html">the website</a>, the <a href="lab-notes.html">Lab notes</a>, the <a href="docs.development.conventions.md.html">development conventions</a>, the <a href="docs.project_context.md.html">project context</a>, the <a href="docs.topics.code-migration.code-migration.md.html">code migration plan</a> and the <a href="docs.worklog.md.html">worklog</a>. Where a record keeps no words or no weakness, the card says “not recorded”.</p>
+
+<p class="ov-pages"><span>Overview, page 5 of 6</span> <a href="where-it-stands.html">Where the project stands</a> · <a href="timeline.html">How the project got here</a> · <a href="what-was-tried.html">What was tried, and what came of it</a> · <a href="what-went-wrong.html">What went wrong, and how it was found</a> · <b>Who decided what, and why</b> · <a href="glossary.html">What every name means</a></p>
 
 <ol class="opening-plan" start="2" aria-label="Chapters of this page">
 <li><a href="#over-time">Over time</a></li>
@@ -41,7 +43,7 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 
 <!-- include: fragments/overview/decisions/decisions-over-time.html -->
 
-<a href="#fig-decisions-over-time">Figure 1</a> places every card of this page on one axis. A pointer over a circle names the decisions of that day. The one decision before the scoring, on 3 November, chose how Plain Bagel was trained.
+<a href="#fig-decisions-over-time">Figure 1</a> places every card of this page on one axis. Click a circle to list the decisions of that day. The one decision before the scoring, on 3 November, chose how Plain Bagel was trained. Each chapter below opens with its own subject on the same axis, a dot per decision, where the words and the known weakness can be hidden or shown.
 
 </section>
 
@@ -50,6 +52,10 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 ## The notes are the score, n counts every rollout, and a missed drop fails
 
 <p class="bs-lead">How a rollout is scored was settled on 23 and 24 November, while the scoring was built, and applied to the gate and to retried moves in December.</p>
+
+<!-- include: fragments/overview/decisions/decided-scoring.html -->
+
+<a href="#fig-decided-scoring">Figure 2</a> puts this chapter's 9 decisions on one axis: 7 on 23 and 24 November, while the scoring was built, then the gate restated on 4 December and the failed first tries counted on 6 December. Click a dot to read it; <i>Their words</i> and <i>Weakness</i> show or hide the decisions whose record keeps them.
 
 <div class="dc-list">
 <article class="dc-card">
@@ -150,7 +156,11 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 
 ## The next demonstrations get a different wording each; most session files stay on the workstation
 
-<p class="bs-lead">Three decisions about what is recorded and where it is kept.</p>
+<p class="bs-lead">Four decisions about what is recorded and where it is kept.</p>
+
+<!-- include: fragments/overview/decisions/decided-data.html -->
+
+<a href="#fig-decided-data">Figure 3</a> puts this chapter's 4 decisions on one axis, all in December. Click a dot to read it, or hide the ones whose record keeps no words or no known weakness.
 
 <div class="dc-list">
 <article class="dc-card">
@@ -183,6 +193,16 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 <p class="dc-src"><a href="isaac-5cam-arm-test.html#the-session-logs-in-this-folder">Lab note of 4 Dec, the session logs</a></p>
 </div>
 </article>
+<article class="dc-card">
+<p class="dc-when"><time datetime="2026-12-13">13 Dec 2026</time><span>Sari Abdan</span></p>
+<div class="dc-body">
+<h3>Three rollout recordings of 7 October, as the record had it</h3>
+<p>The record names three; the data files list four each, five names in all.</p>
+<p class="dc-words"><span class="dc-k">In their words</span> “i really dunno, u can choose less in this case i guess”</p>
+<p class="dc-weak"><span class="dc-k">Known weakness</span> No source says three; nothing depends on the count.</p>
+<p class="dc-src"><a href="task-and-rig-record.html#not-verified">Task and rig record, not verified</a></p>
+</div>
+</article>
 </div>
 
 </section>
@@ -192,6 +212,10 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 ## Plain Bagel came from the public base; Isaac Apple got five cameras instead of an offline check
 
 <p class="bs-lead">What to train, on what, and what to keep of it.</p>
+
+<!-- include: fragments/overview/decisions/decided-models.html -->
+
+<a href="#fig-decided-models">Figure 4</a> puts this chapter's 5 decisions on one axis, from the first decision of the page, on 3 November, to the five-camera test agreed on 4 December. Click a dot to read it.
 
 <div class="dc-list">
 <article class="dc-card">
@@ -254,6 +278,10 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 
 <p class="bs-lead">What to try next was decided from 25 to 27 November, after Plain Bagel's second round, and again after the five-camera test.</p>
 
+<!-- include: fragments/overview/decisions/decided-next.html -->
+
+<a href="#fig-decided-next">Figure 5</a> puts this chapter's 4 decisions on one axis: three on 25 and 27 November, and the reading of the five-camera test on 7 December. Click a dot to read it.
+
 <div class="dc-list">
 <article class="dc-card">
 <p class="dc-when"><time datetime="2026-11-25">25 Nov 2026</time><span>Sari Abdan</span></p>
@@ -303,7 +331,11 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 
 ## The code moved here, Sari Abdan reviewed the records, and the documentation became the owner's memory
 
-<p class="bs-lead">The website, the records and the code, from the pipeline of 24 November to the rebuild of 12 December.</p>
+<p class="bs-lead">The website, the records and the code, from the pipeline of 24 November to the rebuild of 12 and 13 December.</p>
+
+<!-- include: fragments/overview/decisions/decided-site.html -->
+
+<a href="#fig-decided-site">Figure 6</a> puts this chapter's 15 decisions on one axis, in two lanes: 3 by the project owner on 28 November, the rest by Sari Abdan. Click a dot to read it; hide the ones without words to see what was said.
 
 <div class="dc-list">
 <article class="dc-card">
@@ -400,8 +432,8 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 <p class="dc-when"><time datetime="2026-12-12">12 Dec 2026</time><span>Sari Abdan</span></p>
 <div class="dc-body">
 <h3>The documentation kit stays at 6.0.0 for now</h3>
-<p>A move to 6.6.0 was proposed and set aside: the rebuild plan Sari Abdan approved says “No kit upgrade”, in the assistant's words.</p>
-<p class="dc-words"><span class="dc-k">In their words</span> <span class="dc-none">not recorded</span></p>
+<p>A move to 6.6.0 was proposed and set aside: the rebuild plan Sari Abdan approved says “No kit upgrade”, in the assistant's words; Sari Abdan confirmed the older version on 13 December.</p>
+<p class="dc-words"><span class="dc-k">In their words</span> “the kit version (old) is right cuz it was for me”</p>
 <p class="dc-weak"><span class="dc-k">Known weakness</span> 6.1.0 and later add the full-screen zoom view on every drawing and the rules for result figures, which this site then lacks.</p>
 <p class="dc-src"><a href="docs.project_context.md.html#project-choices">Project context, project choices</a></p>
 </div>
@@ -426,6 +458,37 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 <p class="dc-src"><a href="docs.development.conventions.md.html#colours-in-the-documentations-figures">Development conventions, colours</a></p>
 </div>
 </article>
+<article class="dc-card">
+<p class="dc-when"><time datetime="2026-12-13">13 Dec 2026</time><span>Sari Abdan</span></p>
+<div class="dc-body">
+<h3>The Related work group is gold in the menu</h3>
+<p>The sidebar colour of the new Related work group, #e6cf5c in the site's settings.</p>
+<p class="dc-words"><span class="dc-k">In their words</span> “gold is ok”</p>
+<p class="dc-weak"><span class="dc-k">Known weakness</span> <span class="dc-none">not recorded</span></p>
+<p class="dc-src"><a href="docs.development.conventions.md.html#colours-in-the-documentations-figures">Development conventions, colours</a></p>
+</div>
+</article>
+<article class="dc-card">
+<p class="dc-when"><time datetime="2026-12-13">13 Dec 2026</time><span>Sari Abdan</span></p>
+<div class="dc-body">
+<h3>Agents check the pages by numbers; Sari Abdan reviews them by eye</h3>
+<p>Agents check console errors, widths, overlaps and every control by numbers, without screenshots; saving time never means fewer changeable figures.</p>
+<p class="dc-words"><span class="dc-k">In their words</span> “what if i saw the section u changed and told u what is happening so that we wont use the vlm. and u would use me!”</p>
+<p class="dc-words"><span class="dc-k">In their words</span> “even for teh first point it can be only for the laptop”</p>
+<p class="dc-weak"><span class="dc-k">Known weakness</span> What agents check by numbers is only what a script can measure.</p>
+<p class="dc-src"><a href="docs.project_context.md.html#the-documentation-site">Project context, the documentation site</a></p>
+</div>
+</article>
+<article class="dc-card">
+<p class="dc-when"><time datetime="2026-12-13">13 Dec 2026</time><span>Sari Abdan</span></p>
+<div class="dc-body">
+<h3>Task and rig keeps the command for any move and drops the single example</h3>
+<p>Two figures opened on the same move, R3 → L6; the one that shows any move stays.</p>
+<p class="dc-words"><span class="dc-k">In their words</span> “keep the more important”</p>
+<p class="dc-weak"><span class="dc-k">Known weakness</span> <span class="dc-none">not recorded</span></p>
+<p class="dc-src"><a href="task-and-rig-record.html#readings-of-2026-12-13-for-the-documentations-figures">Task and rig record, readings of 2026-12-13</a></p>
+</div>
+</article>
 </div>
 
 </section>
@@ -435,6 +498,10 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 ## Four names were settled: a camera, a vial colour, “held out” and Isaac Apple
 
 <p class="bs-lead">The names the records and pages use; the development conventions keep the full list of terms.</p>
+
+<!-- include: fragments/overview/decisions/decided-names.html -->
+
+<a href="#fig-decided-names">Figure 7</a> puts this chapter's 4 decisions on one axis, from 3 to 7 December. Click a dot to read it.
 
 <div class="dc-list">
 <article class="dc-card">
@@ -488,12 +555,16 @@ toc = [["Overview", "#overview"], ["Over time", "#over-time"], ["Scoring", "#sco
 
 <p class="bs-lead">A card is the short form. The record section it links gives the context, the evidence and what changed because of the decision.</p>
 
+<!-- include: fragments/overview/decisions/decided-gaps.html -->
+
+<a href="#fig-decided-gaps">Figure 8</a> shows where the records keep no words and no known weakness, subject by subject; pick a subject to list those decisions.
+
 <div class="bs-checks open-points">
-<div class="bs-check"><span class="bs-badge bs-off">Not recorded</span><h3>Words and weaknesses</h3><p>For 8 of the 37 decisions the records keep no words of the person who made them, and for 18 no known weakness. The cards say so rather than fill the gap.</p></div>
+<div class="bs-check"><span class="bs-badge bs-off">Not recorded</span><h3>Words and weaknesses</h3><p>For 7 of the 41 decisions the records keep no words of the person who made them, and for 20 no known weakness. The cards say so rather than fill the gap.</p></div>
 <div class="bs-check"><span class="bs-badge bs-off">Not on this page</span><h3>What stays private</h3><p>Decisions about what is kept private, and process instructions to the agents, are left out. Each record still keeps them.</p></div>
 <div class="bs-check"><span class="bs-badge bs-ok">Where to look</span><h3>Decisions by subject</h3><p>The scoring decisions are together in <a href="evaluation-record.html#decisions-behind-the-scoring">the evaluation record</a>, what to try next in <a href="results-record.html#what-was-decided-about-the-held-out-slots">the results record</a>, and the choices about the documentation in <a href="docs.project_context.md.html#project-choices">the project context</a>.</p></div>
 </div>
 
-When each decision was made beside the training runs and arm tests is on the <a href="timeline.html">Timeline</a>; the names the cards use are in the <a href="glossary.html">Glossary</a>.
+When each decision was made beside the training runs and arm tests is on <a href="timeline.html">How the project got here</a>; what each decision led to on <a href="what-was-tried.html">What was tried</a>; the names the cards use on <a href="glossary.html">What every name means</a>.
 
 </section>

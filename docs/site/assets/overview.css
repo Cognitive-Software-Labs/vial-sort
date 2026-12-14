@@ -31,3 +31,9 @@
 /* Glossary tables: the term column stays readable on a phone. */
 .gl-table th[scope="row"] { white-space: nowrap; }
 .gl-table td code, .gl-table th code { white-space: nowrap; }
+
+/* The Overview pages' list of the group's six pages, in each page's opening. */
+.ov-pages { margin: 10px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+.ov-pages span { display: inline-block; margin-right: 8px; font: 600 11px/1.6 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; }
+.ov-pages b { color: var(--bright); font-weight: 600; }

@@ -10,10 +10,11 @@ the CPU, then lerobot.scripts.lerobot_train. Added:
 - isaac_unlock: the loader accepts the A100s / RTX PRO 6000 (it only allows H100s).
 - ISAAC_TRAIN=expert: train only the 0.58B flow/DiT action expert, backbone frozen. Perceptron's
   config rejects train_expert_only ("only dense training"), but their freezing code supports it
-  (setup_qwen35_vla_for_training(train_expert_only=True)) and their report measures it: 91 % on
-  LIBERO-Long against 93 % for full fine-tuning (Table 12). The frozen backbone then loads in BF16
-  through the inference path (72 GB instead of 572 GB of FP32 training state); only the expert gets
-  FP32 masters and AdamW moments.
+  (setup_qwen35_vla_for_training(train_expert_only=True)). Their report (arXiv v2, Section 7.1) says
+  expert-only training gave no better final policy than full fine-tuning, which stays their default;
+  no measurement of it was found there. The frozen backbone then loads in BF16 through the inference
+  path (72 GB instead of 572 GB of FP32 training state); only the expert gets FP32 masters and AdamW
+  moments.
 - NOOP=1 (+ NOOP_DONOR_ROOT, NOOP_ROLLOUT_ROOTS, NOOP_REDIRECT, NOOP_SWAP): the pi05 no-operator
   start swap: wrist only on the 2-camera copies (noop_isaac.py), wrist + left_bottom on 5-camera ones
   (lab/training/pi05/noop_start.py, as for pi05).

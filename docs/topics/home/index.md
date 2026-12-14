@@ -25,7 +25,7 @@ toc = []
 <div><dt>Runs that passed</dt><dd>0</dd></div>
 <div><dt>Best score</dt><dd>61%</dd></div>
 </dl>
-<p class="sh-source">Read from the data of 7 December 2026 (<a href="results-record.html#readings-of-2026-12-07">results record, readings of 2026-12-07</a>). For coming back after a break: the <a href="timeline.html">Timeline</a>, the <a href="decisions.html">Decisions</a> and the <a href="glossary.html">Glossary</a>.</p>
+<p class="sh-source">Read from the data of 7 December 2026 (<a href="results-record.html#readings-of-2026-12-07">results record, readings of 2026-12-07</a>). For coming back after a break: <a href="where-it-stands.html">Where the project stands</a>, <a href="timeline.html">How the project got here</a> and <a href="glossary.html">What every name means</a>.</p>
 </header>
 
 <section class="sh-section" id="goal">
@@ -91,7 +91,7 @@ toc = []
 
 <!-- include: fragments/home/arm-tests.html -->
 
-<p>Isaac Apple, which sees all five cameras, put the vial in the asked slot in 17 of the 42 moves on which Isaac 0.5 Expert had 20. Neither put it in slot 4 or 5 once in 20 moves (<a href="isaac-5cam-arm-test.html#what-it-shows">Lab note of 4 December</a>). The phases and every date are on the <a href="timeline.html">Timeline</a>.</p>
+<p>Isaac Apple, which sees all five cameras, put the vial in the asked slot in 17 of the 42 moves on which Isaac 0.5 Expert had 20. Neither put it in slot 4 or 5 once in 20 moves (<a href="isaac-5cam-arm-test.html#what-it-shows">Lab note of 4 December</a>). The phases and every date are on <a href="timeline.html">How the project got here</a>; every attempt and what came of it on <a href="what-was-tried.html">What was tried</a>.</p>
 <div class="sh-foot">
 <a class="sh-more" href="results.html">What the results show →</a>
 <aside class="sh-limit"><b>Limit</b> Runs tried on different mixes of moves are not directly comparable: one tried more often on held-out slots looks worse (<a href="evaluation-record.html#decisions-behind-the-scoring">evaluation record</a>).</aside>
@@ -114,10 +114,13 @@ toc = []
 
 <section class="sh-section" id="paths">
 <p class="sh-kicker"><span>07</span>Reading paths</p>
-<h2>Three ways through the documentation, by what you came back for</h2>
+<h2>Six ways through the documentation, by what you came back for</h2>
 <div class="sh-paths">
-<div class="sh-path"><h3>Remember where things stand</h3><p>The <a href="timeline.html">Timeline</a>, then the <a href="decisions.html">Decisions</a> and the <a href="results.html">Results</a>. Look up any name in the <a href="glossary.html">Glossary</a>.</p></div>
+<div class="sh-path"><h3>Remember where things stand</h3><p><a href="where-it-stands.html">Where the project stands</a> first, then <a href="timeline.html">How the project got here</a>, <a href="what-was-tried.html">What was tried</a>, <a href="what-went-wrong.html">What went wrong</a> and <a href="decisions.html">Who decided what, and why</a>; the numbers on <a href="results.html">Results</a>. Look up any name in <a href="glossary.html">What every name means</a>.</p></div>
 <div class="sh-path"><h3>Understand the method</h3><p><a href="task-and-rig.html">Task and rig</a>, <a href="demonstrations.html">Demonstrations</a>, <a href="models.html">Models</a>, <a href="training.html">Training</a>, then <a href="evaluation.html">Evaluation</a>.</p></div>
+<div class="sh-path"><h3>Relearn the basics</h3><p><a href="learning-basics.html">Learning from demos, the basics</a> first: what a demonstration holds, what a model reads and writes, and why the loss is not the arm test.</p></div>
+<div class="sh-path"><h3>Run something again</h3><p><a href="how-to.html">How to</a> run a rollout, write the notes, update the site or train; <a href="command-to-motion.html">From a typed command to arm motion</a> and <a href="the-code.html">The code</a> for what runs where.</p></div>
+<div class="sh-path"><h3>See how others did it</h3><p><a href="related-policies.html">Policies that read commands</a>, <a href="related-goals.html">Goals never shown</a> and <a href="related-data.html">More data from few demos</a>: the papers behind the models, and what they found.</p></div>
 <div class="sh-path"><h3>Check a number</h3><p>Each page names the record it explains; the record gives the source file of every number. Dated work is in the <a href="lab-notes.html">Lab notes</a>.</p></div>
 </div>
 </section>

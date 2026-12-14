@@ -14,6 +14,8 @@ The repository holds the project's knowledge and its public face: these records,
 | The training runs and the offline probes | [Training](topics/training/training.md) |
 | How a model is tested on the arm and scored | [Evaluation](topics/evaluation/evaluation.md) |
 | What came out, run by run | [Results](topics/results/results.md) |
+| The published work the models and tools come from, and what bears on the findings | [Related work](topics/related-work/related-work.md) |
+| How the code fits together, from a typed command to arm motion, and how to run each step | [Architecture](topics/architecture/architecture.md) |
 | Dated arm tests and retrains | [Lab notes](experiments/experiments.md) |
 | The website: how it is built and published | [Website](topics/website/website.md) |
 
@@ -77,6 +79,8 @@ On Windows the interpreter is `.build\docs-env\Scripts\python.exe`, and the envi
 
 The output is `.build/docs/html/`.
 
+**Who checks the pages, and how.** Since 2026-12-13 Sari Abdan reviews the documentation's pages by eye, and agents check them by numbers only: console errors, widths, overlaps and that every control changes what is shown, at laptop width (1,440 px). Agents do not look at screenshots. In their words: "what if i saw the section u changed and told u what is happening so that we wont use the vlm. and u would use me!" and, on testing at one width, "even for teh first point it can be only for the laptop". Saving time never means fewer changeable figures ("3 ofc not!!"). On 2026-12-14 Sari Abdan offered to check the phone layouts by eye as well, so agents check both widths by numbers (1,440 and 390 px) and list what to look at on each. Known weakness: what agents check by numbers is only what a script can measure.
+
 ### The combined site
 
 To see the website and the documentation together as they are published, build both and copy the exported documentation into `dist/docs/`:
@@ -96,7 +100,7 @@ npx astro preview        # http://localhost:4321/vial-sort/ and /vial-sort/docs/
 - `reference_listing` is on: every tracked Markdown file under `docs/` becomes a public page. A file that must stay private does not go under `docs/` without a `private_prefixes` entry in `docs/site/site.toml`.
 - Commits use the author's configured Git identity and carry no AI-attribution trailer.
 - **Who the documentation is for.** Sari Abdan decided on 2026-12-12 that the documentation site is first of all their own memory of the project, in their words: "this /docs is gonna be for me to get back to it later to remember so that i wont forget and that i would understand it fast". It follows the structure of a sibling project's documentation site built with the same kit: groups for related work, methods, architecture, the test bed and the study, figures about as often as there (about 1.6 a chapter), and figures the reader can change on the pages of the study. On the figures, in their words: "the diagrams, graphs and editable figures should be similar to the adapt project and also averagely w how frequent the fgures should be". Each page's first screen says what the page is, where things stand and where the detail is. Known weakness: the site is public, so what helps the owner remember stays within the privacy rules of this file and of the records.
-- **The kit stays at 6.0.0 for now.** On 2026-12-12 a move to kit 6.6.0 was proposed and set aside: the plan Sari Abdan approved that day for rebuilding the documentation says "No kit upgrade" (written by the assistant, approved by the owner). Known weakness: 6.1.0 and later add the full-screen zoom view on every drawing and the rules for result figures, which this site then lacks.
+- **The kit stays at 6.0.0 for now.** On 2026-12-12 a move to kit 6.6.0 was proposed and set aside: the plan Sari Abdan approved that day for rebuilding the documentation says "No kit upgrade" (written by the assistant, approved by the owner). On 2026-12-13 Sari Abdan confirmed the older version in their own words: "the kit version (old) is right cuz it was for me". Known weakness: 6.1.0 and later add the full-screen zoom view on every drawing and the rules for result figures, which this site then lacks.
 
 ## Documentation index
 
